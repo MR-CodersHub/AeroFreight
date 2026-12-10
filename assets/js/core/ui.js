@@ -149,14 +149,24 @@
   }
   AF.escapeHtml = escapeHtml;
 
-  /* ---- Logo SVG ---- */
+  /* ---- Redesigned Logo SVG: Swept Aviation Delta Emblem ---- */
   const LOGO_SVG = `
     <svg class="af-logo__mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-      <rect x="2" y="2" width="36" height="36" rx="10" fill="rgba(14,30,54,0.9)" stroke="rgba(200,211,227,0.28)" stroke-width="1.2"/>
-      <path d="M9 26L21 11L31 11L23 26H9Z" fill="#6FD6FF" fill-opacity="0.24"/>
-      <path d="M11 27L22 10L32 10L24 27H11Z" stroke="#F4F7FB" stroke-width="1.7" stroke-linejoin="round"/>
-      <path d="M16 21H29" stroke="#FF5A1F" stroke-width="2.6" stroke-linecap="round"/>
-      <circle cx="30" cy="14" r="2.2" fill="#FF5A1F"/>
+      <defs>
+        <linearGradient id="afWingBg" x1="4" y1="4" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#13294B"/>
+          <stop offset="100%" stop-color="#071122"/>
+        </linearGradient>
+        <linearGradient id="afWingBlade" x1="9" y1="29" x2="32" y2="10" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#B9D7F0"/>
+          <stop offset="100%" stop-color="#F6FAFF"/>
+        </linearGradient>
+      </defs>
+      <polygon points="8,2 32,2 38,8 38,32 32,38 8,38 2,32 2,8" fill="url(#afWingBg)" stroke="rgba(200,211,227,0.34)" stroke-width="1.2"/>
+      <path d="M8.5 27.5L29.5 10.5L24.5 24.5L17 21.8L8.5 27.5Z" fill="url(#afWingBlade)"/>
+      <path d="M18.2 22.8L31.5 11.2L26.2 29.2L18.2 22.8Z" fill="#6FD6FF" fill-opacity="0.28"/>
+      <path d="M9.5 29.5L22.5 22.4L27 25.4L14.5 31.2L9.5 29.5Z" fill="#FF5A1F"/>
+      <circle cx="30.8" cy="10.2" r="2" fill="#FF5A1F"/>
     </svg>
   `;
 

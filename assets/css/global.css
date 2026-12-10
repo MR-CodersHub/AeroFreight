@@ -274,7 +274,7 @@ ol {
 .af-logo {
   display: inline-flex;
   align-items: center;
-  gap: 0.72rem;
+  gap: 0.68rem;
   flex-shrink: 0;
 }
 
@@ -282,6 +282,11 @@ ol {
   width: 38px;
   height: 38px;
   flex-shrink: 0;
+  transition: transform 0.3s var(--ease-expo);
+}
+
+.af-logo:hover .af-logo__mark {
+  transform: translateY(-1px) scale(1.03);
 }
 
 .af-logo__wordmark {
@@ -291,20 +296,22 @@ ol {
 }
 
 .af-logo__name {
-  font-family: var(--font-display);
+  font-family: var(--font-sans);
   font-weight: 800;
-  font-size: 1.15rem;
-  letter-spacing: 0.04em;
+  font-size: 1.16rem;
+  letter-spacing: -0.02em;
   text-transform: uppercase;
+  white-space: nowrap;
 }
 
 .af-logo__sub {
   font-family: var(--font-mono);
   font-size: 0.62rem;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.10em;
   color: var(--text-muted);
   text-transform: uppercase;
   margin-top: 3px;
+  white-space: nowrap;
 }
 
 .af-nav {
@@ -452,15 +459,15 @@ ol {
     gap: 0.5rem;
   }
   .af-logo__mark {
-    width: 32px;
-    height: 32px;
+    width: 34px;
+    height: 34px;
   }
   .af-logo__name {
-    font-size: 0.96rem;
+    font-size: 1.02rem;
   }
   .af-logo__sub {
-    font-size: 0.52rem;
-    letter-spacing: 0.14em;
+    font-size: 0.56rem;
+    letter-spacing: 0.08em;
   }
 }
 
