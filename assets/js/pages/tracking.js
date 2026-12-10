@@ -116,8 +116,15 @@
     const chipsBox = document.getElementById('trk-sample-chips');
 
     const bookings = AF.Store.getBookings();
-    chipsBox.innerHTML = bookings
-      .slice(0, 5)
+    const coreSamples = ['AF-774-902184', 'AF-512-338910', 'AF-908-661204', 'AF-319-104552'];
+    const sampleSet = [];
+    if (bookings[0] && !coreSamples.includes(bookings[0].awb)) sampleSet.push(bookings[0]);
+    coreSamples.forEach((id) => {
+      const found = bookings.find((b) => b.awb === id);
+      if (found) sampleSet.push(found);
+    });
+    const finalChips = sampleSet.length ? sampleSet : bookings.slice(0, 5);
+    chipsBox.innerHTML = finalChips
       .map((b) => `<button type="button" class="af-mode-pill" data-sample-awb="${b.awb}">${b.awb} (${b.status})</button>`)
       .join('');
 
