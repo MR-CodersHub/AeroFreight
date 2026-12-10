@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shipment Tracking — Live Air Waybill Flight Telemetry | AeroFreight</title>
+  <meta name="description" content="Track any AeroFreight Air Waybill across all 9 aviation cargo milestones from booking acceptance and customs clearance to final proof of delivery." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/tokens.css" />
+  <link rel="stylesheet" href="../assets/css/global.css" />
+  <link rel="stylesheet" href="../assets/css/pages.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="af-header" id="af-header"></header>
+
+  <main id="main-content">
+    <!-- SECTION 1: Tracking Hero with Prominent AWB Search -->
+    <section class="af-page-hero" aria-label="Shipment Tracking Search">
+      <div class="af-page-hero__bg">
+        <img src="../assets/images/tracking-hero-tower.jpg" alt="Airport air traffic control tower overlooking illuminated night cargo runways" />
+      </div>
+      <div class="af-page-hero__scrim" aria-hidden="true"></div>
+
+      <div class="af-container af-page-hero__inner">
+        <span class="af-eyebrow">05 · FLIGHT TELEMETRY &amp; MILESTONE RADAR</span>
+        <h1 class="af-display af-h1">TRACK EVERY <span class="text-orange">MILESTONE</span>.</h1>
+        <p class="af-lead" style="color:#d2dfef;max-width:680px;">
+          Enter an Air Waybill number below to inspect real-time demonstration status across all nine ground and flight checkpoints.
+        </p>
+
+        <form class="af-hero__quick-track" id="trk-search-form" style="max-width:680px;">
+          <label for="trk-awb-input" class="sr-only">Air Waybill Number</label>
+          <input id="trk-awb-input" type="text" placeholder="Enter AWB (e.g. AF-774-902184)" autocomplete="off" />
+          <button type="submit" class="af-btn af-btn--primary" data-magnetic>Locate Shipment</button>
+        </form>
+
+        <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;">
+          <span class="af-mono" style="font-size:0.74rem;color:#c8d5e7;">DEMO RECORDS:</span>
+          <div id="trk-sample-chips" style="display:flex;flex-wrap:wrap;gap:0.45rem;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: Shipment Overview & Booking Information -->
+    <section class="af-section af-section--navy" aria-labelledby="trk-overview-title">
+      <div class="af-container">
+        <div id="trk-not-found" class="af-alert af-alert--danger" style="display:none;margin-bottom:1.5rem;">
+          <div>
+            <strong>Air Waybill Not Found:</strong> No demonstration record matched <span id="trk-missing-id" class="af-mono"></span>. Try one of the active sample AWB tags above or create a new shipment on the Booking page.
+          </div>
+        </div>
+
+        <div class="af-section-header reveal-item" style="margin-bottom:1.8rem;">
+          <div class="af-section-header__copy">
+            <span class="af-eyebrow">02 · SHIPMENT MANIFEST OVERVIEW</span>
+            <h2 class="af-h2" id="trk-overview-title">AWB <span class="text-orange" id="trk-awb-heading">AF-774-902184</span></h2>
+          </div>
+          <div style="display:flex;gap:0.65rem;flex-wrap:wrap;align-items:center;">
+            <span class="af-badge af-badge--warning">DEMO TRACKING DATA</span>
+            <button type="button" class="af-btn af-btn--glass af-btn--sm" id="trk-print-btn">Print Manifest</button>
+          </div>
+        </div>
+
+        <div class="af-kpi-grid reveal-item">
+          <div class="af-kpi-card">
+            <span class="af-mono text-muted" style="font-size:0.72rem;">CORRIDOR</span>
+            <strong class="af-kpi-card__num" id="trk-ov-route">ANC → FRA</strong>
+            <span class="text-muted" id="trk-ov-cities" style="font-size:0.86rem;">Anchorage to Frankfurt</span>
+          </div>
+          <div class="af-kpi-card">
+            <span class="af-mono text-muted" style="font-size:0.72rem;">CARGO &amp; PIECES</span>
+            <strong class="af-kpi-card__num" style="font-size:1.45rem;" id="trk-ov-cargo">Pharma Cold-Chain</strong>
+            <span class="text-muted" id="trk-ov-pieces" style="font-size:0.86rem;">8 Pallets · 120 × 100 × 148 cm</span>
+          </div>
+          <div class="af-kpi-card">
+            <span class="af-mono text-muted" style="font-size:0.72rem;">CHARGEABLE MASS</span>
+            <strong class="af-kpi-card__num" id="trk-ov-weight">1,480 kg</strong>
+            <span class="text-muted" id="trk-ov-actual" style="font-size:0.86rem;">Actual: 1,420 kg</span>
+          </div>
+          <div class="af-kpi-card">
+            <span class="af-mono text-muted" style="font-size:0.72rem;">SHIPPER &amp; TIER</span>
+            <strong class="af-kpi-card__num" style="font-size:1.35rem;" id="trk-ov-service">Cold-Chain Pharma</strong>
+            <span class="text-muted" id="trk-ov-company" style="font-size:0.86rem;">NordicBio Therapeutics</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: Visual Shipment Journey Timeline (All 9 Required Milestones + SVG Altitude Arc) -->
+    <section class="af-section af-section--void" aria-labelledby="trk-timeline-title">
+      <div class="af-container">
+        <div class="af-section-header reveal-item">
+          <div class="af-section-header__copy">
+            <span class="af-eyebrow">03 · NINE-STAGE JOURNEY RAIL</span>
+            <h2 class="af-h2" id="trk-timeline-title">End-To-End Custody &amp; Flight Progression.</h2>
+          </div>
+          <span class="af-badge af-badge--orange" id="trk-progress-pct">MILESTONE 5 / 9</span>
+        </div>
+
+        <!-- Custom 2D SVG Flight Altitude Arc -->
+        <div class="af-panel af-panel--elevated reveal-item" style="margin-bottom:1.5rem;padding:1.25rem;">
+          <svg id="trk-flight-arc-svg" viewBox="0 0 820 150" role="img" aria-label="Flight corridor progress arc" style="width:100%;height:auto;"></svg>
+        </div>
+
+        <div class="af-milestone-rail reveal-item" id="trk-milestone-rail" aria-label="Nine Shipment Tracking Milestones"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: Current Shipment Status & Latest Update -->
+    <section class="af-section af-section--atlantic" aria-labelledby="trk-status-title">
+      <div class="af-container">
+        <div class="af-editorial-split reveal-item" style="align-items:start;">
+          <div class="af-panel af-panel--elevated" style="display:grid;gap:1.2rem;border-left:4px solid var(--accent-primary);">
+            <span class="af-eyebrow">04 · LIVE CHECKPOINT TELEMETRY</span>
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;">
+              <h2 class="af-h2" id="trk-status-title">In Transit</h2>
+              <span class="af-badge af-badge--success" id="trk-status-badge">ON SCHEDULE</span>
+            </div>
+            <p class="af-lead" id="trk-latest-note">Cruising 495 kts; active telemetry nominal (+4.1°C).</p>
+            <div class="af-telemetry-grid">
+              <div class="af-telemetry-stat" style="background:var(--bg-void);">
+                <small>Last Checkpoint</small>
+                <strong id="trk-latest-loc">Polar Corridor · FL370</strong>
+              </div>
+              <div class="af-telemetry-stat" style="background:var(--bg-void);">
+                <small>Timestamp (UTC)</small>
+                <strong id="trk-latest-time">2026-12-11 02:15 UTC</strong>
+              </div>
+              <div class="af-telemetry-stat" style="background:var(--bg-void);">
+                <small>Thermal Hold Sensor</small>
+                <strong id="trk-sensor-temp">+4.1°C</strong>
+              </div>
+              <div class="af-telemetry-stat" style="background:var(--bg-void);">
+                <small>Peak Shock Axis</small>
+                <strong id="trk-sensor-shock">0.08 G</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="af-panel" style="display:grid;gap:0.85rem;">
+            <span class="af-mono text-ice" style="font-size:0.76rem;letter-spacing:0.12em;">CHRONOLOGICAL SCAN LOG</span>
+            <div id="trk-events-log" style="display:grid;gap:0.75rem;max-height:360px;overflow-y:auto;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: Flight, Transit & Delivery Information -->
+    <section class="af-section af-section--halo" aria-labelledby="trk-flight-title">
+      <div class="af-container">
+        <div class="af-section-header reveal-item">
+          <div class="af-section-header__copy">
+            <span class="af-eyebrow">05 · ASSIGNED AIRCRAFT &amp; TERMINAL GATE</span>
+            <h2 class="af-h2" id="trk-flight-title">Flight Schedule &amp; Delivery Readiness.</h2>
+          </div>
+        </div>
+
+        <div class="af-form-grid-3 reveal-item">
+          <article class="af-panel af-panel--elevated" style="display:grid;gap:0.55rem;">
+            <span class="af-mono text-orange" style="font-size:0.76rem;">ASSIGNED FREIGHTER</span>
+            <h3 class="af-h3" id="trk-flt-num">AF-804</h3>
+            <p class="text-muted" id="trk-flt-ac">Boeing 777-200F Widebody</p>
+            <span class="af-badge af-badge--info" style="width:fit-content;" id="trk-flt-handling">Temp Control · Priority</span>
+          </article>
+
+          <article class="af-panel af-panel--elevated" style="display:grid;gap:0.55rem;">
+            <span class="af-mono text-ice" style="font-size:0.76rem;">ORIGIN → DESTINATION TERMINALS</span>
+            <h3 class="af-h3" id="trk-flt-gates">North Airpark T4 → CargoCity South</h3>
+            <p class="text-muted" id="trk-flt-eta">Estimated Arrival: 2026-12-11 08:15 UTC</p>
+            <span class="af-badge" style="width:fit-content;">Airport-to-Door Monitored</span>
+          </article>
+
+          <article class="af-panel af-panel--elevated" style="display:grid;gap:0.55rem;">
+            <span class="af-mono" style="font-size:0.76rem;color:var(--status-success);">CUSTOMS &amp; POD PROTOCOL</span>
+            <h3 class="af-h3">Digital Pre-Clearance</h3>
+            <p class="text-muted">Final release requires consignee airside ID match or bonded broker authorization upon destination gate offload.</p>
+            <a href="./documentation.html" style="color:var(--accent-primary);font-weight:700;font-size:0.9rem;">Check Clearance Checklist →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: Tracking Assistance & Support CTA -->
+    <section class="af-section af-section--navy" aria-labelledby="trk-help-title">
+      <div class="af-container">
+        <div class="af-editorial-split reveal-item" style="align-items:start;">
+          <div style="display:grid;gap:1rem;">
+            <span class="af-eyebrow">06 · TRACKING EXCEPTION ASSISTANCE</span>
+            <h2 class="af-h2" id="trk-help-title">Need Customs Escalation Or Route Re-Briefing?</h2>
+            <p class="af-lead">Our 24/7 Operations Control Tower monitors every Air Waybill and can reroute urgent freight or transmit customs amendments directly.</p>
+            <div style="display:flex;gap:0.85rem;flex-wrap:wrap;">
+              <a class="af-btn af-btn--primary" id="trk-support-link" href="./contact.html?topic=Tracking%20Escalation" data-magnetic>Escalate This AWB</a>
+              <a class="af-btn af-btn--glass" href="./booking.html">Book Another Shipment</a>
+            </div>
+          </div>
+
+          <div class="af-accordion">
+            <div class="af-accordion__item is-open">
+              <button type="button" class="af-accordion__trigger" aria-expanded="true">
+                <span>Why is my shipment holding at Customs Clearance?</span>
+                <span class="af-accordion__icon">+</span>
+              </button>
+              <div class="af-accordion__body"><div class="af-accordion__content"><div class="af-accordion__inner">Destination authorities may require supplementary HS commodity codes, commercial invoice signatures, or phytosanitary certificates before gate release.</div></div></div>
+            </div>
+            <div class="af-accordion__item">
+              <button type="button" class="af-accordion__trigger" aria-expanded="false">
+                <span>How often do airborne telemetry checkpoints refresh?</span>
+                <span class="af-accordion__icon">+</span>
+              </button>
+              <div class="af-accordion__body"><div class="af-accordion__content"><div class="af-accordion__inner">In this demonstration platform, Admin Operations can advance any milestone immediately on the Admin Dashboard; in live flights, ACARS updates every 15 minutes.</div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="af-footer" id="af-footer"></footer>
+
+  <script defer src="../assets/js/core/store.js"></script>
+  <script defer src="../assets/js/core/ui.js"></script>
+  <script defer src="../assets/js/pages/tracking.js"></script>
+</body>
+</html>

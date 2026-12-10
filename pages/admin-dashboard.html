@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Control Tower — Cargo, Flight, Tariff &amp; Customer Ops | AeroFreight</title>
+  <meta name="description" content="AeroFreight Aviation Operations Control Tower: manage cargo bookings CRUD, advance 9-stage tracking milestones, schedule freighters, configure tariff rates, and control customer records." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/tokens.css" />
+  <link rel="stylesheet" href="../assets/css/global.css" />
+  <link rel="stylesheet" href="../assets/css/pages.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="af-header" id="af-header"></header>
+
+  <div class="af-dash-shell">
+    <aside class="af-dash-sidebar" aria-label="Admin Operations Sidebar">
+      <div style="display:grid;gap:1.25rem;">
+        <div class="af-panel" style="padding:1rem;background:var(--bg-elevated);border-left:3px solid var(--accent-primary);display:grid;gap:0.35rem;">
+          <span class="af-mono text-orange" style="font-size:0.7rem;">CONTROL TOWER · 12</span>
+          <strong id="ad-side-name">Capt. Vikram Narayanan</strong>
+          <small class="text-muted">Global Cargo Operations</small>
+        </div>
+
+        <nav class="af-dash-nav">
+          <a class="is-active" href="#ad-overview"><span>01 · Ops Analytics</span></a>
+          <a href="#ad-bookings"><span>02 · Bookings CRUD</span></a>
+          <a href="#ad-tracking"><span>03 · Tracking Control</span></a>
+          <a href="#ad-flights"><span>04 · Flight Schedules</span></a>
+          <a href="#ad-rates"><span>05 · Freight Rates</span></a>
+          <a href="#ad-customers"><span>06 · Customers &amp; Settings</span></a>
+        </nav>
+      </div>
+
+      <div style="display:grid;gap:0.6rem;">
+        <a class="af-btn af-btn--glass af-btn--sm" href="./user-dashboard.html">User Dashboard View</a>
+        <a class="af-btn af-btn--outline af-btn--sm" href="./tracking.html">Public Tracking Page</a>
+        <button type="button" class="af-btn af-btn--danger af-btn--sm" id="ad-reset-db">Reset Demo Data</button>
+      </div>
+    </aside>
+
+    <main class="af-dash-main" id="main-content">
+      <!-- SECTION 1: Operations Overview & Analytics -->
+      <section class="af-section af-section--navy" id="ad-overview" aria-labelledby="ad-ov-title">
+        <div class="af-container">
+          <div class="af-section-header" style="margin-bottom:1.4rem;">
+            <div class="af-section-header__copy">
+              <span class="af-eyebrow">12 · GLOBAL OPERATIONS CONTROL TOWER</span>
+              <h1 class="af-h2" id="ad-ov-title">Network Analytics &amp; Live Dispatch Load.</h1>
+            </div>
+            <span class="af-badge af-badge--orange">LOCAL DEMO PERSISTENCE</span>
+          </div>
+
+          <div id="ad-state-banner" style="margin-bottom:1.2rem;"></div>
+
+          <div class="af-kpi-grid" style="margin-bottom:1.6rem;">
+            <div class="af-kpi-card">
+              <span class="af-mono text-muted" style="font-size:0.72rem;">TOTAL CARGO BOOKINGS</span>
+              <strong class="af-kpi-card__num" id="ad-kpi-total">0</strong>
+              <span class="text-muted" style="font-size:0.84rem;">Across 12 global hubs</span>
+            </div>
+            <div class="af-kpi-card">
+              <span class="af-mono text-muted" style="font-size:0.72rem;">SCHEDULED FREIGHTERS</span>
+              <strong class="af-kpi-card__num text-ice" id="ad-kpi-flights">0</strong>
+              <span class="text-muted" style="font-size:0.84rem;">Active widebody fleet</span>
+            </div>
+            <div class="af-kpi-card">
+              <span class="af-mono text-muted" style="font-size:0.72rem;">NETWORK TONNAGE</span>
+              <strong class="af-kpi-card__num text-orange" id="ad-kpi-tons">0 t</strong>
+              <span class="text-muted" style="font-size:0.84rem;">Chargeable cargo load</span>
+            </div>
+            <div class="af-kpi-card">
+              <span class="af-mono text-muted" style="font-size:0.72rem;">ILLUSTRATIVE REVENUE</span>
+              <strong class="af-kpi-card__num" style="color:var(--status-success);" id="ad-kpi-rev">$0</strong>
+              <span class="text-muted" style="font-size:0.84rem;">Demo manifest gross</span>
+            </div>
+          </div>
+
+          <div class="af-charts-grid">
+            <div class="af-panel af-panel--elevated" style="display:grid;gap:0.75rem;">
+              <span class="af-mono text-ice" style="font-size:0.74rem;">DAILY NETWORK TONNAGE &amp; VELOCITY CURVE</span>
+              <canvas id="ad-tonnage-chart" style="width:100%;height:230px;" aria-label="Admin network tonnage chart"></canvas>
+            </div>
+            <div class="af-panel af-panel--elevated" style="display:grid;gap:0.75rem;">
+              <span class="af-mono text-orange" style="font-size:0.74rem;">MILESTONE PIPELINE BREAKDOWN</span>
+              <canvas id="ad-donut-chart" style="width:100%;height:230px;" aria-label="Admin shipment milestone distribution"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: Cargo Booking Management (Full CRUD + Search/Sort/Filter/Pagination) -->
+      <section class="af-section af-section--void" id="ad-bookings" aria-labelledby="ad-bk-title">
+        <div class="af-container">
+          <div class="af-section-header" style="margin-bottom:1.2rem;">
+            <div class="af-section-header__copy">
+              <span class="af-eyebrow">02 · CARGO BOOKING CRUD</span>
+              <h2 class="af-h2" id="ad-bk-title">Create, Inspect, Update &amp; Delete Waybills.</h2>
+            </div>
+            <button type="button" class="af-btn af-btn--primary" id="ad-new-booking-btn">+ Create Booking</button>
+          </div>
+
+          <div class="af-toolbar">
+            <div class="af-toolbar__group">
+              <label for="ad-bk-search" class="sr-only">Search bookings</label>
+              <input class="af-input" id="ad-bk-search" type="search" placeholder="Search AWB, company, corridor..." style="width:270px;padding:0.55rem 0.9rem;" />
+              <label for="ad-bk-filter" class="sr-only">Filter booking status</label>
+              <select class="af-select" id="ad-bk-filter" style="width:205px;padding:0.55rem 0.9rem;">
+                <option value="ALL">All Statuses</option>
+              </select>
+            </div>
+            <div class="af-toolbar__group">
+              <span class="af-mono text-muted" style="font-size:0.74rem;">UI STATE VIEW:</span>
+              <select class="af-select" id="ad-view-state" style="width:155px;padding:0.45rem 0.75rem;">
+                <option value="live">Live Data</option>
+                <option value="empty">Test Empty</option>
+                <option value="loading">Test Loading</option>
+                <option value="error">Test Error</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="af-table-wrap">
+            <table class="af-table" aria-label="Admin Cargo Bookings Management">
+              <thead>
+                <tr>
+                  <th><button type="button" class="af-sort-btn" data-ad-sort="awb">AWB ↕</button></th>
+                  <th>Shipper / Company</th>
+                  <th>Corridor</th>
+                  <th><button type="button" class="af-sort-btn" data-ad-sort="chargeableWeight">Mass (kg) ↕</button></th>
+                  <th><button type="button" class="af-sort-btn" data-ad-sort="estimatedTotal">Est. USD ↕</button></th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="ad-bookings-tbody"></tbody>
+            </table>
+          </div>
+          <div class="af-pagination" id="ad-bk-pager"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: Shipment Records & Tracking Status Management -->
+      <section class="af-section af-section--atlantic" id="ad-tracking" aria-labelledby="ad-trk-title">
+        <div class="af-container">
+          <div class="af-section-header" style="margin-bottom:1.2rem;">
+            <div class="af-section-header__copy">
+              <span class="af-eyebrow">03 · TRACKING STATUS CONSOLE</span>
+              <h2 class="af-h2" id="ad-trk-title">Advance 9-Milestone Custody &amp; Scan Events.</h2>
+            </div>
+          </div>
+
+          <form class="af-panel af-panel--elevated" id="ad-milestone-form" style="display:grid;gap:1.1rem;">
+            <div class="af-form-grid-3">
+              <div class="af-field">
+                <label class="af-label" for="ad-ms-awb">Select Air Waybill</label>
+                <select class="af-select" id="ad-ms-awb"></select>
+              </div>
+              <div class="af-field">
+                <label class="af-label" for="ad-ms-status">Target Milestone (1–9)</label>
+                <select class="af-select" id="ad-ms-status"></select>
+              </div>
+              <div class="af-field">
+                <label class="af-label" for="ad-ms-loc">Checkpoint Location</label>
+                <input class="af-input" id="ad-ms-loc" type="text" placeholder="e.g. FRA · CargoCity Customs Gate" required />
+              </div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:1rem;align-items:flex-end;">
+              <div class="af-field" style="flex:1 1 320px;">
+                <label class="af-label" for="ad-ms-note">Scan Event Telemetry Note</label>
+                <input class="af-input" id="ad-ms-note" type="text" placeholder="e.g. Customs entry cleared; released to final-mile air-ride shuttle." required />
+              </div>
+              <button type="submit" class="af-btn af-btn--primary">Push Milestone Update</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- SECTION 4: Flight Schedule Management -->
+      <section class="af-section af-section--halo" id="ad-flights" aria-labelledby="ad-flt-title">
+        <div class="af-container">
+          <div class="af-section-header" style="margin-bottom:1.2rem;">
+            <div class="af-section-header__copy">
+              <span class="af-eyebrow">04 · FREIGHTER SCHEDULE CONTROL</span>
+              <h2 class="af-h2" id="ad-flt-title">Manage Flight Numbers, Routes &amp; Dispatch Status.</h2>
+            </div>
+            <button type="button" class="af-btn af-btn--primary af-btn--sm" id="ad-add-flight-btn">+ Add Flight Rotation</button>
+          </div>
+
+          <div class="af-table-wrap">
+            <table class="af-table" aria-label="Flight Schedule Table">
+              <thead>
+                <tr>
+                  <th>Flight #</th>
+                  <th>Corridor</th>
+                  <th>Aircraft</th>
+                  <th>Date &amp; Times</th>
+                  <th>Payload Load</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="ad-flights-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: Freight Rate Management -->
+      <section class="af-section af-section--navy" id="ad-rates" aria-labelledby="ad-rate-title">
+        <div class="af-container">
+          <div class="af-section-header" style="margin-bottom:1.2rem;">
+            <div class="af-section-header__copy">
+              <span class="af-eyebrow">05 · TARIFF ENGINE CONFIGURATION</span>
+              <h2 class="af-h2" id="ad-rate-title">Manage Lane Pricing &amp; Weight-Break Rates.</h2>
+            </div>
+            <button type="button" class="af-btn af-btn--primary af-btn--sm" id="ad-add-rate-btn">+ Add Lane Tariff</button>
+          </div>
+
+          <div class="af-table-wrap">
+            <table class="af-table" aria-label="Admin Tariff Configuration Table">
+              <thead>
+                <tr>
+                  <th>Scope</th>
+                  <th>Corridor</th>
+                  <th>Service</th>
+                  <th>Base / kg</th>
+                  <th>Min Charge</th>
+                  <th>Fuel %</th>
+                  <th>+1000 kg Break</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="ad-rates-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 6: Customer Management, Delivery Control & Operational Settings -->
+      <section class="af-section af-section--void" id="ad-customers" aria-labelledby="ad-cust-title">
+        <div class="af-container">
+          <div class="af-section-header" style="margin-bottom:1.2rem;">
+            <div class="af-section-header__copy">
+              <span class="af-eyebrow">06 · SHIPPER DIRECTORY &amp; PLATFORM CONTROLS</span>
+              <h2 class="af-h2" id="ad-cust-title">Customer Accounts &amp; Operational Settings.</h2>
+            </div>
+          </div>
+
+          <div style="display:grid;gap:1.5rem;">
+            <div class="af-table-wrap">
+              <table class="af-table" aria-label="Registered Customers Directory">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Customer &amp; Organization</th>
+                    <th>Email / Hub</th>
+                    <th>Tier</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="ad-customers-tbody"></tbody>
+              </table>
+            </div>
+
+            <form class="af-panel af-panel--elevated" id="ad-settings-form" style="display:grid;gap:1.1rem;">
+              <h3 class="af-h3">Platform Maintenance &amp; Tariff Globals</h3>
+              <div class="af-form-grid-3">
+                <div class="af-field">
+                  <label class="af-label" for="set-fuel">Global Base Fuel Surcharge (%)</label>
+                  <input class="af-input" id="set-fuel" type="number" min="0" max="50" />
+                </div>
+                <div class="af-field">
+                  <label class="af-label" for="set-reopen">Maintenance Reopen ISO (UTC)</label>
+                  <input class="af-input" id="set-reopen" type="text" />
+                </div>
+                <div class="af-field">
+                  <label class="af-label" for="set-maint-banner">Global Maintenance Banner</label>
+                  <label style="display:flex;align-items:center;gap:0.6rem;padding-top:0.55rem;cursor:pointer;">
+                    <input type="checkbox" id="set-maint-banner" /> Show sitewide maintenance notice
+                  </label>
+                </div>
+              </div>
+              <div class="af-field">
+                <label class="af-label" for="set-maint-msg">Maintenance Notice Copy</label>
+                <input class="af-input" id="set-maint-msg" type="text" />
+              </div>
+              <div style="display:flex;gap:0.85rem;flex-wrap:wrap;">
+                <button type="submit" class="af-btn af-btn--primary">Apply Operational Settings</button>
+                <a class="af-btn af-btn--glass" href="./maintenance.html">Preview Maintenance Page</a>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="af-footer" id="af-footer"></footer>
+
+  <script defer src="../assets/js/core/store.js"></script>
+  <script defer src="../assets/js/core/ui.js"></script>
+  <script defer src="../assets/js/viz/viz-2d.js"></script>
+  <script defer src="../assets/js/pages/admin-dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 Off Radar — Airway Corridor Not Found | AeroFreight</title>
+  <meta name="description" content="The requested AeroFreight waypoint or page URL could not be located on active radar. Reroute to Home, Shipment Tracking, or Dispatch Support." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/tokens.css" />
+  <link rel="stylesheet" href="../assets/css/global.css" />
+  <link rel="stylesheet" href="../assets/css/pages.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="af-header" id="af-header"></header>
+
+  <main id="main-content">
+    <!-- SECTION 1: Original Aviation-Inspired 404 Hero -->
+    <section class="af-section af-section--halo" aria-label="404 Off Radar Status">
+      <div class="af-container">
+        <div style="display:grid;gap:1.1rem;max-width:780px;">
+          <span class="af-eyebrow">13 · SQUAWK 7600 · AIRWAY CORRIDOR NOT FOUND</span>
+          <h1 class="af-display af-h1"><span class="text-orange">404</span> · OFF ACTIVE RADAR.</h1>
+          <p class="af-lead">
+            The requested flight coordinate or page path did not return an active Air Traffic Control beacon. Select a verified corridor below to return cleanly to flight operations.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: Creative 3D WebGL Airspace Experience -->
+    <section class="af-section af-section--compact af-section--navy" aria-label="Interactive 3D Radar Waypoint Scene">
+      <div class="af-container">
+        <div class="af-webgl-stage reveal-item">
+          <canvas id="error404-webgl" aria-label="Interactive 3D aircraft navigating glowing airspace waypoint rings"></canvas>
+          <div class="af-webgl-overlay-bar">
+            <span class="af-mono" style="font-size:0.74rem;">WAYPOINT SEARCH SECTOR · DRAG TO ORBIT AIRSPACE</span>
+            <span class="af-badge af-badge--orange">NATIVE WEBGL 3D</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: Clear Error Message -->
+    <section class="af-section af-section--compact af-section--void" aria-labelledby="err404-msg-title">
+      <div class="af-container">
+        <div class="af-panel af-panel--elevated reveal-item" style="border-left:5px solid var(--accent-primary);display:grid;gap:0.75rem;">
+          <span class="af-mono text-orange" style="font-size:0.76rem;">03 · NAVIGATION DIAGNOSTIC</span>
+          <h2 class="af-h2" id="err404-msg-title">Requested Waypoint Unresolved</h2>
+          <p class="text-muted">
+            The URL may have shifted during a route update, or an outdated bookmark pointed to an archived cargo station. No shipments or booking data were impacted.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: Animated Flight-Path Navigation Illustration -->
+    <section class="af-section af-section--compact af-section--atlantic" aria-labelledby="err404-svg-title">
+      <div class="af-container">
+        <div class="af-panel af-panel--elevated reveal-item" style="display:grid;gap:1rem;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;">
+            <h2 class="af-h3" id="err404-svg-title">Alternate Reroute Trajectory</h2>
+            <span class="af-badge af-badge--info">2D VECTOR TELEMETRY</span>
+          </div>
+          <svg viewBox="0 0 820 170" role="img" aria-label="Reroute Flight Path Diagram from 404 Waypoint back to Home Base" style="width:100%;height:auto;">
+            <path d="M55 120 Q280 20 430 95 T765 55" fill="none" stroke="#6FD6FF" stroke-width="3" stroke-dasharray="9 6">
+              <animate attributeName="stroke-dashoffset" from="30" to="0" dur="1.8s" repeatCount="indefinite" />
+            </path>
+            <circle cx="55" cy="120" r="10" fill="#FF5A1F"/>
+            <text x="55" y="148" text-anchor="middle" fill="#FF7847" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">404 SECTOR</text>
+            <circle cx="430" cy="95" r="9" fill="#6FD6FF"/>
+            <text x="430" y="128" text-anchor="middle" fill="#6FD6FF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">TRACKING RADAR</text>
+            <circle cx="765" cy="55" r="11" fill="#22C58B"/>
+            <text x="765" y="88" text-anchor="middle" fill="#22C58B" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">HOME BASE</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: Return-Home & Tracking Shortcuts -->
+    <section class="af-section af-section--compact af-section--navy" aria-labelledby="err404-links-title">
+      <div class="af-container">
+        <div class="af-panel af-panel--elevated reveal-item" style="display:grid;gap:1.25rem;">
+          <h2 class="af-h2" id="err404-links-title">Instant Return &amp; Waybill Shortcuts</h2>
+          <form id="err404-track-form" class="af-hero__quick-track" style="max-width:560px;background:var(--bg-void);">
+            <label for="err404-awb" class="sr-only">Track Air Waybill</label>
+            <input id="err404-awb" type="text" placeholder="Track AWB (e.g. AF-774-902184)" style="color:var(--text-primary);" />
+            <button type="submit" class="af-btn af-btn--primary af-btn--sm">Track</button>
+          </form>
+          <div style="display:flex;flex-wrap:wrap;gap:0.85rem;">
+            <a class="af-btn af-btn--primary" href="../index.html" data-magnetic>← Return To Home Base</a>
+            <a class="af-btn af-btn--glass" href="./booking.html">Book Shipment</a>
+            <a class="af-btn af-btn--glass" href="./services.html">Cargo Services</a>
+            <a class="af-btn af-btn--glass" href="./rates.html">Freight Rates</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: Contact Support CTA -->
+    <section class="af-section af-section--compact af-section--void" aria-labelledby="err404-cta-title">
+      <div class="af-container">
+        <div class="af-panel reveal-item" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1.25rem;">
+          <div>
+            <span class="af-mono text-ice" style="font-size:0.76rem;">06 · DISPATCH ESCALATION</span>
+            <h2 class="af-h3" id="err404-cta-title">Still Looking For A Specific Manifest?</h2>
+          </div>
+          <a class="af-btn af-btn--outline" href="./contact.html">Contact 24/7 Operations Desk</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="af-footer" id="af-footer"></footer>
+
+  <script defer src="../assets/js/core/store.js"></script>
+  <script defer src="../assets/js/core/ui.js"></script>
+  <script defer src="../assets/js/webgl/webgl-cargo-uld.js"></script>
+  <script defer src="../assets/js/pages/auth-special.js"></script>
+</body>
+</html>

@@ -1,0 +1,581 @@
+/* ==========================================================================
+   AeroFreight — Shared Header, Footer, Theme, Transitions, Modals, Motion
+   ========================================================================== */
+(function (global) {
+  'use strict';
+
+  const AF = (global.AeroFreight = global.AeroFreight || {});
+  const prefersReducedMotion = global.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function getPrefix() {
+    const path = global.location.pathname.replace(/\\/g, '/');
+    return path.includes('/pages/') ? '../' : './';
+  }
+
+  function resolveUrl(relFromRoot) {
+    return getPrefix() + relFromRoot.replace(/^\.?\//, '');
+  }
+
+  function getCurrentPageKey() {
+    const path = global.location.pathname.replace(/\\/g, '/');
+    const file = path.split('/').pop() || 'index.html';
+    return file.toLowerCase();
+  }
+
+  /* ---- Theme Persistence ---- */
+  function initTheme() {
+    let saved = 'dark';
+    try {
+      saved = global.localStorage.getItem('aerofreight_theme_v1') || 'dark';
+    } catch (_) {}
+    document.documentElement.setAttribute('data-theme', saved);
+    return saved;
+  }
+
+  function toggleTheme() {
+    const current = document.documentElement.getAttribute('data-theme') || 'dark';
+    const next = current === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try {
+      global.localStorage.setItem('aerofreight_theme_v1', next);
+    } catch (_) {}
+    updateThemeButtons(next);
+    AF.toast(`Switched to ${next === 'dark' ? 'Midnight Aviation Navy' : 'Cloud Daylight'} mode.`, 'info');
+  }
+
+  function updateThemeButtons(theme) {
+    document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
+      btn.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`);
+      btn.innerHTML = theme === 'dark'
+        ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>'
+        : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>';
+    });
+  }
+
+  /* ---- Toast Rack ---- */
+  function ensureToastRack() {
+    let rack = document.getElementById('af-toast-rack');
+    if (!rack) {
+      rack = document.createElement('div');
+      rack.id = 'af-toast-rack';
+      rack.className = 'af-toast-rack';
+      rack.setAttribute('aria-live', 'polite');
+      document.body.appendChild(rack);
+    }
+    return rack;
+  }
+
+  AF.toast = function (message, type = 'info', duration = 3800) {
+    const rack = ensureToastRack();
+    const el = document.createElement('div');
+    el.className = `af-toast af-toast--${type}`;
+    el.innerHTML = `<span>${escapeHtml(message)}</span><button type="button" aria-label="Dismiss notification" style="background:none;border:none;cursor:pointer;color:inherit;font-weight:700;">✕</button>`;
+    el.querySelector('button').addEventListener('click', () => el.remove());
+    rack.appendChild(el);
+    setTimeout(() => {
+      if (el.parentNode) el.remove();
+    }, duration);
+  };
+
+  /* ---- Reusable Modal / Confirmation Dialog ---- */
+  function ensureModalRoot() {
+    let backdrop = document.getElementById('af-modal-backdrop');
+    if (!backdrop) {
+      backdrop = document.createElement('div');
+      backdrop.id = 'af-modal-backdrop';
+      backdrop.className = 'af-modal-backdrop';
+      backdrop.setAttribute('role', 'dialog');
+      backdrop.setAttribute('aria-modal', 'true');
+      backdrop.innerHTML = '<div class="af-modal" id="af-modal-box"></div>';
+      backdrop.addEventListener('click', (e) => {
+        if (e.target === backdrop) AF.closeModal();
+      });
+      document.body.appendChild(backdrop);
+    }
+    return backdrop;
+  }
+
+  AF.openModal = function ({ title, bodyHtml, onMount }) {
+    const backdrop = ensureModalRoot();
+    const box = document.getElementById('af-modal-box');
+    box.innerHTML = `
+      <div class="af-modal__head">
+        <h3 class="af-h3">${escapeHtml(title)}</h3>
+        <button type="button" class="af-icon-btn" id="af-modal-close-btn" aria-label="Close modal">✕</button>
+      </div>
+      <div class="af-modal__body">${bodyHtml}</div>
+    `;
+    document.getElementById('af-modal-close-btn').addEventListener('click', AF.closeModal);
+    backdrop.classList.add('is-open');
+    if (typeof onMount === 'function') onMount(box);
+  };
+
+  AF.closeModal = function () {
+    const backdrop = document.getElementById('af-modal-backdrop');
+    if (backdrop) backdrop.classList.remove('is-open');
+  };
+
+  AF.confirmDialog = function ({ title, message, confirmLabel = 'Confirm', danger = false }) {
+    return new Promise((resolve) => {
+      AF.openModal({
+        title,
+        bodyHtml: `
+          <p class="af-lead" style="font-size:1rem;margin-bottom:1.5rem;">${escapeHtml(message)}</p>
+          <div style="display:flex;justify-content:flex-end;gap:0.75rem;flex-wrap:wrap;">
+            <button type="button" class="af-btn af-btn--glass" id="af-confirm-cancel">Cancel</button>
+            <button type="button" class="af-btn ${danger ? 'af-btn--danger' : 'af-btn--primary'}" id="af-confirm-ok">${escapeHtml(confirmLabel)}</button>
+          </div>
+        `,
+        onMount(box) {
+          box.querySelector('#af-confirm-cancel').addEventListener('click', () => {
+            AF.closeModal();
+            resolve(false);
+          });
+          box.querySelector('#af-confirm-ok').addEventListener('click', () => {
+            AF.closeModal();
+            resolve(true);
+          });
+        }
+      });
+    });
+  };
+
+  function escapeHtml(str) {
+    return String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+  AF.escapeHtml = escapeHtml;
+
+  /* ---- Logo SVG ---- */
+  const LOGO_SVG = `
+    <svg class="af-logo__mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+      <rect x="2" y="2" width="36" height="36" rx="10" fill="rgba(14,30,54,0.9)" stroke="rgba(200,211,227,0.28)" stroke-width="1.2"/>
+      <path d="M9 26L21 11L31 11L23 26H9Z" fill="#6FD6FF" fill-opacity="0.24"/>
+      <path d="M11 27L22 10L32 10L24 27H11Z" stroke="#F4F7FB" stroke-width="1.7" stroke-linejoin="round"/>
+      <path d="M16 21H29" stroke="#FF5A1F" stroke-width="2.6" stroke-linecap="round"/>
+      <circle cx="30" cy="14" r="2.2" fill="#FF5A1F"/>
+    </svg>
+  `;
+
+  /* ---- Inject Header & Mobile Drawer ---- */
+  function renderNavigation() {
+    const header = document.getElementById('af-header');
+    if (!header) return;
+
+    const settings = AF.Store ? AF.Store.getSettings() : null;
+    if (settings && settings.showMaintenanceBanner && !getCurrentPageKey().includes('maintenance')) {
+      const existingBanner = document.getElementById('af-maint-banner');
+      if (!existingBanner) {
+        const banner = document.createElement('div');
+        banner.id = 'af-maint-banner';
+        banner.className = 'af-global-banner';
+        banner.innerHTML = `<span class="af-mono" style="color:var(--accent-primary);margin-right:0.5rem;">OPS NOTICE</span> ${escapeHtml(settings.maintenanceNotice)} <a href="${resolveUrl('pages/maintenance.html')}" style="text-decoration:underline;margin-left:0.5rem;font-weight:700;">View Hangar Status</a>`;
+        header.parentNode.insertBefore(banner, header);
+      }
+    }
+
+    const currentFile = getCurrentPageKey();
+    const session = AF.Store ? AF.Store.getSession() : null;
+
+    const navItems = [
+      { label: 'Home', file: 'index.html', href: resolveUrl('index.html'), code: '01' },
+      { label: 'Services', file: 'services.html', href: resolveUrl('pages/services.html'), code: '03' },
+      { label: 'Booking', file: 'booking.html', href: resolveUrl('pages/booking.html'), code: '04' },
+      { label: 'Tracking', file: 'tracking.html', href: resolveUrl('pages/tracking.html'), code: '05' },
+      { label: 'Rates', file: 'rates.html', href: resolveUrl('pages/rates.html'), code: '06' },
+      { label: 'Docs', file: 'documentation.html', href: resolveUrl('pages/documentation.html'), code: '07' },
+      { label: 'About', file: 'about.html', href: resolveUrl('pages/about.html'), code: '02' },
+      { label: 'Contact', file: 'contact.html', href: resolveUrl('pages/contact.html'), code: '08' }
+    ];
+
+    const portalHref = session
+      ? resolveUrl(session.role === 'admin' ? 'pages/admin-dashboard.html' : 'pages/user-dashboard.html')
+      : resolveUrl('pages/login.html');
+    const portalLabel = session ? (session.role === 'admin' ? 'Admin Ops' : 'Dashboard') : 'Portal Login';
+
+    header.innerHTML = `
+      <div class="af-container af-header__inner">
+        <a class="af-logo" href="${resolveUrl('index.html')}" aria-label="AeroFreight Home">
+          ${LOGO_SVG}
+          <span class="af-logo__wordmark">
+            <span class="af-logo__name">AERO<span class="text-orange">FREIGHT</span></span>
+            <span class="af-logo__sub">GLOBAL AIR CARGO</span>
+          </span>
+        </a>
+
+        <nav class="af-nav" aria-label="Primary Navigation">
+          ${navItems
+            .map(
+              (item) =>
+                `<a class="af-nav__link ${currentFile === item.file ? 'is-active' : ''}" href="${item.href}">${item.label}</a>`
+            )
+            .join('')}
+        </nav>
+
+        <div class="af-header__actions">
+          <button type="button" class="af-icon-btn" data-theme-toggle aria-label="Toggle theme"></button>
+          <a class="af-btn af-btn--glass af-btn--sm af-hide-xs" href="${portalHref}">${portalLabel}</a>
+          <a class="af-btn af-btn--primary af-btn--sm af-hide-xs" href="${resolveUrl('pages/booking.html')}">Book Air Cargo</a>
+          <button type="button" class="af-burger" id="af-burger-btn" aria-label="Open menu" aria-expanded="false" aria-controls="af-mobile-drawer">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
+          </button>
+        </div>
+      </div>
+    `;
+
+    // Build mobile drawer
+    let drawer = document.getElementById('af-mobile-drawer');
+    if (!drawer) {
+      drawer = document.createElement('div');
+      drawer.id = 'af-mobile-drawer';
+      drawer.className = 'af-mobile-drawer';
+      drawer.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(drawer);
+    }
+
+    drawer.innerHTML = `
+      <button type="button" class="af-icon-btn af-mobile-drawer__close" id="af-drawer-close" aria-label="Close navigation drawer">✕</button>
+      <div>
+        <p class="af-eyebrow" style="margin-bottom:1.2rem;">Flight Deck Navigation</p>
+        <div class="af-mobile-nav">
+          ${navItems.map((i) => `<a href="${i.href}"><span>${i.label}</span><span class="code">${i.code}</span></a>`).join('')}
+          <a href="${resolveUrl('pages/user-dashboard.html')}"><span>User Dashboard</span><span class="code">11</span></a>
+          <a href="${resolveUrl('pages/admin-dashboard.html')}"><span>Admin Operations</span><span class="code">12</span></a>
+        </div>
+      </div>
+      <div style="display:grid;gap:0.75rem;margin-top:1.5rem;">
+        <a class="af-btn af-btn--primary" href="${resolveUrl('pages/booking.html')}">Book Air Freight</a>
+        <a class="af-btn af-btn--glass" href="${resolveUrl('pages/login.html')}">${session ? 'Switch Account / Sign Out' : 'Client Login / Signup'}</a>
+      </div>
+    `;
+
+    const burger = document.getElementById('af-burger-btn');
+    const closeBtn = document.getElementById('af-drawer-close');
+    const toggleDrawer = (open) => {
+      drawer.classList.toggle('is-open', open);
+      drawer.setAttribute('aria-hidden', String(!open));
+      burger.setAttribute('aria-expanded', String(open));
+    };
+    burger.addEventListener('click', () => toggleDrawer(true));
+    closeBtn.addEventListener('click', () => toggleDrawer(false));
+    drawer.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => toggleDrawer(false)));
+
+    updateThemeButtons(document.documentElement.getAttribute('data-theme') || 'dark');
+    document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
+      btn.addEventListener('click', toggleTheme);
+    });
+
+    global.addEventListener(
+      'scroll',
+      () => {
+        header.classList.toggle('is-scrolled', global.scrollY > 18);
+      },
+      { passive: true }
+    );
+  }
+
+  /* ---- Inject Footer ---- */
+  function renderFooter() {
+    const footer = document.getElementById('af-footer');
+    if (!footer) return;
+
+    footer.innerHTML = `
+      <div class="af-container">
+        <div class="af-footer__grid">
+          <div style="display:grid;gap:1rem;align-content:start;">
+            <a class="af-logo" href="${resolveUrl('index.html')}">
+              ${LOGO_SVG}
+              <span class="af-logo__wordmark">
+                <span class="af-logo__name" style="color:#fff;">AERO<span class="text-orange">FREIGHT</span></span>
+                <span class="af-logo__sub">AVIATION CARGO PLATFORM</span>
+              </span>
+            </a>
+            <p style="color:#a6b7ce;font-size:0.92rem;max-width:340px;">
+              Precision widebody air cargo scheduling, temperature-assured ULD handling, and real-time flight corridor telemetry across 148 international airports.
+            </p>
+            <div class="af-badge af-badge--info" style="width:fit-content;">
+              <span>UTC DISPATCH CLOCK:</span>
+              <span id="af-footer-utc">--:--:-- UTC</span>
+            </div>
+          </div>
+
+          <div class="af-footer__col">
+            <h4>Air Cargo Platform</h4>
+            <div class="af-footer__links">
+              <a href="${resolveUrl('index.html')}">01 · Home Experience</a>
+              <a href="${resolveUrl('pages/about.html')}">02 · About AeroFreight</a>
+              <a href="${resolveUrl('pages/services.html')}">03 · Cargo Services</a>
+              <a href="${resolveUrl('pages/booking.html')}">04 · Shipment Booking</a>
+              <a href="${resolveUrl('pages/tracking.html')}">05 · Shipment Tracking</a>
+            </div>
+          </div>
+
+          <div class="af-footer__col">
+            <h4>Tariffs &amp; Compliance</h4>
+            <div class="af-footer__links">
+              <a href="${resolveUrl('pages/rates.html')}">06 · Freight Rates &amp; Calculator</a>
+              <a href="${resolveUrl('pages/documentation.html')}">07 · Shipping Documentation</a>
+              <a href="${resolveUrl('pages/contact.html')}">08 · Global Dispatch Contact</a>
+              <a href="${resolveUrl('pages/404.html')}">13 · Off-Radar 404 Recovery</a>
+              <a href="${resolveUrl('pages/maintenance.html')}">14 · System Maintenance</a>
+            </div>
+          </div>
+
+          <div class="af-footer__col">
+            <h4>Operations Portals</h4>
+            <div class="af-footer__links">
+              <a href="${resolveUrl('pages/login.html')}">09 · Portal Login</a>
+              <a href="${resolveUrl('pages/signup.html')}">10 · Shipper Registration</a>
+              <a href="${resolveUrl('pages/user-dashboard.html')}">11 · User Dashboard</a>
+              <a href="${resolveUrl('pages/admin-dashboard.html')}">12 · Admin Control Tower</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="af-footer__bottom">
+          <span>© 2026 AeroFreight Aviation Logistics. Illustrative demonstration platform with local browser persistence.</span>
+          <span class="af-mono">GLOBAL CONNECTIVITY · SPEED · PRECISION · TRUST</span>
+        </div>
+      </div>
+    `;
+
+    const tickUtc = () => {
+      const el = document.getElementById('af-footer-utc');
+      if (el) {
+        const now = new Date();
+        el.textContent = now.toISOString().slice(11, 19) + ' UTC';
+      }
+    };
+    tickUtc();
+    setInterval(tickUtc, 1000);
+  }
+
+  /* ---- Cinematic Page Transitions (BFCache & Back/Forward Safe) ---- */
+  function initPageTransitions() {
+    let curtain = document.getElementById('af-page-curtain');
+    if (!curtain) {
+      curtain = document.createElement('div');
+      curtain.id = 'af-page-curtain';
+      curtain.className = 'af-page-curtain';
+      curtain.setAttribute('aria-hidden', 'true');
+      curtain.innerHTML = '<div class="af-page-curtain__mark">AEROFREIGHT · DISPATCHING FLIGHT CORRIDOR</div>';
+      document.body.appendChild(curtain);
+    }
+
+    const clearCurtain = () => {
+      curtain.classList.remove('is-leaving');
+    };
+
+    clearCurtain();
+    global.addEventListener('pageshow', clearCurtain);
+
+    if (prefersReducedMotion) return;
+
+    document.addEventListener('click', (e) => {
+      const link = e.target.closest('a[href]');
+      if (!link) return;
+      if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      if (link.target && link.target !== '_self') return;
+      if (link.hasAttribute('download')) return;
+
+      const href = link.getAttribute('href');
+      if (!href || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:') || href.startsWith('javascript:')) return;
+
+      try {
+        const targetUrl = new URL(link.href, global.location.href);
+        if (targetUrl.origin !== global.location.origin && global.location.protocol !== 'file:') return;
+        if (targetUrl.pathname === global.location.pathname && targetUrl.search === global.location.search && targetUrl.hash) return;
+      } catch (_) {
+        return;
+      }
+
+      e.preventDefault();
+      curtain.classList.add('is-leaving');
+      let navigated = false;
+      const go = () => {
+        if (navigated) return;
+        navigated = true;
+        global.location.href = link.href;
+      };
+      setTimeout(go, 300);
+      // Failsafe so curtain never locks the screen
+      setTimeout(clearCurtain, 1200);
+    });
+  }
+
+  /* ---- Back-to-Top Control ---- */
+  function initBackToTop() {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'af-back-top';
+    btn.setAttribute('aria-label', 'Return to top of page');
+    btn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>';
+    btn.addEventListener('click', () => {
+      global.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+    });
+    document.body.appendChild(btn);
+
+    global.addEventListener(
+      'scroll',
+      () => {
+        btn.classList.toggle('is-visible', global.scrollY > 360);
+      },
+      { passive: true }
+    );
+  }
+
+  /* ---- Scroll Reveal, Animated Counters, Accordions, Lightbox, Magnetic CTA ---- */
+  function initScrollAndInteractions() {
+    // Scroll Reveal
+    const reveals = document.querySelectorAll('.reveal-item');
+    if (prefersReducedMotion || !('IntersectionObserver' in global)) {
+      reveals.forEach((el) => el.classList.add('is-revealed'));
+    } else {
+      const obs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-revealed');
+              obs.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+      );
+      reveals.forEach((el) => obs.observe(el));
+    }
+
+    // Animated Counters
+    const counters = document.querySelectorAll('[data-counter]');
+    const runCounter = (el) => {
+      if (el.dataset.counted) return;
+      el.dataset.counted = 'true';
+      const target = Number(el.dataset.counter);
+      const decimals = Number(el.dataset.decimals || 0);
+      const prefix = el.dataset.prefix || '';
+      const suffix = el.dataset.suffix || '';
+      if (prefersReducedMotion) {
+        el.textContent = `${prefix}${target.toFixed(decimals)}${suffix}`;
+        return;
+      }
+      const start = performance.now();
+      const duration = 1150;
+      const tick = (now) => {
+        const t = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - t, 3);
+        const val = target * eased;
+        el.textContent = `${prefix}${val.toFixed(decimals)}${suffix}`;
+        if (t < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    };
+
+    if ('IntersectionObserver' in global) {
+      const cObs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              runCounter(e.target);
+              cObs.unobserve(e.target);
+            }
+          });
+        },
+        { threshold: 0.25 }
+      );
+      counters.forEach((c) => cObs.observe(c));
+    } else {
+      counters.forEach(runCounter);
+    }
+
+    // FAQ Accordions
+    document.querySelectorAll('.af-accordion').forEach((acc) => {
+      acc.querySelectorAll('.af-accordion__trigger').forEach((trigger) => {
+        trigger.addEventListener('click', () => {
+          const item = trigger.closest('.af-accordion__item');
+          const willOpen = !item.classList.contains('is-open');
+          acc.querySelectorAll('.af-accordion__item').forEach((other) => {
+            other.classList.remove('is-open');
+            const btn = other.querySelector('.af-accordion__trigger');
+            if (btn) btn.setAttribute('aria-expanded', 'false');
+          });
+          if (willOpen) {
+            item.classList.add('is-open');
+            trigger.setAttribute('aria-expanded', 'true');
+          }
+        });
+      });
+    });
+
+    // Image Zoom Lightbox
+    const zoomFrames = document.querySelectorAll('.af-photo-frame[data-zoomable]');
+    if (zoomFrames.length) {
+      let lb = document.getElementById('af-lightbox');
+      if (!lb) {
+        lb = document.createElement('div');
+        lb.id = 'af-lightbox';
+        lb.className = 'af-lightbox';
+        lb.setAttribute('role', 'dialog');
+        lb.setAttribute('aria-label', 'Enlarged aviation photograph');
+        lb.innerHTML = `
+          <button type="button" class="af-icon-btn" style="position:fixed;top:1.25rem;right:1.25rem;" aria-label="Close enlarged view">✕</button>
+          <div id="af-lightbox-stage"></div>
+          <p id="af-lightbox-cap" class="af-mono" style="color:#dce6f5;margin-top:0.85rem;font-size:0.82rem;text-align:center;"></p>
+        `;
+        document.body.appendChild(lb);
+        lb.addEventListener('click', (e) => {
+          if (e.target === lb || e.target.tagName === 'BUTTON') {
+            lb.classList.remove('is-open');
+            lb.querySelector('#af-lightbox-stage').innerHTML = '';
+          }
+        });
+      }
+      zoomFrames.forEach((frame) => {
+        frame.addEventListener('click', () => {
+          const img = frame.querySelector('img');
+          if (!img) return;
+          const stage = lb.querySelector('#af-lightbox-stage');
+          stage.innerHTML = '';
+          const full = document.createElement('img');
+          full.src = img.src;
+          full.alt = img.alt;
+          stage.appendChild(full);
+          lb.querySelector('#af-lightbox-cap').textContent = img.alt;
+          lb.classList.add('is-open');
+        });
+      });
+    }
+
+    // Subtle Magnetic CTA Buttons on Desktop Pointer Devices
+    if (!prefersReducedMotion && global.matchMedia('(pointer: fine)').matches) {
+      document.querySelectorAll('[data-magnetic]').forEach((btn) => {
+        btn.addEventListener('mousemove', (e) => {
+          const r = btn.getBoundingClientRect();
+          const dx = (e.clientX - r.left - r.width / 2) * 0.16;
+          const dy = (e.clientY - r.top - r.height / 2) * 0.2;
+          btn.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
+        });
+        btn.addEventListener('mouseleave', () => {
+          btn.style.transform = '';
+        });
+      });
+    }
+  }
+
+  AF.initShell = function () {
+    initTheme();
+    renderNavigation();
+    renderFooter();
+    initPageTransitions();
+    initBackToTop();
+    initScrollAndInteractions();
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', AF.initShell);
+  } else {
+    AF.initShell();
+  }
+})(window);

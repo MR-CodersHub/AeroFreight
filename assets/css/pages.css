@@ -1,0 +1,917 @@
+/* ==========================================================================
+   AeroFreight — Page-Specific Asymmetric Compositions & Dashboard Interfaces
+   Zero grid-paper/checked backgrounds. Bespoke per-page compositions.
+   ========================================================================== */
+
+/* Hero Atmospheric Overlays (Zero Grids) */
+.af-hero {
+  position: relative;
+  min-height: calc(100vh - var(--nav-height));
+  display: flex;
+  align-items: center;
+  padding-block: clamp(3rem, 6vw, 5.5rem);
+  background: radial-gradient(ellipse 90% 70% at 62% 38%, rgba(22, 54, 102, 0.58) 0%, rgba(5, 9, 18, 0.96) 76%),
+              #050912;
+  color: #f4f7fb;
+  overflow: hidden;
+}
+
+.af-hero__canvas-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.af-hero__canvas-layer canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.af-hero__vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(95deg, rgba(5, 9, 18, 0.88) 0%, rgba(5, 9, 18, 0.52) 44%, rgba(5, 9, 18, 0.14) 100%),
+              linear-gradient(180deg, rgba(5, 9, 18, 0.45) 0%, transparent 32%, rgba(5, 9, 18, 0.86) 100%);
+}
+
+.af-hero__content {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: end;
+  gap: 2.5rem;
+}
+
+.af-hero__copy {
+  display: grid;
+  gap: 1.35rem;
+  max-width: 720px;
+}
+
+.af-hero__copy .af-lead {
+  color: #c8d5e7;
+  max-width: 580px;
+}
+
+.af-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  align-items: center;
+}
+
+.af-hero__quick-track {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  padding: 0.55rem;
+  border-radius: var(--radius-pill);
+  background: rgba(9, 19, 36, 0.82);
+  border: 1px solid rgba(200, 211, 227, 0.22);
+  backdrop-filter: blur(14px);
+  max-width: 560px;
+}
+
+.af-hero__quick-track input {
+  flex: 1 1 200px;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  color: #f4f7fb;
+  padding: 0.6rem 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+}
+
+.af-hero__quick-track input::placeholder {
+  color: #8ea3be;
+}
+
+.af-hero__quick-track input:focus {
+  outline: none;
+}
+
+.af-hero__telemetry-dock {
+  justify-self: end;
+  width: min(100%, 400px);
+  background: rgba(9, 19, 36, 0.72);
+  border: 1px solid rgba(111, 214, 255, 0.24);
+  backdrop-filter: blur(16px);
+  border-radius: var(--radius-lg);
+  padding: 1.4rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.af-mode-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.af-mode-pill {
+  border: 1px solid rgba(200, 211, 227, 0.22);
+  background: rgba(255, 255, 255, 0.05);
+  color: #c8d5e7;
+  padding: 0.42rem 0.82rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.af-mode-pill.is-active,
+.af-mode-pill:hover {
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: #fff;
+}
+
+.af-telemetry-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.85rem;
+}
+
+.af-telemetry-stat {
+  padding: 0.75rem 0.9rem;
+  border-radius: var(--radius-sm);
+  background: rgba(5, 9, 18, 0.56);
+  border: 1px solid rgba(200, 211, 227, 0.12);
+}
+
+.af-telemetry-stat small {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8ea3be;
+}
+
+.af-telemetry-stat strong {
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  color: #f4f7fb;
+}
+
+@media (max-width: 980px) {
+  .af-hero__content {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+  .af-hero__telemetry-dock {
+    justify-self: start;
+    width: 100%;
+  }
+}
+
+/* ==========================================================================
+   Subpage Full-Bleed Atmospheric Heroes
+   ========================================================================== */
+.af-page-hero {
+  position: relative;
+  min-height: 54vh;
+  display: flex;
+  align-items: flex-end;
+  padding-block: clamp(4.5rem, 8vw, 7rem) clamp(2.8rem, 5vw, 4.2rem);
+  color: #f4f7fb;
+  background: #060b16;
+  overflow: hidden;
+}
+
+.af-page-hero__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.af-page-hero__bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.48) contrast(1.08) saturate(0.92);
+}
+
+/* Keep dark-stage contrast locked inside atmospheric heroes across both Light & Dark themes */
+.af-hero .af-btn--glass,
+.af-page-hero .af-btn--glass,
+.af-cta-cinema .af-btn--glass {
+  background: rgba(8, 18, 35, 0.86);
+  color: #F4F7FB;
+  border-color: rgba(200, 211, 227, 0.32);
+}
+
+.af-hero .af-btn--glass:hover,
+.af-page-hero .af-btn--glass:hover,
+.af-cta-cinema .af-btn--glass:hover {
+  background: rgba(16, 33, 62, 0.96);
+  border-color: #6FD6FF;
+}
+
+.af-page-hero .af-lead,
+.af-hero .af-lead,
+.af-cta-cinema .af-lead {
+  color: #E2EAF5;
+}
+
+.af-hero .af-eyebrow,
+.af-page-hero .af-eyebrow,
+.af-cta-cinema .af-eyebrow {
+  color: #7CE0FF;
+}
+
+.af-hero .text-orange,
+.af-page-hero .text-orange,
+.af-cta-cinema .text-orange {
+  color: #FF713E;
+}
+
+.af-page-hero .af-badge {
+  background: rgba(7, 15, 29, 0.88);
+  backdrop-filter: blur(10px);
+}
+
+.af-page-hero .af-badge--info { color: #84DCFF; border-color: rgba(111, 214, 255, 0.45); }
+.af-page-hero .af-badge--orange { color: #FF8C61; border-color: rgba(255, 90, 31, 0.55); }
+.af-page-hero .af-badge--warning { color: #FFC65C; border-color: rgba(245, 166, 35, 0.55); }
+.af-page-hero .af-badge--success { color: #4AE2AA; border-color: rgba(34, 197, 139, 0.55); }
+
+.af-page-hero__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--hero-scrim);
+}
+
+.af-page-hero__inner {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: 1.15rem;
+  width: 100%;
+}
+
+.af-page-hero__meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.5rem;
+}
+
+/* ==========================================================================
+   Home Section 2: Global 2D Route Network
+   ========================================================================== */
+.af-network-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 0.75fr);
+  gap: 1.75rem;
+  align-items: stretch;
+}
+
+.af-map-box {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 42%, #112647 0%, #07101f 85%);
+  border: 1px solid var(--border-strong);
+  min-height: 440px;
+}
+
+.af-map-box canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: pointer;
+}
+
+.af-map-legend {
+  position: absolute;
+  left: 1.2rem;
+  bottom: 1.1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  padding: 0.55rem 0.95rem;
+  border-radius: var(--radius-pill);
+  background: rgba(5, 9, 18, 0.78);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(200, 211, 227, 0.16);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: #dce6f5;
+}
+
+.af-hub-inspector {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.af-hub-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.af-hub-chip {
+  padding: 0.42rem 0.72rem;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.af-hub-chip.is-active,
+.af-hub-chip:hover {
+  background: var(--accent-primary);
+  color: #fff;
+  border-color: var(--accent-primary);
+}
+
+@media (max-width: 1020px) {
+  .af-network-stage {
+    grid-template-columns: 1fr;
+  }
+  .af-map-box {
+    min-height: 360px;
+  }
+}
+
+/* ==========================================================================
+   Asymmetric Editorial Tiers & Operations Storyboard
+   ========================================================================== */
+.af-editorial-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(2rem, 4.5vw, 4.5rem);
+  align-items: center;
+}
+
+.af-editorial-split > * {
+  min-width: 0;
+}
+
+.af-editorial-split--reverse {
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+}
+
+.af-service-tiers {
+  display: grid;
+  gap: 1rem;
+}
+
+.af-tier-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 74px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.35rem 1.5rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-panel);
+  cursor: pointer;
+  transition: transform 0.3s var(--ease-expo), border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.af-tier-row:hover,
+.af-tier-row.is-active {
+  transform: translateX(8px);
+  border-color: var(--border-accent);
+  background: var(--bg-elevated);
+}
+
+.af-tier-num {
+  font-family: var(--font-mono);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--accent-primary);
+}
+
+.af-ops-showcase {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  gap: 2rem;
+  align-items: stretch;
+}
+
+.af-ops-stepper {
+  display: grid;
+  gap: 0.95rem;
+}
+
+.af-step-card {
+  padding: 1.35rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-panel);
+  cursor: pointer;
+  transition: border-color 0.25s ease, transform 0.25s var(--ease-expo);
+}
+
+.af-step-card.is-active {
+  border-color: var(--accent-primary);
+  background: linear-gradient(135deg, rgba(255, 90, 31, 0.12), var(--bg-elevated));
+  transform: translateY(-2px);
+}
+
+@media (max-width: 960px) {
+  .af-editorial-split,
+  .af-editorial-split--reverse,
+  .af-ops-showcase {
+    grid-template-columns: 1fr;
+  }
+  .af-tier-row {
+    grid-template-columns: 52px minmax(0, 1fr);
+  }
+}
+
+/* Kinetic Stats Band */
+.af-metrics-ribbon {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.af-metric-pillar {
+  padding: 1.75rem 1.45rem;
+  border-radius: var(--radius-md);
+  border-top: 3px solid var(--accent-primary);
+  background: var(--bg-panel);
+  border-right: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  border-left: 1px solid var(--border-subtle);
+}
+
+.af-metric-pillar__val {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.1rem, 3.6vw, 3.2rem);
+  line-height: 1;
+  margin-block: 0.45rem;
+}
+
+@media (max-width: 960px) {
+  .af-metrics-ribbon {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .af-metrics-ribbon {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Full-Bleed Photographic CTA Banner */
+.af-cta-cinema {
+  position: relative;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  min-height: 440px;
+  display: grid;
+  align-items: center;
+  padding: clamp(2.2rem, 5vw, 4.5rem);
+  color: #f4f7fb;
+  border: 1px solid var(--border-strong);
+}
+
+.af-cta-cinema__img {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.af-cta-cinema__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.af-cta-cinema__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--photo-scrim);
+}
+
+.af-cta-cinema__body {
+  position: relative;
+  z-index: 2;
+  max-width: 740px;
+  display: grid;
+  gap: 1.35rem;
+}
+
+/* ==========================================================================
+   3D WebGL Interactive Stage (ULD, Fleet, 404, Maintenance)
+   ========================================================================== */
+.af-webgl-stage {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  min-height: 420px;
+  background: radial-gradient(circle at 50% 45%, #152b4f 0%, #050a14 82%);
+  border: 1px solid var(--border-strong);
+}
+
+.af-webgl-stage canvas {
+  width: 100%;
+  height: 100%;
+  min-height: 420px;
+  display: block;
+  cursor: grab;
+}
+
+.af-webgl-stage canvas:active {
+  cursor: grabbing;
+}
+
+.af-webgl-overlay-bar {
+  position: absolute;
+  left: 1rem;
+  right: 1rem;
+  bottom: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.7rem 1rem;
+  border-radius: var(--radius-md);
+  background: rgba(5, 9, 18, 0.78);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(200, 211, 227, 0.16);
+  color: #f4f7fb;
+}
+
+/* ==========================================================================
+   Multi-Step Booking & Tracking Timeline
+   ========================================================================== */
+.af-progress-rail {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.af-progress-node {
+  padding: 0.95rem 1.05rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(200, 211, 227, 0.24);
+  background: rgba(6, 13, 26, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: #F4F7FB;
+  box-shadow: 0 12px 28px rgba(2, 6, 15, 0.45);
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.25s var(--ease-expo);
+}
+
+.af-progress-node:hover {
+  transform: translateY(-2px);
+  border-color: rgba(111, 214, 255, 0.55);
+}
+
+.af-progress-node small,
+.af-progress-node .text-muted {
+  color: #B8C9DF;
+}
+
+.af-progress-node.is-active {
+  border-color: #FF5A1F;
+  background: linear-gradient(135deg, rgba(255, 90, 31, 0.26), rgba(7, 15, 29, 0.94));
+}
+
+.af-progress-node.is-done {
+  border-color: #22C58B;
+  background: linear-gradient(135deg, rgba(34, 197, 139, 0.22), rgba(7, 15, 29, 0.94));
+}
+
+.af-progress-node__num {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(20, 39, 70, 0.95);
+  border: 1px solid rgba(111, 214, 255, 0.35);
+  color: #F4F7FB;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.af-progress-node.is-active .af-progress-node__num {
+  background: #FF5A1F;
+  border-color: #FF5A1F;
+  color: #fff;
+}
+
+.af-progress-node.is-done .af-progress-node__num {
+  background: #22C58B;
+  border-color: #22C58B;
+  color: #04150E;
+}
+
+@media (max-width: 780px) {
+  .af-progress-rail {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.af-form-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+.af-form-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+@media (max-width: 760px) {
+  .af-form-grid-2,
+  .af-form-grid-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.af-choice-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 1rem;
+}
+
+.af-choice-card {
+  padding: 1.25rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-panel);
+  text-align: left;
+  cursor: pointer;
+  display: grid;
+  gap: 0.45rem;
+  transition: border-color 0.2s ease, transform 0.2s var(--ease-expo), background-color 0.2s ease;
+}
+
+.af-choice-card.is-selected {
+  border-color: var(--accent-primary);
+  background: rgba(255, 90, 31, 0.11);
+  transform: translateY(-2px);
+}
+
+/* 9-Milestone Shipment Journey Rail */
+.af-milestone-rail {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(110px, 1fr));
+  gap: 0.65rem;
+  overflow-x: auto;
+  padding-bottom: 0.65rem;
+}
+
+.af-milestone-step {
+  position: relative;
+  padding: 1rem 0.75rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-panel);
+  display: grid;
+  gap: 0.5rem;
+  align-content: start;
+}
+
+.af-milestone-step.is-reached {
+  border-color: rgba(34, 197, 139, 0.42);
+  background: rgba(34, 197, 139, 0.08);
+}
+
+.af-milestone-step.is-current {
+  border-color: var(--accent-primary);
+  background: rgba(255, 90, 31, 0.14);
+  box-shadow: 0 10px 26px rgba(255, 90, 31, 0.16);
+}
+
+.af-milestone-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--border-strong);
+}
+
+.af-milestone-step.is-reached .af-milestone-dot {
+  background: var(--status-success);
+}
+
+.af-milestone-step.is-current .af-milestone-dot {
+  background: var(--accent-primary);
+  box-shadow: 0 0 0 5px rgba(255, 90, 31, 0.25);
+}
+
+/* ==========================================================================
+   Dashboard Architecture (User & Admin Operations)
+   ========================================================================== */
+.af-dash-shell {
+  display: grid;
+  grid-template-columns: 268px minmax(0, 1fr);
+  min-height: calc(100vh - var(--nav-height));
+  align-items: start;
+}
+
+.af-dash-sidebar {
+  position: sticky;
+  top: var(--nav-height);
+  height: calc(100vh - var(--nav-height));
+  overflow-y: auto;
+  background: var(--bg-navy);
+  border-right: 1px solid var(--border-subtle);
+  padding: 1.5rem 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.af-dash-nav {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.af-dash-nav a,
+.af-dash-nav button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0.72rem 0.95rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.af-dash-nav a:hover,
+.af-dash-nav a.is-active,
+.af-dash-nav button:hover,
+.af-dash-nav button.is-active {
+  background: var(--bg-elevated);
+  border-color: var(--border-subtle);
+  color: var(--text-primary);
+}
+
+.af-dash-nav a.is-active {
+  border-left: 3px solid var(--accent-primary);
+}
+
+.af-dash-main {
+  min-width: 0;
+}
+
+.af-dash-main > .af-section {
+  padding-block: clamp(2.2rem, 3.5vw, 3.2rem);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.af-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.1rem;
+}
+
+.af-kpi-card {
+  min-width: 0;
+  padding: 1.25rem 1.35rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-panel);
+  display: grid;
+  gap: 0.35rem;
+}
+
+.af-kpi-card__num {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 1.85vw, 1.85rem);
+  font-weight: 800;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.af-charts-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 0.85fr;
+  gap: 1.25rem;
+}
+
+.af-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 1.1rem;
+}
+
+.af-toolbar__group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.af-pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 1rem;
+}
+
+@media (max-width: 1080px) {
+  .af-dash-shell {
+    grid-template-columns: 1fr;
+  }
+  .af-dash-sidebar {
+    position: relative;
+    top: 0;
+    height: auto;
+    border-right: none;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .af-dash-nav {
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  }
+  .af-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .af-charts-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .af-kpi-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Password Strength Meter */
+.af-strength-meter {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.38rem;
+  margin-top: 0.45rem;
+}
+
+.af-strength-bar {
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--border-strong);
+  transition: background-color 0.25s ease;
+}
+
+.af-strength-bar.is-weak { background: var(--status-danger); }
+.af-strength-bar.is-fair { background: var(--status-warning); }
+.af-strength-bar.is-good { background: var(--accent-secondary); }
+.af-strength-bar.is-strong { background: var(--status-success); }
+
+/* Horizontal Timeline Heritage (About Page) */
+.af-heritage-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.1rem;
+}
+
+@media (max-width: 960px) {
+  .af-heritage-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .af-heritage-list {
+    grid-template-columns: 1fr;
+  }
+}

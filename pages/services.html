@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cargo Services — Domestic, International, Express &amp; Specialized Air Freight | AeroFreight</title>
+  <meta name="description" content="Explore AeroFreight air cargo solutions: domestic overnight trunks, international widebody main-deck freight, Next-Flight-Out express, and IATA CEIV cold-chain transport." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/tokens.css" />
+  <link rel="stylesheet" href="../assets/css/global.css" />
+  <link rel="stylesheet" href="../assets/css/pages.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="af-header" id="af-header"></header>
+
+  <main id="main-content">
+    <!-- SECTION 1: Cinematic Cargo Services Introduction + Interactive 3D ULD Container Explorer -->
+    <section class="af-page-hero" aria-label="AeroFreight Cargo Services Introduction">
+      <div class="af-page-hero__bg">
+        <img src="../assets/images/services-hero-terminal.jpg" alt="International air cargo terminal ramp at blue hour with freighter aircraft lined at gates" />
+      </div>
+      <div class="af-page-hero__scrim" aria-hidden="true"></div>
+
+      <div class="af-container af-page-hero__inner">
+        <span class="af-eyebrow">03 · ENGINEERED LIFT SOLUTIONS</span>
+        <div class="af-editorial-split" style="align-items:end;gap:2rem;">
+          <div style="display:grid;gap:1.1rem;">
+            <h1 class="af-display af-h1 af-h1--split">FOUR PRECISION <span class="text-orange">FLIGHT TIERS</span>.</h1>
+            <p class="af-lead" style="color:#d2dfef;">
+              Whether shipping overnight domestic components, full main-deck aerospace pallets, or −20°C biologics, every consignment rides inside verified aviation containment.
+            </p>
+            <div style="display:flex;flex-wrap:wrap;gap:0.65rem;">
+              <a class="af-btn af-btn--primary af-btn--sm" href="#svc-domestic">Domestic Air</a>
+              <a class="af-btn af-btn--glass af-btn--sm" href="#svc-international">International</a>
+              <a class="af-btn af-btn--glass af-btn--sm" href="#svc-express">Express NFO</a>
+              <a class="af-btn af-btn--glass af-btn--sm" href="#svc-specialized">Specialized</a>
+            </div>
+          </div>
+
+          <div class="af-webgl-stage" style="min-height:310px;">
+            <canvas id="services-uld-webgl" style="min-height:310px;" aria-label="Interactive 3D Aviation ULD Container Visualizer"></canvas>
+            <div class="af-webgl-overlay-bar">
+              <span class="af-mono" style="font-size:0.72rem;" id="uld-variant-label">LD3 CONTOURED ULD · 1,588 KG MAX</span>
+              <div class="af-mode-pills">
+                <button type="button" class="af-mode-pill is-active" data-uld-var="ld3">LD3</button>
+                <button type="button" class="af-mode-pill" data-uld-var="pmc">PMC Pallet</button>
+                <button type="button" class="af-mode-pill" data-uld-var="pharma">Pharma Active</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: Domestic Air Freight Showcase -->
+    <section class="af-section af-section--navy" id="svc-domestic" aria-labelledby="svc-domestic-title">
+      <div class="af-container">
+        <div class="af-editorial-split reveal-item">
+          <div style="display:grid;gap:1.15rem;">
+            <span class="af-eyebrow">TIER 01 · DOMESTIC AIR FREIGHT</span>
+            <h2 class="af-h2" id="svc-domestic-title">Overnight Regional Freighters Linking Every Industrial Corridor.</h2>
+            <p class="af-lead">
+              Dedicated B737-800BCF narrowbody lift departs major domestic hubs every night with direct ramp-to-truck transfers and early morning arrival readiness.
+            </p>
+            <div class="af-telemetry-grid">
+              <div class="af-telemetry-stat">
+                <small>Primary Trunks</small>
+                <strong>MEM ↔ MIA · ORD ↔ ANC</strong>
+              </div>
+              <div class="af-telemetry-stat">
+                <small>Transit SLA</small>
+                <strong>4–10 Hours Door-Hub</strong>
+              </div>
+              <div class="af-telemetry-stat">
+                <small>Max Piece Weight</small>
+                <strong>2,400 kg / Pallet</strong>
+              </div>
+              <div class="af-telemetry-stat">
+                <small>Late Acceptance</small>
+                <strong>45 Mins Pre-Departure</strong>
+              </div>
+            </div>
+            <div>
+              <a class="af-btn af-btn--primary" href="./booking.html?service=Standard%20Air&origin=MEM">Book Domestic Lift</a>
+            </div>
+          </div>
+
+          <figure class="af-photo-frame" data-zoomable style="aspect-ratio:16/10;">
+            <img src="../assets/images/services-domestic-regional.jpg" alt="Narrowbody regional cargo freighter loading on tarmac at golden dawn" decoding="async" />
+            <figcaption class="af-photo-frame__caption">
+              <span>B737-800BCF DOMESTIC SHUTTLE · DAWN ROTATION</span>
+              <span>23.9T PAYLOAD</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: International Air Freight Showcase -->
+    <section class="af-section af-section--void" id="svc-international" aria-labelledby="svc-intl-title">
+      <div class="af-container">
+        <div class="af-editorial-split af-editorial-split--reverse reveal-item">
+          <figure class="af-photo-frame" data-zoomable style="aspect-ratio:16/10;">
+            <img src="../assets/images/services-intl-widebody.jpg" alt="Widebody cargo freighter fleet lined at international air cargo terminal gates" decoding="async" />
+            <figcaption class="af-photo-frame__caption">
+              <span>TRANS-CONTINENTAL WIDEBODY CORRIDORS</span>
+              <span>148 GLOBAL STATIONS</span>
+            </figcaption>
+          </figure>
+
+          <div style="display:grid;gap:1.15rem;">
+            <span class="af-eyebrow">TIER 02 · INTERNATIONAL AIR FREIGHT</span>
+            <h2 class="af-h2" id="svc-intl-title">Intercontinental Main-Deck Lift With Bonded Customs Routing.</h2>
+            <p class="af-lead">
+              High-payload widebody flights connecting North America, Europe, Middle East, India, and Asia-Pacific with seamless hub transshipment in Anchorage, Frankfurt, Dubai, and Singapore.
+            </p>
+            <!-- Bespoke 2D SVG Fuselage Cross-Section Deck Diagram -->
+            <div class="af-panel" style="padding:1.1rem;">
+              <span class="af-mono text-ice" style="font-size:0.72rem;display:block;margin-bottom:0.65rem;">FUSELAGE DECK ENVELOPE ARCHITECTURE</span>
+              <svg viewBox="0 0 380 140" role="img" aria-label="Aircraft Main Deck vs Lower Hold ULD Cross Section" style="width:100%;height:auto;">
+                <circle cx="90" cy="72" r="56" fill="rgba(14,29,53,0.9)" stroke="#6FD6FF" stroke-width="1.8"/>
+                <rect x="48" y="34" width="84" height="44" rx="4" fill="rgba(255,90,31,0.22)" stroke="#FF5A1F" stroke-width="1.4"/>
+                <polygon points="56,86 124,86 116,116 64,116" fill="rgba(111,214,255,0.2)" stroke="#6FD6FF" stroke-width="1.4"/>
+                <text x="90" y="60" text-anchor="middle" fill="#fff" font-family="JetBrains Mono, monospace" font-size="9">MAIN DECK</text>
+                <text x="90" y="105" text-anchor="middle" fill="#6FD6FF" font-family="JetBrains Mono, monospace" font-size="8">LD3 HOLD</text>
+                <text x="166" y="46" fill="#F4F7FB" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700">Main Deck Pallet (PMC)</text>
+                <text x="166" y="63" fill="#8EA3BE" font-family="JetBrains Mono, monospace" font-size="10">318 × 244 × 299 cm · up to 6,800 kg</text>
+                <text x="166" y="96" fill="#F4F7FB" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700">Lower Hold Contour (LD3)</text>
+                <text x="166" y="113" fill="#8EA3BE" font-family="JetBrains Mono, monospace" font-size="10">200 × 153 × 162 cm · up to 1,588 kg</text>
+              </svg>
+            </div>
+            <div>
+              <a class="af-btn af-btn--primary" href="./booking.html?service=Priority%20Air&origin=ANC&dest=FRA">Schedule International Lift</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: Express Cargo Transportation -->
+    <section class="af-section af-section--halo" id="svc-express" aria-labelledby="svc-express-title">
+      <div class="af-container">
+        <div class="af-panel af-panel--elevated reveal-item" style="border-top:4px solid var(--accent-primary);padding:clamp(1.6rem,4vw,3rem);">
+          <div class="af-editorial-split">
+            <div style="display:grid;gap:1.15rem;">
+              <span class="af-badge af-badge--orange" style="width:fit-content;">TIER 03 · NEXT-FLIGHT-OUT (NFO)</span>
+              <h2 class="af-h2" id="svc-express-title">Zero-Queue Tarmac Velocity For Critical Spares &amp; AOG.</h2>
+              <p class="af-lead">
+                Express Cargo bypasses consolidated warehouse staging. Dedicated electric ramp tugs transfer priority ULDs straight to aircraft side within 18 minutes of acceptance.
+              </p>
+              <div style="display:grid;gap:0.65rem;">
+                <div style="display:flex;justify-content:space-between;padding:0.75rem 1rem;border-radius:var(--radius-sm);background:var(--bg-void);">
+                  <span class="af-mono text-orange">T-20 MIN</span>
+                  <span>Direct Airside Gate Drop-Off &amp; Trace Clear</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;padding:0.75rem 1rem;border-radius:var(--radius-sm);background:var(--bg-void);">
+                  <span class="af-mono text-ice">T-00 MIN</span>
+                  <span>Priority Last-On / First-Off Hold Position</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;padding:0.75rem 1rem;border-radius:var(--radius-sm);background:var(--bg-void);">
+                  <span class="af-mono" style="color:var(--status-success);">ARR +15M</span>
+                  <span>Expedited Ramp Release &amp; Courier Dispatch</span>
+                </div>
+              </div>
+              <div>
+                <a class="af-btn af-btn--primary" href="./booking.html?service=Express%20NFO">Reserve Express NFO</a>
+              </div>
+            </div>
+
+            <figure class="af-photo-frame" data-zoomable style="aspect-ratio:16/10;">
+              <img src="../assets/images/services-express-loader.jpg" alt="High-speed airport ramp tractor towing aluminum ULD cargo dollies toward awaiting freighter" decoding="async" />
+              <figcaption class="af-photo-frame__caption">
+                <span>DIRECT RAMP TUG DISPATCH · PRIORITY BAY</span>
+                <span>18M TURNAROUND</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: Specialized Cargo Handling -->
+    <section class="af-section af-section--atlantic" id="svc-specialized" aria-labelledby="svc-special-title">
+      <div class="af-container">
+        <div class="af-section-header reveal-item">
+          <div class="af-section-header__copy">
+            <span class="af-eyebrow">TIER 04 · REGULATED &amp; ENGINEERED CARGO</span>
+            <h2 class="af-h2" id="svc-special-title">Specialized Containment &amp; Regulatory Protocols.</h2>
+          </div>
+          <div class="af-mode-pills" id="special-cargo-tabs" role="tablist">
+            <button type="button" class="af-mode-pill is-active" data-spec="pharma" role="tab" aria-selected="true">Cold-Chain Pharma</button>
+            <button type="button" class="af-mode-pill" data-spec="dgr" role="tab" aria-selected="false">IATA DGR / Lithium</button>
+            <button type="button" class="af-mode-pill" data-spec="oversized" role="tab" aria-selected="false">Oversized Aerospace</button>
+            <button type="button" class="af-mode-pill" data-spec="vault" role="tab" aria-selected="false">High-Value Vault</button>
+          </div>
+        </div>
+
+        <div class="af-editorial-split reveal-item">
+          <figure class="af-photo-frame" data-zoomable style="aspect-ratio:16/10;">
+            <img src="../assets/images/services-special-coldchain.jpg" alt="Clean temperature-controlled pharmaceutical aviation cargo bay with thermal containers" decoding="async" />
+            <figcaption class="af-photo-frame__caption">
+              <span>CEIV PHARMA ACTIVE THERMAL BAY · −20°C TO +25°C</span>
+              <span>CONTINUOUS LOGGING</span>
+            </figcaption>
+          </figure>
+
+          <div class="af-panel af-panel--elevated" id="special-cargo-panel" style="display:grid;gap:1rem;">
+            <span class="af-badge af-badge--success" id="spec-badge" style="width:fit-content;">IATA CEIV PHARMA CERTIFIED</span>
+            <h3 class="af-h3" id="spec-heading">Biologics, Vaccines &amp; Active Thermal Containers</h3>
+            <p class="text-muted" id="spec-desc">
+              Active compressor-regulated containers maintain ±0.2°C tolerance across multi-leg intercontinental flights, backed by apron power carts and zero tarmac exposure.
+            </p>
+            <ul id="spec-checklist" style="display:grid;gap:0.55rem;font-size:0.92rem;">
+              <li>✓ Required: Temperature band profile (+2°C to +8°C / −20°C / +15°C to +25°C)</li>
+              <li>✓ Required: Active ULD battery charge clearance &amp; dry-ice venting calculation</li>
+              <li>✓ Included: Real-time satellite ACARS thermal alerts on Tracking Portal</li>
+            </ul>
+            <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-top:0.5rem;">
+              <a class="af-btn af-btn--primary" href="./booking.html?service=Cold-Chain%20Pharma">Book Specialized Cargo</a>
+              <a class="af-btn af-btn--glass" href="./documentation.html#doc-packaging">View Handling Rules</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: Service Enquiry & Quick Booking Launcher CTA -->
+    <section class="af-section af-section--void" aria-labelledby="svc-cta-title">
+      <div class="af-container">
+        <div class="af-panel af-panel--elevated reveal-item" style="display:grid;gap:1.5rem;padding:clamp(1.8rem,4vw,3.2rem);">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:1rem;">
+            <div>
+              <span class="af-eyebrow">06 · DIRECT DISPATCH LAUNCHER</span>
+              <h2 class="af-h2" id="svc-cta-title" style="margin-top:0.5rem;">Configure Your Route &amp; Launch Booking.</h2>
+            </div>
+            <a class="af-btn af-btn--outline" href="./rates.html">Check Freight Rates First</a>
+          </div>
+
+          <form id="services-quick-launch" class="af-form-grid-3" style="align-items:end;">
+            <div class="af-field">
+              <label class="af-label" for="svc-launch-service">Service Tier</label>
+              <select class="af-select" id="svc-launch-service">
+                <option value="Standard Air">Domestic / Standard Air</option>
+                <option value="Priority Air">International Priority Air</option>
+                <option value="Express NFO">Express Next-Flight-Out</option>
+                <option value="Cold-Chain Pharma">Cold-Chain Pharma</option>
+                <option value="Dedicated Charter">Dedicated Freighter Charter</option>
+              </select>
+            </div>
+            <div class="af-field">
+              <label class="af-label" for="svc-launch-origin">Origin Airport Hub</label>
+              <select class="af-select" id="svc-launch-origin"></select>
+            </div>
+            <button type="submit" class="af-btn af-btn--primary af-btn--lg">Proceed To Booking →</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="af-footer" id="af-footer"></footer>
+
+  <script defer src="../assets/js/core/store.js"></script>
+  <script defer src="../assets/js/core/ui.js"></script>
+  <script defer src="../assets/js/webgl/webgl-aircraft-hero.js"></script>
+  <script defer src="../assets/js/webgl/webgl-cargo-uld.js"></script>
+  <script defer src="../assets/js/pages/about-services.js"></script>
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Login — Client &amp; Operations Dispatch Access | AeroFreight</title>
+  <meta name="description" content="Sign in to AeroFreight Customer Shipper Portal or Operations Control Tower using interactive demonstration authentication." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/tokens.css" />
+  <link rel="stylesheet" href="../assets/css/global.css" />
+  <link rel="stylesheet" href="../assets/css/pages.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="af-header" id="af-header"></header>
+
+  <main id="main-content">
+    <!-- SECTION 1: Aviation-Inspired Authentication Introduction -->
+    <section class="af-page-hero" aria-label="AeroFreight Flight Portal Introduction">
+      <div class="af-page-hero__bg">
+        <img src="../assets/images/auth-login-ramp.jpg" alt="Widebody cargo flight deck avionics glowing against deep Atlantic night sky" />
+      </div>
+      <div class="af-page-hero__scrim" aria-hidden="true"></div>
+
+      <div class="af-container af-page-hero__inner">
+        <span class="af-eyebrow">09 · FLIGHT PORTAL AUTHENTICATION</span>
+        <div class="af-page-hero__meta">
+          <div style="max-width:700px;display:grid;gap:1rem;">
+            <h1 class="af-display af-h1">ACCESS YOUR <span class="text-orange">FLIGHT DECK</span>.</h1>
+            <p class="af-lead" style="color:#d2dfef;">
+              Sign in to manage Air Waybill bookings, live shipments, and billing ledgers — or launch one-click demonstration access as a Shipper or Operations Admin.
+            </p>
+          </div>
+          <div style="display:flex;gap:0.65rem;flex-wrap:wrap;">
+            <button type="button" class="af-btn af-btn--primary af-btn--sm" id="demo-login-customer">Demo Customer Access</button>
+            <button type="button" class="af-btn af-btn--glass af-btn--sm" id="demo-login-admin">Demo Admin Ops Access</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+      <!-- SECTION 2: Customer Login Form -->
+      <section class="af-section af-section--navy" aria-labelledby="login-form-title">
+        <div class="af-container af-container--narrow">
+          <div class="af-panel af-panel--elevated reveal-item" style="display:grid;gap:1.3rem;">
+            <div>
+              <span class="af-eyebrow">02 · CREDENTIALS ENTRY</span>
+              <h2 class="af-h2" id="login-form-title" style="margin-top:0.5rem;">Sign In With Portal Email</h2>
+              <p class="text-muted" style="margin-top:0.4rem;">Client-side demonstration authentication using local browser persistence. Do not enter real corporate passwords.</p>
+            </div>
+
+            <div class="af-form-grid-2">
+              <div class="af-field">
+                <label class="af-label" for="login-email">Registered Email *</label>
+                <input class="af-input" id="login-email" type="email" placeholder="logistics@nordicbio.demo" autocomplete="email" required />
+                <span class="af-field-error" id="err-login-email"></span>
+              </div>
+              <div class="af-field">
+                <label class="af-label" for="login-password">Access Passphrase (6+ chars) *</label>
+                <input class="af-input" id="login-password" type="password" placeholder="Enter demo passphrase" autocomplete="current-password" required />
+                <span class="af-field-error" id="err-login-password"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: Password Visibility Control & Remember-Me Option -->
+      <section class="af-section af-section--compact af-section--void" aria-labelledby="login-ctrl-title">
+        <div class="af-container af-container--narrow">
+          <div class="af-panel reveal-item" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;">
+            <div>
+              <span class="af-mono text-ice" style="font-size:0.74rem;">03 · SECURITY CONTROLS</span>
+              <h2 class="af-h3" id="login-ctrl-title">Session Persistence &amp; Visibility</h2>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:1.2rem;">
+              <button type="button" class="af-btn af-btn--outline af-btn--sm" id="login-toggle-pass" aria-pressed="false">Show Passphrase</button>
+              <label style="display:inline-flex;align-items:center;gap:0.5rem;cursor:pointer;font-size:0.92rem;">
+                <input type="checkbox" id="login-remember" checked /> Keep session signed in (LocalStorage)
+              </label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: Form Validation, Error States & Submission -->
+      <section class="af-section af-section--compact af-section--atlantic" aria-labelledby="login-status-title">
+        <div class="af-container af-container--narrow">
+          <form id="af-login-form" novalidate class="af-panel af-panel--elevated reveal-item" style="display:grid;gap:1.1rem;">
+            <span class="af-mono text-orange" style="font-size:0.74rem;">04 · VALIDATION &amp; PORTAL LAUNCH</span>
+            <h2 class="af-h3" id="login-status-title">Authenticate &amp; Verify Session</h2>
+            <div id="login-alert-box" class="af-alert af-alert--info" role="alert">
+              <span>Ready to authenticate. Tip: emails containing <code>admin</code> or <code>ops</code> launch Admin Operations in demo mode; any valid email launches Customer Dashboard.</span>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:0.85rem;align-items:center;">
+              <button type="submit" class="af-btn af-btn--primary af-btn--lg" data-magnetic>Sign In To AeroFreight</button>
+              <button type="button" class="af-btn af-btn--danger af-btn--sm" id="login-signout-btn" style="display:none;">Sign Out Current Session</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+    <!-- SECTION 5: Password Recovery Navigation -->
+    <section class="af-section af-section--halo" aria-labelledby="login-recover-title">
+      <div class="af-container af-container--narrow">
+        <div class="af-panel reveal-item" style="display:grid;gap:1rem;">
+          <span class="af-eyebrow">05 · CREDENTIAL RECOVERY</span>
+          <h2 class="af-h2" id="login-recover-title">Forgot Access Passphrase?</h2>
+          <p class="text-muted">Request a simulated recovery reset token for any demonstration account below.</p>
+          <form id="login-recovery-form" style="display:flex;flex-wrap:wrap;gap:0.75rem;align-items:center;">
+            <label for="recover-email" class="sr-only">Account Email for Recovery</label>
+            <input class="af-input" id="recover-email" type="email" placeholder="Enter account email for recovery code" style="flex:1 1 240px;" required />
+            <button type="submit" class="af-btn af-btn--glass">Issue Recovery Token</button>
+          </form>
+          <div id="recover-status-msg" class="af-mono text-ice" style="font-size:0.84rem;" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: Signup & Customer Support Links -->
+    <section class="af-section af-section--navy" aria-labelledby="login-links-title">
+      <div class="af-container af-container--narrow">
+        <div class="af-form-grid-2 reveal-item">
+          <article class="af-panel af-panel--elevated" style="display:grid;gap:0.8rem;">
+            <span class="af-mono text-orange" style="font-size:0.74rem;">06 · NEW SHIPPER REGISTRATION</span>
+            <h2 class="af-h3" id="login-links-title">Need An AeroFreight Account?</h2>
+            <p class="text-muted" style="font-size:0.9rem;">Register a shipper profile with saved hub defaults, instant AWB issuance, and invoice tracking.</p>
+            <a class="af-btn af-btn--primary" style="width:fit-content;" href="./signup.html">Create Shipper Account →</a>
+          </article>
+
+          <article class="af-panel af-panel--elevated" style="display:grid;gap:0.8rem;">
+            <span class="af-mono text-ice" style="font-size:0.74rem;">24/7 ACCESS ASSISTANCE</span>
+            <h3 class="af-h3">Account Lockout Or EDI Help?</h3>
+            <p class="text-muted" style="font-size:0.9rem;">Contact our regional operations team for corporate portal provisioning or API webhook keys.</p>
+            <a class="af-btn af-btn--glass" style="width:fit-content;" href="./contact.html?topic=Partnership">Contact Dispatch Desk</a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="af-footer" id="af-footer"></footer>
+
+  <script defer src="../assets/js/core/store.js"></script>
+  <script defer src="../assets/js/core/ui.js"></script>
+  <script defer src="../assets/js/pages/auth-special.js"></script>
+</body>
+</html>

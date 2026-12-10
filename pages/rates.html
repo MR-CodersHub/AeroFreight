@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Freight Rates &amp; Volumetric Cost Estimator | AeroFreight</title>
+  <meta name="description" content="Explore AeroFreight illustrative domestic and international air cargo tariffs, learn IATA 1:6000 volumetric weight rules, and calculate instant demonstration freight estimates." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/tokens.css" />
+  <link rel="stylesheet" href="../assets/css/global.css" />
+  <link rel="stylesheet" href="../assets/css/pages.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="af-header" id="af-header"></header>
+
+  <main id="main-content">
+    <!-- SECTION 1: Freight Rates Introduction -->
+    <section class="af-page-hero" aria-label="Freight Rates Introduction">
+      <div class="af-page-hero__bg">
+        <img src="../assets/images/rates-hero-hold.jpg" alt="Symmetrical main deck cargo hold of a widebody freighter loaded with aluminum ULDs" />
+      </div>
+      <div class="af-page-hero__scrim" aria-hidden="true"></div>
+
+      <div class="af-container af-page-hero__inner">
+        <span class="af-eyebrow">06 · TRANSPARENT AVIATION TARIFF ENGINE</span>
+        <div class="af-page-hero__meta">
+          <div style="max-width:740px;display:grid;gap:1rem;">
+            <h1 class="af-display af-h1">PREDICTABLE <span class="text-orange">WEIGHT-BREAK</span> PRICING.</h1>
+            <p class="af-lead" style="color:#d2dfef;">
+              Inspect configurable domestic and international demonstration air freight tariffs, understand volumetric cubing rules, and compute instant chargeable weight estimates.
+            </p>
+          </div>
+          <span class="af-badge af-badge--warning">ILLUSTRATIVE DEMONSTRATION RATES</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: Domestic Destination Pricing -->
+    <section class="af-section af-section--navy" aria-labelledby="rates-dom-title">
+      <div class="af-container">
+        <div class="af-section-header reveal-item">
+          <div class="af-section-header__copy">
+            <span class="af-eyebrow">02 · DOMESTIC AIR FREIGHT TARIFFS</span>
+            <h2 class="af-h2" id="rates-dom-title">Regional Overnight &amp; Domestic Express Corridors.</h2>
+          </div>
+          <span class="af-badge af-badge--info">USD PER CHARGEABLE KG</span>
+        </div>
+
+        <div class="af-table-wrap reveal-item">
+          <table class="af-table" aria-label="Domestic Air Cargo Demonstration Tariffs">
+            <thead>
+              <tr>
+                <th>Corridor</th>
+                <th>Service Tier</th>
+                <th>Transit</th>
+                <th>Min Charge</th>
+                <th>+45 kg</th>
+                <th>+100 kg</th>
+                <th>+300 kg</th>
+                <th>+500 kg</th>
+                <th>+1000 kg</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="rates-domestic-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: International Destination Pricing -->
+    <section class="af-section af-section--void" aria-labelledby="rates-intl-title">
+      <div class="af-container">
+        <div class="af-section-header reveal-item">
+          <div class="af-section-header__copy">
+            <span class="af-eyebrow">03 · INTERNATIONAL WIDEBODY TARIFFS</span>
+            <h2 class="af-h2" id="rates-intl-title">Intercontinental Main-Deck &amp; Priority Corridors.</h2>
+          </div>
+          <span class="af-badge af-badge--orange">CLICK ANY LANE TO ESTIMATE</span>
+        </div>
+
+        <div class="af-table-wrap reveal-item">
+          <table class="af-table" aria-label="International Air Cargo Demonstration Tariffs">
+            <thead>
+              <tr>
+                <th>Corridor</th>
+                <th>Service Tier</th>
+                <th>Transit</th>
+                <th>Min Charge</th>
+                <th>Fuel %</th>
+                <th>+45 kg</th>
+                <th>+100 kg</th>
+                <th>+300 kg</th>
+                <th>+1000 kg</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="rates-intl-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: Weight-Based & Volumetric Pricing Explanation -->
+    <section class="af-section af-section--atlantic" aria-labelledby="rates-vol-title">
+      <div class="af-container">
+        <div class="af-editorial-split reveal-item">
+          <div style="display:grid;gap:1.1rem;">
+            <span class="af-eyebrow">04 · IATA CHARGEABLE WEIGHT ENGINEERING</span>
+            <h2 class="af-h2" id="rates-vol-title">How Actual Mass Compares To Volumetric Weight.</h2>
+            <p class="af-lead">
+              Aircraft lift is governed by both payload tonnage and fuselage volume. AeroFreight follows the international aviation standard dividing cubic centimeters by <strong>6,000</strong>:
+            </p>
+            <div class="af-panel" style="font-family:var(--font-mono);font-size:0.95rem;border-left:4px solid var(--accent-secondary);">
+              Volumetric Weight (kg) = (Length × Width × Height in cm) ÷ 6,000<br/>
+              Chargeable Weight = MAX(Actual Mass, Volumetric Weight)
+            </div>
+            <div class="af-panel" style="display:grid;gap:0.75rem;">
+              <label class="af-label" for="vol-demo-slider">
+                <span>Interactive Crate Volume Preview</span>
+                <strong class="af-mono text-orange" id="vol-demo-readout">120 × 100 × 100 cm → 200.0 kg Vol</strong>
+              </label>
+              <input id="vol-demo-slider" type="range" min="40" max="200" value="100" />
+              <p class="text-muted" style="font-size:0.86rem;" id="vol-demo-caption">
+                With 140 kg actual dead weight inside a 120×100×100 cm crate, volumetric mass (200.0 kg) governs chargeable weight.
+              </p>
+            </div>
+          </div>
+
+          <div class="af-panel af-panel--elevated" style="display:grid;gap:1rem;">
+            <span class="af-mono text-ice" style="font-size:0.76rem;">2D VECTOR COMPARISON · MASS VS CUBING</span>
+            <svg id="rates-vol-svg" viewBox="0 0 440 260" role="img" aria-label="Volumetric vs Actual Weight visual diagram" style="width:100%;height:auto;"></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: Interactive Freight Cost Estimator -->
+    <section class="af-section af-section--halo" id="rates-calculator" aria-labelledby="rates-calc-title">
+      <div class="af-container">
+        <div class="af-section-header reveal-item">
+          <div class="af-section-header__copy">
+            <span class="af-eyebrow">05 · INTERACTIVE FREIGHT COST ESTIMATOR</span>
+            <h2 class="af-h2" id="rates-calc-title">Calculate Illustrative Air Freight Estimate.</h2>
+          </div>
+          <span class="af-badge af-badge--warning">CONFIGURABLE DEMO TARIFFS</span>
+        </div>
+
+        <div class="af-editorial-split reveal-item" style="align-items:start;">
+          <form class="af-panel af-panel--elevated" id="rates-calc-form" style="display:grid;gap:1.1rem;">
+            <div class="af-form-grid-2">
+              <div class="af-field">
+                <label class="af-label" for="rc-origin">Origin Hub</label>
+                <select class="af-select" id="rc-origin"></select>
+              </div>
+              <div class="af-field">
+                <label class="af-label" for="rc-dest">Destination Hub</label>
+                <select class="af-select" id="rc-dest"></select>
+              </div>
+            </div>
+
+            <div class="af-form-grid-2">
+              <div class="af-field">
+                <label class="af-label" for="rc-service">Service Class</label>
+                <select class="af-select" id="rc-service">
+                  <option value="Standard Air">Standard Air</option>
+                  <option value="Priority Air">Priority Air</option>
+                  <option value="Express NFO">Express NFO</option>
+                  <option value="Cold-Chain Pharma">Cold-Chain Pharma</option>
+                  <option value="Dedicated Charter">Dedicated Charter</option>
+                </select>
+              </div>
+              <div class="af-field">
+                <label class="af-label" for="rc-pieces">Pieces Count</label>
+                <input class="af-input" id="rc-pieces" type="number" min="1" value="3" />
+              </div>
+            </div>
+
+            <div class="af-form-grid-2">
+              <div class="af-field">
+                <label class="af-label" for="rc-weight">Total Actual Weight (kg)</label>
+                <input class="af-input" id="rc-weight" type="number" min="1" step="0.5" value="240" />
+              </div>
+              <div class="af-field">
+                <label class="af-label" for="rc-len">Length / Piece (cm)</label>
+                <input class="af-input" id="rc-len" type="number" min="5" value="100" />
+              </div>
+            </div>
+
+            <div class="af-form-grid-2">
+              <div class="af-field">
+                <label class="af-label" for="rc-wid">Width / Piece (cm)</label>
+                <input class="af-input" id="rc-wid" type="number" min="5" value="80" />
+              </div>
+              <div class="af-field">
+                <label class="af-label" for="rc-hei">Height / Piece (cm)</label>
+                <input class="af-input" id="rc-hei" type="number" min="5" value="70" />
+              </div>
+            </div>
+
+            <div style="display:flex;gap:1.25rem;flex-wrap:wrap;">
+              <label style="display:inline-flex;align-items:center;gap:0.45rem;cursor:pointer;">
+                <input type="checkbox" id="rc-ins" checked /> Include All-Risk Air Cover
+              </label>
+              <label style="display:inline-flex;align-items:center;gap:0.45rem;cursor:pointer;">
+                <input type="checkbox" id="rc-cust" /> Include Pre-Clearance Filing
+              </label>
+            </div>
+          </form>
+
+          <aside class="af-panel af-panel--elevated" style="display:grid;gap:1rem;border-top:4px solid var(--accent-primary);" aria-live="polite">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="af-mono text-orange" style="font-weight:700;">ESTIMATE BREAKDOWN</span>
+              <span class="af-badge af-badge--info" id="rc-scope">INTERNATIONAL</span>
+            </div>
+
+            <div class="af-telemetry-grid">
+              <div class="af-telemetry-stat" style="background:var(--bg-void);">
+                <small>Volumetric Mass</small>
+                <strong id="rc-out-vol">280.0 kg</strong>
+              </div>
+              <div class="af-telemetry-stat" style="background:var(--bg-void);">
+                <small>Chargeable Weight</small>
+                <strong id="rc-out-charge">280.0 kg</strong>
+              </div>
+              <div class="af-telemetry-stat" style="background:var(--bg-void);">
+                <small>Great-Circle Dist</small>
+                <strong id="rc-out-dist">7,540 km</strong>
+              </div>
+              <div class="af-telemetry-stat" style="background:var(--bg-void);">
+                <small>Rate Break Applied</small>
+                <strong id="rc-out-rate">$5.45 / kg</strong>
+              </div>
+            </div>
+
+            <div style="display:grid;gap:0.5rem;font-size:0.93rem;border-top:1px solid var(--border-subtle);padding-top:0.85rem;">
+              <div style="display:flex;justify-content:space-between;"><span>Base Air Freight</span><strong id="rc-out-base">$1,526</strong></div>
+              <div style="display:flex;justify-content:space-between;"><span>Fuel Surcharge (<span id="rc-out-fpct">19</span>%)</span><strong id="rc-out-fuel">$290</strong></div>
+              <div style="display:flex;justify-content:space-between;"><span>Screening &amp; Selected Add-ons</span><strong id="rc-out-fees">$92</strong></div>
+              <div style="display:flex;justify-content:space-between;border-top:1px solid var(--border-strong);padding-top:0.65rem;font-size:1.3rem;">
+                <strong>Illustrative Estimate</strong>
+                <strong class="text-orange" id="rc-out-total">$1,908 USD</strong>
+              </div>
+            </div>
+
+            <p class="text-muted" style="font-size:0.8rem;">
+              Illustrative demonstration estimate only. Admin Operations can adjust base tariffs inside the Admin Dashboard; actual commercial contracts depend on seasonal capacity and customs inspection.
+            </p>
+
+            <a class="af-btn af-btn--primary af-btn--lg" id="rc-book-cta" href="./booking.html" data-magnetic>Book Shipment With Estimate →</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: Rate Enquiry & Booking CTA -->
+    <section class="af-section af-section--navy" aria-labelledby="rates-cta-title">
+      <div class="af-container">
+        <div class="af-panel af-panel--elevated reveal-item" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1.5rem;padding:clamp(1.8rem,4vw,3rem);">
+          <div style="max-width:650px;display:grid;gap:0.75rem;">
+            <span class="af-eyebrow">06 · CONTRACT &amp; CHARTER RATES</span>
+            <h2 class="af-h2" id="rates-cta-title">Shipping Over 5 Metric Tons Weekly?</h2>
+            <p class="af-lead">Request locked ULD pivot-weight contract rates or full freighter aircraft charter quotations from our commercial pricing desk.</p>
+          </div>
+          <div style="display:flex;gap:0.85rem;flex-wrap:wrap;">
+            <a class="af-btn af-btn--primary af-btn--lg" href="./contact.html?topic=Contract%20Rates">Request Contract Rate</a>
+            <a class="af-btn af-btn--glass af-btn--lg" href="./documentation.html">Check Required Docs</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="af-footer" id="af-footer"></footer>
+
+  <script defer src="../assets/js/core/store.js"></script>
+  <script defer src="../assets/js/core/ui.js"></script>
+  <script defer src="../assets/js/pages/rates-docs-contact.js"></script>
+</body>
+</html>

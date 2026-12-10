@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shipper Registration — Create Air Cargo Account | AeroFreight</title>
+  <meta name="description" content="Register an individual or enterprise air cargo shipper account on AeroFreight with contact verification and password strength feedback." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/tokens.css" />
+  <link rel="stylesheet" href="../assets/css/global.css" />
+  <link rel="stylesheet" href="../assets/css/pages.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="af-header" id="af-header"></header>
+
+  <main id="main-content">
+    <!-- SECTION 1: Customer Registration Introduction -->
+    <section class="af-page-hero" aria-label="Shipper Registration Introduction">
+      <div class="af-page-hero__bg">
+        <img src="../assets/images/auth-signup-fleet.jpg" alt="High-bypass commercial turbofan jet engine core assembly" />
+      </div>
+      <div class="af-page-hero__scrim" aria-hidden="true"></div>
+
+      <div class="af-container af-page-hero__inner">
+        <span class="af-eyebrow">10 · ENTERPRISE &amp; SHIPPER ONBOARDING</span>
+        <div class="af-page-hero__meta">
+          <div style="max-width:740px;display:grid;gap:1rem;">
+            <h1 class="af-display af-h1">COMMISSION YOUR <span class="text-orange">SHIPPER ACCOUNT</span>.</h1>
+            <p class="af-lead" style="color:#d2dfef;">
+              Unlock saved airport hub defaults, one-click Air Waybill manifests, and consolidated dashboard billing under our demonstration local store.
+            </p>
+          </div>
+          <span class="af-badge af-badge--info">INSTANT DEMO PROVISIONING</span>
+        </div>
+      </div>
+    </section>
+
+      <!-- SECTION 2: Personal Information -->
+      <section class="af-section af-section--compact af-section--navy" aria-labelledby="sup-personal-title">
+        <div class="af-container af-container--narrow">
+          <div class="af-panel af-panel--elevated reveal-item" style="display:grid;gap:1.1rem;">
+            <span class="af-eyebrow">02 · PERSONAL DETAILS</span>
+            <h2 class="af-h2" id="sup-personal-title">Primary Account Holder</h2>
+            <div class="af-form-grid-3">
+              <div class="af-field">
+                <label class="af-label" for="sup-name">Full Name *</label>
+                <input class="af-input" id="sup-name" type="text" placeholder="Maya Sundaram" required />
+                <span class="af-field-error" id="err-sup-name"></span>
+              </div>
+              <div class="af-field">
+                <label class="af-label" for="sup-role">Job Title / Role</label>
+                <input class="af-input" id="sup-role" type="text" placeholder="Supply Chain Director" />
+              </div>
+              <div class="af-field">
+                <label class="af-label" for="sup-type">Account Class</label>
+                <select class="af-select" id="sup-type">
+                  <option value="Corporate">Corporate Freight Account</option>
+                  <option value="Individual">Individual Shipper</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: Company & Business Information -->
+      <section class="af-section af-section--compact af-section--void" aria-labelledby="sup-comp-title">
+        <div class="af-container af-container--narrow">
+          <div class="af-panel af-panel--elevated reveal-item" style="display:grid;gap:1.1rem;">
+            <span class="af-eyebrow">03 · COMPANY &amp; FREIGHT PROFILE</span>
+            <h2 class="af-h2" id="sup-comp-title">Organization &amp; Volume Baseline</h2>
+            <div class="af-form-grid-3">
+              <div class="af-field">
+                <label class="af-label" for="sup-company">Company Legal Name</label>
+                <input class="af-input" id="sup-company" type="text" placeholder="Horizon AeroTech Systems" />
+              </div>
+              <div class="af-field">
+                <label class="af-label" for="sup-sector">Primary Cargo Sector</label>
+                <select class="af-select" id="sup-sector">
+                  <option value="Pharma & Healthcare">Pharmaceuticals &amp; Healthcare</option>
+                  <option value="Semiconductors & Tech">Semiconductors &amp; Precision Tech</option>
+                  <option value="Aerospace & Defense">Aerospace Spares &amp; AOG</option>
+                  <option value="Automotive & Industrial">Automotive &amp; Machinery</option>
+                  <option value="General Commercial">General Commercial Freight</option>
+                </select>
+              </div>
+              <div class="af-field">
+                <label class="af-label" for="sup-volume">Monthly Air Volume</label>
+                <select class="af-select" id="sup-volume">
+                  <option value="<1t">&lt; 1 Metric Ton / mo</option>
+                  <option value="1-5t">1 – 5 Metric Tons / mo</option>
+                  <option value="5-25t">5 – 25 Metric Tons / mo</option>
+                  <option value="25t+">25+ Metric Tons (Charter / BSA)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: Contact Information & Verification Interface -->
+      <section class="af-section af-section--compact af-section--atlantic" aria-labelledby="sup-contact-title">
+        <div class="af-container af-container--narrow">
+          <div class="af-panel af-panel--elevated reveal-item" style="display:grid;gap:1.1rem;">
+            <span class="af-eyebrow">04 · CONTACT &amp; DEMO VERIFICATION</span>
+            <h2 class="af-h2" id="sup-contact-title">Dispatch Contact &amp; Code Verification</h2>
+
+            <div class="af-form-grid-3">
+              <div class="af-field">
+                <label class="af-label" for="sup-email">Work Email *</label>
+                <input class="af-input" id="sup-email" type="email" placeholder="dispatch@company.demo" required />
+                <span class="af-field-error" id="err-sup-email"></span>
+              </div>
+              <div class="af-field">
+                <label class="af-label" for="sup-phone">Operations Phone *</label>
+                <input class="af-input" id="sup-phone" type="tel" placeholder="+1 901 555 0148" required />
+                <span class="af-field-error" id="err-sup-phone"></span>
+              </div>
+              <div class="af-field">
+                <label class="af-label" for="sup-hub">Primary Origin Hub</label>
+                <select class="af-select" id="sup-hub"></select>
+              </div>
+            </div>
+
+            <div class="af-panel" style="background:var(--bg-void);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.85rem;">
+              <div style="display:grid;gap:0.25rem;">
+                <strong style="font-size:0.92rem;">Demo Contact Verification</strong>
+                <span class="af-mono text-muted" style="font-size:0.78rem;" id="sup-code-hint">Click "Send Demo Code" to generate a verification OTP on screen.</span>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;">
+                <button type="button" class="af-btn af-btn--glass af-btn--sm" id="sup-send-code">Send Demo Code</button>
+                <label for="sup-otp-input" class="sr-only">Enter Verification Code</label>
+                <input class="af-input" id="sup-otp-input" type="text" placeholder="6-digit code" style="width:140px;padding:0.48rem 0.75rem;" />
+                <button type="button" class="af-btn af-btn--primary af-btn--sm" id="sup-verify-code">Verify</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: Password Creation, Strength Indicator & Terms Acceptance -->
+      <section class="af-section af-section--compact af-section--halo" aria-labelledby="sup-pass-title">
+        <div class="af-container af-container--narrow">
+          <div class="af-panel af-panel--elevated reveal-item" style="display:grid;gap:1.1rem;">
+            <span class="af-eyebrow">05 · PASSPHRASE STRENGTH &amp; TERMS</span>
+            <h2 class="af-h2" id="sup-pass-title">Create Portal Access Passphrase</h2>
+
+            <div class="af-form-grid-2">
+              <div class="af-field">
+                <label class="af-label" for="sup-pass">
+                  <span>Passphrase (min 8 chars) *</span>
+                  <button type="button" id="sup-toggle-pass" style="background:none;border:none;color:var(--accent-secondary);cursor:pointer;font-size:0.78rem;">Show</button>
+                </label>
+                <input class="af-input" id="sup-pass" type="password" placeholder="Use upper, number &amp; symbol" required />
+                <div class="af-strength-meter" aria-label="Password strength meter">
+                  <div class="af-strength-bar" id="str-bar-1"></div>
+                  <div class="af-strength-bar" id="str-bar-2"></div>
+                  <div class="af-strength-bar" id="str-bar-3"></div>
+                  <div class="af-strength-bar" id="str-bar-4"></div>
+                </div>
+                <span class="af-mono text-muted" style="font-size:0.75rem;" id="sup-str-label">Strength: Not entered</span>
+                <span class="af-field-error" id="err-sup-pass"></span>
+              </div>
+
+              <div class="af-field">
+                <label class="af-label" for="sup-pass2">Confirm Passphrase *</label>
+                <input class="af-input" id="sup-pass2" type="password" placeholder="Repeat passphrase" required />
+                <span class="af-field-error" id="err-sup-pass2"></span>
+              </div>
+            </div>
+
+            <label style="display:flex;align-items:flex-start;gap:0.65rem;cursor:pointer;font-size:0.9rem;">
+              <input type="checkbox" id="sup-terms" style="margin-top:0.25rem;" />
+              <span>I acknowledge this is an interactive demonstration frontend storing non-sensitive shipper profile state in browser LocalStorage, and accept AeroFreight demo terms.</span>
+            </label>
+            <span class="af-field-error" id="err-sup-terms"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 6: Registration Confirmation & Next Steps -->
+      <section class="af-section af-section--navy" aria-labelledby="sup-confirm-title">
+        <div class="af-container af-container--narrow">
+          <form id="af-signup-form" novalidate class="af-panel af-panel--elevated reveal-item" style="display:grid;gap:1.1rem;border-left:5px solid var(--accent-primary);">
+            <div id="sup-confirm-card" style="display:grid;gap:1.1rem;">
+              <span class="af-eyebrow">06 · ACTIVATE SHIPPER PROFILE</span>
+              <h2 class="af-h2" id="sup-confirm-title">Complete Registration &amp; Enter Dashboard</h2>
+              <p class="text-muted">Once validated, your profile persists locally and unlocks prefilled Air Waybill creation inside Booking &amp; User Dashboard.</p>
+              <div style="display:flex;flex-wrap:wrap;gap:0.85rem;align-items:center;">
+                <button type="submit" class="af-btn af-btn--primary af-btn--lg" data-magnetic>Create Shipper Account</button>
+                <a class="af-btn af-btn--glass" href="./login.html">Already Registered? Sign In</a>
+              </div>
+            </div>
+          </form>
+        </div>
+      </section>
+  </main>
+
+  <footer class="af-footer" id="af-footer"></footer>
+
+  <script defer src="../assets/js/core/store.js"></script>
+  <script defer src="../assets/js/core/ui.js"></script>
+  <script defer src="../assets/js/pages/auth-special.js"></script>
+</body>
+</html>

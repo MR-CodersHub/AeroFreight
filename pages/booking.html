@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shipment Booking — Reserve Air Cargo Space &amp; Issue Demo AWB | AeroFreight</title>
+  <meta name="description" content="Book domestic or international air freight with real-time volumetric weight calculation, flight schedule matching, and instant demonstration Air Waybill issuance." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/tokens.css" />
+  <link rel="stylesheet" href="../assets/css/global.css" />
+  <link rel="stylesheet" href="../assets/css/pages.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="af-header" id="af-header"></header>
+
+  <main id="main-content">
+    <!-- SECTION 1: Premium Booking Introduction & Progress Rail -->
+      <section class="af-page-hero" aria-label="Shipment Booking Header">
+        <div class="af-page-hero__bg">
+          <img src="../assets/images/booking-hero-dispatch.jpg" alt="Loadmaster inspecting digital manifest inside brightly lit widebody freighter main deck" />
+        </div>
+        <div class="af-page-hero__scrim" aria-hidden="true"></div>
+
+        <div class="af-container af-page-hero__inner">
+          <span class="af-eyebrow">04 · ELECTRONIC AIR WAYBILL DISPATCH</span>
+          <h1 class="af-display af-h1">RESERVE YOUR <span class="text-orange">FLIGHT SPACE</span>.</h1>
+          <p class="af-lead" style="max-width:680px;">
+            Complete the four flight-manifest stages below to calculate volumetric chargeable weight, assign a freighter rotation, and generate a demonstration Air Waybill saved locally to your dashboard.
+          </p>
+
+          <div class="af-progress-rail" id="booking-progress-rail" aria-label="Booking Completion Progress">
+            <a class="af-progress-node is-active" data-rail-step="1" href="#book-step-route">
+              <span class="af-progress-node__num">01</span>
+              <div><strong style="display:block;font-size:0.9rem;">Route Corridor</strong><small>Origin &amp; Dest</small></div>
+            </a>
+            <a class="af-progress-node" data-rail-step="2" href="#book-step-cargo">
+              <span class="af-progress-node__num">02</span>
+              <div><strong style="display:block;font-size:0.9rem;">Cargo &amp; Cubing</strong><small>Mass &amp; Handling</small></div>
+            </a>
+            <a class="af-progress-node" data-rail-step="3" href="#book-step-service">
+              <span class="af-progress-node__num">03</span>
+              <div><strong style="display:block;font-size:0.9rem;">Flight &amp; Service</strong><small>Tier &amp; Schedule</small></div>
+            </a>
+            <a class="af-progress-node" data-rail-step="4" href="#book-step-customer">
+              <span class="af-progress-node__num">04</span>
+              <div><strong style="display:block;font-size:0.9rem;">Verify &amp; Issue</strong><small>Demo AWB</small></div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: Origin & Destination Selection -->
+      <section class="af-section af-section--navy" id="book-step-route" aria-labelledby="bk-route-title">
+        <div class="af-container">
+          <div class="af-section-header reveal-item">
+            <div class="af-section-header__copy">
+              <span class="af-eyebrow">STEP 01 · ORIGIN &amp; DESTINATION</span>
+              <h2 class="af-h2" id="bk-route-title">Select Airside Departure &amp; Arrival Terminals.</h2>
+            </div>
+            <span class="af-badge af-badge--info" id="bk-corridor-badge">INTERNATIONAL CORRIDOR</span>
+          </div>
+
+          <div class="af-network-stage reveal-item">
+            <div class="af-panel af-panel--elevated" style="display:grid;gap:1.25rem;align-content:start;">
+              <div class="af-form-grid-2">
+                <div class="af-field">
+                  <label class="af-label" for="bk-origin">Origin Airport Hub *</label>
+                  <select class="af-select" id="bk-origin" name="origin" required></select>
+                  <span class="af-field-error" id="err-bk-origin"></span>
+                </div>
+
+                <div class="af-field">
+                  <label class="af-label" for="bk-dest">Destination Airport Hub *</label>
+                  <select class="af-select" id="bk-dest" name="destination" required></select>
+                  <span class="af-field-error" id="err-bk-dest"></span>
+                </div>
+              </div>
+
+              <div class="af-telemetry-grid">
+                <div class="af-telemetry-stat" style="background:var(--bg-void);">
+                  <small>Great-Circle Distance</small>
+                  <strong id="bk-distance">7,540 km</strong>
+                </div>
+                <div class="af-telemetry-stat" style="background:var(--bg-void);">
+                  <small>Corridor Classification</small>
+                  <strong id="bk-scope-label">International Widebody</strong>
+                </div>
+              </div>
+
+              <p class="text-muted" style="font-size:0.88rem;">
+                Origin and destination hubs cannot be identical. Selecting hubs inside the same national zone automatically enables Domestic Air tariffs.
+              </p>
+            </div>
+
+            <div class="af-map-box" style="min-height:300px;">
+              <canvas id="booking-route-map" aria-label="Selected Origin to Destination Corridor Map"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: Cargo Information Form -->
+      <section class="af-section af-section--void" id="book-step-cargo" aria-labelledby="bk-cargo-title">
+        <div class="af-container">
+          <div class="af-section-header reveal-item">
+            <div class="af-section-header__copy">
+              <span class="af-eyebrow">STEP 02 · CARGO MANIFEST &amp; CUBING</span>
+              <h2 class="af-h2" id="bk-cargo-title">Dimensions, Mass &amp; Special Handling Protocols.</h2>
+            </div>
+            <span class="af-badge af-badge--orange" id="bk-chargeable-pill">CHARGEABLE: 300 KG</span>
+          </div>
+
+          <div class="af-panel af-panel--elevated reveal-item" style="display:grid;gap:1.5rem;">
+            <div class="af-form-grid-3">
+              <div class="af-field">
+                <label class="af-label" for="bk-cargo-type">Cargo Classification *</label>
+                <select class="af-select" id="bk-cargo-type" required>
+                  <option value="General Air Cargo">General Commercial Cargo</option>
+                  <option value="Precision Avionics">Precision Avionics / Electronics</option>
+                  <option value="Pharma Cold-Chain">Pharma Cold-Chain Biologics</option>
+                  <option value="Medical Diagnostics">Medical Diagnostics &amp; Kits</option>
+                  <option value="Semiconductor Tooling">Semiconductor / Cleanroom Tooling</option>
+                  <option value="Oversized Aerospace">Oversized Machinery / Turbine</option>
+                  <option value="Regulated IATA DGR">Regulated Lithium / IATA DGR</option>
+                </select>
+              </div>
+
+              <div class="af-field">
+                <label class="af-label" for="bk-pieces">Pieces / ULDs *</label>
+                <input class="af-input" id="bk-pieces" type="number" min="1" max="500" value="4" required />
+                <span class="af-field-error" id="err-bk-pieces"></span>
+              </div>
+
+              <div class="af-field">
+                <label class="af-label" for="bk-weight">Total Actual Weight (kg) *</label>
+                <input class="af-input" id="bk-weight" type="number" min="1" step="0.5" value="280" required />
+                <span class="af-field-error" id="err-bk-weight"></span>
+              </div>
+            </div>
+
+            <div class="af-form-grid-3">
+              <div class="af-field">
+                <label class="af-label" for="bk-len">Piece Length (cm) *</label>
+                <input class="af-input" id="bk-len" type="number" min="5" max="900" value="110" required />
+              </div>
+              <div class="af-field">
+                <label class="af-label" for="bk-wid">Piece Width (cm) *</label>
+                <input class="af-input" id="bk-wid" type="number" min="5" max="320" value="80" required />
+              </div>
+              <div class="af-field">
+                <label class="af-label" for="bk-hei">Piece Height (cm) *</label>
+                <input class="af-input" id="bk-hei" type="number" min="5" max="300" value="65" required />
+              </div>
+            </div>
+
+            <div class="af-alert af-alert--info" style="justify-content:space-between;flex-wrap:wrap;align-items:center;">
+              <span>
+                <strong>IATA 1:6000 Volumetric Calculation:</strong>
+                Actual Mass: <span id="bk-out-actual" class="af-mono">280 kg</span> ·
+                Volumetric Mass: <span id="bk-out-vol" class="af-mono">381.3 kg</span> ·
+                <strong class="text-orange">Chargeable: <span id="bk-out-charge" class="af-mono">381.3 kg</span></strong>
+              </span>
+              <span class="af-mono" style="font-size:0.76rem;" id="bk-vol-note">Billed by Volumetric Weight</span>
+            </div>
+
+            <div>
+              <span class="af-label" style="margin-bottom:0.65rem;">Handling Requirements (Select all applicable)</span>
+              <div style="display:flex;flex-wrap:wrap;gap:0.6rem;" id="bk-handling-tags">
+                <button type="button" class="af-mode-pill" data-handle="Temp Control (+2°C to +8°C)">Temp Control (+2°C to +8°C)</button>
+                <button type="button" class="af-mode-pill" data-handle="Priority Ramp">Priority Ramp</button>
+                <button type="button" class="af-mode-pill" data-handle="Shock Monitor">Shock Monitor</button>
+                <button type="button" class="af-mode-pill" data-handle="Keep Dry">Keep Dry</button>
+                <button type="button" class="af-mode-pill" data-handle="Security Escort">Security Escort</button>
+                <button type="button" class="af-mode-pill" data-handle="Forklift Accessible">Forklift Accessible</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: Service Type & Preferred Shipping Schedule Selection -->
+      <section class="af-section af-section--atlantic" id="book-step-service" aria-labelledby="bk-svc-title">
+        <div class="af-container">
+          <div class="af-section-header reveal-item">
+            <div class="af-section-header__copy">
+              <span class="af-eyebrow">STEP 03 · SERVICE TIER &amp; FLIGHT ROTATION</span>
+              <h2 class="af-h2" id="bk-svc-title">Choose Velocity Class &amp; Freighter Departure.</h2>
+            </div>
+          </div>
+
+          <div class="reveal-item" style="display:grid;gap:1.5rem;">
+            <div class="af-choice-cards" id="bk-service-choices" role="radiogroup" aria-label="Air Cargo Service Tiers">
+              <button type="button" class="af-choice-card" data-service="Standard Air">
+                <span class="af-mono text-ice" style="font-size:0.74rem;">TIER 01</span>
+                <strong>Standard Air</strong>
+                <span class="text-muted" style="font-size:0.86rem;">Consolidated scheduled departure · 1.0x base tariff</span>
+              </button>
+              <button type="button" class="af-choice-card is-selected" data-service="Priority Air">
+                <span class="af-mono text-orange" style="font-size:0.74rem;">TIER 02 · RECOMMENDED</span>
+                <strong>Priority Air</strong>
+                <span class="text-muted" style="font-size:0.86rem;">Guaranteed main-deck allocation · +24% tariff</span>
+              </button>
+              <button type="button" class="af-choice-card" data-service="Express NFO">
+                <span class="af-mono text-orange" style="font-size:0.74rem;">TIER 03 · FASTEST</span>
+                <strong>Express NFO</strong>
+                <span class="text-muted" style="font-size:0.86rem;">Next-Flight-Out 18m ramp transfer · +55% tariff</span>
+              </button>
+              <button type="button" class="af-choice-card" data-service="Cold-Chain Pharma">
+                <span class="af-mono" style="font-size:0.74rem;color:var(--status-success);">TIER 04 · THERMAL</span>
+                <strong>Cold-Chain Pharma</strong>
+                <span class="text-muted" style="font-size:0.86rem;">Active ±0.2°C thermal ULD + telemetry · +68% tariff</span>
+              </button>
+            </div>
+
+            <div class="af-panel af-panel--elevated af-form-grid-2">
+              <div class="af-field">
+                <label class="af-label" for="bk-flight">Preferred Freighter Schedule *</label>
+                <select class="af-select" id="bk-flight"></select>
+              </div>
+              <div class="af-field">
+                <label class="af-label" for="bk-date">Preferred Dispatch Date *</label>
+                <input class="af-input" id="bk-date" type="date" required />
+                <span class="af-field-error" id="err-bk-date"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: Customer & Contact Information With Validation -->
+      <section class="af-section af-section--halo" id="book-step-customer" aria-labelledby="bk-cust-title">
+        <div class="af-container">
+          <div class="af-section-header reveal-item">
+            <div class="af-section-header__copy">
+              <span class="af-eyebrow">STEP 04 · SHIPPER &amp; CONSIGNEE DETAILS</span>
+              <h2 class="af-h2" id="bk-cust-title">Authorized Dispatch Contact &amp; Incoterms.</h2>
+            </div>
+            <button type="button" class="af-btn af-btn--glass af-btn--sm" id="bk-autofill-btn">Autofill Demo Shipper</button>
+          </div>
+
+          <div class="af-panel af-panel--elevated reveal-item" style="display:grid;gap:1.25rem;">
+            <div class="af-form-grid-3">
+              <div class="af-field">
+                <label class="af-label" for="bk-name">Shipper Full Name *</label>
+                <input class="af-input" id="bk-name" type="text" placeholder="Dr. Elena Rostova" required />
+                <span class="af-field-error" id="err-bk-name"></span>
+              </div>
+              <div class="af-field">
+                <label class="af-label" for="bk-company">Company / Organization *</label>
+                <input class="af-input" id="bk-company" type="text" placeholder="NordicBio Therapeutics GmbH" required />
+                <span class="af-field-error" id="err-bk-company"></span>
+              </div>
+              <div class="af-field">
+                <label class="af-label" for="bk-email">Dispatch Notification Email *</label>
+                <input class="af-input" id="bk-email" type="email" placeholder="logistics@company.demo" required />
+                <span class="af-field-error" id="err-bk-email"></span>
+              </div>
+            </div>
+
+            <div class="af-form-grid-3">
+              <div class="af-field">
+                <label class="af-label" for="bk-phone">24/7 Operations Phone *</label>
+                <input class="af-input" id="bk-phone" type="tel" placeholder="+49 69 9001 4410" required />
+                <span class="af-field-error" id="err-bk-phone"></span>
+              </div>
+              <div class="af-field">
+                <label class="af-label" for="bk-incoterm">Commercial Incoterms</label>
+                <select class="af-select" id="bk-incoterm">
+                  <option value="CIP">CIP — Carriage &amp; Insurance Paid</option>
+                  <option value="CPT">CPT — Carriage Paid To</option>
+                  <option value="DAP">DAP — Delivered at Place</option>
+                  <option value="DDP">DDP — Delivered Duty Paid</option>
+                  <option value="FCA">FCA — Free Carrier</option>
+                </select>
+              </div>
+              <div class="af-field">
+                <label class="af-label" for="bk-addons">Optional Protections</label>
+                <div style="display:flex;gap:1rem;padding-top:0.55rem;flex-wrap:wrap;">
+                  <label style="display:inline-flex;align-items:center;gap:0.45rem;font-size:0.88rem;cursor:pointer;">
+                    <input type="checkbox" id="bk-insurance" checked /> All-Risk Air Cover
+                  </label>
+                  <label style="display:inline-flex;align-items:center;gap:0.45rem;font-size:0.88rem;cursor:pointer;">
+                    <input type="checkbox" id="bk-customs" /> Pre-Clearance Filing
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="af-field">
+              <label class="af-label" for="bk-notes">Loadmaster &amp; Customs Remarks</label>
+              <textarea class="af-textarea" id="bk-notes" rows="2" placeholder="Specify dock gate numbers, UN codes, or thermal probe instructions..."></textarea>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 6: Booking Review, Submission Confirmation & Next-Step Information -->
+      <section class="af-section af-section--navy" id="book-step-review" aria-labelledby="bk-review-title">
+        <div class="af-container">
+          <div class="af-section-header reveal-item">
+            <div class="af-section-header__copy">
+              <span class="af-eyebrow">STEP 05 · MANIFEST REVIEW &amp; CONFIRMATION</span>
+              <h2 class="af-h2" id="bk-review-title">Inspect Illustrative Air Waybill &amp; Dispatch.</h2>
+            </div>
+          </div>
+
+          <div class="af-editorial-split reveal-item" style="align-items:start;">
+            <form id="af-booking-form" novalidate class="af-panel af-panel--elevated" style="display:grid;gap:1rem;">
+              <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border-subtle);padding-bottom:0.85rem;">
+                <span class="af-mono text-orange" style="font-weight:700;">LIVE MANIFEST SUMMARY</span>
+                <span class="af-badge af-badge--warning">ILLUSTRATIVE DEMO QUOTE</span>
+              </div>
+
+              <div class="af-telemetry-grid">
+                <div class="af-telemetry-stat" style="background:var(--bg-void);">
+                  <small>Corridor</small>
+                  <strong id="rev-route">ANC → FRA</strong>
+                </div>
+                <div class="af-telemetry-stat" style="background:var(--bg-void);">
+                  <small>Service &amp; Flight</small>
+                  <strong id="rev-service">Priority Air · AF-804</strong>
+                </div>
+                <div class="af-telemetry-stat" style="background:var(--bg-void);">
+                  <small>Chargeable Mass</small>
+                  <strong id="rev-weight">381.3 kg</strong>
+                </div>
+                <div class="af-telemetry-stat" style="background:var(--bg-void);">
+                  <small>Est. Transit Window</small>
+                  <strong id="rev-transit">12–16 hrs</strong>
+                </div>
+              </div>
+
+              <div style="display:grid;gap:0.45rem;font-size:0.92rem;border-top:1px solid var(--border-subtle);padding-top:0.85rem;">
+                <div style="display:flex;justify-content:space-between;"><span>Base Air Freight (<span id="rev-rate-kg">$5.45</span>/kg)</span><strong id="rev-base">$2,078</strong></div>
+                <div style="display:flex;justify-content:space-between;"><span>Fuel &amp; Operational Surcharge</span><strong id="rev-fuel">$395</strong></div>
+                <div style="display:flex;justify-content:space-between;"><span>Screening, Insurance &amp; Customs</span><strong id="rev-fees">$126</strong></div>
+                <div style="display:flex;justify-content:space-between;border-top:1px solid var(--border-strong);padding-top:0.65rem;margin-top:0.25rem;font-size:1.18rem;">
+                  <strong>Illustrative Total</strong>
+                  <strong class="text-orange" id="rev-total">$2,599 USD</strong>
+                </div>
+              </div>
+
+              <p class="text-muted" style="font-size:0.8rem;">
+                Notice: Demonstration platform using configurable local tariff rates and LocalStorage persistence. Not connected to live airline GDS billing.
+              </p>
+
+              <button type="submit" class="af-btn af-btn--primary af-btn--lg" data-magnetic>Confirm &amp; Issue Demo Air Waybill</button>
+            </form>
+
+            <div class="af-panel" id="bk-confirmation-box" aria-live="polite" style="display:grid;gap:1rem;">
+              <span class="af-mono text-ice" style="font-size:0.78rem;">NEXT STEPS &amp; CONFIRMATION STATUS</span>
+              <h3 class="af-h3">Awaiting Manifest Submission</h3>
+              <p class="text-muted">
+                Upon submitting this booking form, AeroFreight immediately assigns a unique demonstration Air Waybill (`AF-XXX-XXXXXX`), registers an initial tracking checkpoint (`Booking Received`), and generates a matching invoice inside your User Dashboard.
+              </p>
+              <div style="display:grid;gap:0.6rem;font-size:0.9rem;border-top:1px solid var(--border-subtle);padding-top:0.85rem;">
+                <div>1. Receive instant demonstration AWB &amp; printable dispatch receipt</div>
+                <div>2. Monitor all 9 tracking milestones inside Tracking &amp; Admin Ops</div>
+                <div>3. Download Commercial Invoice &amp; Packing checklists from Documentation</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+  </main>
+
+  <footer class="af-footer" id="af-footer"></footer>
+
+  <script defer src="../assets/js/core/store.js"></script>
+  <script defer src="../assets/js/core/ui.js"></script>
+  <script defer src="../assets/js/viz/viz-2d.js"></script>
+  <script defer src="../assets/js/pages/booking.js"></script>
+</body>
+</html>

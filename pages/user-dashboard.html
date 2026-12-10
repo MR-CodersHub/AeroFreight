@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customer Dashboard — Shipment Management &amp; Invoices | AeroFreight</title>
+  <meta name="description" content="Manage AeroFreight air cargo bookings, inspect active flight milestones, export shipment history, pay demonstration invoices, and update shipper preferences." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/tokens.css" />
+  <link rel="stylesheet" href="../assets/css/global.css" />
+  <link rel="stylesheet" href="../assets/css/pages.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="af-header" id="af-header"></header>
+
+  <div class="af-dash-shell">
+    <aside class="af-dash-sidebar" aria-label="User Dashboard Navigation">
+      <div style="display:grid;gap:1.25rem;">
+        <div class="af-panel" style="padding:1rem;background:var(--bg-elevated);display:grid;gap:0.35rem;">
+          <span class="af-mono text-orange" style="font-size:0.7rem;">SHIPPER PORTAL · 11</span>
+          <strong id="ud-side-name" style="font-size:1rem;">Dr. Elena Rostova</strong>
+          <small class="text-muted" id="ud-side-company">NordicBio Therapeutics</small>
+        </div>
+
+        <nav class="af-dash-nav">
+          <a class="is-active" href="#ud-overview"><span>01 · Overview &amp; Stats</span></a>
+          <a href="#ud-bookings"><span>02 · Active Bookings</span></a>
+          <a href="#ud-tracking"><span>03 · Live Tracking</span></a>
+          <a href="#ud-history"><span>04 · Shipment History</span></a>
+          <a href="#ud-invoices"><span>05 · Invoices &amp; Quotes</span></a>
+          <a href="#ud-profile"><span>06 · Profile &amp; Settings</span></a>
+        </nav>
+      </div>
+
+      <div style="display:grid;gap:0.6rem;">
+        <a class="af-btn af-btn--primary af-btn--sm" href="./booking.html">+ New Air Booking</a>
+        <a class="af-btn af-btn--glass af-btn--sm" href="./admin-dashboard.html">Switch To Admin Ops</a>
+        <button type="button" class="af-btn af-btn--outline af-btn--sm" id="ud-signout-btn">Sign Out</button>
+      </div>
+    </aside>
+
+    <main class="af-dash-main" id="main-content">
+      <!-- SECTION 1: Personalized Customer Overview & Shipment Statistics -->
+      <section class="af-section af-section--navy" id="ud-overview" aria-labelledby="ud-ov-title">
+        <div class="af-container">
+          <div class="af-section-header" style="margin-bottom:1.6rem;">
+            <div class="af-section-header__copy">
+              <span class="af-eyebrow">11 · CUSTOMER FLIGHT PORTAL</span>
+              <h1 class="af-h2" id="ud-ov-title">Welcome, <span class="text-orange" id="ud-welcome-name">Dr. Elena Rostova</span></h1>
+            </div>
+            <span class="af-badge af-badge--info" id="ud-demo-badge">DEMO SHIPPER SESSION</span>
+          </div>
+
+          <div class="af-kpi-grid" style="margin-bottom:1.6rem;">
+            <div class="af-kpi-card">
+              <span class="af-mono text-muted" style="font-size:0.72rem;">ACTIVE SHIPMENTS</span>
+              <strong class="af-kpi-card__num" id="ud-kpi-active">0</strong>
+              <span class="text-muted" style="font-size:0.84rem;">In progress across hubs</span>
+            </div>
+            <div class="af-kpi-card">
+              <span class="af-mono text-muted" style="font-size:0.72rem;">CHARGEABLE MASS</span>
+              <strong class="af-kpi-card__num text-ice" id="ud-kpi-mass">0 kg</strong>
+              <span class="text-muted" style="font-size:0.84rem;">Combined manifest weight</span>
+            </div>
+            <div class="af-kpi-card">
+              <span class="af-mono text-muted" style="font-size:0.72rem;">PENDING INVOICES</span>
+              <strong class="af-kpi-card__num text-orange" id="ud-kpi-pending">$0</strong>
+              <span class="text-muted" style="font-size:0.84rem;">Illustrative demo balance</span>
+            </div>
+            <div class="af-kpi-card">
+              <span class="af-mono text-muted" style="font-size:0.72rem;">COMPLETED DELIVERIES</span>
+              <strong class="af-kpi-card__num" style="color:var(--status-success);" id="ud-kpi-done">0</strong>
+              <span class="text-muted" style="font-size:0.84rem;">Signed proof of delivery</span>
+            </div>
+          </div>
+
+          <div class="af-charts-grid">
+            <div class="af-panel af-panel--elevated" style="display:grid;gap:0.75rem;">
+              <span class="af-mono text-ice" style="font-size:0.74rem;">WEEKLY DISPATCH CADENCE (METRIC TONS)</span>
+              <canvas id="ud-tonnage-chart" style="width:100%;height:220px;" aria-label="Weekly customer shipment tonnage chart"></canvas>
+            </div>
+            <div class="af-panel af-panel--elevated" style="display:grid;gap:0.75rem;">
+              <span class="af-mono text-orange" style="font-size:0.74rem;">MILESTONE DISTRIBUTION</span>
+              <canvas id="ud-donut-chart" style="width:100%;height:220px;" aria-label="Customer shipment status breakdown donut"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: Shipment Booking Management -->
+      <section class="af-section af-section--void" id="ud-bookings" aria-labelledby="ud-bk-title">
+        <div class="af-container">
+          <div class="af-section-header" style="margin-bottom:1.25rem;">
+            <div class="af-section-header__copy">
+              <span class="af-eyebrow">02 · ACTIVE BOOKINGS</span>
+              <h2 class="af-h2" id="ud-bk-title">Manage Consignments &amp; Reservations.</h2>
+            </div>
+            <a class="af-btn af-btn--primary af-btn--sm" href="./booking.html">+ Create Booking</a>
+          </div>
+
+          <div class="af-toolbar">
+            <div class="af-toolbar__group">
+              <label for="ud-bk-search" class="sr-only">Search active bookings</label>
+              <input class="af-input" id="ud-bk-search" type="search" placeholder="Search AWB, origin, cargo..." style="width:260px;padding:0.55rem 0.9rem;" />
+              <label for="ud-bk-filter" class="sr-only">Filter status</label>
+              <select class="af-select" id="ud-bk-filter" style="width:200px;padding:0.55rem 0.9rem;">
+                <option value="ALL">All Active Statuses</option>
+                <option value="Booking Received">Booking Received</option>
+                <option value="Cargo Accepted">Cargo Accepted</option>
+                <option value="Processing">Processing</option>
+                <option value="Departed">Departed</option>
+                <option value="In Transit">In Transit</option>
+                <option value="Customs Clearance">Customs Clearance</option>
+                <option value="Out for Delivery">Out for Delivery</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="af-table-wrap">
+            <table class="af-table" aria-label="Active Customer Shipments">
+              <thead>
+                <tr>
+                  <th>AWB Number</th>
+                  <th>Corridor</th>
+                  <th>Cargo &amp; Service</th>
+                  <th>Mass (kg)</th>
+                  <th>Flight</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="ud-active-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: Active Shipment Tracking & Delivery Progress -->
+      <section class="af-section af-section--atlantic" id="ud-tracking" aria-labelledby="ud-trk-title">
+        <div class="af-container">
+          <div class="af-section-header" style="margin-bottom:1.25rem;">
+            <div class="af-section-header__copy">
+              <span class="af-eyebrow">03 · LIVE DELIVERY PROGRESS</span>
+              <h2 class="af-h2" id="ud-trk-title">Airborne &amp; Airport Checkpoint Monitor.</h2>
+            </div>
+            <div id="ud-trk-selector" style="display:flex;gap:0.45rem;flex-wrap:wrap;"></div>
+          </div>
+
+          <div class="af-panel af-panel--elevated" id="ud-trk-spotlight" style="display:grid;gap:1.25rem;"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: Shipment History & Booking Records -->
+      <section class="af-section af-section--halo" id="ud-history" aria-labelledby="ud-hist-title">
+        <div class="af-container">
+          <div class="af-section-header" style="margin-bottom:1.25rem;">
+            <div class="af-section-header__copy">
+              <span class="af-eyebrow">04 · BOOKING ARCHIVE</span>
+              <h2 class="af-h2" id="ud-hist-title">Complete Shipment Ledger &amp; CSV Export.</h2>
+            </div>
+            <button type="button" class="af-btn af-btn--glass af-btn--sm" id="ud-export-csv">Export CSV Ledger</button>
+          </div>
+
+          <div class="af-table-wrap">
+            <table class="af-table" aria-label="Historical Customer Bookings">
+              <thead>
+                <tr>
+                  <th><button type="button" class="af-sort-btn" data-ud-sort="awb">AWB ↕</button></th>
+                  <th>Route</th>
+                  <th><button type="button" class="af-sort-btn" data-ud-sort="chargeableWeight">Mass (kg) ↕</button></th>
+                  <th><button type="button" class="af-sort-btn" data-ud-sort="estimatedTotal">Est. Total ↕</button></th>
+                  <th>ETA / Delivered</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="ud-history-tbody"></tbody>
+            </table>
+          </div>
+          <div class="af-pagination" id="ud-hist-pager"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: Freight Quotations, Invoices & Payment Records -->
+      <section class="af-section af-section--navy" id="ud-invoices" aria-labelledby="ud-inv-title">
+        <div class="af-container">
+          <div class="af-section-header" style="margin-bottom:1.25rem;">
+            <div class="af-section-header__copy">
+              <span class="af-eyebrow">05 · BILLING &amp; QUOTATIONS</span>
+              <h2 class="af-h2" id="ud-inv-title">Illustrative Invoices &amp; Freight Settlements.</h2>
+            </div>
+            <span class="af-badge af-badge--warning">DEMO BILLING — NO REAL PAYMENT PROCESSED</span>
+          </div>
+
+          <div class="af-table-wrap">
+            <table class="af-table" aria-label="Customer Freight Invoices">
+              <thead>
+                <tr>
+                  <th>Invoice ID</th>
+                  <th>Linked AWB</th>
+                  <th>Issued / Due</th>
+                  <th>Method</th>
+                  <th>Amount (USD)</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="ud-invoices-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 6: Profile, Preferences & Account Settings -->
+      <section class="af-section af-section--void" id="ud-profile" aria-labelledby="ud-prof-title">
+        <div class="af-container">
+          <div class="af-section-header" style="margin-bottom:1.25rem;">
+            <div class="af-section-header__copy">
+              <span class="af-eyebrow">06 · SHIPPER PREFERENCES</span>
+              <h2 class="af-h2" id="ud-prof-title">Account Profile &amp; Notification Settings.</h2>
+            </div>
+          </div>
+
+          <form class="af-panel af-panel--elevated" id="ud-profile-form" style="display:grid;gap:1.1rem;">
+            <div class="af-form-grid-3">
+              <div class="af-field">
+                <label class="af-label" for="prof-name">Contact Name</label>
+                <input class="af-input" id="prof-name" type="text" required />
+              </div>
+              <div class="af-field">
+                <label class="af-label" for="prof-company">Organization</label>
+                <input class="af-input" id="prof-company" type="text" required />
+              </div>
+              <div class="af-field">
+                <label class="af-label" for="prof-hub">Default Departure Hub</label>
+                <select class="af-select" id="prof-hub"></select>
+              </div>
+            </div>
+            <div style="display:flex;gap:1.5rem;flex-wrap:wrap;">
+              <label style="display:inline-flex;align-items:center;gap:0.5rem;cursor:pointer;">
+                <input type="checkbox" id="prof-alert-temp" checked /> Cold-Chain Thermal Excursion Alerts
+              </label>
+              <label style="display:inline-flex;align-items:center;gap:0.5rem;cursor:pointer;">
+                <input type="checkbox" id="prof-alert-customs" checked /> Pre-Arrival Customs Release Notifications
+              </label>
+            </div>
+            <div style="display:flex;gap:0.85rem;flex-wrap:wrap;">
+              <button type="submit" class="af-btn af-btn--primary">Save Account Preferences</button>
+              <button type="button" class="af-btn af-btn--glass" data-theme-toggle>Toggle Light/Dark Theme</button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="af-footer" id="af-footer"></footer>
+
+  <script defer src="../assets/js/core/store.js"></script>
+  <script defer src="../assets/js/core/ui.js"></script>
+  <script defer src="../assets/js/viz/viz-2d.js"></script>
+  <script defer src="../assets/js/pages/user-dashboard.js"></script>
+</body>
+</html>
