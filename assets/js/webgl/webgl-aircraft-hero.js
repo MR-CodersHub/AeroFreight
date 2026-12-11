@@ -330,7 +330,8 @@
       void main() {
         vec4 wp = uModel * vec4(aPos, 1.0);
         vWorldPos = wp.xyz;
-        vNorm = mat3(uModel) * aNorm;
+        mat3 nMat = mat3(uModel[0].xyz, uModel[1].xyz, uModel[2].xyz);
+        vNorm = nMat * aNorm;
         vCol = aCol;
         gl_Position = uMvp * vec4(aPos, 1.0);
       }
@@ -533,9 +534,9 @@
       gl.viewport(0, 0, canvas.width, canvas.height);
       canvasRect = canvas.getBoundingClientRect();
       needsSingleRender = true;
-      if (ready && isVisible) {
+      if (ready) {
         renderFrame(performance.now());
-        if (reducedMotion) needsSingleRender = false;
+        if (reducedMotion && isVisible) needsSingleRender = false;
       }
     }
 
@@ -561,7 +562,8 @@
       const aspect = canvas.width / Math.max(1, canvas.height);
       mat4SetPerspective(proj, (42 * Math.PI) / 180, aspect, 0.1, 45);
       const camOffsetX = aspect > 1.25 ? 0.90 : 0.0;
-      const zoomDist = mode === 'approach' ? 7.2 : 8.4 - scrollFactor * 1.1;
+      const baseZoom = mode === 'approach' ? 7.2 : 8.4 - scrollFactor * 1.1;
+      const zoomDist = aspect < 1.0 ? baseZoom * 1.26 : baseZoom;
 
       mat4SetIdentity(view);
       mat4TranslateInPlace(view, camOffsetX, -0.05 + scrollFactor * 0.25, -zoomDist);
@@ -699,12 +701,13 @@
       const io = new IntersectionObserver((entries) => {
         isVisible = entries[0]?.isIntersecting ?? true;
         syncLoop();
-      });
+      }, { rootMargin: '240px 0px' });
       io.observe(canvas);
     }
     document.addEventListener('visibilitychange', syncLoop);
 
     ready = true;
+    renderFrame(performance.now());
     syncLoop();
 
     return {

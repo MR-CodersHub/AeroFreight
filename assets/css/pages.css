@@ -731,6 +731,10 @@
     padding: 0.85rem 0.95rem;
     gap: 0.45rem 0.65rem;
   }
+  .af-tier-row .af-badge {
+    font-size: 0.68rem;
+    padding: 0.24rem 0.56rem;
+  }
   .af-step-card {
     padding: 0.9rem;
   }
@@ -1166,6 +1170,10 @@
   border-bottom: 1px solid var(--border-subtle);
 }
 
+.af-dash-main > .af-section:last-child {
+  border-bottom: none;
+}
+
 .af-kpi-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1184,10 +1192,10 @@
 
 .af-kpi-card__num {
   font-family: var(--font-display);
-  font-size: clamp(1.3rem, 1.05rem + 1.15vw, 1.9rem);
+  font-size: clamp(1.18rem, 0.9rem + 0.85vw, 1.56rem);
   font-weight: 800;
   line-height: 1.15;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 .af-charts-grid {

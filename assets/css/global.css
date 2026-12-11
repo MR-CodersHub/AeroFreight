@@ -421,6 +421,17 @@ ol {
   gap: 1rem;
 }
 
+.af-header--dashboard .af-header__inner {
+  max-width: none;
+  padding-inline: 1rem;
+}
+
+@media (max-width: 640px) {
+  .af-header--dashboard .af-header__inner {
+    padding-inline: 0.95rem;
+  }
+}
+
 .af-logo {
   display: inline-flex;
   align-items: center;
@@ -514,6 +525,49 @@ ol {
   align-items: center;
   gap: 0.6rem;
   flex-shrink: 0;
+}
+
+.af-profile-menu {
+  position: relative;
+}
+
+.af-profile-menu__dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  min-width: 190px;
+  padding: 0.4rem;
+  border-radius: 14px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-md);
+  display: none;
+  z-index: 30;
+}
+
+.af-profile-menu.is-open .af-profile-menu__dropdown {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.af-profile-menu__item {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 0.7rem 0.8rem;
+  border-radius: 10px;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease;
+}
+
+.af-profile-menu__item:hover,
+.af-profile-menu__item:focus-visible {
+  background: var(--accent-secondary-soft);
+  color: var(--text-primary);
+  outline: none;
 }
 
 .af-icon-btn {

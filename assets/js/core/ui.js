@@ -22,6 +22,25 @@
     return file.toLowerCase();
   }
 
+  const MINIMAL_SHELL_PAGES = new Set([
+    'user-dashboard.html',
+    'admin-dashboard.html',
+    'login.html',
+    'signup.html',
+    '404.html',
+    'maintenance.html',
+    'user-dashboard',
+    'admin-dashboard',
+    'login',
+    'signup',
+    '404',
+    'maintenance'
+  ]);
+
+  function isMinimalShellPage() {
+    return MINIMAL_SHELL_PAGES.has(getCurrentPageKey());
+  }
+
   /* ---- Theme Persistence ---- */
   function initTheme() {
     let saved = 'dark';
@@ -188,6 +207,46 @@
     }
 
     const currentFile = getCurrentPageKey();
+    const minimal = isMinimalShellPage();
+    const isDashboard = currentFile.includes('user-dashboard') || currentFile.includes('admin-dashboard');
+    header.classList.toggle('af-header--minimal', minimal);
+    header.classList.toggle('af-header--dashboard', isDashboard);
+
+    if (minimal) {
+      header.innerHTML = `
+        <div class="af-container af-header__inner">
+          <a class="af-logo" href="${resolveUrl('index.html')}" aria-label="AeroFreight Home">
+            ${LOGO_SVG}
+            <span class="af-logo__wordmark">
+              <span class="af-logo__name">Aero<span class="af-logo__accent">Freight</span></span>
+              <span class="af-logo__sub">GLOBAL AIR CARGO</span>
+            </span>
+          </a>
+
+          <div class="af-header__actions">
+            <button type="button" class="af-icon-btn" data-theme-toggle aria-label="Toggle theme"></button>
+          </div>
+        </div>
+      `;
+
+      const existingDrawer = document.getElementById('af-mobile-drawer');
+      if (existingDrawer) existingDrawer.remove();
+
+      updateThemeButtons(document.documentElement.getAttribute('data-theme') || 'dark');
+      document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
+        btn.addEventListener('click', toggleTheme);
+      });
+
+      global.addEventListener(
+        'scroll',
+        () => {
+          header.classList.toggle('is-scrolled', global.scrollY > 18);
+        },
+        { passive: true }
+      );
+      return;
+    }
+
     const session = AF.Store ? AF.Store.getSession() : null;
 
     const navItems = [
@@ -226,8 +285,19 @@
         </nav>
 
         <div class="af-header__actions">
+          <div class="af-profile-menu" id="af-profile-menu">
+            <button type="button" class="af-icon-btn" id="af-profile-btn" aria-label="Open profile menu" aria-haspopup="true" aria-expanded="false">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 21a8 8 0 0 0-16 0"/>
+                <circle cx="12" cy="8" r="4"/>
+              </svg>
+            </button>
+            <div class="af-profile-menu__dropdown" id="af-profile-dropdown" role="menu" aria-label="Profile menu">
+              <a role="menuitem" class="af-profile-menu__item" href="${resolveUrl('pages/user-dashboard.html')}">User Dashboard</a>
+              <a role="menuitem" class="af-profile-menu__item" href="${resolveUrl('pages/admin-dashboard.html')}">Admin Dashboard</a>
+            </div>
+          </div>
           <button type="button" class="af-icon-btn" data-theme-toggle aria-label="Toggle theme"></button>
-          <a class="af-btn af-btn--glass af-btn--sm af-hide-xs" href="${portalHref}">${portalLabel}</a>
           <a class="af-btn af-btn--primary af-btn--sm af-hide-xs" href="${resolveUrl('pages/booking.html')}">Book Air Cargo</a>
           <button type="button" class="af-burger" id="af-burger-btn" aria-label="Open menu" aria-expanded="false" aria-controls="af-mobile-drawer">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
@@ -253,7 +323,6 @@
         <div class="af-mobile-nav">
           ${navItems.map((i) => `<a href="${i.href}"><span>${i.label}</span><span class="code">${i.code}</span></a>`).join('')}
           <a href="${resolveUrl('pages/user-dashboard.html')}"><span>User Dashboard</span><span class="code">11</span></a>
-          <a href="${resolveUrl('pages/admin-dashboard.html')}"><span>Admin Operations</span><span class="code">12</span></a>
         </div>
       </div>
       <div style="display:grid;gap:0.75rem;margin-top:1.5rem;">
@@ -273,6 +342,29 @@
     closeBtn.addEventListener('click', () => toggleDrawer(false));
     drawer.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => toggleDrawer(false)));
 
+    const profileMenu = document.getElementById('af-profile-menu');
+    const profileBtn = document.getElementById('af-profile-btn');
+    const profileDropdown = document.getElementById('af-profile-dropdown');
+    const closeProfileMenu = () => {
+      if (!profileMenu) return;
+      profileMenu.classList.remove('is-open');
+      profileBtn?.setAttribute('aria-expanded', 'false');
+    };
+    if (profileBtn && profileMenu) {
+      profileBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = profileMenu.classList.toggle('is-open');
+        profileBtn.setAttribute('aria-expanded', String(isOpen));
+      });
+      profileDropdown?.querySelectorAll('a').forEach((a) => a.addEventListener('click', closeProfileMenu));
+      document.addEventListener('click', (e) => {
+        if (!profileMenu.contains(e.target)) closeProfileMenu();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeProfileMenu();
+      });
+    }
+
     updateThemeButtons(document.documentElement.getAttribute('data-theme') || 'dark');
     document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
       btn.addEventListener('click', toggleTheme);
@@ -290,6 +382,10 @@
   /* ---- Inject Footer ---- */
   function renderFooter() {
     const footer = document.getElementById('af-footer');
+    if (isMinimalShellPage()) {
+      if (footer) footer.remove();
+      return;
+    }
     if (!footer) return;
 
     footer.innerHTML = `

@@ -69,7 +69,8 @@
       varying vec3 vW;
       void main() {
         vW = (uModel * vec4(aPos, 1.0)).xyz;
-        vN = mat3(uModel) * aNorm;
+        mat3 nMat = mat3(uModel[0].xyz, uModel[1].xyz, uModel[2].xyz);
+        vN = nMat * aNorm;
         vC = aCol;
         gl_Position = uMvp * vec4(aPos, 1.0);
       }
@@ -93,10 +94,13 @@
     `;
     const s1 = gl.createShader(gl.VERTEX_SHADER);
     gl.shaderSource(s1, vs); gl.compileShader(s1);
+    if (!gl.getShaderParameter(s1, gl.COMPILE_STATUS)) return null;
     const s2 = gl.createShader(gl.FRAGMENT_SHADER);
     gl.shaderSource(s2, fs); gl.compileShader(s2);
+    if (!gl.getShaderParameter(s2, gl.COMPILE_STATUS)) return null;
     const p = gl.createProgram();
     gl.attachShader(p, s1); gl.attachShader(p, s2); gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) return null;
     return p;
   }
 
@@ -242,12 +246,62 @@
     return { pos: new Float32Array(pos), norm: new Float32Array(norm), col: new Float32Array(col), idx: new Uint16Array(idx) };
   }
 
+  function mountFallback2D(canvas, kind) {
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return { setVariant() {}, destroy() {} };
+    let variant = 'ld3';
+    const host = canvas.parentElement || canvas;
+
+    function paint() {
+      const cw = Math.max(200, Math.round(host.clientWidth || 300));
+      const ch = Math.max(200, Math.round(host.clientHeight || 200));
+      const dpr = Math.min(1.5, global.devicePixelRatio || 1);
+      canvas.width = Math.floor(cw * dpr);
+      canvas.height = Math.floor(ch * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, cw, ch);
+
+      const cx = cw * 0.5;
+      const cy = ch * (kind === 'uld' ? 0.43 : 0.48);
+      const scale = Math.min(cw, ch) * 0.24;
+
+      ctx.strokeStyle = 'rgba(111, 214, 255, 0.28)';
+      ctx.lineWidth = Math.max(3, scale * 0.09);
+      ctx.beginPath();
+      ctx.arc(cx, cy, scale * 1.38, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.fillStyle = variant === 'pharma' ? '#e8f1fb' : variant === 'pmc' ? '#1c3c6b' : '#c6d6ea';
+      ctx.fillRect(cx - scale * 0.72, cy - scale * 0.52, scale * 1.44, scale * 1.05);
+      ctx.fillStyle = '#ff5a1f';
+      ctx.fillRect(cx - scale * 0.54, cy + scale * 0.08, scale * 1.08, scale * 0.14);
+      ctx.fillStyle = '#0e2242';
+      ctx.fillRect(cx - scale * 0.54, cy - scale * 0.28, scale * 0.85, scale * 0.12);
+    }
+
+    paint();
+    const ro = 'ResizeObserver' in global ? new ResizeObserver(paint) : null;
+    if (ro) ro.observe(host);
+
+    return {
+      setVariant(v) {
+        variant = v;
+        paint();
+      },
+      destroy() {
+        if (ro) ro.disconnect();
+      }
+    };
+  }
+
   function mountScene(canvas, kind) {
     if (!canvas) return null;
-    const gl = canvas.getContext('webgl', { antialias: true, alpha: true });
-    if (!gl) return null;
+    const gl = canvas.getContext('webgl', { antialias: true, alpha: true })
+      || canvas.getContext('experimental-webgl', { antialias: true, alpha: true });
+    if (!gl) return mountFallback2D(canvas, kind);
     const reduced = global.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const prog = createLitProgram(gl);
+    if (!prog) return mountFallback2D(canvas, kind);
 
     const locs = {
       aPos: gl.getAttribLocation(prog, 'aPos'),
@@ -301,6 +355,17 @@
     let lastHostH = 0;
     let ready = false;
 
+    let contextLost = false;
+    canvas.addEventListener('webglcontextlost', (e) => {
+      e.preventDefault();
+      contextLost = true;
+      if (raf) { cancelAnimationFrame(raf); raf = 0; }
+    });
+    canvas.addEventListener('webglcontextrestored', () => {
+      contextLost = false;
+      mountScene(canvas, kind);
+    });
+
     function updateSize() {
       const cw = Math.round(host.clientWidth || 300);
       const ch = Math.round(host.clientHeight || 200);
@@ -317,9 +382,9 @@
       }
       gl.viewport(0, 0, canvas.width, canvas.height);
       needsSingleRender = true;
-      if (ready && isVisible) {
+      if (ready && !contextLost) {
         renderFrame(performance.now());
-        if (reduced) needsSingleRender = false;
+        if (reduced && isVisible) needsSingleRender = false;
       }
     }
 
@@ -332,6 +397,7 @@
     }
 
     function renderFrame(now) {
+      if (contextLost || (gl.isContextLost && gl.isContextLost())) return;
       const dt = Math.min(0.05, Math.max(0.001, (now - lastNow) * 0.001));
       lastNow = now;
       const t = (now - startT) * 0.001;
@@ -339,10 +405,15 @@
       if (!dragging && !reduced && kind === 'uld') rotY += 0.35 * dt;
 
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-      mat4SetPersp(proj, (40 * Math.PI) / 180, canvas.width / Math.max(1, canvas.height), 0.1, 30);
+      const aspect = canvas.width / Math.max(1, canvas.height);
+      mat4SetPersp(proj, (40 * Math.PI) / 180, aspect, 0.1, 30);
+
+      const camZ = aspect < 0.9 ? -7.25 : aspect < 1.15 ? -6.1 : -5.2;
+      const camY = kind === 'uld' ? (aspect < 0.95 ? 0.36 : aspect < 1.25 ? 0.22 : 0.14) : 0;
 
       mat4SetIdent(view);
-      view[14] = -5.2;
+      view[13] = camY;
+      view[14] = camZ;
       mat4RotXInPlace(view, rotX);
       mat4RotYInPlace(view, rotY);
 
@@ -366,21 +437,24 @@
 
     function loop(now) {
       raf = 0;
-      if (!isVisible || document.hidden) return;
+      if (!isVisible || document.hidden || contextLost) return;
       renderFrame(now);
       if (!reduced) raf = requestAnimationFrame(loop);
     }
 
     function syncLoop() {
-      if (isVisible && !document.hidden) {
+      if (isVisible && !document.hidden && !contextLost) {
         if (reduced) {
           if (needsSingleRender) {
             needsSingleRender = false;
             renderFrame(performance.now());
           }
-        } else if (!raf) {
-          lastNow = performance.now();
-          raf = requestAnimationFrame(loop);
+        } else {
+          renderFrame(performance.now());
+          if (!raf) {
+            lastNow = performance.now();
+            raf = requestAnimationFrame(loop);
+          }
         }
       } else if (raf) {
         cancelAnimationFrame(raf);
@@ -403,12 +477,13 @@
       const io = new IntersectionObserver((entries) => {
         isVisible = entries[0]?.isIntersecting ?? true;
         syncLoop();
-      });
+      }, { rootMargin: '240px 0px' });
       io.observe(canvas);
     }
     document.addEventListener('visibilitychange', syncLoop);
 
     ready = true;
+    renderFrame(performance.now());
     syncLoop();
 
     return {
