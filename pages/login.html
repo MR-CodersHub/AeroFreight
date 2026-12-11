@@ -46,7 +46,7 @@
       <!-- SECTION 2: Customer Login Form -->
       <section class="af-section af-section--navy" aria-labelledby="login-form-title">
         <div class="af-container af-container--narrow">
-          <div class="af-panel af-panel--elevated reveal-item" style="display:grid;gap:1.3rem;">
+          <form id="af-login-form" novalidate class="af-panel af-panel--elevated reveal-item" style="display:grid;gap:1.3rem;">
             <div>
               <span class="af-eyebrow">02 · CREDENTIALS ENTRY</span>
               <h2 class="af-h2" id="login-form-title" style="margin-top:0.5rem;">Sign In With Portal Email</h2>
@@ -65,7 +65,7 @@
                 <span class="af-field-error" id="err-login-password"></span>
               </div>
             </div>
-          </div>
+          </form>
         </div>
       </section>
 
@@ -81,7 +81,7 @@
             <div style="display:flex;flex-wrap:wrap;align-items:center;gap:1.2rem;">
               <button type="button" class="af-btn af-btn--outline af-btn--sm" id="login-toggle-pass" aria-pressed="false">Show Passphrase</button>
               <label style="display:inline-flex;align-items:center;gap:0.5rem;cursor:pointer;font-size:0.92rem;">
-                <input type="checkbox" id="login-remember" checked /> Keep session signed in (LocalStorage)
+                <input type="checkbox" id="login-remember" form="af-login-form" checked /> Keep session signed in (LocalStorage)
               </label>
             </div>
           </div>
@@ -91,17 +91,17 @@
       <!-- SECTION 4: Form Validation, Error States & Submission -->
       <section class="af-section af-section--compact af-section--atlantic" aria-labelledby="login-status-title">
         <div class="af-container af-container--narrow">
-          <form id="af-login-form" novalidate class="af-panel af-panel--elevated reveal-item" style="display:grid;gap:1.1rem;">
+          <div class="af-panel af-panel--elevated reveal-item" style="display:grid;gap:1.1rem;">
             <span class="af-mono text-orange" style="font-size:0.74rem;">04 · VALIDATION &amp; PORTAL LAUNCH</span>
             <h2 class="af-h3" id="login-status-title">Authenticate &amp; Verify Session</h2>
             <div id="login-alert-box" class="af-alert af-alert--info" role="alert">
               <span>Ready to authenticate. Tip: emails containing <code>admin</code> or <code>ops</code> launch Admin Operations in demo mode; any valid email launches Customer Dashboard.</span>
             </div>
             <div style="display:flex;flex-wrap:wrap;gap:0.85rem;align-items:center;">
-              <button type="submit" class="af-btn af-btn--primary af-btn--lg" data-magnetic>Sign In To AeroFreight</button>
+              <button type="submit" form="af-login-form" class="af-btn af-btn--primary af-btn--lg" data-magnetic>Sign In To AeroFreight</button>
               <button type="button" class="af-btn af-btn--danger af-btn--sm" id="login-signout-btn" style="display:none;">Sign Out Current Session</button>
             </div>
-          </form>
+          </div>
         </div>
       </section>
 

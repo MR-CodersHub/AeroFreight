@@ -49,7 +49,7 @@
             <div class="af-form-grid-3">
               <div class="af-field">
                 <label class="af-label" for="sup-name">Full Name *</label>
-                <input class="af-input" id="sup-name" type="text" placeholder="Maya Sundaram" required />
+                <input class="af-input" id="sup-name" form="af-signup-form" type="text" placeholder="Maya Sundaram" autocomplete="name" required />
                 <span class="af-field-error" id="err-sup-name"></span>
               </div>
               <div class="af-field">
@@ -77,7 +77,7 @@
             <div class="af-form-grid-3">
               <div class="af-field">
                 <label class="af-label" for="sup-company">Company Legal Name</label>
-                <input class="af-input" id="sup-company" type="text" placeholder="Horizon AeroTech Systems" />
+                <input class="af-input" id="sup-company" form="af-signup-form" type="text" placeholder="Horizon AeroTech Systems" autocomplete="organization" />
               </div>
               <div class="af-field">
                 <label class="af-label" for="sup-sector">Primary Cargo Sector</label>
@@ -113,12 +113,12 @@
             <div class="af-form-grid-3">
               <div class="af-field">
                 <label class="af-label" for="sup-email">Work Email *</label>
-                <input class="af-input" id="sup-email" type="email" placeholder="dispatch@company.demo" required />
+                <input class="af-input" id="sup-email" form="af-signup-form" type="email" placeholder="dispatch@company.demo" autocomplete="email" required />
                 <span class="af-field-error" id="err-sup-email"></span>
               </div>
               <div class="af-field">
                 <label class="af-label" for="sup-phone">Operations Phone *</label>
-                <input class="af-input" id="sup-phone" type="tel" placeholder="+1 901 555 0148" required />
+                <input class="af-input" id="sup-phone" form="af-signup-form" type="tel" placeholder="+1 901 555 0148" autocomplete="tel" required />
                 <span class="af-field-error" id="err-sup-phone"></span>
               </div>
               <div class="af-field">
@@ -146,7 +146,7 @@
       <!-- SECTION 5: Password Creation, Strength Indicator & Terms Acceptance -->
       <section class="af-section af-section--compact af-section--halo" aria-labelledby="sup-pass-title">
         <div class="af-container af-container--narrow">
-          <div class="af-panel af-panel--elevated reveal-item" style="display:grid;gap:1.1rem;">
+          <form id="af-signup-form" novalidate class="af-panel af-panel--elevated reveal-item" style="display:grid;gap:1.1rem;">
             <span class="af-eyebrow">05 · PASSPHRASE STRENGTH &amp; TERMS</span>
             <h2 class="af-h2" id="sup-pass-title">Create Portal Access Passphrase</h2>
 
@@ -156,7 +156,7 @@
                   <span>Passphrase (min 8 chars) *</span>
                   <button type="button" id="sup-toggle-pass" style="background:none;border:none;color:var(--accent-secondary);cursor:pointer;font-size:0.78rem;">Show</button>
                 </label>
-                <input class="af-input" id="sup-pass" type="password" placeholder="Use upper, number &amp; symbol" required />
+                <input class="af-input" id="sup-pass" type="password" placeholder="Use upper, number &amp; symbol" autocomplete="new-password" required />
                 <div class="af-strength-meter" aria-label="Password strength meter">
                   <div class="af-strength-bar" id="str-bar-1"></div>
                   <div class="af-strength-bar" id="str-bar-2"></div>
@@ -169,7 +169,7 @@
 
               <div class="af-field">
                 <label class="af-label" for="sup-pass2">Confirm Passphrase *</label>
-                <input class="af-input" id="sup-pass2" type="password" placeholder="Repeat passphrase" required />
+                <input class="af-input" id="sup-pass2" type="password" placeholder="Repeat passphrase" autocomplete="new-password" required />
                 <span class="af-field-error" id="err-sup-pass2"></span>
               </div>
             </div>
@@ -179,24 +179,24 @@
               <span>I acknowledge this is an interactive demonstration frontend storing non-sensitive shipper profile state in browser LocalStorage, and accept AeroFreight demo terms.</span>
             </label>
             <span class="af-field-error" id="err-sup-terms"></span>
-          </div>
+          </form>
         </div>
       </section>
 
       <!-- SECTION 6: Registration Confirmation & Next Steps -->
       <section class="af-section af-section--navy" aria-labelledby="sup-confirm-title">
         <div class="af-container af-container--narrow">
-          <form id="af-signup-form" novalidate class="af-panel af-panel--elevated reveal-item" style="display:grid;gap:1.1rem;border-left:5px solid var(--accent-primary);">
+          <div class="af-panel af-panel--elevated reveal-item" style="display:grid;gap:1.1rem;border-left:5px solid var(--accent-primary);">
             <div id="sup-confirm-card" style="display:grid;gap:1.1rem;">
               <span class="af-eyebrow">06 · ACTIVATE SHIPPER PROFILE</span>
               <h2 class="af-h2" id="sup-confirm-title">Complete Registration &amp; Enter Dashboard</h2>
               <p class="text-muted">Once validated, your profile persists locally and unlocks prefilled Air Waybill creation inside Booking &amp; User Dashboard.</p>
               <div style="display:flex;flex-wrap:wrap;gap:0.85rem;align-items:center;">
-                <button type="submit" class="af-btn af-btn--primary af-btn--lg" data-magnetic>Create Shipper Account</button>
+                <button type="submit" form="af-signup-form" class="af-btn af-btn--primary af-btn--lg" data-magnetic>Create Shipper Account</button>
                 <a class="af-btn af-btn--glass" href="./login.html">Already Registered? Sign In</a>
               </div>
             </div>
-          </form>
+          </div>
         </div>
       </section>
   </main>
