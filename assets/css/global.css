@@ -18,6 +18,36 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
+@media (max-width: 960px) {
+  html {
+    font-size: 15.5px;
+  }
+}
+
+@media (max-width: 640px) {
+  html {
+    font-size: 15px;
+  }
+  :root {
+    --nav-height: 68px;
+  }
+}
+
+@media (max-width: 375px) {
+  html {
+    font-size: 14.5px;
+  }
+  :root {
+    --nav-height: 64px;
+  }
+}
+
+@media (min-width: 1600px) {
+  html {
+    font-size: 17px;
+  }
+}
+
 body {
   font-family: var(--font-sans);
   background-color: var(--bg-void);
@@ -109,7 +139,7 @@ ol {
   max-width: var(--container-narrow);
 }
 
-/* Typography Hierarchy */
+/* Typography Hierarchy (Fluid Viewport-Calibrated Scale) */
 .af-display {
   font-family: var(--font-display);
   font-weight: 800;
@@ -119,18 +149,18 @@ ol {
 }
 
 .af-h1 {
-  font-size: clamp(2.15rem, 5.8vw, 5.1rem);
+  font-size: clamp(1.95rem, 1.35rem + 3.6vw, 4.75rem);
   overflow-wrap: break-word;
 }
 
 .af-h1--split {
-  font-size: clamp(2rem, 3.8vw, 3.35rem);
+  font-size: clamp(1.8rem, 1.35rem + 2.25vw, 3.4rem);
 }
 
 .af-h2 {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: clamp(1.85rem, 3.8vw, 3.35rem);
+  font-size: clamp(1.48rem, 1.12rem + 2.15vw, 3.15rem);
   line-height: 1.04;
   letter-spacing: -0.028em;
 }
@@ -138,13 +168,13 @@ ol {
 .af-h3 {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: clamp(1.25rem, 2.1vw, 1.85rem);
+  font-size: clamp(1.12rem, 0.98rem + 0.85vw, 1.78rem);
   line-height: 1.18;
   letter-spacing: -0.018em;
 }
 
 .af-lead {
-  font-size: clamp(1.02rem, 1.35vw, 1.24rem);
+  font-size: clamp(0.96rem, 0.9rem + 0.34vw, 1.24rem);
   color: var(--text-secondary);
   line-height: 1.65;
 }
@@ -154,9 +184,9 @@ ol {
   align-items: center;
   gap: 0.65rem;
   font-family: var(--font-mono);
-  font-size: 0.76rem;
+  font-size: clamp(0.72rem, 0.68rem + 0.14vw, 0.8rem);
   font-weight: 600;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--accent-secondary);
 }
@@ -168,6 +198,24 @@ ol {
   background: var(--accent-primary);
   border-radius: 2px;
   flex-shrink: 0;
+}
+
+@media (max-width: 640px) {
+  .af-display {
+    line-height: 1.03;
+    letter-spacing: -0.025em;
+  }
+  .af-h2 {
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  .af-eyebrow {
+    gap: 0.45rem;
+    letter-spacing: 0.1em;
+  }
+  .af-eyebrow::before {
+    width: 16px;
+  }
 }
 
 .af-mono {
@@ -190,7 +238,14 @@ ol {
 .af-section {
   position: relative;
   padding-block: clamp(4.2rem, 7.5vw, 7.2rem);
+  scroll-margin-top: var(--nav-height);
   overflow: hidden;
+}
+
+@media (max-width: 640px) {
+  .af-section {
+    padding-block: 2.75rem;
+  }
 }
 
 .af-section--compact {
@@ -296,12 +351,22 @@ ol {
 }
 
 .af-logo__name {
-  font-family: var(--font-sans);
-  font-weight: 800;
-  font-size: 1.16rem;
-  letter-spacing: -0.02em;
-  text-transform: uppercase;
+  font-family: var(--font-brand);
+  font-weight: 900;
+  font-size: 1.32rem;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
   white-space: nowrap;
+}
+
+.af-logo__accent {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--accent-primary);
+}
+
+.af-footer .af-logo__accent {
+  color: #FF5A1F;
 }
 
 .af-logo__sub {
@@ -425,9 +490,9 @@ ol {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.9rem 1rem;
+  padding: 0.78rem 0.85rem;
   font-family: var(--font-display);
-  font-size: 1.35rem;
+  font-size: clamp(1.1rem, 0.95rem + 0.8vw, 1.35rem);
   font-weight: 700;
   border-bottom: 1px solid var(--border-subtle);
   color: var(--text-primary);
@@ -437,6 +502,16 @@ ol {
   font-family: var(--font-mono);
   font-size: 0.74rem;
   color: var(--accent-primary);
+}
+
+@media (min-width: 1121px) and (max-width: 1320px) {
+  .af-logo__name {
+    font-size: 1.2rem;
+  }
+  .af-nav__link {
+    padding: 0.44rem 0.56rem;
+    font-size: 0.82rem;
+  }
 }
 
 @media (max-width: 1120px) {
@@ -463,7 +538,7 @@ ol {
     height: 34px;
   }
   .af-logo__name {
-    font-size: 1.02rem;
+    font-size: 1.14rem;
   }
   .af-logo__sub {
     font-size: 0.56rem;
@@ -503,6 +578,21 @@ ol {
 .af-btn--lg {
   padding: 1.05rem 2.05rem;
   font-size: 1rem;
+}
+
+@media (max-width: 640px) {
+  .af-btn {
+    padding: 0.74rem 1.25rem;
+    font-size: 0.9rem;
+  }
+  .af-btn--sm {
+    padding: 0.52rem 0.96rem;
+    font-size: 0.84rem;
+  }
+  .af-btn--lg {
+    padding: 0.88rem 1.5rem;
+    font-size: 0.96rem;
+  }
 }
 
 .af-btn--primary {
@@ -559,9 +649,8 @@ ol {
   background: var(--bg-panel);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
-  padding: clamp(1.35rem, 2.5vw, 2.2rem);
+  padding: clamp(1.2rem, 2.5vw, 2.2rem);
   box-shadow: var(--shadow-sm);
-  backdrop-filter: blur(16px);
 }
 
 .af-panel--elevated {
@@ -586,9 +675,19 @@ ol {
   font-size: 0.74rem;
   font-weight: 600;
   letter-spacing: 0.04em;
+  white-space: nowrap;
+  flex-shrink: 0;
   border: 1px solid var(--border-subtle);
   background: var(--bg-elevated);
   color: var(--text-secondary);
+}
+
+@media (max-width: 640px) {
+  .af-badge {
+    font-size: 0.72rem;
+    padding: 0.28rem 0.66rem;
+    white-space: normal;
+  }
 }
 
 .af-badge--success {
@@ -707,6 +806,9 @@ ol {
    ========================================================================== */
 .af-photo-frame {
   position: relative;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   overflow: hidden;
   border-radius: var(--radius-lg);
   border: 1px solid var(--border-subtle);
@@ -735,15 +837,30 @@ ol {
   right: 1rem;
   padding: 0.65rem 0.95rem;
   border-radius: var(--radius-sm);
-  background: rgba(5, 9, 18, 0.76);
+  background: rgba(5, 9, 18, 0.78);
   backdrop-filter: blur(10px);
   color: #f4f7fb;
   font-family: var(--font-mono);
   font-size: 0.74rem;
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
-  gap: 0.75rem;
+  align-items: center;
+  gap: 0.35rem 0.75rem;
   border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+@media (max-width: 560px) {
+  .af-photo-frame__caption {
+    left: 0.65rem;
+    right: 0.65rem;
+    bottom: 0.65rem;
+    padding: 0.45rem 0.7rem;
+    font-size: 0.64rem;
+  }
+  .af-photo-frame__caption span:last-child:not(:first-child) {
+    display: none;
+  }
 }
 
 /* Lightbox Modal */
@@ -865,6 +982,16 @@ ol {
   border-collapse: collapse;
   min-width: 680px;
   font-size: 0.9rem;
+}
+
+@media (max-width: 640px) {
+  .af-table {
+    font-size: 0.84rem;
+  }
+  .af-table th,
+  .af-table td {
+    padding: 0.72rem 0.8rem;
+  }
 }
 
 .af-table th,
@@ -1124,13 +1251,20 @@ ol {
 /* Scroll Reveal Animations */
 .reveal-item {
   opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.7s var(--ease-expo), transform 0.7s var(--ease-expo);
+  transform: translateY(16px);
+  transition: opacity 0.42s var(--ease-expo), transform 0.42s var(--ease-expo);
 }
 
 .reveal-item.is-revealed {
   opacity: 1;
   transform: translateY(0);
+}
+
+@media (max-width: 640px) {
+  .reveal-item {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /* Reduced Motion Respect */

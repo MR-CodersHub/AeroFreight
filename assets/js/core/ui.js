@@ -211,7 +211,7 @@
         <a class="af-logo" href="${resolveUrl('index.html')}" aria-label="AeroFreight Home">
           ${LOGO_SVG}
           <span class="af-logo__wordmark">
-            <span class="af-logo__name">AERO<span class="text-orange">FREIGHT</span></span>
+            <span class="af-logo__name">Aero<span class="af-logo__accent">Freight</span></span>
             <span class="af-logo__sub">GLOBAL AIR CARGO</span>
           </span>
         </a>
@@ -299,7 +299,7 @@
             <a class="af-logo" href="${resolveUrl('index.html')}">
               ${LOGO_SVG}
               <span class="af-logo__wordmark">
-                <span class="af-logo__name" style="color:#fff;">AERO<span class="text-orange">FREIGHT</span></span>
+                <span class="af-logo__name" style="color:#fff;">Aero<span class="af-logo__accent">Freight</span></span>
                 <span class="af-logo__sub">AVIATION CARGO PLATFORM</span>
               </span>
             </a>
@@ -439,9 +439,10 @@
 
   /* ---- Scroll Reveal, Animated Counters, Accordions, Lightbox, Magnetic CTA ---- */
   function initScrollAndInteractions() {
-    // Scroll Reveal
+    // Scroll Reveal (threshold 0 + generous preload margin so tall sections never stay blank)
     const reveals = document.querySelectorAll('.reveal-item');
-    if (prefersReducedMotion || !('IntersectionObserver' in global)) {
+    const isSmallViewport = global.innerWidth <= 640;
+    if (prefersReducedMotion || isSmallViewport || !('IntersectionObserver' in global)) {
       reveals.forEach((el) => el.classList.add('is-revealed'));
     } else {
       const obs = new IntersectionObserver(
@@ -453,9 +454,24 @@
             }
           });
         },
-        { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+        { threshold: 0, rootMargin: '160px 0px 160px 0px' }
       );
       reveals.forEach((el) => obs.observe(el));
+
+      const revealVisibleNow = () => {
+        const limit = global.innerHeight + 160;
+        reveals.forEach((el) => {
+          if (!el.classList.contains('is-revealed')) {
+            const rect = el.getBoundingClientRect();
+            if (rect.top <= limit) {
+              el.classList.add('is-revealed');
+              obs.unobserve(el);
+            }
+          }
+        });
+      };
+      global.addEventListener('scroll', revealVisibleNow, { passive: true });
+      revealVisibleNow();
     }
 
     // Animated Counters

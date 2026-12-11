@@ -5,9 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Cargo Services — Domestic, International, Express &amp; Specialized Air Freight | AeroFreight</title>
   <meta name="description" content="Explore AeroFreight air cargo solutions: domestic overnight trunks, international widebody main-deck freight, Next-Flight-Out express, and IATA CEIV cold-chain transport." />
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg" />
+  <link rel="icon" type="image/x-icon" href="../favicon.ico" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@800;900&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../assets/css/tokens.css" />
   <link rel="stylesheet" href="../assets/css/global.css" />
   <link rel="stylesheet" href="../assets/css/pages.css" />
@@ -40,8 +42,8 @@
             </div>
           </div>
 
-          <div class="af-webgl-stage" style="min-height:310px;">
-            <canvas id="services-uld-webgl" style="min-height:310px;" aria-label="Interactive 3D Aviation ULD Container Visualizer"></canvas>
+          <div class="af-webgl-stage af-webgl-stage--hero">
+            <canvas id="services-uld-webgl" aria-label="Interactive 3D Aviation ULD Container Visualizer"></canvas>
             <div class="af-webgl-overlay-bar">
               <span class="af-mono" style="font-size:0.72rem;" id="uld-variant-label">LD3 CONTOURED ULD · 1,588 KG MAX</span>
               <div class="af-mode-pills">
@@ -120,7 +122,7 @@
             <!-- Bespoke 2D SVG Fuselage Cross-Section Deck Diagram -->
             <div class="af-panel" style="padding:1.1rem;">
               <span class="af-mono text-ice" style="font-size:0.72rem;display:block;margin-bottom:0.65rem;">FUSELAGE DECK ENVELOPE ARCHITECTURE</span>
-              <svg viewBox="0 0 380 140" role="img" aria-label="Aircraft Main Deck vs Lower Hold ULD Cross Section" style="width:100%;height:auto;">
+              <svg viewBox="0 0 430 140" role="img" aria-label="Aircraft Main Deck vs Lower Hold ULD Cross Section" style="width:100%;height:auto;">
                 <circle cx="90" cy="72" r="56" fill="rgba(14,29,53,0.9)" stroke="#6FD6FF" stroke-width="1.8"/>
                 <rect x="48" y="34" width="84" height="44" rx="4" fill="rgba(255,90,31,0.22)" stroke="#FF5A1F" stroke-width="1.4"/>
                 <polygon points="56,86 124,86 116,116 64,116" fill="rgba(111,214,255,0.2)" stroke="#6FD6FF" stroke-width="1.4"/>
@@ -152,15 +154,15 @@
                 Express Cargo bypasses consolidated warehouse staging. Dedicated electric ramp tugs transfer priority ULDs straight to aircraft side within 18 minutes of acceptance.
               </p>
               <div style="display:grid;gap:0.65rem;">
-                <div style="display:flex;justify-content:space-between;padding:0.75rem 1rem;border-radius:var(--radius-sm);background:var(--bg-void);">
+                <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:0.3rem 0.75rem;padding:0.75rem 1rem;border-radius:var(--radius-sm);background:var(--bg-void);">
                   <span class="af-mono text-orange">T-20 MIN</span>
                   <span>Direct Airside Gate Drop-Off &amp; Trace Clear</span>
                 </div>
-                <div style="display:flex;justify-content:space-between;padding:0.75rem 1rem;border-radius:var(--radius-sm);background:var(--bg-void);">
+                <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:0.3rem 0.75rem;padding:0.75rem 1rem;border-radius:var(--radius-sm);background:var(--bg-void);">
                   <span class="af-mono text-ice">T-00 MIN</span>
                   <span>Priority Last-On / First-Off Hold Position</span>
                 </div>
-                <div style="display:flex;justify-content:space-between;padding:0.75rem 1rem;border-radius:var(--radius-sm);background:var(--bg-void);">
+                <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:0.3rem 0.75rem;padding:0.75rem 1rem;border-radius:var(--radius-sm);background:var(--bg-void);">
                   <span class="af-mono" style="color:var(--status-success);">ARR +15M</span>
                   <span>Expedited Ramp Release &amp; Courier Dispatch</span>
                 </div>

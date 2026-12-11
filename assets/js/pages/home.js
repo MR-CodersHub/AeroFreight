@@ -114,10 +114,23 @@
     });
 
     // 4. Operations 3-Stage Stepper
+    const opsCaptions = [
+      ['STAGE 01 · TARMAC INTAKE & DUAL-BEAM X-RAY', '18 MIN CUTOFF'],
+      ['STAGE 02 · NOSE-DOOR HIGH-LOADER & CG TRIM', 'MAX HEIGHT 300 CM'],
+      ['STAGE 03 · ACARS CRUISE THERMAL & SHOCK LOGGING', '±0.2°C TELEMETRY']
+    ];
     document.querySelectorAll('#home-ops-stepper .af-step-card').forEach((btn) => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('#home-ops-stepper .af-step-card').forEach((b) => b.classList.remove('is-active'));
         btn.classList.add('is-active');
+        const idx = Number(btn.dataset.opsStep) || 0;
+        const pair = opsCaptions[idx];
+        const l = document.getElementById('home-ops-cap-left');
+        const r = document.getElementById('home-ops-cap-right');
+        if (pair && l && r) {
+          l.textContent = pair[0];
+          r.textContent = pair[1];
+        }
       });
     });
   }

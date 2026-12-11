@@ -6,6 +6,7 @@
 :root {
   /* Typography */
   --font-display: 'Syne', 'Space Grotesk', 'Segoe UI', system-ui, sans-serif;
+  --font-brand: 'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif;
   --font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, monospace;
 
@@ -66,9 +67,9 @@
   --bg-navy: #091324;
   --bg-atlantic: #0E1D35;
   --bg-elevated: #142746;
-  --bg-panel: rgba(14, 29, 53, 0.78);
+  --bg-panel: rgba(14, 29, 53, 0.92);
   --bg-panel-solid: #0F203A;
-  --bg-glass: rgba(9, 19, 36, 0.76);
+  --bg-glass: rgba(9, 19, 36, 0.92);
   --bg-input: rgba(6, 13, 25, 0.78);
 
   --text-primary: #F4F7FB;

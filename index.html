@@ -5,9 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AeroFreight — Global Air Cargo Booking &amp; Precision Flight Telemetry</title>
   <meta name="description" content="AeroFreight delivers international widebody air cargo booking, temperature-controlled ULD handling, and real-time flight shipment tracking across 148 global airports." />
+  <link rel="icon" type="image/svg+xml" href="./assets/images/favicon.svg" />
+  <link rel="icon" type="image/x-icon" href="./favicon.ico" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@800;900&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./assets/css/tokens.css" />
   <link rel="stylesheet" href="./assets/css/global.css" />
   <link rel="stylesheet" href="./assets/css/pages.css" />
@@ -218,14 +220,14 @@
           <figure class="af-photo-frame" data-zoomable style="aspect-ratio:16/10;">
             <img src="./assets/images/home-ops-noseload.jpg" alt="Boeing 747-8F freighter with raised nose door loading aluminum ULD containers on twilight wet tarmac" decoding="async" />
             <figcaption class="af-photo-frame__caption">
-              <span>NOSE-DOOR MAIN DECK LOADING · BAY 04</span>
-              <span>MAX HEIGHT 300 CM</span>
+              <span id="home-ops-cap-left">NOSE-DOOR MAIN DECK LOADING · BAY 04</span>
+              <span id="home-ops-cap-right">MAX HEIGHT 300 CM</span>
             </figcaption>
           </figure>
 
           <div class="af-ops-stepper" id="home-ops-stepper">
             <button type="button" class="af-step-card is-active" data-ops-step="0" style="text-align:left;">
-              <div style="display:flex;justify-content:space-between;align-items:center;">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.45rem 0.75rem;">
                 <span class="af-mono text-orange" style="font-size:0.78rem;">STAGE 01 · TARMAC INTAKE</span>
                 <span class="af-badge">18 MIN CUTOFF</span>
               </div>
@@ -234,7 +236,7 @@
             </button>
 
             <button type="button" class="af-step-card" data-ops-step="1" style="text-align:left;">
-              <div style="display:flex;justify-content:space-between;align-items:center;">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.45rem 0.75rem;">
                 <span class="af-mono text-ice" style="font-size:0.78rem;">STAGE 02 · LOADMASTER BALANCE</span>
                 <span class="af-badge">PMC / LD3 LOCK</span>
               </div>
@@ -243,7 +245,7 @@
             </button>
 
             <button type="button" class="af-step-card" data-ops-step="2" style="text-align:left;">
-              <div style="display:flex;justify-content:space-between;align-items:center;">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.45rem 0.75rem;">
                 <span class="af-mono" style="font-size:0.78rem;color:var(--status-success);">STAGE 03 · CRUISE TELEMETRY</span>
                 <span class="af-badge af-badge--success">LIVE SENSORS</span>
               </div>
