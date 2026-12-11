@@ -247,17 +247,23 @@
   }
 
   function mountFallback2D(canvas, kind) {
-    const ctx = canvas.getContext('2d');
+    let target = canvas;
+    let ctx = target.getContext('2d');
+    if (!ctx && canvas.parentNode) {
+      target = canvas.cloneNode(false);
+      canvas.parentNode.replaceChild(target, canvas);
+      ctx = target.getContext('2d');
+    }
     if (!ctx) return { setVariant() {}, destroy() {} };
     let variant = 'ld3';
-    const host = canvas.parentElement || canvas;
+    const host = target.parentElement || target;
 
     function paint() {
       const cw = Math.max(200, Math.round(host.clientWidth || 300));
       const ch = Math.max(200, Math.round(host.clientHeight || 200));
       const dpr = Math.min(1.5, global.devicePixelRatio || 1);
-      canvas.width = Math.floor(cw * dpr);
-      canvas.height = Math.floor(ch * dpr);
+      target.width = Math.floor(cw * dpr);
+      target.height = Math.floor(ch * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, cw, ch);
 

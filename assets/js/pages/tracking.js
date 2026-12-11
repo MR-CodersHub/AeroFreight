@@ -128,30 +128,79 @@
       .map((b) => `<button type="button" class="af-mode-pill" data-sample-awb="${b.awb}">${b.awb} (${b.status})</button>`)
       .join('');
 
-    const lookup = (awbStr) => {
-      const query = String(awbStr || '').trim().toUpperCase();
-      input.value = query;
-      const match = AF.Store.getBookingByAwb(query);
+    const overviewSec = document.getElementById('trk-overview-section');
+    const overviewBody = document.getElementById('trk-overview-body');
+    const heroFeedback = document.getElementById('trk-hero-feedback');
+    const reducedMotion = global.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const lookup = (awbStr, { interactive = false, scrollToResult = false } = {}) => {
+      const rawQuery = String(awbStr || '').trim().toUpperCase();
+      if (!rawQuery) {
+        if (heroFeedback) {
+          heroFeedback.style.color = '#FF8C61';
+          heroFeedback.textContent = 'Enter an Air Waybill number (e.g. AF-774-902184) to locate shipment telemetry.';
+        }
+        if (interactive && AF.toast) {
+          AF.toast('Please enter an Air Waybill number.', 'warning');
+          input.focus();
+        }
+        return false;
+      }
+
+      const match = AF.Store.getBookingByAwb(rawQuery);
+      const displayId = match ? match.awb : rawQuery;
+      input.value = displayId;
+
+      if (global.history && global.history.replaceState) {
+        try {
+          const url = new URL(global.location.href);
+          url.searchParams.set('awb', displayId);
+          global.history.replaceState(null, '', url.toString());
+        } catch (_) {}
+      }
+
       if (match) {
         notFound.style.display = 'none';
+        if (overviewBody) overviewBody.style.display = '';
         renderShipment(match);
+        if (heroFeedback) {
+          heroFeedback.style.color = '#7CE0FF';
+          heroFeedback.textContent = `ACTIVE TELEMETRY · ${match.awb} · ${match.origin} → ${match.destination} · ${match.status}`;
+        }
+        if (interactive && AF.toast) {
+          AF.toast(`Located ${match.awb} (${match.status}).`, 'success');
+        }
       } else {
         notFound.style.display = 'flex';
-        document.getElementById('trk-missing-id').textContent = query || '(empty)';
+        if (overviewBody) overviewBody.style.display = 'none';
+        document.getElementById('trk-missing-id').textContent = rawQuery;
+        if (heroFeedback) {
+          heroFeedback.style.color = '#FF8C61';
+          heroFeedback.textContent = `NO RECORD FOUND · "${rawQuery}" did not match any active demonstration Air Waybill.`;
+        }
+        if (interactive && AF.toast) {
+          AF.toast(`No demonstration shipment matched ${rawQuery}.`, 'danger');
+        }
       }
+
       chipsBox.querySelectorAll('[data-sample-awb]').forEach((btn) => {
-        btn.classList.toggle('is-active', btn.dataset.sampleAwb.toUpperCase() === query);
+        btn.classList.toggle('is-active', btn.dataset.sampleAwb.toUpperCase() === displayId.toUpperCase());
       });
+
+      if (scrollToResult && overviewSec) {
+        overviewSec.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
+      }
+      return Boolean(match);
     };
 
     chipsBox.addEventListener('click', (e) => {
       const btn = e.target.closest('[data-sample-awb]');
-      if (btn) lookup(btn.dataset.sampleAwb);
+      if (btn) lookup(btn.dataset.sampleAwb, { interactive: true, scrollToResult: false });
     });
 
     form.addEventListener('submit', (e) => {
       e.preventDefault();
-      lookup(input.value);
+      lookup(input.value, { interactive: true, scrollToResult: true });
     });
 
     const printBtn = document.getElementById('trk-print-btn');
@@ -161,7 +210,7 @@
 
     const params = new URLSearchParams(global.location.search);
     const initialAwb = params.get('awb') || (bookings[0] && bookings[0].awb) || 'AF-774-902184';
-    lookup(initialAwb);
+    lookup(initialAwb, { interactive: false, scrollToResult: false });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initTracking);

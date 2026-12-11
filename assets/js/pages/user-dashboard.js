@@ -17,9 +17,11 @@
   function initUserDashboard() {
     if (!AF.Store) return;
     let session = AF.Store.getSession();
-    if (!session) {
-      session = AF.Store.loginDemo('customer', true);
-      AF.toast('Loaded Demo Customer session (CUS-101).', 'info');
+    if (!session || session.role !== 'customer') {
+      session = AF.Store.ensureRoleSession
+        ? AF.Store.ensureRoleSession('customer')
+        : AF.Store.loginDemo('customer', true);
+      AF.toast(`Loaded Shipper Portal (${session.name}).`, 'info');
     }
 
     let histPage = 1;

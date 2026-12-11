@@ -11,6 +11,7 @@
   const STORAGE_KEYS = {
     DB: 'aerofreight_db_v1',
     SESSION: 'aerofreight_session_v1',
+    CUSTOMER_SESSION: 'aerofreight_customer_session_v1',
     THEME: 'aerofreight_theme_v1'
   };
 
@@ -505,8 +506,17 @@
     },
     getBookingByAwb(awb) {
       if (!awb) return null;
-      const clean = String(awb).trim().toUpperCase();
-      return loadDb().bookings.find((b) => b.awb.toUpperCase() === clean) || null;
+      const raw = String(awb).trim().toUpperCase();
+      const extracted = raw.match(/AF[-\s]?(\d{3})[-\s]?(\d{6})/);
+      const canonical = extracted ? `AF-${extracted[1]}-${extracted[2]}` : raw;
+      const compact = canonical.replace(/[^A-Z0-9]/g, '');
+      const bookings = loadDb().bookings;
+      return (
+        bookings.find((b) => {
+          const code = b.awb.toUpperCase();
+          return code === canonical || code === raw || code.replace(/[^A-Z0-9]/g, '') === compact;
+        }) || null
+      );
     },
     createBooking(payload) {
       const db = loadDb();
@@ -706,13 +716,39 @@
         global.sessionStorage.removeItem(STORAGE_KEYS.SESSION);
         if (remember) global.localStorage.setItem(STORAGE_KEYS.SESSION, payload);
         else global.sessionStorage.setItem(STORAGE_KEYS.SESSION, payload);
+        if (userObj && userObj.role === 'customer') {
+          global.localStorage.setItem(STORAGE_KEYS.CUSTOMER_SESSION, payload);
+        }
       } catch (_) {}
       return userObj;
+    },
+    getCustomerSession() {
+      const current = this.getSession();
+      if (current && current.role === 'customer') return current;
+      try {
+        const raw = global.localStorage.getItem(STORAGE_KEYS.CUSTOMER_SESSION);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.role === 'customer') return parsed;
+        }
+      } catch (_) {}
+      return null;
+    },
+    ensureRoleSession(role) {
+      const current = this.getSession();
+      if (current && current.role === role) return current;
+      if (role === 'customer') {
+        const savedCust = this.getCustomerSession();
+        if (savedCust) return this.setSession(savedCust, true);
+        return this.loginDemo('customer', true);
+      }
+      return this.loginDemo('admin', true);
     },
     logout() {
       try {
         global.localStorage.removeItem(STORAGE_KEYS.SESSION);
         global.sessionStorage.removeItem(STORAGE_KEYS.SESSION);
+        global.localStorage.removeItem(STORAGE_KEYS.CUSTOMER_SESSION);
       } catch (_) {}
     },
     loginDemo(role = 'customer', remember = true) {

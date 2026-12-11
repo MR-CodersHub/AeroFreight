@@ -83,12 +83,12 @@
 
     // Autofill from session if logged in
     function applyDemoShipper(force = false) {
-      const sess = AF.Store.getSession();
+      const sess = AF.Store.getCustomerSession ? AF.Store.getCustomerSession() : AF.Store.getSession();
       const nameEl = document.getElementById('bk-name');
       const compEl = document.getElementById('bk-company');
       const emailEl = document.getElementById('bk-email');
       const phoneEl = document.getElementById('bk-phone');
-      if (sess && (!nameEl.value || force)) {
+      if (sess && sess.role === 'customer' && (!nameEl.value || force)) {
         nameEl.value = sess.name;
         compEl.value = sess.company;
         emailEl.value = sess.email;

@@ -17,10 +17,14 @@
 
   function initAdmin() {
     if (!AF.Store) return;
-    const sess = AF.Store.getSession();
+    let sess = AF.Store.getSession();
     if (!sess || sess.role !== 'admin') {
-      AF.Store.loginDemo('admin', true);
+      sess = AF.Store.ensureRoleSession
+        ? AF.Store.ensureRoleSession('admin')
+        : AF.Store.loginDemo('admin', true);
     }
+    const sideNameEl = document.getElementById('ad-side-name');
+    if (sideNameEl && sess && sess.name) sideNameEl.textContent = sess.name;
 
     let bkPage = 1;
     let sortField = 'awb';

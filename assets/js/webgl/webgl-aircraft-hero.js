@@ -648,9 +648,12 @@
             needsSingleRender = false;
             renderFrame(performance.now());
           }
-        } else if (!rafId) {
-          lastNow = performance.now();
-          rafId = requestAnimationFrame(loop);
+        } else {
+          renderFrame(performance.now());
+          if (!rafId) {
+            lastNow = performance.now();
+            rafId = requestAnimationFrame(loop);
+          }
         }
       } else if (rafId) {
         cancelAnimationFrame(rafId);

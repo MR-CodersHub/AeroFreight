@@ -36,18 +36,19 @@
         <form class="af-hero__quick-track" id="trk-search-form" style="max-width:680px;">
           <label for="trk-awb-input" class="sr-only">Air Waybill Number</label>
           <input id="trk-awb-input" type="text" placeholder="Enter AWB (e.g. AF-774-902184)" autocomplete="off" />
-          <button type="submit" class="af-btn af-btn--primary" data-magnetic>Locate Shipment</button>
+          <button type="submit" class="af-btn af-btn--primary" id="trk-locate-btn">Locate Shipment</button>
         </form>
 
         <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;">
           <span class="af-mono" style="font-size:0.74rem;color:#c8d5e7;">DEMO RECORDS:</span>
           <div id="trk-sample-chips" style="display:flex;flex-wrap:wrap;gap:0.45rem;"></div>
         </div>
+        <p id="trk-hero-feedback" class="af-mono" aria-live="polite" style="font-size:0.78rem;color:#7CE0FF;min-height:1.2em;"></p>
       </div>
     </section>
 
     <!-- SECTION 2: Shipment Overview & Booking Information -->
-    <section class="af-section af-section--navy" aria-labelledby="trk-overview-title">
+    <section class="af-section af-section--navy" id="trk-overview-section" aria-labelledby="trk-overview-title">
       <div class="af-container">
         <div id="trk-not-found" class="af-alert af-alert--danger" style="display:none;margin-bottom:1.5rem;">
           <div>
@@ -55,7 +56,8 @@
           </div>
         </div>
 
-        <div class="af-section-header reveal-item" style="margin-bottom:1.8rem;">
+        <div id="trk-overview-body">
+          <div class="af-section-header reveal-item" style="margin-bottom:1.8rem;">
           <div class="af-section-header__copy">
             <span class="af-eyebrow">02 · SHIPMENT MANIFEST OVERVIEW</span>
             <h2 class="af-h2" id="trk-overview-title">AWB <span class="text-orange" id="trk-awb-heading">AF-774-902184</span></h2>
@@ -87,6 +89,7 @@
             <strong class="af-kpi-card__num" style="font-size:1.35rem;" id="trk-ov-service">Cold-Chain Pharma</strong>
             <span class="text-muted" id="trk-ov-company" style="font-size:0.86rem;">NordicBio Therapeutics</span>
           </div>
+        </div>
         </div>
       </div>
     </section>
