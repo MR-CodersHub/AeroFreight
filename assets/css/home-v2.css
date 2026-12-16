@@ -1,0 +1,1417 @@
+/* ==========================================================================
+   AeroFreight — Direction 2: Swiss Aviation Monograph & Carbon Apron
+   Scoped exclusively to index.html (body.af-home-editorial).
+   No secondary pages altered. Zero checked or grid-paper textures.
+   ========================================================================== */
+
+body.af-home-editorial {
+  --font-display: 'Cabinet Grotesk', 'IBM Plex Sans', system-ui, sans-serif;
+  --font-brand: 'Cabinet Grotesk', 'IBM Plex Sans', system-ui, sans-serif;
+  --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Direction 2 Core Tokens */
+  --monograph-chalk: #F4F1EA;
+  --monograph-limestone: #EAE6DC;
+  --monograph-paper: #FFFFFF;
+  --carbon-apron: #111316;
+  --carbon-slate: #191C21;
+  --carbon-elevated: #21252C;
+
+  --signal-orange-ink: #C2380B;
+  --signal-orange-hover: #A92F07;
+  --apron-flame: #FF6B35;
+  --apron-flame-hover: #FF8354;
+  --clearance-emerald: #156150;
+  --clearance-mint: #5CE0C0;
+
+  --ink-carbon: #111316;
+  --ink-graphite: #474C54;
+  --ink-slate: #535A64;
+  --ink-chalk: #F4F1EA;
+  --ink-steel: #A9AFB9;
+
+  --rule-dark: rgba(17, 19, 22, 0.14);
+  --rule-dark-strong: rgba(17, 19, 22, 0.28);
+  --rule-light: rgba(244, 241, 234, 0.14);
+  --rule-light-strong: rgba(244, 241, 234, 0.28);
+
+  /* Global token alignment for shared shell controls inside homepage */
+  --bg-void: var(--monograph-chalk);
+  --bg-navy: var(--monograph-limestone);
+  --bg-atlantic: var(--monograph-paper);
+  --bg-panel: var(--monograph-paper);
+  --bg-panel-solid: var(--carbon-slate);
+  --bg-surface: var(--carbon-slate);
+  --text-primary: var(--ink-carbon);
+  --text-secondary: var(--ink-graphite);
+  --text-muted: var(--ink-slate);
+  --accent-primary: var(--signal-orange-ink);
+  --accent-primary-hover: var(--signal-orange-hover);
+  --accent-secondary: var(--clearance-emerald);
+  --border-subtle: var(--rule-dark);
+  --border-strong: var(--rule-dark-strong);
+
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 10px;
+
+  font-family: var(--font-sans);
+  background-color: var(--carbon-apron);
+  color: var(--ink-carbon);
+}
+
+/* ==========================================================================
+   Typography Refinements (Cabinet Grotesk + IBM Plex Sans + IBM Plex Mono)
+   ========================================================================== */
+.af-home-editorial .af-display,
+.af-home-editorial .af-h1,
+.af-home-editorial .af-h2,
+.af-home-editorial .af-h3 {
+  font-family: var(--font-display);
+}
+
+.af-home-editorial .af-h1 {
+  font-size: clamp(2.55rem, 1.35rem + 5.1vw, 5.9rem);
+  font-weight: 900;
+  line-height: 0.94;
+  letter-spacing: -0.036em;
+  color: var(--ink-chalk);
+}
+
+.af-home-editorial .af-h2 {
+  font-size: clamp(1.75rem, 1.12rem + 2.55vw, 3.45rem);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.028em;
+}
+
+.af-home-editorial .af-h3 {
+  font-size: clamp(1.16rem, 1rem + 0.65vw, 1.56rem);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.018em;
+}
+
+.af-home-editorial .af-lead {
+  font-size: clamp(0.98rem, 0.92rem + 0.34vw, 1.22rem);
+  line-height: 1.6;
+}
+
+.af-home-editorial .af-eyebrow {
+  font-family: var(--font-mono);
+  font-size: clamp(0.7rem, 0.67rem + 0.12vw, 0.78rem);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--signal-orange-ink);
+}
+
+.af-home-editorial .af-eyebrow::before {
+  width: 22px;
+  height: 2px;
+  border-radius: 0;
+  background: currentColor;
+}
+
+/* Architectural rectangular badges & sharp Swiss buttons */
+.af-home-editorial .af-btn {
+  border-radius: 4px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.af-home-editorial .af-btn--primary {
+  background: var(--signal-orange-ink);
+  border-color: var(--signal-orange-ink);
+  color: #FFFFFF;
+}
+
+.af-home-editorial .af-btn--primary:hover {
+  background: var(--signal-orange-hover);
+  border-color: var(--signal-orange-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(17, 19, 22, 0.16);
+}
+
+.af-home-editorial .af-badge {
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  letter-spacing: 0.06em;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   Header & Profile Dropdown — Carbon Apron Default / Chalk Light Mode
+   ========================================================================== */
+.af-home-editorial .af-header {
+  background: rgba(17, 19, 22, 0.94);
+  border-bottom: 1px solid var(--rule-light);
+  color: var(--ink-chalk);
+}
+
+.af-home-editorial .af-header.is-scrolled {
+  background: rgba(17, 19, 22, 0.98);
+  border-bottom-color: var(--rule-light-strong);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+}
+
+.af-home-editorial .af-header .af-logo__name {
+  font-family: var(--font-brand);
+  font-weight: 900;
+  color: var(--ink-chalk);
+}
+
+.af-home-editorial .af-header .af-logo__accent {
+  color: var(--apron-flame);
+}
+
+.af-home-editorial .af-header .af-logo__sub {
+  color: var(--ink-steel);
+}
+
+.af-home-editorial .af-header .af-nav__link {
+  color: var(--ink-steel);
+  border-radius: 4px;
+}
+
+.af-home-editorial .af-header .af-nav__link:hover,
+.af-home-editorial .af-header .af-nav__link.is-active {
+  color: var(--ink-chalk);
+  background: rgba(244, 241, 234, 0.08);
+}
+
+.af-home-editorial .af-header .af-nav__link.is-active::after {
+  background: var(--apron-flame);
+  border-radius: 0;
+  width: 14px;
+}
+
+.af-home-editorial .af-header .af-icon-btn,
+.af-home-editorial .af-header .af-burger {
+  border-radius: 4px;
+  background: var(--carbon-slate);
+  border-color: var(--rule-light);
+  color: var(--ink-chalk);
+}
+
+.af-home-editorial .af-header .af-icon-btn:hover,
+.af-home-editorial .af-header .af-burger:hover {
+  border-color: var(--apron-flame);
+  background: var(--carbon-elevated);
+}
+
+.af-home-editorial .af-header .af-btn--primary {
+  background: var(--apron-flame);
+  border-color: var(--apron-flame);
+  color: #111316;
+  font-weight: 700;
+}
+
+.af-home-editorial .af-header .af-btn--primary:hover {
+  background: var(--apron-flame-hover);
+  border-color: var(--apron-flame-hover);
+}
+
+.af-home-editorial .af-profile-menu__dropdown {
+  background: var(--carbon-slate);
+  border: 1px solid var(--rule-light-strong);
+  border-radius: 6px;
+}
+
+.af-home-editorial .af-profile-menu__item {
+  color: var(--ink-chalk);
+  border-radius: 4px;
+}
+
+.af-home-editorial .af-profile-menu__item:hover,
+.af-home-editorial .af-profile-menu__item:focus-visible {
+  background: rgba(255, 107, 53, 0.14);
+  color: var(--ink-chalk);
+}
+
+.af-home-editorial .af-mobile-drawer {
+  background: var(--carbon-apron);
+  color: var(--ink-chalk);
+}
+
+.af-home-editorial .af-mobile-nav a {
+  border-bottom-color: var(--rule-light);
+  color: var(--ink-chalk);
+}
+
+.af-home-editorial .af-mobile-nav a span.code {
+  color: var(--apron-flame);
+}
+
+/* Explicit Light Theme Swap when [data-theme="light"] is toggled */
+html[data-theme="light"] body.af-home-editorial .af-header {
+  background: rgba(244, 241, 234, 0.95);
+  border-bottom-color: var(--rule-dark);
+  color: var(--ink-carbon);
+}
+
+html[data-theme="light"] body.af-home-editorial .af-header .af-logo__name {
+  color: var(--ink-carbon);
+}
+
+html[data-theme="light"] body.af-home-editorial .af-header .af-logo__accent {
+  color: var(--signal-orange-ink);
+}
+
+html[data-theme="light"] body.af-home-editorial .af-header .af-logo__sub {
+  color: var(--ink-slate);
+}
+
+html[data-theme="light"] body.af-home-editorial .af-header .af-nav__link {
+  color: var(--ink-graphite);
+}
+
+html[data-theme="light"] body.af-home-editorial .af-header .af-nav__link:hover,
+html[data-theme="light"] body.af-home-editorial .af-header .af-nav__link.is-active {
+  color: var(--ink-carbon);
+  background: rgba(17, 19, 22, 0.06);
+}
+
+html[data-theme="light"] body.af-home-editorial .af-header .af-nav__link.is-active::after {
+  background: var(--signal-orange-ink);
+}
+
+html[data-theme="light"] body.af-home-editorial .af-header .af-icon-btn,
+html[data-theme="light"] body.af-home-editorial .af-header .af-burger {
+  background: var(--monograph-paper);
+  border-color: var(--rule-dark);
+  color: var(--ink-carbon);
+}
+
+html[data-theme="light"] body.af-home-editorial .af-header .af-icon-btn:hover,
+html[data-theme="light"] body.af-home-editorial .af-header .af-burger:hover {
+  border-color: var(--signal-orange-ink);
+}
+
+html[data-theme="light"] body.af-home-editorial .af-header .af-btn--primary {
+  background: var(--signal-orange-ink);
+  border-color: var(--signal-orange-ink);
+  color: #FFFFFF;
+}
+
+html[data-theme="light"] body.af-home-editorial .af-profile-menu__dropdown {
+  background: var(--monograph-paper);
+  border-color: var(--rule-dark-strong);
+}
+
+html[data-theme="light"] body.af-home-editorial .af-profile-menu__item {
+  color: var(--ink-carbon);
+}
+
+html[data-theme="light"] body.af-home-editorial .af-profile-menu__item:hover {
+  background: var(--monograph-limestone);
+  color: var(--ink-carbon);
+}
+
+/* ==========================================================================
+   Section 01: Full-Bleed Carbon Apron WebGL Hero + Pinned Ground Dock
+   ========================================================================== */
+.af-home-editorial .af-hero {
+  background:
+    radial-gradient(ellipse 75% 65% at 70% 38%, rgba(44, 51, 61, 0.42) 0%, rgba(17, 19, 22, 0) 70%),
+    var(--carbon-apron);
+  min-height: calc(100vh - var(--nav-height));
+  padding-block: clamp(2.6rem, 5vw, 4.5rem) 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--rule-light);
+}
+
+.af-home-editorial .af-hero__vignette {
+  background:
+    linear-gradient(96deg, rgba(17, 19, 22, 0.90) 0%, rgba(17, 19, 22, 0.56) 44%, rgba(17, 19, 22, 0.08) 100%),
+    linear-gradient(180deg, rgba(17, 19, 22, 0.25) 0%, rgba(17, 19, 22, 0) 35%, rgba(17, 19, 22, 0.92) 100%);
+}
+
+.af-hero-upper {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  flex: 1 0 auto;
+  display: flex;
+  align-items: center;
+  padding-bottom: clamp(2rem, 4vw, 3.2rem);
+}
+
+.af-hero-upper__copy {
+  max-width: 660px;
+  display: grid;
+  gap: 1.35rem;
+}
+
+.af-home-editorial .af-hero .af-eyebrow {
+  color: var(--clearance-mint);
+}
+
+.af-home-editorial .af-hero .af-eyebrow::before {
+  background: var(--apron-flame);
+}
+
+.af-home-editorial .af-hero .text-orange {
+  color: var(--apron-flame);
+}
+
+.af-home-editorial .af-hero .af-lead {
+  color: #D2D5DD;
+  max-width: 54ch;
+}
+
+.af-home-editorial .af-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  align-items: center;
+  margin-top: 0.25rem;
+}
+
+.af-home-editorial .af-hero__actions .af-btn--primary {
+  background: var(--apron-flame);
+  border-color: var(--apron-flame);
+  color: #111316;
+  font-weight: 700;
+}
+
+.af-home-editorial .af-hero__actions .af-btn--primary:hover {
+  background: var(--apron-flame-hover);
+  border-color: var(--apron-flame-hover);
+}
+
+.af-home-editorial .af-hero__actions .af-btn--glass {
+  background: rgba(25, 28, 33, 0.92);
+  border: 1px solid var(--rule-light-strong);
+  color: var(--ink-chalk);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.af-home-editorial .af-hero__actions .af-btn--glass:hover {
+  border-color: var(--apron-flame);
+  background: var(--carbon-elevated);
+}
+
+/* Integrated Ground Command Dock (Replaces cramped floating hero side card) */
+.af-hero-dock-strip {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  background: rgba(17, 19, 22, 0.96);
+  border-top: 1px solid var(--rule-light-strong);
+}
+
+.af-hero-dock-strip__grid {
+  display: grid;
+  grid-template-columns: minmax(275px, 0.98fr) minmax(345px, 1.04fr) minmax(390px, 1.32fr);
+  align-items: stretch;
+}
+
+.af-dock-cell {
+  padding: 1.05rem 1.35rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.55rem;
+}
+
+.af-dock-cell:first-child {
+  padding-left: 0;
+}
+
+.af-dock-cell:last-child {
+  padding-right: 0;
+}
+
+.af-dock-cell + .af-dock-cell {
+  border-left: 1px solid var(--rule-light);
+}
+
+.af-dock-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-steel);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.af-dock-label .af-badge {
+  background: rgba(255, 107, 53, 0.14);
+  border-color: rgba(255, 107, 53, 0.45);
+  color: var(--apron-flame);
+  padding: 0.15rem 0.45rem;
+  font-size: 0.65rem;
+}
+
+.af-home-editorial .af-hero__quick-track {
+  border-radius: 4px;
+  padding: 0.28rem;
+  background: var(--carbon-slate);
+  border: 1px solid var(--rule-light);
+  max-width: none;
+  gap: 0.35rem;
+  flex-wrap: nowrap;
+}
+
+.af-home-editorial .af-hero__quick-track input {
+  padding: 0.48rem 0.72rem;
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  color: var(--ink-chalk);
+}
+
+.af-home-editorial .af-hero__quick-track .af-btn {
+  background: var(--apron-flame);
+  border-color: var(--apron-flame);
+  color: #111316;
+  font-weight: 700;
+  padding: 0.5rem 0.9rem;
+}
+
+.af-home-editorial .af-mode-pills {
+  gap: 0.38rem;
+}
+
+.af-home-editorial .af-mode-pill {
+  border-radius: 3px;
+  border: 1px solid var(--rule-light);
+  background: var(--carbon-slate);
+  color: var(--ink-steel);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  padding: 0.36rem 0.58rem;
+  white-space: nowrap;
+}
+
+.af-home-editorial .af-mode-pill.is-active,
+.af-home-editorial .af-mode-pill:hover {
+  background: var(--apron-flame);
+  border-color: var(--apron-flame);
+  color: #111316;
+  font-weight: 600;
+}
+
+.af-dock-telemetry-row {
+  display: grid;
+  grid-template-columns: repeat(4, max-content);
+  justify-content: space-between;
+  gap: 0.75rem 1.1rem;
+}
+
+.af-dock-metric {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.af-dock-metric small {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-steel);
+}
+
+.af-dock-metric strong {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-chalk);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   Section 02: Services Architectural Ledger (Runway Chalk #F4F1EA)
+   ========================================================================== */
+.af-section-monograph {
+  background: var(--monograph-chalk);
+  color: var(--ink-carbon);
+  border-bottom: 1px solid var(--rule-dark);
+}
+
+.af-monograph-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.5rem 2.5rem;
+  padding-bottom: 1.6rem;
+  margin-bottom: clamp(2rem, 3.5vw, 3rem);
+  border-bottom: 1px solid var(--rule-dark-strong);
+}
+
+.af-monograph-head__copy {
+  max-width: 720px;
+  display: grid;
+  gap: 0.7rem;
+}
+
+.af-ledger-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  gap: clamp(2rem, 4.5vw, 4rem);
+  align-items: start;
+}
+
+.af-ledger-split > * {
+  min-width: 0;
+}
+
+.af-home-editorial .af-service-tiers {
+  gap: 0;
+  border-top: 1px solid var(--rule-dark-strong);
+}
+
+.af-home-editorial .af-tier-row {
+  border: none;
+  border-bottom: 1px solid var(--rule-dark);
+  border-radius: 0;
+  background: transparent;
+  padding: 1.45rem 1.2rem;
+  grid-template-columns: 56px minmax(0, 1fr) auto;
+  gap: 1.1rem;
+  transition: background-color 0.24s var(--ease-glide), padding-left 0.24s var(--ease-expo);
+}
+
+.af-home-editorial .af-tier-row::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--signal-orange-ink);
+  transform: scaleY(0);
+  transform-origin: center;
+  transition: transform 0.26s var(--ease-expo);
+}
+
+.af-home-editorial .af-tier-row:hover,
+.af-home-editorial .af-tier-row.is-active {
+  transform: none;
+  background: var(--monograph-paper);
+  padding-left: 1.55rem;
+  border-color: var(--rule-dark-strong);
+}
+
+.af-home-editorial .af-tier-row.is-active::before,
+.af-home-editorial .af-tier-row:hover::before {
+  transform: scaleY(1);
+}
+
+.af-home-editorial .af-tier-num {
+  color: var(--signal-orange-ink);
+  font-size: 0.96rem;
+}
+
+.af-home-editorial .af-tier-row .af-h3 {
+  color: var(--ink-carbon);
+  margin-bottom: 0.25rem;
+}
+
+.af-home-editorial .af-tier-row .text-muted {
+  color: var(--ink-graphite);
+}
+
+.af-home-editorial .af-tier-row .af-badge--info {
+  background: var(--monograph-limestone);
+  border-color: var(--rule-dark-strong);
+  color: var(--ink-carbon);
+}
+
+.af-home-editorial .af-tier-row .af-badge--orange {
+  background: rgba(194, 56, 11, 0.11);
+  border-color: rgba(194, 56, 11, 0.38);
+  color: var(--signal-orange-ink);
+}
+
+.af-home-editorial .af-tier-row .af-badge--success {
+  background: rgba(21, 97, 80, 0.10);
+  border-color: rgba(21, 97, 80, 0.36);
+  color: var(--clearance-emerald);
+}
+
+.af-placard-column {
+  display: grid;
+  gap: 1.15rem;
+}
+
+.af-section-monograph .af-btn--glass,
+.af-section-limestone .af-btn--glass {
+  background: var(--monograph-paper);
+  border: 1px solid var(--rule-dark-strong);
+  color: var(--ink-carbon);
+}
+
+.af-section-monograph .af-btn--glass:hover,
+.af-section-limestone .af-btn--glass:hover {
+  border-color: var(--signal-orange-ink);
+  color: var(--signal-orange-ink);
+  background: var(--monograph-paper);
+}
+
+.af-home-editorial .af-photo-frame picture,
+.af-home-editorial .af-cta-cinema__img picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.af-home-editorial .af-photo-frame {
+  border-radius: 4px;
+  border: 1px solid var(--rule-dark-strong);
+  background: var(--carbon-apron);
+}
+
+.af-home-editorial .af-photo-frame img {
+  transition: transform 0.55s var(--ease-expo);
+}
+
+.af-home-editorial .af-photo-frame:hover img {
+  transform: scale(1.03);
+}
+
+.af-home-editorial .af-photo-frame__caption {
+  border-top: 1px solid var(--rule-light);
+  background: rgba(17, 19, 22, 0.90);
+  color: var(--ink-chalk);
+}
+
+.af-placard-card {
+  background: var(--monograph-paper);
+  border: 1px solid var(--rule-dark-strong);
+  border-left: 3px solid var(--signal-orange-ink);
+  padding: 1.2rem 1.3rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.af-placard-card__kicker {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--signal-orange-ink);
+}
+
+.af-placard-card p {
+  color: var(--ink-carbon);
+  font-size: 0.94rem;
+  margin-top: 0.25rem;
+  max-width: 44ch;
+}
+
+/* ==========================================================================
+   Section 03: Twelve Mega-Hubs Cartographic Stage (Carbon Apron #111316)
+   ========================================================================== */
+.af-section-carbon {
+  background: var(--carbon-apron);
+  color: var(--ink-chalk);
+  border-bottom: 1px solid var(--rule-light);
+}
+
+.af-section-carbon .af-monograph-head {
+  border-bottom-color: var(--rule-light);
+}
+
+.af-section-carbon .af-eyebrow {
+  color: var(--clearance-mint);
+}
+
+.af-section-carbon .af-eyebrow::before {
+  background: var(--apron-flame);
+}
+
+.af-section-carbon .af-h2 {
+  color: var(--ink-chalk);
+}
+
+.af-section-carbon .af-lead {
+  color: var(--ink-steel);
+}
+
+.af-section-carbon .af-btn--outline {
+  border: 1px solid var(--rule-light-strong);
+  color: var(--ink-chalk);
+  background: transparent;
+}
+
+.af-section-carbon .af-btn--outline:hover {
+  border-color: var(--apron-flame);
+  color: var(--apron-flame);
+  background: rgba(255, 107, 53, 0.08);
+}
+
+/* Split console joining the 2D radar canvas & inspector cleanly */
+.af-home-editorial .af-network-stage {
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 0.85fr);
+  gap: 0;
+  border: 1px solid var(--rule-light-strong);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--carbon-slate);
+}
+
+.af-home-editorial .af-map-box {
+  border: none;
+  border-right: 1px solid var(--rule-light);
+  border-radius: 0;
+  background: radial-gradient(circle at 50% 42%, #1D2129 0%, #111316 84%);
+}
+
+.af-home-editorial .af-map-legend {
+  background: rgba(17, 19, 22, 0.90);
+  border: 1px solid var(--rule-light);
+  border-radius: 4px;
+  color: var(--ink-chalk);
+}
+
+.af-home-editorial .af-hub-inspector {
+  background: var(--carbon-slate);
+  border: none;
+  border-radius: 0;
+  padding: 1.5rem;
+  box-shadow: none;
+}
+
+.af-home-editorial .af-hub-inspector .text-muted {
+  color: var(--ink-steel);
+}
+
+.af-home-editorial .af-hub-inspector .af-h3 {
+  color: var(--ink-chalk);
+}
+
+.af-home-editorial .af-hub-chip {
+  background: var(--carbon-apron);
+  border: 1px solid var(--rule-light);
+  color: var(--ink-steel);
+  border-radius: 3px;
+}
+
+.af-home-editorial .af-hub-chip.is-active,
+.af-home-editorial .af-hub-chip:hover {
+  background: var(--apron-flame);
+  border-color: var(--apron-flame);
+  color: #111316;
+  font-weight: 700;
+}
+
+.af-home-editorial .af-hub-inspector .af-telemetry-stat {
+  background: var(--carbon-apron) !important;
+  border: 1px solid var(--rule-light);
+  border-radius: 4px;
+}
+
+.af-home-editorial .af-hub-inspector .af-telemetry-stat small {
+  color: var(--ink-steel);
+}
+
+.af-home-editorial .af-hub-inspector .af-telemetry-stat strong {
+  color: var(--ink-chalk);
+}
+
+.af-home-editorial .af-hub-inspector .af-btn--primary {
+  background: var(--apron-flame);
+  border-color: var(--apron-flame);
+  color: #111316;
+  font-weight: 700;
+}
+
+.af-home-editorial .af-hub-inspector .af-btn--glass {
+  background: var(--carbon-apron);
+  border: 1px solid var(--rule-light-strong);
+  color: var(--ink-chalk);
+}
+
+.af-home-editorial .af-hub-inspector .af-badge--info {
+  background: rgba(92, 224, 192, 0.12);
+  border-color: rgba(92, 224, 192, 0.4);
+  color: var(--clearance-mint);
+}
+
+/* Light theme adjustment for Section 03 Inspector Frame */
+html[data-theme="light"] body.af-home-editorial .af-section-carbon {
+  background: var(--monograph-limestone);
+  color: var(--ink-carbon);
+  border-bottom-color: var(--rule-dark);
+}
+
+html[data-theme="light"] body.af-home-editorial .af-section-carbon .af-monograph-head {
+  border-bottom-color: var(--rule-dark-strong);
+}
+
+html[data-theme="light"] body.af-home-editorial .af-section-carbon .af-eyebrow {
+  color: var(--signal-orange-ink);
+}
+
+html[data-theme="light"] body.af-home-editorial .af-section-carbon .af-h2 {
+  color: var(--ink-carbon);
+}
+
+html[data-theme="light"] body.af-home-editorial .af-section-carbon .af-lead {
+  color: var(--ink-graphite);
+}
+
+html[data-theme="light"] body.af-home-editorial .af-section-carbon .af-btn--outline {
+  border-color: var(--rule-dark-strong);
+  color: var(--ink-carbon);
+}
+
+html[data-theme="light"] body.af-home-editorial .af-network-stage {
+  border-color: var(--rule-dark-strong);
+  background: var(--monograph-paper);
+}
+
+html[data-theme="light"] body.af-home-editorial .af-hub-inspector {
+  background: var(--monograph-paper);
+}
+
+html[data-theme="light"] body.af-home-editorial .af-hub-inspector .af-h3 {
+  color: var(--ink-carbon);
+}
+
+html[data-theme="light"] body.af-home-editorial .af-hub-inspector .text-muted {
+  color: var(--ink-graphite);
+}
+
+html[data-theme="light"] body.af-home-editorial .af-hub-chip {
+  background: var(--monograph-chalk);
+  border-color: var(--rule-dark);
+  color: var(--ink-graphite);
+}
+
+html[data-theme="light"] body.af-home-editorial .af-hub-chip.is-active,
+html[data-theme="light"] body.af-home-editorial .af-hub-chip:hover {
+  background: var(--signal-orange-ink);
+  border-color: var(--signal-orange-ink);
+  color: #FFFFFF;
+}
+
+html[data-theme="light"] body.af-home-editorial .af-hub-inspector .af-telemetry-stat {
+  background: var(--monograph-chalk) !important;
+  border-color: var(--rule-dark);
+}
+
+html[data-theme="light"] body.af-home-editorial .af-hub-inspector .af-telemetry-stat small {
+  color: var(--ink-slate);
+}
+
+html[data-theme="light"] body.af-home-editorial .af-hub-inspector .af-telemetry-stat strong {
+  color: var(--ink-carbon);
+}
+
+html[data-theme="light"] body.af-home-editorial .af-hub-inspector .af-badge--info {
+  background: rgba(21, 97, 80, 0.11);
+  border-color: rgba(21, 97, 80, 0.36);
+  color: var(--clearance-emerald);
+}
+
+html[data-theme="light"] body.af-home-editorial .af-hub-inspector .af-btn--primary {
+  background: var(--signal-orange-ink);
+  border-color: var(--signal-orange-ink);
+  color: #FFFFFF;
+}
+
+html[data-theme="light"] body.af-home-editorial .af-hub-inspector .af-btn--glass {
+  background: var(--monograph-chalk);
+  border-color: var(--rule-dark-strong);
+  color: var(--ink-carbon);
+}
+
+/* ==========================================================================
+   Section 04: Precision Ramp Choreography (Limestone #EAE6DC + Paper #FFFFFF)
+   ========================================================================== */
+.af-section-limestone {
+  background: var(--monograph-limestone);
+  color: var(--ink-carbon);
+  border-bottom: 1px solid var(--rule-dark);
+}
+
+.af-isago-badge {
+  background: rgba(21, 97, 80, 0.11);
+  border: 1px solid rgba(21, 97, 80, 0.38);
+  color: var(--clearance-emerald);
+}
+
+.af-home-editorial .af-ops-showcase {
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: clamp(1.8rem, 3.8vw, 3.4rem);
+  align-items: start;
+}
+
+.af-ops-sticky {
+  position: sticky;
+  top: calc(var(--nav-height) + 1.5rem);
+}
+
+.af-home-editorial .af-ops-stepper {
+  gap: 0;
+  background: var(--monograph-paper);
+  border: 1px solid var(--rule-dark-strong);
+}
+
+.af-home-editorial .af-step-card {
+  position: relative;
+  border: none;
+  border-bottom: 1px solid var(--rule-dark);
+  border-radius: 0;
+  background: var(--monograph-paper);
+  padding: 1.45rem 1.55rem;
+  transform: none;
+  transition: background-color 0.24s ease;
+}
+
+.af-home-editorial .af-step-card:last-child {
+  border-bottom: none;
+}
+
+.af-home-editorial .af-step-card::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--signal-orange-ink);
+  transform: scaleY(0);
+  transition: transform 0.26s var(--ease-expo);
+}
+
+.af-home-editorial .af-step-card:hover {
+  background: #FAF8F3;
+}
+
+.af-home-editorial .af-step-card.is-active {
+  background: #FAF7F1;
+  transform: none;
+}
+
+.af-home-editorial .af-step-card.is-active::after {
+  transform: scaleY(1);
+}
+
+.af-home-editorial .af-step-card .af-h3 {
+  color: var(--ink-carbon);
+}
+
+.af-home-editorial .af-step-card .text-muted {
+  color: var(--ink-graphite);
+}
+
+.af-home-editorial .af-step-card .af-badge {
+  background: var(--monograph-chalk);
+  border-color: var(--rule-dark-strong);
+  color: var(--ink-carbon);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.af-home-editorial .af-step-card .af-badge--success {
+  background: rgba(21, 97, 80, 0.11);
+  border-color: rgba(21, 97, 80, 0.36);
+  color: var(--clearance-emerald);
+}
+
+.af-step-stage-tag--orange { color: var(--signal-orange-ink); }
+.af-step-stage-tag--ink { color: var(--ink-carbon); }
+.af-step-stage-tag--emerald { color: var(--clearance-emerald); }
+
+/* ==========================================================================
+   Section 05: Operational Trust Ledger & Avionics Dossier (Chalk #F4F1EA)
+   ========================================================================== */
+.af-metric-ledger {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 2px solid var(--ink-carbon);
+  border-bottom: 1px solid var(--rule-dark-strong);
+  margin-bottom: clamp(2.4rem, 4.5vw, 4rem);
+}
+
+.af-ledger-stat {
+  padding: clamp(1.5rem, 2.8vw, 2.4rem) clamp(1rem, 2vw, 1.75rem);
+  display: grid;
+  gap: 0.55rem;
+  align-content: start;
+}
+
+.af-ledger-stat:first-child {
+  padding-left: 0;
+}
+
+.af-ledger-stat:last-child {
+  padding-right: 0;
+}
+
+.af-ledger-stat + .af-ledger-stat {
+  border-left: 1px solid var(--rule-dark);
+}
+
+.af-ledger-stat__kicker {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--ink-slate);
+}
+
+.af-ledger-stat__val {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(2.4rem, 1.7rem + 2.75vw, 4.2rem);
+  line-height: 0.96;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-carbon);
+}
+
+.af-ledger-stat--emerald .af-ledger-stat__val {
+  color: var(--clearance-emerald);
+}
+
+.af-ledger-stat p {
+  color: var(--ink-graphite);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+/* Clean Editorial Accordion alongside Cockpit Photo */
+.af-dossier-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 4.5vw, 4rem);
+  align-items: center;
+}
+
+.af-dossier-split > * {
+  min-width: 0;
+}
+
+.af-home-editorial .af-accordion {
+  gap: 0;
+  border-top: 1px solid var(--rule-dark-strong);
+}
+
+.af-home-editorial .af-accordion__item {
+  border: none;
+  border-bottom: 1px solid var(--rule-dark);
+  border-radius: 0;
+  background: transparent;
+}
+
+.af-home-editorial .af-accordion__item.is-open {
+  background: var(--monograph-paper);
+  padding-inline: 1rem;
+  border-bottom-color: var(--rule-dark-strong);
+}
+
+.af-home-editorial .af-accordion__trigger {
+  color: var(--ink-carbon);
+  padding: 1.2rem 0;
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 700;
+}
+
+.af-home-editorial .af-accordion__icon {
+  color: var(--signal-orange-ink);
+  font-family: var(--font-mono);
+}
+
+.af-home-editorial .af-accordion__item.is-open .af-accordion__icon {
+  background: var(--signal-orange-ink);
+  color: #FFFFFF;
+}
+
+.af-home-editorial .af-accordion__inner {
+  color: var(--ink-graphite);
+  padding: 0 0 1.25rem;
+}
+
+/* ==========================================================================
+   Section 06: Full-Bleed Twilight Runway Conversion (Carbon Apron #111316)
+   ========================================================================== */
+.af-section-runway-cta {
+  padding-block: 0;
+  background: var(--carbon-apron);
+}
+
+.af-home-editorial .af-cta-cinema {
+  border-radius: 0;
+  border: none;
+  min-height: 520px;
+  padding: clamp(3.5rem, 6vw, 6.2rem) 0;
+}
+
+.af-home-editorial .af-cta-cinema__scrim {
+  background:
+    linear-gradient(100deg, rgba(17, 19, 22, 0.94) 0%, rgba(17, 19, 22, 0.72) 52%, rgba(17, 19, 22, 0.42) 100%);
+}
+
+.af-home-editorial .af-cta-cinema__body {
+  max-width: 760px;
+}
+
+.af-home-editorial .af-cta-cinema .af-eyebrow {
+  color: var(--clearance-mint);
+}
+
+.af-home-editorial .af-cta-cinema .af-eyebrow::before {
+  background: var(--apron-flame);
+}
+
+.af-home-editorial .af-cta-cinema .af-h2 {
+  color: var(--ink-chalk);
+}
+
+.af-home-editorial .af-cta-cinema .text-orange {
+  color: var(--apron-flame);
+}
+
+.af-home-editorial .af-cta-cinema .af-btn--primary {
+  background: var(--apron-flame);
+  border-color: var(--apron-flame);
+  color: #111316;
+  font-weight: 700;
+}
+
+.af-home-editorial .af-cta-cinema .af-btn--primary:hover {
+  background: var(--apron-flame-hover);
+  border-color: var(--apron-flame-hover);
+}
+
+.af-home-editorial .af-cta-cinema .af-btn--glass {
+  background: rgba(17, 19, 22, 0.92);
+  border: 1px solid var(--rule-light-strong);
+  color: var(--ink-chalk);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.af-home-editorial .af-cta-cinema .af-btn--outline {
+  border: 1px solid var(--rule-light-strong);
+  color: var(--ink-chalk);
+  background: transparent;
+}
+
+.af-home-editorial .af-cta-cinema .af-btn--outline:hover {
+  border-color: var(--apron-flame);
+  background: rgba(255, 107, 53, 0.12);
+}
+
+/* ==========================================================================
+   Footer Harmonization
+   ========================================================================== */
+.af-home-editorial .af-footer {
+  background: #0A0B0D;
+  border-top: 1px solid var(--rule-light);
+  color: var(--ink-chalk);
+}
+
+.af-home-editorial .af-footer__col h4 {
+  font-family: var(--font-mono);
+  color: var(--clearance-mint);
+}
+
+.af-home-editorial .af-footer .af-logo__accent {
+  color: var(--apron-flame);
+}
+
+.af-home-editorial .af-footer .af-badge--info {
+  background: rgba(92, 224, 192, 0.10);
+  border-color: rgba(92, 224, 192, 0.34);
+  color: var(--clearance-mint);
+}
+
+/* ==========================================================================
+   Back-to-Top, Curtain & Scroll Reveals Scope
+   ========================================================================== */
+.af-home-editorial .af-back-top {
+  background: var(--carbon-slate);
+  border-color: var(--rule-light-strong);
+  color: var(--ink-chalk);
+  border-radius: 4px;
+}
+
+.af-home-editorial .af-toast,
+.af-home-editorial .af-modal {
+  background: var(--carbon-slate);
+  border-color: var(--rule-light-strong);
+  color: var(--ink-chalk);
+}
+
+html[data-theme="light"] body.af-home-editorial .af-toast,
+html[data-theme="light"] body.af-home-editorial .af-modal {
+  background: var(--monograph-paper);
+  border-color: var(--rule-dark-strong);
+  color: var(--ink-carbon);
+}
+
+.af-home-editorial .af-back-top:hover {
+  background: var(--apron-flame);
+  border-color: var(--apron-flame);
+  color: #111316;
+}
+
+.af-home-editorial .af-page-curtain {
+  background: radial-gradient(circle at 68% 35%, #1D2129 0%, #111316 74%);
+}
+
+/* ==========================================================================
+   Responsive Breakpoints (Desktop -> Tablet -> Compact Phone 320px)
+   ========================================================================== */
+@media (max-width: 1120px) {
+  .af-hero-dock-strip__grid {
+    grid-template-columns: 1fr;
+  }
+  .af-dock-cell,
+  .af-dock-cell:first-child,
+  .af-dock-cell:last-child {
+    padding: 0.9rem 0;
+  }
+  .af-dock-cell + .af-dock-cell {
+    border-left: none;
+    border-top: 1px solid var(--rule-light);
+  }
+}
+
+@media (max-width: 960px) {
+  .af-home-editorial .af-hero {
+    min-height: auto;
+    padding-top: 2.5rem;
+  }
+  .af-home-editorial .af-network-stage {
+    grid-template-columns: 1fr;
+  }
+  .af-home-editorial .af-map-box {
+    border-right: none;
+    border-bottom: 1px solid var(--rule-light);
+    height: 340px;
+  }
+  .af-ledger-split,
+  .af-dossier-split {
+    grid-template-columns: 1fr;
+    gap: 1.85rem;
+  }
+  .af-ops-sticky {
+    position: static;
+  }
+  .af-metric-ledger {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .af-ledger-stat {
+    padding: 1.35rem 1rem;
+  }
+  .af-ledger-stat:nth-child(odd) {
+    padding-left: 0;
+    border-left: none;
+  }
+  .af-ledger-stat:nth-child(even) {
+    padding-right: 0;
+    border-left: 1px solid var(--rule-dark);
+  }
+  .af-ledger-stat:nth-child(n+3) {
+    border-top: 1px solid var(--rule-dark);
+  }
+  .af-home-editorial .af-tier-row {
+    grid-template-columns: auto minmax(0, 1fr);
+    padding: 1.1rem 0.75rem;
+    gap: 0.5rem 0.85rem;
+  }
+  .af-home-editorial .af-tier-row:hover,
+  .af-home-editorial .af-tier-row.is-active {
+    padding-left: 1.1rem;
+  }
+  .af-home-editorial .af-tier-row .af-tier-num {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: center;
+  }
+  .af-home-editorial .af-tier-row .af-badge {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+    align-self: center;
+    white-space: nowrap;
+  }
+  .af-home-editorial .af-tier-row > div {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+
+@media (max-width: 640px) {
+  .af-monograph-head {
+    padding-bottom: 1.15rem;
+    margin-bottom: 1.5rem;
+    gap: 1rem;
+  }
+  .af-dock-telemetry-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem 1rem;
+  }
+  .af-home-editorial .af-hero__quick-track {
+    flex-wrap: wrap;
+  }
+  .af-home-editorial .af-hero__quick-track input {
+    flex: 1 1 180px;
+  }
+  .af-home-editorial .af-step-card {
+    padding: 1.1rem 1rem;
+  }
+  .af-home-editorial .af-cta-cinema {
+    min-height: 400px;
+    padding: 2.5rem 0;
+  }
+}
+
+@media (max-width: 440px) {
+  .af-metric-ledger {
+    grid-template-columns: 1fr;
+  }
+  .af-ledger-stat,
+  .af-ledger-stat:nth-child(odd),
+  .af-ledger-stat:nth-child(even) {
+    padding: 1.15rem 0;
+    border-left: none;
+  }
+  .af-ledger-stat + .af-ledger-stat {
+    border-top: 1px solid var(--rule-dark);
+  }
+  .af-home-editorial .af-hero__actions .af-btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 375px) {
+  .af-home-editorial .af-hero__quick-track .af-btn {
+    width: 100%;
+  }
+  .af-home-editorial .af-tier-row .af-badge {
+    font-size: 0.68rem;
+    padding: 0.24rem 0.56rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .af-home-editorial .af-photo-frame img,
+  .af-home-editorial .af-tier-row,
+  .af-home-editorial .af-step-card {
+    transition: none !important;
+  }
+}

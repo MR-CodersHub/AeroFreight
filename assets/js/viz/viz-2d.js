@@ -37,6 +37,25 @@
     const ctx = canvas.getContext('2d');
     const reduced = global.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const hubs = AF.Store.HUBS;
+    const palette = Object.assign(
+      {
+        glowInner: 'rgba(32, 76, 138, 0.36)',
+        glowOuter: 'rgba(5, 10, 20, 0.0)',
+        landFill: 'rgba(22, 46, 84, 0.72)',
+        landStroke: 'rgba(111, 214, 255, 0.22)',
+        laneActive: 'rgba(255, 90, 31, 0.85)',
+        laneIdle: 'rgba(111, 214, 255, 0.24)',
+        dotActive: '#FF5A1F',
+        dotIdle: '#6FD6FF',
+        labelActive: '#FFFFFF',
+        labelIdle: 'rgba(218, 229, 244, 0.86)',
+        pulseActive: '#FF7847',
+        pulseIdle: '#6FD6FF',
+        ringHalo: 'rgba(255, 90, 31, 0.24)',
+        fontFamily: '"JetBrains Mono", monospace'
+      },
+      options.palette || {}
+    );
 
     // Offscreen cache for static continents, background glow, static arcs & hub labels
     const staticCanvas = document.createElement('canvas');
@@ -86,8 +105,8 @@
       staticCtx.clearRect(0, 0, w, h);
 
       const bgGrad = staticCtx.createRadialGradient(w * 0.52, h * 0.42, 10, w * 0.52, h * 0.42, w * 0.65);
-      bgGrad.addColorStop(0, 'rgba(32, 76, 138, 0.36)');
-      bgGrad.addColorStop(1, 'rgba(5, 10, 20, 0.0)');
+      bgGrad.addColorStop(0, palette.glowInner);
+      bgGrad.addColorStop(1, palette.glowOuter);
       staticCtx.fillStyle = bgGrad;
       staticCtx.fillRect(0, 0, w, h);
 
@@ -100,9 +119,9 @@
           else staticCtx.lineTo(x, y);
         });
         staticCtx.closePath();
-        staticCtx.fillStyle = 'rgba(22, 46, 84, 0.72)';
+        staticCtx.fillStyle = palette.landFill;
         staticCtx.fill();
-        staticCtx.strokeStyle = 'rgba(111, 214, 255, 0.22)';
+        staticCtx.strokeStyle = palette.landStroke;
         staticCtx.lineWidth = 1.1 * dpr;
         staticCtx.stroke();
       });
@@ -131,7 +150,7 @@
         staticCtx.beginPath();
         staticCtx.moveTo(x1, y1);
         staticCtx.quadraticCurveTo(mx, my, x2, y2);
-        staticCtx.strokeStyle = isFocused ? 'rgba(255, 90, 31, 0.85)' : 'rgba(111, 214, 255, 0.24)';
+        staticCtx.strokeStyle = isFocused ? palette.laneActive : palette.laneIdle;
         staticCtx.lineWidth = (isFocused ? 2.2 : 1.05) * dpr;
         staticCtx.stroke();
 
@@ -139,15 +158,15 @@
       });
 
       // Hub dots & labels
-      staticCtx.font = `700 ${Math.round(10.5 * dpr)}px "JetBrains Mono", monospace`;
+      staticCtx.font = `700 ${Math.round(10.5 * dpr)}px ${palette.fontFamily}`;
       cachedCoords.forEach(({ hub, hx, hy }) => {
         const isSel = hub.code === selectedHub || hub.code === focusDest;
         const isHov = hub.code === hoverHub;
         staticCtx.beginPath();
         staticCtx.arc(hx, hy, (isSel ? 5.5 : isHov ? 4.8 : 3.5) * dpr, 0, Math.PI * 2);
-        staticCtx.fillStyle = isSel ? '#FF5A1F' : '#6FD6FF';
+        staticCtx.fillStyle = isSel ? palette.dotActive : palette.dotIdle;
         staticCtx.fill();
-        staticCtx.fillStyle = isSel ? '#FFFFFF' : 'rgba(218, 229, 244, 0.86)';
+        staticCtx.fillStyle = isSel ? palette.labelActive : palette.labelIdle;
         staticCtx.fillText(hub.code, hx + 8 * dpr, hy + 3.5 * dpr);
       });
     }
@@ -222,7 +241,7 @@
 
           ctx.beginPath();
           ctx.arc(fx, fy, (l.isFocused ? 3.8 : 2.3) * dpr, 0, Math.PI * 2);
-          ctx.fillStyle = l.isFocused ? '#FF7847' : '#6FD6FF';
+          ctx.fillStyle = l.isFocused ? palette.pulseActive : palette.pulseIdle;
           ctx.fill();
         }
       }
@@ -234,7 +253,7 @@
           const pulseR = (reduced ? 12 : 9 + Math.sin(t * 4) * 4) * dpr;
           ctx.beginPath();
           ctx.arc(c.hx, c.hy, pulseR, 0, Math.PI * 2);
-          ctx.fillStyle = 'rgba(255, 90, 31, 0.24)';
+          ctx.fillStyle = palette.ringHalo;
           ctx.fill();
         }
       }

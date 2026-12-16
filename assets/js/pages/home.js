@@ -52,7 +52,26 @@
     };
 
     const routeMap = AF.RouteMap2D
-      ? AF.RouteMap2D(mapCanvas, { initialHub: 'ANC', onSelectHub: updateHubDetail })
+      ? AF.RouteMap2D(mapCanvas, {
+          initialHub: 'ANC',
+          onSelectHub: updateHubDetail,
+          palette: {
+            glowInner: 'rgba(255, 107, 53, 0.14)',
+            glowOuter: 'rgba(17, 19, 22, 0.0)',
+            landFill: 'rgba(34, 38, 46, 0.94)',
+            landStroke: 'rgba(244, 241, 234, 0.18)',
+            laneActive: 'rgba(255, 107, 53, 0.94)',
+            laneIdle: 'rgba(92, 224, 192, 0.26)',
+            dotActive: '#FF6B35',
+            dotIdle: '#5CE0C0',
+            labelActive: '#F4F1EA',
+            labelIdle: 'rgba(244, 241, 234, 0.78)',
+            pulseActive: '#FF6B35',
+            pulseIdle: '#5CE0C0',
+            ringHalo: 'rgba(255, 107, 53, 0.26)',
+            fontFamily: '"IBM Plex Mono", monospace'
+          }
+        })
       : null;
 
     if (chipsWrap && AF.Store) {
