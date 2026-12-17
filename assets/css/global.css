@@ -18,9 +18,15 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
-@media (max-width: 960px) {
+@media (max-width: 1200px) and (min-width: 961px) {
   html {
     font-size: 15.5px;
+  }
+}
+
+@media (max-width: 960px) {
+  html {
+    font-size: 15.25px;
   }
   :root {
     --radius-xl: 28px;
@@ -42,7 +48,7 @@ html {
   }
 }
 
-@media (max-width: 375px) {
+@media (max-width: 420px) {
   html {
     font-size: 14.5px;
   }
@@ -68,6 +74,12 @@ html {
     --radius-lg: 26px;
     --radius-md: 18px;
     --radius-sm: 11px;
+  }
+}
+
+@media (min-width: 1900px) {
+  html {
+    font-size: 17.5px;
   }
 }
 
@@ -190,18 +202,18 @@ ol {
 }
 
 .af-h1 {
-  font-size: clamp(1.95rem, 1.35rem + 3.6vw, 4.75rem);
+  font-size: clamp(2.05rem, 1.28rem + 3.65vw, 4.75rem);
   overflow-wrap: break-word;
 }
 
 .af-h1--split {
-  font-size: clamp(1.8rem, 1.35rem + 2.25vw, 3.4rem);
+  font-size: clamp(1.85rem, 1.25rem + 2.3vw, 3.45rem);
 }
 
 .af-h2 {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: clamp(1.48rem, 1.12rem + 2.15vw, 3.15rem);
+  font-size: clamp(1.48rem, 1.1rem + 2.15vw, 3.15rem);
   line-height: 1.04;
   letter-spacing: -0.028em;
 }
@@ -209,13 +221,13 @@ ol {
 .af-h3 {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: clamp(1.12rem, 0.98rem + 0.85vw, 1.78rem);
+  font-size: clamp(1.1rem, 0.96rem + 0.85vw, 1.78rem);
   line-height: 1.18;
   letter-spacing: -0.018em;
 }
 
 .af-lead {
-  font-size: clamp(0.96rem, 0.9rem + 0.34vw, 1.24rem);
+  font-size: clamp(0.94rem, 0.88rem + 0.34vw, 1.22rem);
   color: var(--text-secondary);
   line-height: 1.65;
 }
@@ -225,7 +237,7 @@ ol {
   align-items: center;
   gap: 0.65rem;
   font-family: var(--font-mono);
-  font-size: clamp(0.72rem, 0.68rem + 0.14vw, 0.8rem);
+  font-size: clamp(0.74rem, 0.7rem + 0.14vw, 0.82rem);
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -1157,7 +1169,7 @@ ol {
 }
 
 .af-label {
-  font-size: 0.84rem;
+  font-size: clamp(0.8rem, 0.77rem + 0.12vw, 0.88rem);
   font-weight: 600;
   color: var(--text-secondary);
   display: flex;
@@ -1174,7 +1186,7 @@ ol {
   border: 1px solid var(--border-strong);
   background: var(--bg-input);
   color: var(--text-primary);
-  font-size: 0.95rem;
+  font-size: clamp(0.94rem, 0.9rem + 0.12vw, 1rem);
   transition: border-color var(--dur-fast) ease, box-shadow var(--dur-fast) ease;
 }
 
@@ -1461,7 +1473,7 @@ ol {
   width: 100%;
   border-collapse: collapse;
   min-width: 680px;
-  font-size: 0.9rem;
+  font-size: clamp(0.84rem, 0.81rem + 0.12vw, 0.94rem);
 }
 
 @media (max-width: 640px) {
@@ -1483,7 +1495,7 @@ ol {
 
 .af-table th {
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: clamp(0.7rem, 0.67rem + 0.12vw, 0.78rem);
   text-transform: uppercase;
   letter-spacing: 0.09em;
   color: var(--text-muted);

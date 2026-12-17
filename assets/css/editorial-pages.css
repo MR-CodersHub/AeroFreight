@@ -118,28 +118,28 @@ html[data-theme="light"] body.af-editorial-page .af-ed-hero--radar {
 }
 
 .af-editorial-page .af-h1 {
-  font-size: clamp(2.65rem, 1.45rem + 4.4vw, 5.2rem);
+  font-size: clamp(2.22rem, 1.25rem + 4.2vw, 5.1rem);
   font-weight: 800;
-  line-height: 0.91;
+  line-height: 0.92;
   letter-spacing: -0.014em;
 }
 
 .af-editorial-page .af-h2 {
-  font-size: clamp(1.9rem, 1.2rem + 2.4vw, 3.35rem);
+  font-size: clamp(1.64rem, 1.08rem + 2.3vw, 3.3rem);
   font-weight: 700;
-  line-height: 0.96;
+  line-height: 0.98;
   letter-spacing: -0.01em;
 }
 
 .af-editorial-page .af-h3 {
-  font-size: clamp(1.28rem, 1.02rem + 0.8vw, 1.78rem);
+  font-size: clamp(1.14rem, 0.96rem + 0.75vw, 1.76rem);
   font-weight: 700;
-  line-height: 1.1;
+  line-height: 1.12;
 }
 
 .af-editorial-page .af-lead {
   font-family: var(--font-sans);
-  font-size: clamp(0.96rem, 0.9rem + 0.3vw, 1.14rem);
+  font-size: clamp(0.94rem, 0.88rem + 0.28vw, 1.16rem);
   font-weight: 500;
   line-height: 1.64;
   color: var(--av-charcoal-muted);
@@ -147,7 +147,7 @@ html[data-theme="light"] body.af-editorial-page .af-ed-hero--radar {
 
 .af-editorial-page .af-eyebrow {
   font-family: var(--font-mono);
-  font-size: clamp(0.68rem, 0.65rem + 0.12vw, 0.76rem);
+  font-size: clamp(0.74rem, 0.7rem + 0.14vw, 0.82rem);
   font-weight: 600;
   letter-spacing: 0.14em;
   color: var(--av-blue);
@@ -1090,7 +1090,7 @@ html[data-theme="light"] body.af-editorial-page .af-ed-hero--radar {
   margin: 0;
   max-width: 52ch;
   color: #3D5266;
-  font-size: clamp(0.98rem, 1.25vw, 1.12rem);
+  font-size: clamp(0.94rem, 0.88rem + 0.26vw, 1.14rem);
   line-height: 1.62;
 }
 
@@ -1564,7 +1564,7 @@ html[data-theme="light"] body.af-editorial-page .af-svc-flight-sec--sand {
   margin: 0;
   max-width: 54ch;
   color: #414968;
-  font-size: clamp(0.98rem, 1.25vw, 1.12rem);
+  font-size: clamp(0.94rem, 0.88rem + 0.26vw, 1.14rem);
   line-height: 1.62;
 }
 
@@ -1939,7 +1939,7 @@ html[data-theme="light"] body.af-editorial-page .af-bk-sec--porcelain {
   margin: 0;
   max-width: 54ch;
   color: #44505C;
-  font-size: clamp(0.98rem, 1.25vw, 1.12rem);
+  font-size: clamp(0.94rem, 0.88rem + 0.26vw, 1.14rem);
   line-height: 1.62;
 }
 
@@ -2326,7 +2326,7 @@ html[data-theme="light"] body.af-editorial-page .af-trk-sec--sky {
   margin: 0;
   max-width: 52ch;
   color: #3E4652;
-  font-size: clamp(0.98rem, 1.25vw, 1.12rem);
+  font-size: clamp(0.94rem, 0.88rem + 0.26vw, 1.14rem);
   line-height: 1.62;
 }
 
@@ -2740,7 +2740,7 @@ html[data-theme="light"] body.af-editorial-page .af-cnt-sec--world-end {
 
 .af-fp-code {
   font-family: "Barlow Condensed", sans-serif;
-  font-size: clamp(2.1rem, 4.4vw, 3.2rem);
+  font-size: clamp(1.75rem, 1.25rem + 2.4vw, 3.2rem);
   font-weight: 800;
   line-height: 0.9;
   letter-spacing: 0.02em;
@@ -2803,7 +2803,7 @@ html[data-theme="light"] body.af-editorial-page .af-cnt-sec--world-end {
 
 .af-fp-callout-title {
   font-family: "Barlow Condensed", sans-serif;
-  font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+  font-size: clamp(1.2rem, 1.02rem + 0.8vw, 1.75rem);
   font-weight: 700;
   line-height: 1.05;
   color: #FFFFFF;
@@ -3115,7 +3115,7 @@ html[data-theme="light"] body.af-editorial-page .af-cnt-sec--world-end {
   margin: 0;
   max-width: 54ch;
   color: #44556E;
-  font-size: clamp(0.98rem, 1.25vw, 1.12rem);
+  font-size: clamp(0.94rem, 0.88rem + 0.26vw, 1.14rem);
   line-height: 1.62;
 }
 
@@ -3487,7 +3487,7 @@ html[data-theme="light"] body.af-editorial-page .af-rt-sec--panorama {
   margin: 0;
   max-width: 52ch;
   color: #0B2237;
-  font-size: clamp(0.98rem, 1.25vw, 1.12rem);
+  font-size: clamp(0.94rem, 0.88rem + 0.26vw, 1.14rem);
   line-height: 1.62;
   font-weight: 500;
 }
@@ -3900,7 +3900,7 @@ html[data-theme="light"] body.af-editorial-page .af-ab-sec--panorama {
   margin: 0;
   max-width: 54ch;
   color: #3E4854;
-  font-size: clamp(0.98rem, 1.25vw, 1.12rem);
+  font-size: clamp(0.94rem, 0.88rem + 0.26vw, 1.14rem);
   line-height: 1.62;
 }
 
@@ -4378,7 +4378,7 @@ html[data-theme="light"] body.af-editorial-page .af-doc-sec--panorama {
 
 .af-404-code-num {
   font-family: "Barlow Condensed", sans-serif;
-  font-size: clamp(4.5rem, 10vw, 8.2rem);
+  font-size: clamp(3.6rem, 1.6rem + 9.2vw, 8.2rem);
   font-weight: 800;
   line-height: 0.85;
   color: #0B213D;
@@ -4773,7 +4773,7 @@ html[data-theme="light"] body.af-editorial-page .af-doc-sec--panorama {
 .af-mt-count-num {
   display: block;
   font-family: "Barlow Condensed", sans-serif;
-  font-size: clamp(1.85rem, 3.8vw, 2.75rem);
+  font-size: clamp(1.45rem, 1.05rem + 2.2vw, 2.75rem);
   font-weight: 700;
   line-height: 0.95;
   color: #14171C;
@@ -5289,7 +5289,7 @@ body.af-editorial-page.af-ud-page .af-ud-kpi-ribbon .af-kpi-card {
 
 body.af-editorial-page.af-ud-page .af-ud-kpi-ribbon .af-kpi-card__num {
   color: var(--ud-ink) !important;
-  font-size: clamp(1.7rem, 2.5vw, 2.25rem);
+  font-size: clamp(1.42rem, 1.08rem + 1.25vw, 2.25rem);
   line-height: 1.05;
 }
 
@@ -5980,7 +5980,7 @@ body.af-editorial-page.af-ad-page .af-ad-kpi-ribbon .af-kpi-card {
 
 body.af-editorial-page.af-ad-page .af-ad-kpi-ribbon .af-kpi-card__num {
   color: var(--ad-ink) !important;
-  font-size: clamp(1.7rem, 2.5vw, 2.25rem);
+  font-size: clamp(1.42rem, 1.08rem + 1.25vw, 2.25rem);
   line-height: 1.05;
 }
 
@@ -6340,7 +6340,7 @@ body.af-editorial-page.af-lg-page .af-header {
 .af-lg-hero-title {
   margin: 0;
   color: var(--lg-ink);
-  font-size: clamp(2.55rem, 5vw, 4.35rem);
+  font-size: clamp(2.15rem, 1.28rem + 3.85vw, 4.35rem);
   line-height: 0.96;
 }
 
@@ -6352,7 +6352,7 @@ body.af-editorial-page.af-lg-page .af-header {
   margin: 0;
   max-width: 50ch;
   color: var(--lg-slate);
-  font-size: clamp(0.98rem, 1.3vw, 1.12rem);
+  font-size: clamp(0.94rem, 0.88rem + 0.26vw, 1.14rem);
   line-height: 1.62;
 }
 
@@ -6785,7 +6785,7 @@ body.af-editorial-page.af-su-page .af-header {
 .af-su-hero-title {
   margin: 0;
   color: var(--su-navy-dark);
-  font-size: clamp(2.5rem, 4.8vw, 4.2rem);
+  font-size: clamp(2.15rem, 1.28rem + 3.7vw, 4.2rem);
   line-height: 0.96;
 }
 
@@ -6797,7 +6797,7 @@ body.af-editorial-page.af-su-page .af-header {
   margin: 0;
   max-width: 52ch;
   color: var(--su-slate);
-  font-size: clamp(0.98rem, 1.28vw, 1.1rem);
+  font-size: clamp(0.94rem, 0.88rem + 0.24vw, 1.12rem);
   line-height: 1.6;
 }
 
