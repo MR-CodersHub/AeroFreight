@@ -217,30 +217,38 @@
 
   /* ---- 4. MAINTENANCE PAGE ---- */
   function initMaintenance() {
-    const c = document.getElementById('maint-turbine-webgl');
-    if (!c) return;
-    if (AF.WebGLTurbine) AF.WebGLTurbine(c);
+    const isMaintPage = document.getElementById('maint-countdown-grid') || document.getElementById('maint-notify-form');
+    if (!isMaintPage) return;
 
     const settings = AF.Store ? AF.Store.getSettings() : null;
+    const targetIso = (settings && settings.maintenanceReopenIso) ? settings.maintenanceReopenIso : '2026-12-12T04:00:00Z';
+
     if (settings) {
       const notice = document.getElementById('maint-notice-copy');
-      if (notice) notice.textContent = settings.maintenanceNotice;
-      const targetIso = settings.maintenanceReopenIso || '2026-12-12T04:00:00Z';
-      document.getElementById('maint-reopen-utc').textContent = `Target: ${targetIso.replace('T', ' ').replace('Z', ' UTC')}`;
-
-      const updateCd = () => {
-        const targetTime = Math.max(Date.now() + 60000, new Date(targetIso).getTime());
-        const diff = Math.max(0, targetTime - Date.now());
-        const hrs = Math.floor(diff / 3600000);
-        const mins = Math.floor((diff % 3600000) / 60000);
-        const secs = Math.floor((diff % 60000) / 1000);
-        document.getElementById('cd-hours').textContent = String(hrs).padStart(2, '0');
-        document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
-        document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
-      };
-      updateCd();
-      setInterval(updateCd, 1000);
+      if (notice && settings.maintenanceNotice) notice.textContent = settings.maintenanceNotice;
     }
+
+    const targetLabel = document.getElementById('maint-reopen-utc');
+    if (targetLabel) targetLabel.textContent = `Target: ${targetIso.replace('T', ' ').replace('Z', ' UTC')}`;
+
+    const hrsEl = document.getElementById('cd-hours');
+    const minsEl = document.getElementById('cd-mins');
+    const secsEl = document.getElementById('cd-secs');
+    const statusEl = document.getElementById('cd-status');
+
+    const updateCd = () => {
+      const targetTime = new Date(targetIso).getTime();
+      const diff = Math.max(0, (isNaN(targetTime) ? Date.now() + 3600000 : targetTime) - Date.now());
+      const hrs = Math.floor(diff / 3600000);
+      const mins = Math.floor((diff % 3600000) / 60000);
+      const secs = Math.floor((diff % 60000) / 1000);
+      if (hrsEl) hrsEl.textContent = String(hrs).padStart(2, '0');
+      if (minsEl) minsEl.textContent = String(mins).padStart(2, '0');
+      if (secsEl) secsEl.textContent = String(secs).padStart(2, '0');
+      if (statusEl) statusEl.textContent = diff === 0 ? 'BACK ONLINE' : 'STANDBY OK';
+    };
+    updateCd();
+    setInterval(updateCd, 1000);
 
     const nf = document.getElementById('maint-notify-form');
     if (nf) {

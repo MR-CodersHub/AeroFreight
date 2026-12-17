@@ -1317,6 +1317,203 @@ html[data-theme="light"] body.af-editorial-page .af-svc-flight-sec--sand {
   }
 }
 
+/* ==========================================================================
+   Booking Sections 2–6: Sky-Blue S-Curve Porcelain Editorial Canvas
+   Inspired by cool off-white gallery ground + #6CB2DC S-curve dashed
+   trajectory and quad-engine widebody freighter silhouette.
+   ========================================================================== */
+.af-bk-sec {
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(16, 44, 70, 0.12);
+}
+
+.af-bk-sec--porcelain {
+  background: #F6F7F8;
+  color: var(--av-charcoal);
+}
+
+.af-bk-sec--white {
+  background: #FFFFFF;
+  color: var(--av-charcoal);
+}
+
+.af-bk-sec--cloud {
+  background: #F1F6FA;
+  color: var(--av-charcoal);
+}
+
+html[data-theme="light"] body.af-editorial-page .af-bk-sec--porcelain {
+  background: #EDF3F8;
+}
+
+.af-bk-path-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.af-bk-path-bg svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.af-bk-sec > .af-container {
+  position: relative;
+  z-index: 2;
+}
+
+.af-bk-sec .af-eyebrow {
+  color: #1769AA;
+}
+
+.af-bk-sec .af-eyebrow::before {
+  background: #5FA8D3;
+}
+
+.af-bk-sec .af-h2 {
+  color: #102C46;
+}
+
+/* Open Editorial Sheets (Minimal Borders, No Heavy SaaS Box Shadows) */
+.af-bk-open-sheet {
+  display: grid;
+  gap: 1.35rem;
+  align-content: start;
+}
+
+.af-bk-ledger-sheet {
+  border-top: 2px solid #102C46;
+  border-bottom: 1px solid rgba(16, 44, 70, 0.16);
+  padding-block: clamp(1.35rem, 2.8vw, 2.15rem);
+  display: grid;
+  gap: 1.5rem;
+}
+
+.af-bk-stat-line {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid rgba(16, 44, 70, 0.16);
+  border-bottom: 1px solid rgba(16, 44, 70, 0.16);
+}
+
+.af-bk-stat-item {
+  padding: 0.9rem 1rem 0.9rem 0;
+  display: grid;
+  gap: 0.28rem;
+}
+
+.af-bk-stat-item + .af-bk-stat-item {
+  padding-left: 1.25rem;
+  border-left: 1px solid rgba(16, 44, 70, 0.16);
+}
+
+.af-bk-stat-item small {
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #4C5B69;
+}
+
+.af-bk-stat-item strong {
+  font-family: var(--font-mono);
+  font-size: clamp(0.95rem, 0.88rem + 0.25vw, 1.12rem);
+  color: #102C46;
+}
+
+.af-bk-vol-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  padding: 1rem 1.25rem;
+  background: #EDF5FB;
+  border-left: 4px solid #4A98C8;
+  border-radius: 2px;
+  color: #102C46;
+}
+
+.af-bk-sec .af-mode-pill {
+  background: #FFFFFF;
+  border-color: rgba(74, 152, 200, 0.42);
+  color: #102C46;
+}
+
+.af-bk-sec .af-mode-pill:hover {
+  border-color: #1769AA;
+  background: #EAF6FC;
+  color: #1769AA;
+}
+
+.af-bk-sec .af-mode-pill.is-active {
+  background: #1769AA;
+  border-color: #1769AA;
+  color: #FFFFFF;
+}
+
+.af-bk-sec .af-choice-card {
+  background: #FFFFFF;
+  border: 1px solid rgba(16, 44, 70, 0.18);
+  border-top: 3px solid #D8E6F2;
+  box-shadow: none;
+}
+
+.af-bk-sec .af-choice-card:hover {
+  border-color: #5FA8D3;
+  border-top-color: #5FA8D3;
+}
+
+.af-bk-sec .af-choice-card.is-selected {
+  border-color: #1769AA;
+  border-top: 3px solid #1769AA;
+  background: #F4FAFF;
+  box-shadow: 0 12px 26px rgba(23, 105, 170, 0.08);
+}
+
+.af-bk-schedule-bar {
+  border-top: 1px solid rgba(16, 44, 70, 0.18);
+  padding-top: 1.35rem;
+}
+
+.af-bk-review-sheet {
+  background: #FFFFFF;
+  border: 1px solid rgba(16, 44, 70, 0.2);
+  border-top: 4px solid #1769AA;
+  padding: clamp(1.25rem, 3vw, 2.1rem);
+  border-radius: 2px;
+  display: grid;
+  gap: 1.15rem;
+}
+
+.af-bk-confirm-sheet {
+  background: #FFFFFF;
+  border: 1px solid rgba(16, 44, 70, 0.18);
+  border-left: 4px solid #5FA8D3;
+  padding: clamp(1.25rem, 3vw, 2.1rem);
+  border-radius: 2px;
+  display: grid;
+  gap: 1.05rem;
+}
+
+@media (max-width: 640px) {
+  .af-bk-path-bg {
+    opacity: 0.32;
+  }
+  .af-bk-stat-line {
+    grid-template-columns: 1fr;
+  }
+  .af-bk-stat-item + .af-bk-stat-item {
+    padding-left: 0;
+    border-left: none;
+    border-top: 1px solid rgba(16, 44, 70, 0.14);
+  }
+}
+
 .af-editorial-page .af-map-box {
   border-radius: 3px;
   border: 1px solid var(--rule-navy-strong);

@@ -55,19 +55,28 @@
         </div>
       </section>
 
-      <!-- SECTION 2: Origin & Destination Selection -->
-      <section class="af-section af-ed-band--white" id="book-step-route" aria-labelledby="bk-route-title">
+      <!-- SECTION 2: Origin & Destination Selection (Air-Gallery Porcelain + Sky-Blue Quad-Jet S-Curve) -->
+      <section class="af-section af-bk-sec af-bk-sec--porcelain" id="book-step-route" aria-labelledby="bk-route-title">
+        <div class="af-bk-path-bg" aria-hidden="true">
+          <svg viewBox="0 0 1440 620" preserveAspectRatio="xMidYMid slice">
+            <path d="M-20,310 C220,175 430,220 535,415 C640,605 895,585 955,355 C990,225 940,145 895,102" fill="none" stroke="#6CB2DC" stroke-width="8" stroke-dasharray="10 10" opacity="0.24"/>
+            <g transform="translate(888 84) rotate(-42)">
+              <path d="M0,-32 L6,-12 L14,-4 L14,-10 L19,-10 L19,0 L34,11 L34,18 L6,6 L4,21 L14,29 L14,34 L0,29 L-14,34 L-14,29 L-4,21 L-6,6 L-34,18 L-34,11 L-19,0 L-19,-10 L-14,-10 L-14,-4 L-6,-12 Z" fill="#5FA8D3" opacity="0.28"/>
+            </g>
+          </svg>
+        </div>
+
         <div class="af-container">
           <div class="af-section-header reveal-item">
             <div class="af-section-header__copy">
-              <span class="af-eyebrow">STEP 01 · ORIGIN &amp; DESTINATION</span>
+              <span class="af-eyebrow">STEP 01 // ORIGIN &amp; DESTINATION</span>
               <h2 class="af-h2" id="bk-route-title">Select Airside Departure &amp; Arrival Terminals.</h2>
             </div>
             <span class="af-badge af-badge--info" id="bk-corridor-badge">INTERNATIONAL CORRIDOR</span>
           </div>
 
           <div class="af-network-stage reveal-item">
-            <div class="af-panel af-panel--elevated" style="display:grid;gap:1.25rem;align-content:start;">
+            <div class="af-bk-open-sheet">
               <div class="af-form-grid-2">
                 <div class="af-field">
                   <label class="af-label" for="bk-origin">Origin Airport Hub *</label>
@@ -82,18 +91,18 @@
                 </div>
               </div>
 
-              <div class="af-telemetry-grid">
-                <div class="af-telemetry-stat">
+              <div class="af-bk-stat-line">
+                <div class="af-bk-stat-item">
                   <small>Great-Circle Distance</small>
                   <strong id="bk-distance">7,540 km</strong>
                 </div>
-                <div class="af-telemetry-stat">
+                <div class="af-bk-stat-item">
                   <small>Corridor Classification</small>
                   <strong id="bk-scope-label">International Widebody</strong>
                 </div>
               </div>
 
-              <p class="text-muted" style="font-size:0.88rem;">
+              <p class="text-muted" style="font-size:0.9rem;">
                 Origin and destination hubs cannot be identical. Selecting hubs inside the same national zone automatically enables Domestic Air tariffs.
               </p>
             </div>
@@ -105,18 +114,27 @@
         </div>
       </section>
 
-      <!-- SECTION 3: Cargo Information Form -->
-      <section class="af-section af-ed-band--grey" id="book-step-cargo" aria-labelledby="bk-cargo-title">
+      <!-- SECTION 3: Cargo Information Form (Crisp White Ground + Descending Sky-Blue S-Curve) -->
+      <section class="af-section af-bk-sec af-bk-sec--white" id="book-step-cargo" aria-labelledby="bk-cargo-title">
+        <div class="af-bk-path-bg" aria-hidden="true">
+          <svg viewBox="0 0 1440 620" preserveAspectRatio="xMidYMid slice">
+            <path d="M1460,210 C1180,380 960,120 715,310 C490,485 260,550 110,415" fill="none" stroke="#6CB2DC" stroke-width="8" stroke-dasharray="10 10" opacity="0.20"/>
+            <g transform="translate(96 396) rotate(-52)">
+              <path d="M0,-30 L5.5,-11 L13,-4 L13,-9 L18,-9 L18,0 L32,10 L32,16 L5.5,5 L4,19 L13,27 L13,32 L0,27 L-13,32 L-13,27 L-4,19 L-5.5,5 L-32,16 L-32,10 L-18,0 L-18,-9 L-13,-9 L-13,-4 L-5.5,-11 Z" fill="#5FA8D3" opacity="0.24"/>
+            </g>
+          </svg>
+        </div>
+
         <div class="af-container">
           <div class="af-section-header reveal-item">
             <div class="af-section-header__copy">
-              <span class="af-eyebrow">STEP 02 · CARGO MANIFEST &amp; CUBING</span>
+              <span class="af-eyebrow">STEP 02 // CARGO MANIFEST &amp; CUBING</span>
               <h2 class="af-h2" id="bk-cargo-title">Dimensions, Mass &amp; Special Handling Protocols.</h2>
             </div>
             <span class="af-badge af-badge--orange" id="bk-chargeable-pill">CHARGEABLE: 300 KG</span>
           </div>
 
-          <div class="af-panel af-panel--elevated reveal-item" style="display:grid;gap:1.5rem;">
+          <div class="af-bk-ledger-sheet reveal-item">
             <div class="af-form-grid-3">
               <div class="af-field">
                 <label class="af-label" for="bk-cargo-type">Cargo Classification *</label>
@@ -159,14 +177,14 @@
               </div>
             </div>
 
-            <div class="af-alert af-alert--info" style="justify-content:space-between;flex-wrap:wrap;align-items:center;">
+            <div class="af-bk-vol-strip">
               <span>
                 <strong>IATA 1:6000 Volumetric Calculation:</strong>
                 Actual Mass: <span id="bk-out-actual" class="af-mono">280 kg</span> ·
                 Volumetric Mass: <span id="bk-out-vol" class="af-mono">381.3 kg</span> ·
-                <strong class="text-orange">Chargeable: <span id="bk-out-charge" class="af-mono">381.3 kg</span></strong>
+                <strong style="color:#1769AA;">Chargeable: <span id="bk-out-charge" class="af-mono">381.3 kg</span></strong>
               </span>
-              <span class="af-mono" style="font-size:0.76rem;" id="bk-vol-note">Billed by Volumetric Weight</span>
+              <span class="af-mono" style="font-size:0.76rem;color:#102C46;font-weight:600;" id="bk-vol-note">Billed by Volumetric Weight</span>
             </div>
 
             <div>
@@ -184,17 +202,26 @@
         </div>
       </section>
 
-      <!-- SECTION 4: Service Type & Preferred Shipping Schedule Selection -->
-      <section class="af-section af-ed-band--ice" id="book-step-service" aria-labelledby="bk-svc-title">
+      <!-- SECTION 4: Service Type & Preferred Shipping Schedule Selection (Cloud Porcelain + S-Curve Wave) -->
+      <section class="af-section af-bk-sec af-bk-sec--cloud" id="book-step-service" aria-labelledby="bk-svc-title">
+        <div class="af-bk-path-bg" aria-hidden="true">
+          <svg viewBox="0 0 1440 580" preserveAspectRatio="xMidYMid slice">
+            <path d="M-30,450 C260,310 510,505 790,340 C1020,200 1230,310 1320,105" fill="none" stroke="#6CB2DC" stroke-width="8" stroke-dasharray="10 10" opacity="0.22"/>
+            <g transform="translate(1328 84) rotate(22)">
+              <path d="M0,-32 L6,-12 L14,-4 L14,-10 L19,-10 L19,0 L34,11 L34,18 L6,6 L4,21 L14,29 L14,34 L0,29 L-14,34 L-14,29 L-4,21 L-6,6 L-34,18 L-34,11 L-19,0 L-19,-10 L-14,-10 L-14,-4 L-6,-12 Z" fill="#5FA8D3" opacity="0.26"/>
+            </g>
+          </svg>
+        </div>
+
         <div class="af-container">
           <div class="af-section-header reveal-item">
             <div class="af-section-header__copy">
-              <span class="af-eyebrow">STEP 03 · SERVICE TIER &amp; FLIGHT ROTATION</span>
+              <span class="af-eyebrow">STEP 03 // SERVICE TIER &amp; FLIGHT ROTATION</span>
               <h2 class="af-h2" id="bk-svc-title">Choose Velocity Class &amp; Freighter Departure.</h2>
             </div>
           </div>
 
-          <div class="reveal-item" style="display:grid;gap:1.5rem;">
+          <div class="reveal-item" style="display:grid;gap:1.65rem;">
             <div class="af-choice-cards" id="bk-service-choices" role="radiogroup" aria-label="Air Cargo Service Tiers">
               <button type="button" class="af-choice-card" data-service="Standard Air">
                 <span class="af-mono text-ice" style="font-size:0.74rem;">TIER 01</span>
@@ -218,7 +245,7 @@
               </button>
             </div>
 
-            <div class="af-panel af-panel--elevated af-form-grid-2">
+            <div class="af-bk-schedule-bar af-form-grid-2">
               <div class="af-field">
                 <label class="af-label" for="bk-flight">Preferred Freighter Schedule *</label>
                 <select class="af-select" id="bk-flight"></select>
@@ -233,18 +260,27 @@
         </div>
       </section>
 
-      <!-- SECTION 5: Customer & Contact Information With Validation -->
-      <section class="af-section af-ed-band--white" id="book-step-customer" aria-labelledby="bk-cust-title">
+      <!-- SECTION 5: Customer & Contact Information With Validation (Pure White + Sweeping Upper Loop) -->
+      <section class="af-section af-bk-sec af-bk-sec--white" id="book-step-customer" aria-labelledby="bk-cust-title">
+        <div class="af-bk-path-bg" aria-hidden="true">
+          <svg viewBox="0 0 1440 580" preserveAspectRatio="xMidYMid slice">
+            <path d="M60,540 C380,490 420,165 735,215 C990,255 1135,440 1265,135" fill="none" stroke="#6CB2DC" stroke-width="8" stroke-dasharray="10 10" opacity="0.18"/>
+            <g transform="translate(1272 114) rotate(26)">
+              <path d="M0,-30 L5.5,-11 L13,-4 L13,-9 L18,-9 L18,0 L32,10 L32,16 L5.5,5 L4,19 L13,27 L13,32 L0,27 L-13,32 L-13,27 L-4,19 L-5.5,5 L-32,16 L-32,10 L-18,0 L-18,-9 L-13,-9 L-13,-4 L-5.5,-11 Z" fill="#5FA8D3" opacity="0.22"/>
+            </g>
+          </svg>
+        </div>
+
         <div class="af-container">
           <div class="af-section-header reveal-item">
             <div class="af-section-header__copy">
-              <span class="af-eyebrow">STEP 04 · SHIPPER &amp; CONSIGNEE DETAILS</span>
+              <span class="af-eyebrow">STEP 04 // SHIPPER &amp; CONSIGNEE DETAILS</span>
               <h2 class="af-h2" id="bk-cust-title">Authorized Dispatch Contact &amp; Incoterms.</h2>
             </div>
             <button type="button" class="af-btn af-btn--glass af-btn--sm" id="bk-autofill-btn">Autofill Demo Shipper</button>
           </div>
 
-          <div class="af-panel af-panel--elevated reveal-item" style="display:grid;gap:1.25rem;">
+          <div class="af-bk-ledger-sheet reveal-item">
             <div class="af-form-grid-3">
               <div class="af-field">
                 <label class="af-label" for="bk-name">Shipper Full Name *</label>
@@ -300,49 +336,60 @@
         </div>
       </section>
 
-      <!-- SECTION 6: Booking Review, Submission Confirmation & Next-Step Information -->
-      <section class="af-section af-ed-band--navy" id="book-step-review" aria-labelledby="bk-review-title">
+      <!-- SECTION 6: Booking Review, Submission Confirmation & Next-Step Information (Porcelain Gallery + Climbing Quad-Jet) -->
+      <section class="af-section af-bk-sec af-bk-sec--porcelain" id="book-step-review" aria-labelledby="bk-review-title">
+        <div class="af-bk-path-bg" aria-hidden="true">
+          <svg viewBox="0 0 1440 620" preserveAspectRatio="xMidYMid slice">
+            <path d="M-20,380 C190,190 480,220 570,415 C675,620 960,565 1030,295 C1070,150 1010,115 955,75" fill="none" stroke="#6CB2DC" stroke-width="8" stroke-dasharray="10 10" opacity="0.24"/>
+            <g transform="translate(946 62) rotate(-38)">
+              <path d="M0,-34 L6.5,-13 L15,-4 L15,-10 L20,-10 L20,0 L36,12 L36,19 L6.5,7 L4.5,23 L15,31 L15,36 L0,31 L-15,36 L-15,31 L-4.5,23 L-6.5,7 L-36,19 L-36,12 L-20,0 L-20,-10 L-15,-10 L-15,-4 L-6.5,-13 Z" fill="#5FA8D3" opacity="0.30"/>
+            </g>
+          </svg>
+        </div>
+
         <div class="af-container">
           <div class="af-section-header reveal-item">
             <div class="af-section-header__copy">
-              <span class="af-eyebrow">STEP 05 · MANIFEST REVIEW &amp; CONFIRMATION</span>
+              <span class="af-eyebrow">STEP 05 // MANIFEST REVIEW &amp; CONFIRMATION</span>
               <h2 class="af-h2" id="bk-review-title">Inspect Illustrative Air Waybill &amp; Dispatch.</h2>
             </div>
           </div>
 
           <div class="af-editorial-split reveal-item" style="align-items:start;">
-            <form id="af-booking-form" novalidate class="af-panel af-panel--elevated" style="display:grid;gap:1rem;">
-              <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border-subtle);padding-bottom:0.85rem;">
-                <span class="af-mono text-orange" style="font-weight:700;">LIVE MANIFEST SUMMARY</span>
+            <form id="af-booking-form" novalidate class="af-bk-review-sheet">
+              <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(16,44,70,0.14);padding-bottom:0.85rem;">
+                <span class="af-mono" style="font-weight:700;color:#1769AA;">LIVE MANIFEST SUMMARY</span>
                 <span class="af-badge af-badge--warning">ILLUSTRATIVE DEMO QUOTE</span>
               </div>
 
-              <div class="af-telemetry-grid">
-                <div class="af-telemetry-stat">
+              <div class="af-bk-stat-line">
+                <div class="af-bk-stat-item">
                   <small>Corridor</small>
                   <strong id="rev-route">ANC → FRA</strong>
                 </div>
-                <div class="af-telemetry-stat">
+                <div class="af-bk-stat-item">
                   <small>Service &amp; Flight</small>
                   <strong id="rev-service">Priority Air · AF-804</strong>
                 </div>
-                <div class="af-telemetry-stat">
+              </div>
+              <div class="af-bk-stat-line" style="border-top:none;">
+                <div class="af-bk-stat-item">
                   <small>Chargeable Mass</small>
                   <strong id="rev-weight">381.3 kg</strong>
                 </div>
-                <div class="af-telemetry-stat">
+                <div class="af-bk-stat-item">
                   <small>Est. Transit Window</small>
                   <strong id="rev-transit">12–16 hrs</strong>
                 </div>
               </div>
 
-              <div style="display:grid;gap:0.45rem;font-size:0.92rem;border-top:1px solid var(--border-subtle);padding-top:0.85rem;">
+              <div style="display:grid;gap:0.48rem;font-size:0.94rem;padding-top:0.35rem;">
                 <div style="display:flex;justify-content:space-between;"><span>Base Air Freight (<span id="rev-rate-kg">$5.45</span>/kg)</span><strong id="rev-base">$2,078</strong></div>
                 <div style="display:flex;justify-content:space-between;"><span>Fuel &amp; Operational Surcharge</span><strong id="rev-fuel">$395</strong></div>
                 <div style="display:flex;justify-content:space-between;"><span>Screening, Insurance &amp; Customs</span><strong id="rev-fees">$126</strong></div>
-                <div style="display:flex;justify-content:space-between;border-top:1px solid var(--border-strong);padding-top:0.65rem;margin-top:0.25rem;font-size:1.18rem;">
+                <div style="display:flex;justify-content:space-between;border-top:2px solid #102C46;padding-top:0.7rem;margin-top:0.3rem;font-size:1.22rem;">
                   <strong>Illustrative Total</strong>
-                  <strong class="text-orange" id="rev-total">$2,599 USD</strong>
+                  <strong style="color:#1769AA;" id="rev-total">$2,599 USD</strong>
                 </div>
               </div>
 
@@ -353,13 +400,13 @@
               <button type="submit" class="af-btn af-btn--primary af-btn--lg" data-magnetic>Confirm &amp; Issue Demo Air Waybill</button>
             </form>
 
-            <div class="af-panel" id="bk-confirmation-box" aria-live="polite" style="display:grid;gap:1rem;">
-              <span class="af-mono text-ice" style="font-size:0.78rem;">NEXT STEPS &amp; CONFIRMATION STATUS</span>
+            <div class="af-bk-confirm-sheet" id="bk-confirmation-box" aria-live="polite">
+              <span class="af-mono text-ice" style="font-size:0.78rem;font-weight:700;">NEXT STEPS &amp; CONFIRMATION STATUS</span>
               <h3 class="af-h3">Awaiting Manifest Submission</h3>
               <p class="text-muted">
                 Upon submitting this booking form, AeroFreight immediately assigns a unique demonstration Air Waybill (`AF-XXX-XXXXXX`), registers an initial tracking checkpoint (`Booking Received`), and generates a matching invoice inside your User Dashboard.
               </p>
-              <div style="display:grid;gap:0.6rem;font-size:0.9rem;border-top:1px solid var(--border-subtle);padding-top:0.85rem;">
+              <div style="display:grid;gap:0.65rem;font-size:0.92rem;border-top:1px solid rgba(16,44,70,0.14);padding-top:0.9rem;">
                 <div>1. Receive instant demonstration AWB &amp; printable dispatch receipt</div>
                 <div>2. Monitor all 9 tracking milestones inside Tracking &amp; Admin Ops</div>
                 <div>3. Download Commercial Invoice &amp; Packing checklists from Documentation</div>
