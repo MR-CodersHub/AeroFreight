@@ -1027,6 +1027,296 @@ html[data-theme="light"] body.af-editorial-page .af-ed-hero--radar {
   font-weight: 700;
 }
 
+/* ==========================================================================
+   Services Sections 2–6: Dual Flight-Path Editorial Composition
+   Inspired by warm alabaster ground + Aviation Blue (#0A62B0) &
+   Copper-Orange (#C2380B) dashed trajectories and jet silhouettes.
+   ========================================================================== */
+.af-svc-flight-sec {
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(16, 44, 70, 0.14);
+}
+
+.af-svc-flight-sec--ivory {
+  background: #F4F0E1;
+  color: var(--av-charcoal);
+}
+
+.af-svc-flight-sec--sand {
+  background: #EFEAD8;
+  color: var(--av-charcoal);
+}
+
+.af-svc-flight-sec--white {
+  background: #FFFFFF;
+  color: var(--av-charcoal);
+}
+
+.af-svc-flight-sec--mist {
+  background: #F4F8FB;
+  color: var(--av-charcoal);
+}
+
+html[data-theme="light"] body.af-editorial-page .af-svc-flight-sec--ivory {
+  background: #F7F4E9;
+}
+
+html[data-theme="light"] body.af-editorial-page .af-svc-flight-sec--sand {
+  background: #F2EEE1;
+}
+
+.af-svc-flight-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.af-svc-flight-bg svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.af-svc-flight-sec > .af-container {
+  position: relative;
+  z-index: 2;
+}
+
+/* Editorial Eyebrow & Signal Colors Matched to Flight-Path Palette */
+.af-svc-flight-sec .af-eyebrow {
+  color: #0A62B0;
+}
+
+.af-svc-flight-sec .af-eyebrow::before {
+  background: #C2380B;
+}
+
+.af-svc-flight-sec .af-h2 {
+  color: #102C46;
+}
+
+.af-svc-flight-sec .af-lead {
+  color: #394856;
+}
+
+.af-svc-flight-sec .af-btn--copper {
+  background: #C2380B;
+  border-color: #C2380B;
+  color: #FFFFFF;
+}
+
+.af-svc-flight-sec .af-btn--copper:hover {
+  background: #9E2C07;
+  border-color: #9E2C07;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgba(194, 56, 11, 0.22);
+}
+
+.af-svc-flight-sec .af-btn--cobalt {
+  background: #0A62B0;
+  border-color: #0A62B0;
+  color: #FFFFFF;
+}
+
+.af-svc-flight-sec .af-btn--cobalt:hover {
+  background: #084D8B;
+  border-color: #084D8B;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgba(10, 98, 176, 0.22);
+}
+
+/* Section 2: Open Hairline Metric Ledger (No Rectangular Cards) */
+.af-svc-open-ledger {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem 1.85rem;
+  padding-top: 0.4rem;
+}
+
+.af-svc-open-cell {
+  padding-top: 0.75rem;
+  border-top: 2px solid #0A62B0;
+  display: grid;
+  gap: 0.28rem;
+}
+
+.af-svc-open-cell--copper {
+  border-top-color: #C2380B;
+}
+
+.af-svc-open-cell small {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #4C5B69;
+}
+
+.af-svc-open-cell strong {
+  font-family: var(--font-mono);
+  font-size: clamp(0.9rem, 0.84rem + 0.22vw, 1.04rem);
+  font-weight: 700;
+  color: #102C46;
+}
+
+/* Framed Photographic Plates with Route Plate Accent */
+.af-svc-plate {
+  border-radius: 2px;
+  border: 1px solid rgba(16, 44, 70, 0.26);
+  background: #FFFFFF;
+  padding: 0.55rem;
+  box-shadow: 0 22px 44px rgba(16, 44, 70, 0.10);
+}
+
+.af-svc-plate .af-photo-frame {
+  border: none;
+  box-shadow: none;
+  border-radius: 1px;
+}
+
+.af-svc-plate-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.25rem 0.15rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #102C46;
+}
+
+.af-svc-plate-meta .is-blue { color: #0A62B0; font-weight: 700; }
+.af-svc-plate-meta .is-copper { color: #C2380B; font-weight: 700; }
+
+/* Section 3: International Parchment Diagram Strip */
+.af-svc-cross-box {
+  background: #F7F4EA;
+  border: 1px solid rgba(16, 44, 70, 0.2);
+  border-left: 4px solid #0A62B0;
+  padding: 1.15rem 1.25rem;
+  border-radius: 2px;
+}
+
+/* Section 4: NFO Dashed Runway Trajectory Timeline */
+.af-svc-runway-steps {
+  display: grid;
+  gap: 0.9rem;
+  border-left: 2px dashed #C2380B;
+  margin-left: 0.5rem;
+  padding-left: 1.35rem;
+}
+
+.af-svc-runway-node {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.35rem 1rem;
+  padding: 0.65rem 0 0.8rem;
+  border-bottom: 1px solid rgba(16, 44, 70, 0.14);
+}
+
+.af-svc-runway-node::before {
+  content: '';
+  position: absolute;
+  left: -1.78rem;
+  top: 0.98rem;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #C2380B;
+  border: 2px solid #EFEAD8;
+  box-shadow: 0 0 0 2px #C2380B;
+}
+
+.af-svc-runway-node:nth-child(2)::before {
+  background: #0A62B0;
+  box-shadow: 0 0 0 2px #0A62B0;
+}
+
+.af-svc-runway-node:nth-child(3)::before {
+  background: #156150;
+  box-shadow: 0 0 0 2px #156150;
+}
+
+.af-svc-runway-node__time {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  color: #C2380B;
+}
+
+.af-svc-runway-node:nth-child(2) .af-svc-runway-node__time {
+  color: #0A62B0;
+}
+
+.af-svc-runway-node:nth-child(3) .af-svc-runway-node__time {
+  color: #156150;
+}
+
+.af-svc-runway-node__desc {
+  font-weight: 600;
+  font-size: 0.94rem;
+  color: #102C46;
+}
+
+/* Section 5: Specialized Regulatory Corridor Dossier */
+.af-svc-dossier {
+  background: #F4F0E1;
+  border: 1px solid rgba(16, 44, 70, 0.22);
+  border-top: 3px solid #0A62B0;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border-radius: 2px;
+  box-shadow: none;
+}
+
+.af-svc-flight-sec #special-cargo-tabs .af-mode-pill {
+  border-color: rgba(16, 44, 70, 0.28);
+  color: #102C46;
+  background: #FFFFFF;
+}
+
+.af-svc-flight-sec #special-cargo-tabs .af-mode-pill:hover {
+  border-color: #0A62B0;
+  color: #0A62B0;
+  background: #EAF6FC;
+}
+
+.af-svc-flight-sec #special-cargo-tabs .af-mode-pill.is-active {
+  background: #0A62B0;
+  border-color: #0A62B0;
+  color: #FFFFFF;
+}
+
+/* Section 6: Architectural Dispatch Bar */
+.af-svc-launch-bar {
+  background: #FFFFFF;
+  border: 1px solid rgba(16, 44, 70, 0.24);
+  border-top: 4px solid #C2380B;
+  padding: clamp(1.25rem, 4vw, 3rem);
+  border-radius: 2px;
+  box-shadow: 0 22px 46px rgba(16, 44, 70, 0.09);
+  display: grid;
+  gap: 1.5rem;
+}
+
+@media (max-width: 720px) {
+  .af-svc-flight-bg {
+    opacity: 0.35;
+  }
+  .af-svc-open-ledger {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
+
 .af-editorial-page .af-map-box {
   border-radius: 3px;
   border: 1px solid var(--rule-navy-strong);
