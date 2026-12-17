@@ -979,10 +979,45 @@ body.af-home-editorial {
 }
 
 /* ==========================================================================
-   Section 04: Operations Editorial Story (Deep Aviation Navy #102C46)
+   Section 04: Operations Editorial Story (Sweeping Ascent Trajectory & Deep Navy)
    ========================================================================== */
-.af-mag-section--navy .af-mag-head {
-  border-bottom-color: var(--rule-white);
+.af-section-ops-arc {
+  position: relative;
+  overflow: hidden;
+  padding-bottom: clamp(5.2rem, 9vw, 8.2rem);
+  background: radial-gradient(ellipse 80% 65% at 72% 42%, #0D2D4E 0%, #07192E 100%);
+}
+
+.af-ops-arc-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.af-ops-arc-container {
+  position: relative;
+  z-index: 2;
+}
+
+.af-ops-arc-head {
+  display: grid;
+  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+  gap: 2rem;
+  align-items: end;
+  padding-bottom: 1.8rem;
+  margin-bottom: clamp(2rem, 3.6vw, 3rem);
+  border-bottom: 1px solid rgba(140, 207, 240, 0.22);
+}
+
+.af-ops-arc-head__right {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem 2rem;
 }
 
 .af-mag-section--navy .af-eyebrow {
@@ -1000,8 +1035,8 @@ body.af-home-editorial {
 }
 
 .af-home-editorial .af-ops-showcase {
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
-  gap: clamp(1.8rem, 3.8vw, 3.4rem);
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+  gap: clamp(1.8rem, 3.6vw, 3.2rem);
   align-items: start;
 }
 
@@ -1018,6 +1053,7 @@ body.af-home-editorial {
 
 .af-mag-section--navy .af-photo-frame {
   border-color: rgba(140, 207, 240, 0.28);
+  box-shadow: 0 22px 46px rgba(3, 14, 28, 0.42);
 }
 
 .af-home-editorial .af-photo-frame picture,
@@ -1029,16 +1065,17 @@ body.af-home-editorial {
 
 .af-home-editorial .af-photo-frame__caption {
   border-top: 1px solid rgba(140, 207, 240, 0.2);
-  background: rgba(11, 32, 52, 0.92);
+  background: rgba(8, 25, 44, 0.94);
   color: var(--av-white);
 }
 
 .af-home-editorial .af-ops-stepper {
   gap: 0;
-  border: 1px solid rgba(140, 207, 240, 0.26);
+  border: 1px solid rgba(140, 207, 240, 0.28);
   border-radius: 2px;
   overflow: hidden;
-  background: rgba(11, 32, 52, 0.72);
+  background: rgba(8, 25, 45, 0.88);
+  backdrop-filter: blur(8px);
 }
 
 .af-home-editorial .af-step-card {
@@ -1654,6 +1691,19 @@ html[data-theme="light"] body.af-home-editorial .af-mag-section--navy {
     grid-column: auto;
     grid-row: auto;
     justify-self: auto;
+  }
+  .af-ops-arc-head {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding-top: 6rem;
+  }
+  .af-ops-arc-head__spacer {
+    display: none;
+  }
+  .af-ops-arc-svg {
+    height: auto;
+    min-height: 100%;
+    opacity: 0.34;
   }
   .af-ops-sticky {
     position: static;
