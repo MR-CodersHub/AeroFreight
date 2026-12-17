@@ -1,6 +1,6 @@
 /* ==========================================================================
    AeroFreight — Home Page Controller (index.html)
-   Wires 3D WebGL Aircraft, 2D Great-Circle Map, Service Tiers & Ops Stepper
+   Wires Quick AWB Tracking, 2D Great-Circle Map, Service Tiers & Ops Stepper
    ========================================================================== */
 (function (global) {
   'use strict';
@@ -8,20 +8,6 @@
   const AF = (global.AeroFreight = global.AeroFreight || {});
 
   function initHome() {
-    // 1. Mount WebGL 3D Hero Aircraft
-    const heroCanvas = document.getElementById('home-hero-webgl');
-    const hero3d = AF.WebGLAircraftHero
-      ? AF.WebGLAircraftHero(heroCanvas, { initialMode: 'cruise', centerAircraft: true, cameraDistanceScale: 1.18 })
-      : null;
-
-    document.querySelectorAll('[data-hero-mode]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('[data-hero-mode]').forEach((b) => b.classList.remove('is-active'));
-        btn.classList.add('is-active');
-        if (hero3d) hero3d.setMode(btn.dataset.heroMode);
-      });
-    });
-
     // Quick Track Redirect
     const quickForm = document.getElementById('home-quick-track-form');
     if (quickForm) {

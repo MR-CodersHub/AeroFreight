@@ -117,10 +117,10 @@ body.af-home-editorial {
 }
 
 .af-home-editorial .af-btn {
-  border-radius: 4px;
+  border-radius: 2px;
   font-family: var(--font-sans);
   font-weight: 700;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.015em;
   box-shadow: none;
 }
 
@@ -270,7 +270,7 @@ body.af-home-editorial {
 .af-home-editorial .af-hero {
   position: relative;
   min-height: calc(100vh - var(--nav-height));
-  padding-block: clamp(2.4rem, 4.5vw, 3.8rem) 0;
+  padding-block: clamp(2rem, 3.6vw, 3.2rem) 0;
   display: flex;
   flex-direction: column;
   align-items: stretch;
@@ -294,7 +294,10 @@ body.af-home-editorial {
   height: 100%;
   display: block;
   object-fit: cover;
-  object-position: 62% 44%;
+  object-position: 64% 44%;
+  transform: scale(1.06);
+  transform-origin: 76% 48%;
+  filter: contrast(1.16) saturate(1.14) brightness(0.99);
 }
 
 .af-cover-scrim {
@@ -303,24 +306,43 @@ body.af-home-editorial {
   z-index: 1;
   pointer-events: none;
   background:
-    linear-gradient(96deg, rgba(255, 255, 255, 0.94) 0%, rgba(234, 246, 252, 0.84) 36%, rgba(234, 246, 252, 0.16) 66%, rgba(23, 105, 170, 0.08) 100%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0) 28%, rgba(16, 44, 70, 0.14) 100%);
+    radial-gradient(ellipse 46% 32% at 88% 98%, rgba(255, 255, 255, 0.86) 0%, rgba(255, 255, 255, 0.42) 55%, transparent 100%),
+    linear-gradient(96deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.80) 18%, rgba(234, 246, 252, 0.34) 36%, rgba(234, 246, 252, 0.08) 48%, rgba(23, 105, 170, 0.0) 60%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0) 22%, rgba(16, 44, 70, 0.04) 100%);
 }
 
-/* Monumental background editorial typography layered behind cover horizon */
+/* Monumental background editorial folio & datum notation */
 .af-cover-folio-ghost {
   position: absolute;
-  right: clamp(1rem, 4vw, 4rem);
-  top: clamp(1rem, 3vw, 2.5rem);
+  right: clamp(1.5rem, 4.2vw, 4.2rem);
+  top: clamp(1.2rem, 2.8vw, 2.4rem);
   z-index: 1;
   pointer-events: none;
+  user-select: none;
+  text-align: right;
+  display: grid;
+  justify-items: end;
+  gap: 0.35rem;
+}
+
+.af-cover-folio-ghost span {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: clamp(5rem, 11vw, 13rem);
-  line-height: 0.85;
-  letter-spacing: -0.03em;
-  color: rgba(23, 105, 170, 0.10);
-  user-select: none;
+  font-size: clamp(5.5rem, 11.5vw, 13.5rem);
+  line-height: 0.82;
+  letter-spacing: -0.025em;
+  color: rgba(16, 44, 70, 0.055);
+  -webkit-text-stroke: 1.25px rgba(16, 44, 70, 0.16);
+}
+
+.af-cover-folio-ghost small {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: rgba(16, 44, 70, 0.64);
+  padding-top: 0.35rem;
+  border-top: 1px solid rgba(16, 44, 70, 0.34);
 }
 
 .af-cover-stage {
@@ -330,13 +352,13 @@ body.af-home-editorial {
   flex: 1 0 auto;
   display: flex;
   align-items: flex-end;
-  padding-bottom: clamp(1.75rem, 3vw, 2.6rem);
+  padding-bottom: clamp(1.35rem, 2.4vw, 2rem);
 }
 
 .af-cover-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.72fr);
-  gap: clamp(1.5rem, 3.5vw, 3rem);
+  grid-template-columns: minmax(0, 1.35fr) minmax(240px, 320px);
+  gap: clamp(1.75rem, 3.8vw, 3.5rem);
   align-items: end;
 }
 
@@ -389,121 +411,64 @@ body.af-home-editorial {
   margin-top: 0.35rem;
 }
 
-/* Integrated Interactive WebGL 3D Flight Viewport Card (Deep Aviation Navy Insert) */
-.af-cover-3d-insert {
+/* Editorial Widebody Plate Annotation (Borderless Print Colophon) */
+.af-cover-plate-note {
   justify-self: end;
-  width: min(100%, 390px);
-  background: var(--av-navy);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  border-top: 3px solid var(--av-orange);
-  border-radius: 6px;
-  overflow: hidden;
-  box-shadow: 0 22px 48px rgba(16, 44, 70, 0.22);
+  text-align: right;
   display: grid;
+  gap: 0.28rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(16, 44, 70, 0.32);
 }
 
-.af-cover-3d-insert__head {
-  padding: 0.65rem 0.9rem;
-  border-bottom: 1px solid rgba(140, 207, 240, 0.20);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 0.65rem;
-  color: var(--av-white);
+.af-cover-plate-note__kicker {
   font-family: var(--font-mono);
-  font-size: 0.67rem;
-  letter-spacing: 0.08em;
-}
-
-.af-cover-3d-insert__title {
-  min-width: 0;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.af-cover-3d-insert__badge {
-  flex-shrink: 0;
-  white-space: nowrap;
-  background: var(--av-orange);
-  color: var(--av-navy);
-  padding: 0.2rem 0.52rem;
-  border-radius: 2px;
+  font-size: 0.66rem;
   font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--av-blue-deep);
 }
 
-.af-cover-3d-insert__canvas {
-  position: relative;
-  height: 185px;
-  background: radial-gradient(circle at 55% 44%, #1C4A76 0%, var(--av-navy-deep) 88%);
+.af-cover-plate-note strong {
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--av-navy);
+  line-height: 1.05;
 }
 
-.af-cover-3d-insert__canvas canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
-  cursor: grab;
-  touch-action: pan-y;
-}
-
-.af-cover-3d-insert__canvas canvas:active {
-  cursor: grabbing;
-}
-
-.af-cover-3d-insert__modes {
-  padding: 0.62rem 0.75rem;
-  background: rgba(11, 32, 52, 0.94);
-  border-top: 1px solid rgba(140, 207, 240, 0.16);
-  display: flex;
-  gap: 0.35rem;
-  justify-content: space-between;
-}
-
-.af-home-editorial .af-mode-pill {
-  flex: 1 1 0;
-  text-align: center;
-  border-radius: 3px;
-  border: 1px solid rgba(140, 207, 240, 0.26);
-  background: rgba(255, 255, 255, 0.06);
-  color: var(--av-ice);
+.af-cover-plate-note small {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
-  padding: 0.38rem 0.42rem;
-  white-space: nowrap;
-}
-
-.af-home-editorial .af-mode-pill.is-active,
-.af-home-editorial .af-mode-pill:hover {
-  background: var(--av-blue);
-  border-color: var(--av-sky);
-  color: var(--av-white);
+  font-size: 0.64rem;
   font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--av-charcoal);
 }
 
-/* Turkish-Airlines Inspired Crisp White Editorial Horizon Dock */
+/* Integrated Cover Dispatch Ledger & Manifest Lookup */
 .af-horizon-console {
   position: relative;
   z-index: 4;
   width: 100%;
-  background: var(--av-white);
-  border-top: 2px solid var(--av-navy);
-  box-shadow: 0 -8px 30px rgba(16, 44, 70, 0.06);
+  background: rgba(255, 255, 255, 0.96);
+  border-top: 1px solid rgba(16, 44, 70, 0.18);
+  box-shadow: none;
 }
 
 .af-horizon-console__grid {
   display: grid;
-  grid-template-columns: minmax(320px, 1.15fr) minmax(420px, 1.45fr);
+  grid-template-columns: minmax(320px, 1.05fr) minmax(420px, 1.55fr);
   align-items: stretch;
 }
 
 .af-horizon-cell {
-  padding: 1rem 1.4rem;
+  padding: 0.85rem 1.5rem;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 0.45rem;
+  gap: 0.42rem;
 }
 
 .af-horizon-cell:first-child {
@@ -520,9 +485,9 @@ body.af-home-editorial {
 
 .af-horizon-kicker {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.65rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.14em;
   color: var(--av-blue);
   display: flex;
   justify-content: space-between;
@@ -530,20 +495,23 @@ body.af-home-editorial {
 }
 
 .af-home-editorial .af-hero__quick-track {
-  border-radius: 4px;
-  padding: 0.25rem;
-  background: var(--av-soft-grey);
-  border: 1px solid var(--rule-navy-strong);
+  border-radius: 0;
+  padding: 0 0 0.2rem;
+  background: transparent;
+  border: none;
+  border-bottom: 1.5px solid var(--av-navy);
   max-width: none;
-  gap: 0.35rem;
+  gap: 0.65rem;
   flex-wrap: nowrap;
+  align-items: center;
 }
 
 .af-home-editorial .af-hero__quick-track input {
-  padding: 0.48rem 0.75rem;
+  padding: 0.34rem 0;
   font-family: var(--font-mono);
-  font-size: 0.88rem;
+  font-size: 0.9rem;
   font-weight: 600;
+  letter-spacing: 0.04em;
   color: var(--av-navy);
 }
 
@@ -629,10 +597,10 @@ body.af-home-editorial {
   grid-template-columns: minmax(0, 1.58fr) minmax(0, 0.82fr);
   gap: 0;
   border: 1px solid var(--rule-navy-strong);
-  border-radius: 6px;
+  border-radius: 2px;
   overflow: hidden;
   background: var(--av-white);
-  box-shadow: 0 22px 54px rgba(16, 44, 70, 0.08);
+  box-shadow: none;
 }
 
 .af-home-editorial .af-map-box {
@@ -644,8 +612,8 @@ body.af-home-editorial {
 
 .af-home-editorial .af-map-legend {
   background: rgba(11, 32, 52, 0.90);
-  border: 1px solid rgba(140, 207, 240, 0.28);
-  border-radius: 4px;
+  border: 1px solid rgba(140, 207, 240, 0.24);
+  border-radius: 2px;
   color: var(--av-white);
 }
 
@@ -681,9 +649,9 @@ body.af-home-editorial {
 }
 
 .af-home-editorial .af-hub-inspector .af-telemetry-stat {
-  background: var(--av-ice) !important;
-  border: 1px solid var(--rule-ice);
-  border-radius: 4px;
+  background: var(--av-soft-grey) !important;
+  border: 1px solid var(--rule-navy);
+  border-radius: 2px;
 }
 
 .af-home-editorial .af-hub-inspector .af-telemetry-stat small {
@@ -717,21 +685,21 @@ body.af-home-editorial {
   padding: 0;
   cursor: pointer;
   border: 1px solid var(--rule-navy);
-  border-radius: 6px;
+  border-radius: 2px;
   overflow: hidden;
-  transition: transform 0.28s var(--ease-expo), border-color 0.22s ease, box-shadow 0.28s var(--ease-expo);
+  transition: transform 0.28s var(--ease-expo), border-color 0.22s ease;
 }
 
 .af-home-editorial #home-service-tiers .af-svc-feature.af-tier-row:hover {
   transform: translateY(-2px);
   border-color: var(--av-blue);
-  box-shadow: 0 18px 38px rgba(16, 44, 70, 0.09);
+  box-shadow: none;
 }
 
 .af-home-editorial #home-service-tiers .af-svc-feature.af-tier-row.is-active {
   transform: none;
   border-color: var(--av-blue);
-  box-shadow: 0 0 0 2px rgba(23, 105, 170, 0.18), 0 18px 38px rgba(16, 44, 70, 0.10);
+  box-shadow: inset 0 0 0 1px var(--av-blue);
 }
 
 /* 01 — Ice Blue Wide Architectural Lead */
@@ -903,11 +871,13 @@ body.af-home-editorial {
 /* Selected Service Specification Ribbon below Collage */
 .af-service-selected-bar {
   margin-top: 1.5rem;
-  padding: 1.25rem 1.5rem;
-  border: 1px solid var(--rule-navy-strong);
-  border-left: 4px solid var(--av-orange);
-  border-radius: 6px;
-  background: var(--av-white);
+  padding: 1.15rem 1.4rem;
+  border: none;
+  border-top: 1px solid var(--rule-navy-strong);
+  border-bottom: 1px solid var(--rule-navy-strong);
+  border-left: 3px solid var(--av-orange);
+  border-radius: 0;
+  background: var(--av-soft-grey);
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
@@ -962,7 +932,7 @@ body.af-home-editorial {
 }
 
 .af-home-editorial .af-photo-frame {
-  border-radius: 6px;
+  border-radius: 2px;
   border: 1px solid var(--rule-navy-strong);
   background: var(--av-navy-deep);
 }
@@ -987,7 +957,7 @@ body.af-home-editorial {
 .af-home-editorial .af-ops-stepper {
   gap: 0;
   border: 1px solid rgba(140, 207, 240, 0.26);
-  border-radius: 6px;
+  border-radius: 2px;
   overflow: hidden;
   background: rgba(11, 32, 52, 0.72);
 }
@@ -1304,9 +1274,9 @@ html[data-theme="light"] body.af-home-editorial .af-mag-section--navy {
     grid-template-columns: 1fr;
     gap: 1.75rem;
   }
-  .af-cover-3d-insert {
+  .af-cover-plate-note {
     justify-self: start;
-    width: min(100%, 440px);
+    text-align: left;
   }
   .af-horizon-console__grid {
     grid-template-columns: 1fr;
@@ -1387,9 +1357,6 @@ html[data-theme="light"] body.af-home-editorial .af-mag-section--navy {
     margin-bottom: 1.5rem;
     gap: 0.9rem;
   }
-  .af-cover-3d-insert__canvas {
-    height: 165px;
-  }
   .af-horizon-specs {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.65rem 1rem;
@@ -1410,9 +1377,6 @@ html[data-theme="light"] body.af-home-editorial .af-mag-section--navy {
 }
 
 @media (max-width: 440px) {
-  .af-cover-3d-insert__hint {
-    display: none;
-  }
   .af-metric-ledger {
     grid-template-columns: 1fr;
   }
@@ -1440,13 +1404,6 @@ html[data-theme="light"] body.af-home-editorial .af-mag-section--navy {
   }
   .af-home-editorial .af-hero__quick-track .af-btn {
     width: 100%;
-  }
-  .af-cover-3d-insert__modes {
-    flex-wrap: wrap;
-  }
-  .af-home-editorial .af-mode-pill {
-    font-size: 0.66rem;
-    padding: 0.34rem 0.45rem;
   }
 }
 
