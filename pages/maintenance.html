@@ -14,474 +14,163 @@
   <link rel="stylesheet" href="../assets/css/global.css" />
   <link rel="stylesheet" href="../assets/css/pages.css" />
   <link rel="stylesheet" href="../assets/css/editorial-pages.css" />
-  <style>
-    .maint-status-hero {
-      position: relative;
-      overflow: hidden;
-      background: linear-gradient(135deg, #071B2F 0%, #0D2D4A 48%, #12406A 100%);
-      padding: clamp(2.2rem, 5vw, 4.5rem) 0;
-      border-bottom: 1px solid rgba(140, 207, 240, 0.18);
-    }
-    .maint-status-hero::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(ellipse 55% 70% at 78% 35%, rgba(23, 105, 170, 0.28) 0%, transparent 70%),
-        linear-gradient(180deg, rgba(255,255,255,0.02) 0%, transparent 100%);
-      pointer-events: none;
-    }
-    .maint-status-grid {
-      position: relative;
-      z-index: 1;
-      display: grid;
-      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-      gap: clamp(1.5rem, 4vw, 3.5rem);
-      align-items: center;
-    }
-    .maint-status-copy { display: grid; gap: 1.1rem; max-width: 640px; }
-    .maint-status-copy .af-lead { color: #D2DFEF; max-width: 58ch; }
-    .maint-pill-row { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
-    .maint-pill {
-      display: inline-flex; align-items: center; gap: 0.45rem;
-      padding: 0.45rem 0.8rem; border-radius: 999px;
-      font-family: "IBM Plex Mono", monospace; font-size: 0.68rem; font-weight: 600;
-      letter-spacing: 0.08em; text-transform: uppercase;
-      border: 1px solid rgba(140, 207, 240, 0.28); color: #D8ECFA;
-      background: rgba(11, 32, 52, 0.45);
-    }
-    .maint-pill-dot {
-      width: 7px; height: 7px; border-radius: 50%; background: #F28C38;
-      box-shadow: 0 0 0 4px rgba(242, 140, 56, 0.16);
-    }
-    .maint-timer-card {
-      margin-top: 0.5rem;
-      padding: 1.1rem 1.1rem 1rem;
-      border-radius: 14px;
-      background: rgba(7, 24, 42, 0.62);
-      border: 1px solid rgba(140, 207, 240, 0.2);
-      backdrop-filter: blur(6px);
-    }
-    .maint-timer-head {
-      display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;
-      margin-bottom: 0.9rem;
-    }
-    .maint-timer-label {
-      font-family: "IBM Plex Mono", monospace; font-size: 0.7rem; font-weight: 600;
-      letter-spacing: 0.12em; color: #8CCFF0; text-transform: uppercase;
-    }
-    .maint-timer-target {
-      font-family: "IBM Plex Mono", monospace; font-size: 0.68rem; color: #B9D3E8;
-    }
-    .maint-countdown {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 0.75rem;
-    }
-    .maint-count-cell {
-      background: linear-gradient(180deg, rgba(23, 105, 170, 0.22) 0%, rgba(11, 32, 52, 0.55) 100%);
-      border: 1px solid rgba(140, 207, 240, 0.18);
-      border-radius: 10px;
-      padding: 0.9rem 0.5rem 0.75rem;
-      text-align: center;
-      min-width: 0;
-    }
-    .maint-count-num {
-      display: block;
-      font-family: "Barlow Condensed", sans-serif;
-      font-size: clamp(2rem, 4.5vw, 3.2rem);
-      font-weight: 700;
-      line-height: 0.95;
-      color: #FFFFFF;
-      letter-spacing: 0.02em;
-      font-variant-numeric: tabular-nums;
-    }
-    .maint-count-num.is-accent { color: #F28C38; }
-    .maint-count-num.is-status {
-      font-size: clamp(1rem, 2vw, 1.35rem);
-      line-height: 1.1;
-      letter-spacing: 0.04em;
-      color: #4ADE80;
-      padding-top: 0.55rem;
-      min-height: 2.4rem;
-      display: flex; align-items: center; justify-content: center;
-    }
-    .maint-count-unit {
-      display: block;
-      margin-top: 0.45rem;
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 0.62rem;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      color: #9FC5DE;
-      text-transform: uppercase;
-    }
-    .maint-visual {
-      position: relative;
-      min-width: 0;
-    }
-    .maint-visual-card {
-      background: linear-gradient(180deg, rgba(234, 246, 252, 0.08) 0%, rgba(11, 32, 52, 0.2) 100%);
-      border: 1px solid rgba(140, 207, 240, 0.2);
-      border-radius: 18px;
-      padding: clamp(0.9rem, 2vw, 1.25rem);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.22);
-    }
-    .maint-visual svg { width: 100%; height: auto; display: block; }
-    .maint-visual-caption {
-      display: flex; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;
-      margin-top: 0.8rem; padding-top: 0.75rem;
-      border-top: 1px solid rgba(140, 207, 240, 0.16);
-      font-family: "IBM Plex Mono", monospace; font-size: 0.64rem; letter-spacing: 0.08em;
-      color: #B9D3E8; text-transform: uppercase;
-    }
-    .maint-action-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.35rem; }
-    .maint-note {
-      font-size: 0.86rem; color: #C7D9EA; max-width: 58ch;
-    }
-    @media (max-width: 980px) {
-      .maint-status-grid { grid-template-columns: 1fr; }
-      .maint-visual { max-width: 680px; width: 100%; margin-inline: auto; }
-    }
-    @media (max-width: 640px) {
-      .maint-countdown { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .maint-timer-card { padding: 0.9rem; }
-    }
-  </style>
 </head>
 <body class="af-editorial-page">
   <a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="af-header" id="af-header"></header>
 
   <main id="main-content">
-    <!-- SECTION 1: Maintenance Status Hero (Vector + Live Countdown Timer) -->
-    <section class="maint-status-hero" aria-labelledby="maint-hero-title">
+    <!-- SECTION 1: Monochrome Aviation Maintenance Introduction + Live Reopening Countdown -->
+    <section class="af-mt-sec af-mt-sec--white af-mt-sec--hero" aria-labelledby="maint-hero-title">
       <div class="af-container">
-        <div class="maint-status-grid">
-          <div class="maint-status-copy">
-            <div class="maint-pill-row">
-              <span class="af-eyebrow" style="margin:0;">14 · SCHEDULED SYSTEM MAINTENANCE</span>
-              <span class="maint-pill"><span class="maint-pill-dot" aria-hidden="true"></span>Upgrade In Progress</span>
+        <div class="af-editorial-split" style="align-items:center;">
+          <div style="display:grid;gap:1.05rem;">
+            <div style="display:flex;flex-wrap:wrap;gap:0.65rem;align-items:center;">
+              <span class="af-eyebrow">14 · SCHEDULED SYSTEM MAINTENANCE</span>
+              <span class="af-mt-pill"><span class="af-mt-pill-dot" aria-hidden="true"></span>Upgrade In Progress</span>
             </div>
 
-            <div style="display:grid;gap:0.85rem;">
-              <h1 class="af-display af-h1" id="maint-hero-title" style="color:#FFFFFF;">SYSTEM <span class="text-orange">MAINTENANCE</span> WINDOW.</h1>
-              <p class="af-lead">
-                AeroFreight's digital dispatch and tracking systems are undergoing a scheduled telemetry upgrade. Physical freighter operations, airside acceptance, and emergency dispatch remain fully operational.
-              </p>
-            </div>
-
-            <div class="maint-timer-card" aria-label="Maintenance reopening countdown timer">
-              <div class="maint-timer-head">
-                <span class="maint-timer-label">Estimated Return to Service</span>
-                <span class="maint-timer-target" id="maint-reopen-utc">Target: 2026-12-12 04:00 UTC</span>
-              </div>
-              <div class="maint-countdown" id="maint-countdown-grid">
-                <div class="maint-count-cell">
-                  <span class="maint-count-num" id="cd-hours">00</span>
-                  <span class="maint-count-unit">Hours</span>
-                </div>
-                <div class="maint-count-cell">
-                  <span class="maint-count-num" id="cd-mins">00</span>
-                  <span class="maint-count-unit">Minutes</span>
-                </div>
-                <div class="maint-count-cell">
-                  <span class="maint-count-num is-accent" id="cd-secs">00</span>
-                  <span class="maint-count-unit">Seconds</span>
-                </div>
-                <div class="maint-count-cell">
-                  <span class="maint-count-num is-status" id="cd-status">STANDBY OK</span>
-                  <span class="maint-count-unit">Portal Status</span>
-                </div>
-              </div>
-            </div>
-
-            <p class="maint-note" id="maint-notice-copy">
-              Scheduled core dispatch telemetry upgrade in progress. All physical freighter flights remain 100% operational.
+            <h1 class="af-display af-h1" id="maint-hero-title">SYSTEM <span style="color:#C2380B;">MAINTENANCE</span> WINDOW.</h1>
+            <p class="af-lead" id="maint-notice-copy" style="max-width:56ch;">
+              AeroFreight's digital dispatch and tracking systems are undergoing a scheduled telemetry upgrade. Physical freighter operations, airside acceptance, and emergency dispatch remain fully operational.
             </p>
 
-            <div class="maint-action-row">
-              <a class="af-btn af-btn--primary" href="./contact.html">Contact 24/7 Dispatch</a>
-              <a class="af-btn af-btn--glass" href="../index.html">Return To Home</a>
+            <div class="af-mt-timer-slab" aria-label="Maintenance reopening countdown timer">
+              <div class="af-mt-timer-head">
+                <span>Estimated Return To Service</span>
+                <span id="maint-reopen-utc">Target: 2026-12-12 04:00 UTC</span>
+              </div>
+              <div class="af-mt-countdown" id="maint-countdown-grid">
+                <div class="af-mt-count-cell">
+                  <span class="af-mt-count-num" id="cd-hours">00</span>
+                  <span class="af-mt-count-unit">Hours</span>
+                </div>
+                <div class="af-mt-count-cell">
+                  <span class="af-mt-count-num" id="cd-mins">00</span>
+                  <span class="af-mt-count-unit">Minutes</span>
+                </div>
+                <div class="af-mt-count-cell">
+                  <span class="af-mt-count-num is-accent" id="cd-secs">00</span>
+                  <span class="af-mt-count-unit">Seconds</span>
+                </div>
+                <div class="af-mt-count-cell">
+                  <span class="af-mt-count-num is-status" id="cd-status">STANDBY OK</span>
+                  <span class="af-mt-count-unit">Portal Status</span>
+                </div>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:0.8rem;">
+              <a class="af-btn af-btn--primary af-btn--lg" href="./contact.html">Contact 24/7 Dispatch</a>
+              <a class="af-btn af-btn--glass af-btn--lg" href="../index.html">Return To Home</a>
             </div>
           </div>
 
-          <div class="maint-visual">
-            <div class="maint-visual-card">
-              <!-- Vector Illustration: Hangar Maintenance / Aircraft Service Scene -->
-              <svg viewBox="0 0 720 520" role="img" aria-label="Vector illustration of an AeroFreight cargo aircraft undergoing scheduled maintenance in a hangar" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                  <linearGradient id="mSky" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#143B63"/>
-                    <stop offset="100%" stop-color="#0A223A"/>
-                  </linearGradient>
-                  <linearGradient id="mHangar" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#294B6A"/>
-                    <stop offset="100%" stop-color="#162F48"/>
-                  </linearGradient>
-                  <linearGradient id="mFloor" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#B9CAD8"/>
-                    <stop offset="100%" stop-color="#8FA5B8"/>
-                  </linearGradient>
-                  <linearGradient id="mFuse" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0%" stop-color="#EAF3FA"/>
-                    <stop offset="45%" stop-color="#FFFFFF"/>
-                    <stop offset="100%" stop-color="#C8D8E6"/>
-                  </linearGradient>
-                  <linearGradient id="mTailBlue" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#1E7BC2"/>
-                    <stop offset="100%" stop-color="#0F4F86"/>
-                  </linearGradient>
-                  <linearGradient id="mAccent" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stop-color="#FFAA63"/>
-                    <stop offset="100%" stop-color="#F28C38"/>
-                  </linearGradient>
-                  <filter id="mSoftShadow" x="-5%" y="-5%" width="115%" height="130%">
-                    <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#041423" flood-opacity="0.28"/>
-                  </filter>
-                </defs>
+          <div class="af-mt-visual-frame">
+            <!-- Signature Crisp Black-on-White Pin Origin -> Double Loop -> Silhouette Jet (Matches Reference) -->
+            <svg viewBox="0 0 720 480" role="img" aria-label="Monochrome dashed flight path looping twice from a terminal pin toward a climbing cargo aircraft" style="width:100%;height:auto;display:block;">
+              <path d="M92,380 C190,382 260,315 248,240 C235,165 135,180 155,252 C175,320 315,270 365,175 C415,80 510,125 460,192 C412,255 340,185 415,128 C485,75 565,155 612,115" fill="none" stroke="#181A1F" stroke-width="3.6" stroke-dasharray="10 10" stroke-linecap="round"/>
 
-                <!-- Background panel -->
-                <rect x="0" y="0" width="720" height="520" rx="14" fill="url(#mSky)"/>
+              <!-- Lower-Left Origin Pin & Dot -->
+              <g transform="translate(88 355)" fill="#181A1F">
+                <circle cx="0" cy="25" r="4.5"/>
+                <path d="M0,12 C-15,-4 -20,-18 -20,-28 A20,20 0 1,1 20,-28 C20,-18 15,-4 0,12 Z"/>
+                <circle cx="0" cy="-28" r="8" fill="#FFFFFF"/>
+              </g>
 
-                <!-- Subtle stars / telemetry dots -->
-                <g fill="#8CCFF0" opacity="0.55">
-                  <circle cx="52" cy="58" r="2"/><circle cx="110" cy="40" r="1.5"/><circle cx="612" cy="52" r="2"/>
-                  <circle cx="660" cy="84" r="1.5"/><circle cx="575" cy="36" r="1.5"/><circle cx="160" cy="72" r="1.2"/>
-                </g>
-
-                <!-- Hangar structure -->
-                <path d="M70 150 L360 70 L650 150 L650 390 L70 390 Z" fill="url(#mHangar)" stroke="#6F93B3" stroke-width="2"/>
-                <path d="M70 150 L360 70 L650 150" fill="none" stroke="#8CCFF0" stroke-width="2.5" opacity="0.7"/>
-                <!-- Hangar roof beams -->
-                <g stroke="#8FAFC8" stroke-width="1.5" opacity="0.45">
-                  <line x1="360" y1="70" x2="360" y2="390"/>
-                  <line x1="215" y1="110" x2="215" y2="390"/>
-                  <line x1="505" y1="110" x2="505" y2="390"/>
-                  <line x1="120" y1="136" x2="120" y2="390"/>
-                  <line x1="600" y1="136" x2="600" y2="390"/>
-                  <line x1="70" y1="220" x2="650" y2="220"/>
-                  <line x1="70" y1="300" x2="650" y2="300"/>
-                </g>
-                <!-- Hangar opening frame -->
-                <path d="M120 165 L360 105 L600 165 L600 390 L120 390 Z" fill="#0C2842" stroke="#5E86A8" stroke-width="2"/>
-
-                <!-- Hangar flood lights -->
-                <g>
-                  <path d="M220 156 L250 156 L245 172 L225 172 Z" fill="#D9E8F4"/>
-                  <path d="M225 172 L245 172 L270 230 L200 230 Z" fill="#FFF4C7" opacity="0.12"/>
-                  <path d="M470 156 L500 156 L495 172 L475 172 Z" fill="#D9E8F4"/>
-                  <path d="M475 172 L495 172 L520 230 L450 230 Z" fill="#FFF4C7" opacity="0.12"/>
-                </g>
-
-                <!-- Floor -->
-                <rect x="0" y="390" width="720" height="130" fill="url(#mFloor)"/>
-                <line x1="0" y1="390" x2="720" y2="390" stroke="#F2F7FB" stroke-width="2" opacity="0.8"/>
-                <!-- Floor perspective markings -->
-                <g stroke="#7E97AD" stroke-width="2" opacity="0.55">
-                  <line x1="360" y1="390" x2="360" y2="520"/>
-                  <line x1="280" y1="390" x2="190" y2="520"/>
-                  <line x1="440" y1="390" x2="530" y2="520"/>
-                  <line x1="200" y1="390" x2="20" y2="520"/>
-                  <line x1="520" y1="390" x2="700" y2="520"/>
-                  <line x1="120" y1="455" x2="600" y2="455"/>
-                </g>
-                <!-- Safety strip -->
-                <rect x="0" y="486" width="720" height="10" fill="#F2B84B" opacity="0.85"/>
-                <g fill="#1B2F42" opacity="0.55">
-                  <rect x="20" y="486" width="30" height="10" transform="skewX(-20)"/>
-                  <rect x="100" y="486" width="30" height="10" transform="skewX(-20)"/>
-                  <rect x="180" y="486" width="30" height="10" transform="skewX(-20)"/>
-                  <rect x="260" y="486" width="30" height="10" transform="skewX(-20)"/>
-                  <rect x="340" y="486" width="30" height="10" transform="skewX(-20)"/>
-                  <rect x="420" y="486" width="30" height="10" transform="skewX(-20)"/>
-                  <rect x="500" y="486" width="30" height="10" transform="skewX(-20)"/>
-                  <rect x="580" y="486" width="30" height="10" transform="skewX(-20)"/>
-                  <rect x="660" y="486" width="30" height="10" transform="skewX(-20)"/>
-                </g>
-
-                <!-- Aircraft shadow -->
-                <ellipse cx="365" cy="430" rx="245" ry="28" fill="#10273D" opacity="0.2"/>
-
-                <!-- Aircraft (vector) -->
-                <g filter="url(#mSoftShadow)">
-                  <!-- Tail fin -->
-                  <path d="M545 220 L600 150 L628 150 L598 245 Z" fill="url(#mTailBlue)"/>
-                  <path d="M604 152 L624 152 L610 196 Z" fill="#8CCFF0" opacity="0.25"/>
-                  <!-- Horizontal stabilizer left -->
-                  <path d="M548 286 L500 330 L522 336 L572 304 Z" fill="#D5E3EF"/>
-                  <!-- Horizontal stabilizer right -->
-                  <path d="M560 250 L620 228 L632 238 L584 272 Z" fill="#C3D5E5"/>
-
-                  <!-- Fuselage -->
-                  <path d="M120 320 C135 290, 200 268, 290 258 C390 246, 500 248, 575 274 C610 286, 618 304, 602 320 C575 344, 470 356, 350 356 C240 356, 160 346, 130 334 C118 330, 114 328, 120 320 Z" fill="url(#mFuse)" stroke="#9FB4C8" stroke-width="1.5"/>
-                  <!-- Belly / cheatline -->
-                  <path d="M126 322 C165 342, 255 352, 350 352 C450 352, 545 340, 596 318 C585 334, 505 350, 360 354 C245 356, 165 346, 132 332 Z" fill="#1769AA" opacity="0.9"/>
-                  <path d="M170 304 C260 292, 430 288, 560 298" fill="none" stroke="#1769AA" stroke-width="5" stroke-linecap="round" opacity="0.75"/>
-
-                  <!-- Nose / cockpit -->
-                  <path d="M120 320 C126 300, 156 282, 190 272 L214 294 C182 304, 150 314, 132 330 Z" fill="#DCEAF5"/>
-                  <path d="M140 304 C155 292, 178 282, 200 278 L214 294 C186 302, 160 314, 145 326 Z" fill="#163A5D"/>
-                  <path d="M152 300 L190 286" stroke="#8CCFF0" stroke-width="1.5" opacity="0.7"/>
-
-                  <!-- Cargo door outline -->
-                  <path d="M248 286 L332 282 L330 340 L246 342 Z" fill="none" stroke="#8FA7BC" stroke-width="1.8"/>
-                  <path d="M286 283 L286 341" fill="none" stroke="#8FA7BC" stroke-width="1"/>
-                  <circle cx="258" cy="312" r="3" fill="#8FA7BC"/>
-                  <circle cx="320" cy="310" r="3" fill="#8FA7BC"/>
-
-                  <!-- Windows (subtle) -->
-                  <g fill="#7FA9CA" opacity="0.75">
-                    <rect x="360" y="286" width="8" height="6" rx="1.5"/>
-                    <rect x="376" y="286" width="8" height="6" rx="1.5"/>
-                    <rect x="392" y="286" width="8" height="6" rx="1.5"/>
-                    <rect x="408" y="286" width="8" height="6" rx="1.5"/>
-                    <rect x="424" y="286" width="8" height="6" rx="1.5"/>
-                    <rect x="440" y="287" width="8" height="6" rx="1.5"/>
-                  </g>
-
-                  <!-- Wing -->
-                  <path d="M315 314 L170 392 L210 404 L390 338 Z" fill="#D7E6F2" stroke="#AFC3D4" stroke-width="1.5"/>
-                  <path d="M360 305 L500 372 L468 382 L332 332 Z" fill="#CCDCEB" stroke="#AFC3D4" stroke-width="1.5"/>
-
-                  <!-- Engine left -->
-                  <g>
-                    <path d="M272 338 C272 326, 326 326, 326 338 L322 380 C322 390, 276 390, 276 380 Z" fill="#E6EFF7" stroke="#9FB4C8" stroke-width="1.5"/>
-                    <ellipse cx="299" cy="334" rx="26" ry="8" fill="#173B5C"/>
-                    <ellipse cx="299" cy="334" rx="16" ry="4.8" fill="#2A5F8F"/>
-                    <ellipse cx="299" cy="334" rx="5" ry="1.8" fill="#8CCFF0"/>
-                    <path d="M286 356 L312 356" stroke="#B8CCDD" stroke-width="1.2"/>
-                  </g>
-                  <!-- Engine right (partly behind) -->
-                  <g opacity="0.95">
-                    <path d="M430 332 C430 322, 474 322, 474 332 L470 366 C470 374, 434 374, 434 366 Z" fill="#DCE9F4" stroke="#9FB4C8" stroke-width="1.5"/>
-                    <ellipse cx="452" cy="328" rx="21" ry="6.8" fill="#173B5C"/>
-                    <ellipse cx="452" cy="328" rx="12" ry="4" fill="#2A5F8F"/>
-                  </g>
-
-                  <!-- Front landing gear -->
-                  <rect x="214" y="352" width="6" height="42" rx="2" fill="#7E97AD"/>
-                  <rect x="204" y="390" width="26" height="6" rx="2" fill="#6E879D"/>
-                  <circle cx="206" cy="404" r="10" fill="#2B3E52" stroke="#5F7488" stroke-width="2"/>
-                  <circle cx="228" cy="404" r="10" fill="#2B3E52" stroke="#5F7488" stroke-width="2"/>
-                  <circle cx="206" cy="404" r="3.5" fill="#9FB4C8"/>
-                  <circle cx="228" cy="404" r="3.5" fill="#9FB4C8"/>
-
-                  <!-- Rear landing gear -->
-                  <rect x="430" y="350" width="7" height="44" rx="2" fill="#7E97AD"/>
-                  <rect x="417" y="390" width="34" height="6" rx="2" fill="#6E879D"/>
-                  <circle cx="420" cy="405" r="11" fill="#2B3E52" stroke="#5F7488" stroke-width="2"/>
-                  <circle cx="446" cy="405" r="11" fill="#2B3E52" stroke="#5F7488" stroke-width="2"/>
-                  <circle cx="420" cy="405" r="4" fill="#9FB4C8"/>
-                  <circle cx="446" cy="405" r="4" fill="#9FB4C8"/>
-                </g>
-
-                <!-- Maintenance stand / platform -->
-                <g>
-                  <rect x="500" y="360" width="120" height="10" rx="2" fill="#F28C38"/>
-                  <rect x="505" y="370" width="8" height="52" fill="#C9D7E3"/>
-                  <rect x="607" y="370" width="8" height="52" fill="#C9D7E3"/>
-                  <rect x="556" y="320" width="8" height="102" fill="#C9D7E3"/>
-                  <rect x="520" y="320" width="80" height="8" rx="2" fill="#F28C38"/>
-                  <rect x="530" y="282" width="8" height="38" fill="#C9D7E3"/>
-                  <rect x="582" y="282" width="8" height="38" fill="#C9D7E3"/>
-                  <rect x="522" y="274" width="76" height="10" rx="2" fill="#F28C38"/>
-                  <g stroke="#9FB4C8" stroke-width="2">
-                    <line x1="513" y1="374" x2="556" y2="344"/><line x1="556" y1="344" x2="607" y2="374"/>
-                    <line x1="538" y1="320" x2="538" y2="282"/><line x1="582" y1="320" x2="582" y2="282"/>
-                  </g>
-                </g>
-
-                <!-- Maintenance crew (simple vector) -->
-                <g>
-                  <!-- Technician left -->
-                  <circle cx="382" cy="392" r="9" fill="#F2D2B6"/>
-                  <path d="M370 448 L368 476 L378 476 L382 446 L388 476 L398 476 L394 448 Z" fill="#2E4D68"/>
-                  <path d="M368 410 C368 400, 396 400, 396 410 L400 448 L364 448 Z" fill="#F28C38"/>
-                  <rect x="372" y="430" width="20" height="8" rx="2" fill="#1E3A55"/>
-                  <path d="M396 418 L418 406" stroke="#F2D2B6" stroke-width="5" stroke-linecap="round"/>
-                  <path d="M368 420 L352 434" stroke="#F2D2B6" stroke-width="5" stroke-linecap="round"/>
-                  <!-- Wrench -->
-                  <g transform="translate(418 398) rotate(25)">
-                    <rect x="-3" y="0" width="6" height="34" rx="2" fill="#C9D7E3"/>
-                    <path d="M-8 0 L8 0 L6 10 L-6 10 Z" fill="#AFC3D4"/>
-                    <circle cx="0" cy="4" r="3.2" fill="#163A5D"/>
-                  </g>
-
-                  <!-- Technician right with tablet -->
-                  <circle cx="560" cy="404" r="8" fill="#EBCDAF"/>
-                  <path d="M550 452 L548 476 L556 476 L560 452 L566 476 L574 476 L572 452 Z" fill="#2E4D68"/>
-                  <path d="M548 418 C548 409, 572 409, 572 418 L575 452 L545 452 Z" fill="#1769AA"/>
-                  <rect x="534" y="430" width="12" height="16" rx="2" fill="#DCEAF5" stroke="#8FAFC8"/>
-                  <line x1="537" y1="435" x2="543" y2="435" stroke="#1769AA" stroke-width="1.2"/>
-                  <line x1="537" y1="439" x2="543" y2="439" stroke="#1769AA" stroke-width="1.2"/>
-                </g>
-
-                <!-- "Maintenance in progress" signage -->
-                <g transform="translate(72 338)">
-                  <rect x="0" y="28" width="8" height="56" fill="#C9D7E3"/>
-                  <rect x="52" y="28" width="8" height="56" fill="#C9D7E3"/>
-                  <rect x="-10" y="0" width="80" height="40" rx="4" fill="#F28C38"/>
-                  <rect x="-6" y="4" width="72" height="32" rx="3" fill="none" stroke="#102C46" stroke-width="1.5" opacity="0.45"/>
-                  <text x="30" y="18" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.5" font-weight="700" fill="#102C46">SCHEDULED</text>
-                  <text x="30" y="31" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.5" font-weight="700" fill="#102C46">MAINTENANCE</text>
-                </g>
-
-                <!-- Floating status badge -->
-                <g transform="translate(486 86)">
-                  <rect x="0" y="0" width="170" height="58" rx="8" fill="rgba(11,32,52,0.86)" stroke="#4E86B5" stroke-width="1.5"/>
-                  <circle cx="22" cy="20" r="5" fill="#F28C38"/>
-                  <circle cx="22" cy="20" r="9" fill="none" stroke="#F28C38" stroke-width="1" opacity="0.5"/>
-                  <text x="38" y="24" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="700" fill="#EAF6FC">SYSTEM CHECK ACTIVE</text>
-                  <text x="16" y="44" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="#8CCFF0">DISPATCH TELEMETRY SYNC</text>
-                </g>
-
-                <!-- Ground cone -->
-                <g transform="translate(156 430)">
-                  <ellipse cx="18" cy="44" rx="22" ry="5" fill="#10273D" opacity="0.2"/>
-                  <path d="M0 42 L36 42 L28 10 L8 10 Z" fill="#F28C38"/>
-                  <path d="M5 30 L31 30 L28 22 L8 22 Z" fill="#FFFFFF" opacity="0.9"/>
-                  <rect x="2" y="40" width="32" height="4" rx="1" fill="#D9792E"/>
-                </g>
-              </svg>
-              <div class="maint-visual-caption">
-                <span>Hangar Bay 04 · Scheduled Check</span>
-                <span style="color:#8CCFF0;">Vector Status Illustration</span>
-              </div>
+              <!-- Upper-Right Ascending Monochrome Jet Silhouette -->
+              <g transform="translate(625 104) rotate(36)" fill="#181A1F">
+                <path d="M0,-38 L6,-14 L38,8 L38,16 L6,4 L4.5,24 L15,32 L15,38 L0,33 L-15,38 L-15,32 L-4.5,24 L-6,4 L-38,16 L-38,8 L-6,-14 Z"/>
+              </g>
+            </svg>
+            <div class="af-mt-visual-caption">
+              <span>Hangar Bay 04 · Holding Loop Check</span>
+              <span style="color:#0F5947;">Airside Flights 100% Active</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 2: Maintenance Announcement -->
-    <section class="af-section af-section--compact af-ed-band--white" aria-labelledby="maint-ann-title">
+    <!-- SECTION 2: Aviation Holding Loop & Hangar Readiness Visual Experience -->
+    <section class="af-mt-sec af-mt-sec--ash" aria-labelledby="maint-vec-title">
       <div class="af-container">
-        <div class="af-panel af-panel--elevated reveal-item" style="border-left:5px solid var(--accent-primary);display:grid;gap:0.85rem;">
-          <span class="af-eyebrow">02 · OPERATIONS BULLETIN</span>
+        <div class="af-section-header reveal-item" style="margin-bottom:1.5rem;">
+          <div class="af-section-header__copy">
+            <span class="af-eyebrow">02 · SYSTEM HOLDING PATTERN &amp; RETURN SEQUENCE</span>
+            <h2 class="af-h2" id="maint-vec-title">Zero-Gap Handoff Between Hangar Sync &amp; Flight Dispatch.</h2>
+          </div>
+        </div>
+
+        <div class="af-mt-vector-stage reveal-item">
+          <svg viewBox="0 0 1120 260" role="img" aria-label="Four-stage holding corridor sequence from terminal origin pin through maintenance loop to wheels-up dispatch" style="width:100%;height:auto;display:block;">
+            <path d="M90,195 C235,195 335,135 320,85 C305,35 205,60 225,118 C245,175 450,145 555,95 C655,48 730,110 675,155 C625,195 570,130 675,92 C785,52 910,95 995,62" fill="none" stroke="#181A1F" stroke-width="3.2" stroke-dasharray="9 9" stroke-linecap="round"/>
+
+            <g transform="translate(86 172)" fill="#181A1F">
+              <circle cx="0" cy="22" r="4"/>
+              <path d="M0,10 C-13,-3 -17,-15 -17,-24 A17,17 0 1,1 17,-24 C17,-15 13,-3 0,10 Z"/>
+              <circle cx="0" cy="-24" r="6.8" fill="#FFFFFF"/>
+            </g>
+
+            <g transform="translate(1010 56) rotate(48)" fill="#181A1F">
+              <path d="M0,-32 L5,-11 L32,6 L32,12 L5,3 L4,20 L13,27 L13,32 L0,27 L-13,32 L-13,27 L-4,20 L-5,3 L-32,12 L-32,6 L-5,-11 Z"/>
+            </g>
+          </svg>
+
+          <div class="af-mt-phase-strip">
+            <div class="af-mt-phase-node">
+              <span class="af-mono" style="font-size:0.72rem;font-weight:700;color:#C2380B;">STAGE 01</span>
+              <strong style="color:#14171C;">EDI Queue Buffering</strong>
+              <p>Incoming partner webhooks hold safely in redundant queues without dropping manifests.</p>
+            </div>
+            <div class="af-mt-phase-node">
+              <span class="af-mono" style="font-size:0.72rem;font-weight:700;color:#14171C;">STAGE 02</span>
+              <strong style="color:#14171C;">ACARS Sync Migration</strong>
+              <p>Live flight radar indices migrate to upgraded low-latency route validation nodes.</p>
+            </div>
+            <div class="af-mt-phase-node">
+              <span class="af-mono" style="font-size:0.72rem;font-weight:700;color:#14171C;">STAGE 03</span>
+              <strong style="color:#14171C;">Customs Integrity Check</strong>
+              <p>Automated HS code and e-AWB checksum verification completes across all 148 hubs.</p>
+            </div>
+            <div class="af-mt-phase-node">
+              <span class="af-mono" style="font-size:0.72rem;font-weight:700;color:#0F5947;">STAGE 04</span>
+              <strong style="color:#14171C;">Portal Resume</strong>
+              <p>Self-service portal unlocks automatically at target UTC with full synced ledger history.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: Maintenance Announcement -->
+    <section class="af-mt-sec af-mt-sec--white" aria-labelledby="maint-ann-title">
+      <div class="af-container">
+        <div class="af-mt-bulletin reveal-item">
+          <span class="af-eyebrow">03 · OPERATIONS BULLETIN</span>
           <h2 class="af-h2" id="maint-ann-title">Core Freight Engine &amp; Customs EDI Optimization</h2>
-          <p class="af-lead" style="margin:0;color:var(--text-secondary);">
+          <p class="af-lead" style="margin:0;">
             We are applying a scheduled platform update to improve dispatch telemetry, tracking sync, and customs data reliability. During this window, some self-service portal actions may be temporarily queued.
           </p>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 3: Service Availability Information -->
-    <section class="af-section af-section--compact af-ed-band--ice" aria-labelledby="maint-avail-title">
+    <!-- SECTION 4: Service Availability Information -->
+    <section class="af-mt-sec af-mt-sec--ash" aria-labelledby="maint-avail-title">
       <div class="af-container">
         <div class="af-section-header reveal-item" style="margin-bottom:1.5rem;">
           <div class="af-section-header__copy">
-            <span class="af-eyebrow">03 · CHANNEL AVAILABILITY MATRIX</span>
+            <span class="af-eyebrow">04 · CHANNEL AVAILABILITY MATRIX</span>
             <h2 class="af-h2" id="maint-avail-title">What Remains Active During Portal Upgrade.</h2>
           </div>
         </div>
 
-        <div class="af-form-grid-2 reveal-item">
-          <article class="af-panel af-panel--elevated" style="display:grid;gap:0.7rem;">
+        <div class="af-mt-matrix reveal-item">
+          <article class="af-mt-matrix-bay">
             <span class="af-badge af-badge--success" style="width:fit-content;">FULLY OPERATIONAL · 24/7</span>
             <h3 class="af-h3">Physical Air Cargo &amp; Voice Dispatch</h3>
-            <ul style="display:grid;gap:0.45rem;color:var(--text-secondary);font-size:0.92rem;margin:0;padding-left:1.1rem;">
+            <ul>
               <li>Scheduled B747-8F / B777F / A330F departures</li>
               <li>Active Cold-Chain Envirotainer power &amp; monitoring</li>
               <li>Airside tarmac acceptance &amp; customs gate release</li>
@@ -489,10 +178,10 @@
             </ul>
           </article>
 
-          <article class="af-panel af-panel--elevated" style="display:grid;gap:0.7rem;">
+          <article class="af-mt-matrix-bay">
             <span class="af-badge af-badge--warning" style="width:fit-content;">TEMPORARY MAINTENANCE MODE</span>
             <h3 class="af-h3">Self-Service Web Sync Windows</h3>
-            <ul style="display:grid;gap:0.45rem;color:var(--text-secondary);font-size:0.92rem;margin:0;padding-left:1.1rem;">
+            <ul>
               <li>Automated e-AWB API sync (queued cleanly)</li>
               <li>Historical invoice PDF batch synchronization</li>
               <li>New enterprise BSA contract provisioning</li>
@@ -502,16 +191,31 @@
       </div>
     </section>
 
-    <!-- SECTION 4: Reopening Alert -->
-    <section class="af-section af-section--compact af-ed-band--grey" aria-labelledby="maint-reopen-title">
+    <!-- SECTION 5: Reopening Alert Form (Airbus Cerulean Monograph Style) -->
+    <section class="af-mt-sec af-mt-sec--white" aria-labelledby="maint-reopen-title">
       <div class="af-container">
         <div class="af-form-poster af-form-poster--compact reveal-item">
           <div class="af-fp-head">
-            <div class="af-fp-rule" style="border-top:none;border-bottom:1px solid rgba(255,255,255,0.68);padding-top:0;padding-bottom:0.55rem;">
-              <span>04 · REOPENING ALERT</span>
+            <div class="af-fp-banner">
+              <p class="af-fp-code">AF-NOTIFY</p>
+              <svg class="af-fp-aircraft" viewBox="0 0 320 90" aria-hidden="true">
+                <path d="M236,46 L278,6 L306,6 L284,48 Z" fill="#0A2A52"/>
+                <path d="M276,12 L298,12 L291,26 Z" fill="#86BAE2" opacity="0.5"/>
+                <path d="M22,52 C32,36 62,28 112,28 C168,28 242,35 288,47 L296,52 C248,58 176,62 96,62 C52,62 28,59 22,52 Z" fill="#FFFFFF"/>
+                <path d="M36,42 L50,38 L52,44 L34,47 Z" fill="#081E3E"/>
+                <path d="M254,48 L302,42 L308,45 L278,52 Z" fill="#DCEAF5"/>
+                <path d="M126,52 L198,48 L186,58 L118,59 Z" fill="#0A2A52"/>
+                <ellipse cx="144" cy="60" rx="14" ry="6" fill="#DCEAF5" stroke="#0A2A52" stroke-width="1.2"/>
+                <ellipse cx="176" cy="58" rx="12" ry="5" fill="#DCEAF5" stroke="#0A2A52" stroke-width="1.2"/>
+                <line x1="62" y1="43" x2="215" y2="43" stroke="#86BAE2" stroke-width="1.8" stroke-dasharray="3 4"/>
+              </svg>
+            </div>
+            <div class="af-fp-rule">
+              <span>05 · REOPENING ALERT</span>
               <span>DEMONSTRATION NOTIFICATION QUEUE</span>
             </div>
           </div>
+
           <div>
             <h2 class="af-h2" id="maint-reopen-title">Get Notified When Service Resumes</h2>
             <p style="margin-top:0.5rem;max-width:62ch;">Leave your email and we’ll log a demo reopening alert request in this browser session.</p>
@@ -525,17 +229,26 @@
       </div>
     </section>
 
-    <!-- SECTION 5: Customer Support Contact -->
-    <section class="af-section af-section--compact af-ed-band--navy" aria-labelledby="maint-cta-title">
+    <!-- SECTION 6: Customer Support Contact -->
+    <section class="af-mt-sec af-mt-sec--ink-mist" aria-labelledby="maint-cta-title">
+      <div class="af-mt-path-bg" aria-hidden="true">
+        <svg viewBox="0 0 1440 340" preserveAspectRatio="xMidYMax slice">
+          <path d="M100,260 C340,220 560,70 720,165 C870,255 1120,190 1320,85" fill="none" stroke="#181A1F" stroke-width="3" stroke-dasharray="10 10" opacity="0.22"/>
+          <g transform="translate(1335 76) rotate(48)" fill="#181A1F" opacity="0.32">
+            <path d="M0,-28 L4.5,-10 L28,5 L28,11 L4.5,2.5 L3.5,17 L11,23 L11,27 L0,23 L-11,27 L-11,23 L-3.5,17 L-4.5,2.5 L-28,11 L-28,5 L-4.5,-10 Z"/>
+          </g>
+        </svg>
+      </div>
+
       <div class="af-container">
-        <div class="af-panel reveal-item" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1.25rem;">
-          <div>
-            <span class="af-mono text-orange" style="font-size:0.76rem;">05 · 24/7 EMERGENCY DISPATCH</span>
-            <h2 class="af-h3" id="maint-cta-title" style="margin-top:0.35rem;color:#FFFFFF;">Need Urgent Lift Or Tracking Assistance Right Now?</h2>
+        <div class="af-mt-cta-dock reveal-item">
+          <div style="display:grid;gap:0.45rem;max-width:650px;">
+            <span class="af-eyebrow">06 · 24/7 EMERGENCY DISPATCH</span>
+            <h2 class="af-h2" id="maint-cta-title">Need Urgent Lift Or Tracking Assistance Right Now?</h2>
           </div>
           <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
-            <a class="af-btn af-btn--primary" href="./contact.html">Contact Support Desk</a>
-            <a class="af-btn af-btn--glass" href="./tracking.html">Track Shipment</a>
+            <a class="af-btn af-btn--primary af-btn--lg" href="./contact.html">Contact Support Desk</a>
+            <a class="af-btn af-btn--glass af-btn--lg" href="./tracking.html">Track Shipment</a>
           </div>
         </div>
       </div>

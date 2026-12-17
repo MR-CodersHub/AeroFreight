@@ -3395,6 +3395,338 @@ html[data-theme="light"] body.af-editorial-page .af-doc-sec--panorama {
   }
 }
 
+/* ==========================================================================
+   MAINTENANCE PAGE — Swiss Monochrome Charcoal-Ink (#181A1F) & Double-Loop
+   Dashed Flight Corridor + Hollow Pin Origin on Clean White Canvas (6 Secs)
+   ========================================================================== */
+.af-mt-sec {
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(24, 26, 31, 0.11);
+}
+
+.af-mt-sec--white {
+  background: #FFFFFF;
+  color: #14171C;
+}
+
+.af-mt-sec--ash {
+  background: #F5F6F8;
+  color: #14171C;
+}
+
+.af-mt-sec--ink-mist {
+  background: linear-gradient(180deg, #ECEEF1 0%, #E3E6EB 100%);
+  color: #14171C;
+}
+
+.af-mt-sec--hero {
+  padding-block: clamp(2.4rem, 5vw, 4.5rem);
+}
+
+.af-mt-path-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.af-mt-path-bg svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.af-mt-sec > .af-container {
+  position: relative;
+  z-index: 2;
+}
+
+.af-mt-sec > .af-container > :not(.af-form-poster) .af-eyebrow,
+.af-mt-sec .af-mt-cta-dock .af-eyebrow,
+.af-mt-sec .af-mt-bulletin .af-eyebrow {
+  display: inline-flex;
+  width: fit-content;
+  justify-self: start;
+  background: #EEF0F4;
+  color: #181A1F;
+  padding: 0.28rem 0.65rem;
+  border-radius: 2px;
+}
+
+.af-mt-sec .af-h1,
+.af-mt-sec .af-h2,
+.af-mt-sec .af-h3 {
+  color: #14171C;
+}
+
+.af-mt-sec .af-lead {
+  color: #3E444E;
+}
+
+.af-mt-sec > .af-container > :not(.af-form-poster) .af-btn--primary,
+.af-mt-sec .af-mt-cta-dock .af-btn--primary {
+  background: #14171C;
+  border-color: #14171C;
+  color: #FFFFFF;
+}
+
+.af-mt-sec > .af-container > :not(.af-form-poster) .af-btn--primary:hover,
+.af-mt-sec .af-mt-cta-dock .af-btn--primary:hover {
+  background: #C2380B;
+  border-color: #C2380B;
+  color: #FFFFFF;
+}
+
+.af-mt-sec > .af-container > :not(.af-form-poster) .af-btn--glass,
+.af-mt-sec .af-mt-cta-dock .af-btn--glass {
+  background: #FFFFFF;
+  border: 1px solid rgba(20, 23, 28, 0.28);
+  color: #14171C;
+}
+
+.af-mt-sec > .af-container > :not(.af-form-poster) .af-btn--glass:hover,
+.af-mt-sec .af-mt-cta-dock .af-btn--glass:hover {
+  background: #EEF0F4;
+  border-color: #14171C;
+}
+
+.af-mt-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.36rem 0.78rem;
+  border-radius: 999px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: #FFF4EC;
+  border: 1px solid rgba(194, 56, 11, 0.34);
+  color: #9C2C08;
+}
+
+.af-mt-pill-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #C2380B;
+}
+
+/* Monochrome Countdown Ticker Slab (Hero) */
+.af-mt-timer-slab {
+  background: #F7F8FA;
+  border: 1px solid rgba(20, 23, 28, 0.16);
+  border-top: 3px solid #14171C;
+  border-radius: 3px;
+  padding: 1.05rem 1.15rem;
+  display: grid;
+  gap: 0.85rem;
+}
+
+.af-mt-timer-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #2B303A;
+}
+
+.af-mt-countdown {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.af-mt-count-cell {
+  background: #FFFFFF;
+  border: 1px solid rgba(20, 23, 28, 0.14);
+  border-top: 2px solid #59606B;
+  border-radius: 2px;
+  padding: 0.75rem 0.45rem 0.65rem;
+  text-align: center;
+  min-width: 0;
+}
+
+.af-mt-count-num {
+  display: block;
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: clamp(1.85rem, 3.8vw, 2.75rem);
+  font-weight: 700;
+  line-height: 0.95;
+  color: #14171C;
+  font-variant-numeric: tabular-nums;
+}
+
+.af-mt-count-num.is-accent {
+  color: #C2380B;
+}
+
+.af-mt-count-num.is-status {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.78rem;
+  line-height: 1.25;
+  padding-top: 0.45rem;
+  color: #0F5947;
+}
+
+.af-mt-count-unit {
+  display: block;
+  margin-top: 0.28rem;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.64rem;
+  font-weight: 600;
+  color: #545C68;
+  text-transform: uppercase;
+}
+
+/* Monochrome Hero Visual Frame */
+.af-mt-visual-frame {
+  background: #FFFFFF;
+  border: 1px solid rgba(20, 23, 28, 0.18);
+  border-top: 3px solid #14171C;
+  border-radius: 3px;
+  padding: clamp(1rem, 2.5vw, 1.5rem);
+  box-shadow: 0 22px 48px rgba(20, 23, 28, 0.07);
+  display: grid;
+  gap: 0.85rem;
+}
+
+.af-mt-visual-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid rgba(20, 23, 28, 0.14);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #2B303A;
+  text-transform: uppercase;
+}
+
+/* Section 2: Holding Loop & 4-Stage Return-To-Service Rail */
+.af-mt-vector-stage {
+  background: #FFFFFF;
+  border: 1px solid rgba(20, 23, 28, 0.18);
+  border-top: 3px solid #14171C;
+  border-radius: 3px;
+  padding: clamp(1.2rem, 3vw, 1.85rem);
+  box-shadow: 0 18px 40px rgba(20, 23, 28, 0.06);
+  display: grid;
+  gap: 1.5rem;
+}
+
+.af-mt-phase-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid rgba(20, 23, 28, 0.12);
+  padding-top: 1.25rem;
+  gap: 1rem;
+}
+
+.af-mt-phase-node {
+  min-width: 0;
+  display: grid;
+  gap: 0.35rem;
+  align-content: start;
+}
+
+.af-mt-phase-node p {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: #4A515C;
+}
+
+/* Section 3: Operations Bulletin Slab */
+.af-mt-bulletin {
+  background: #F8F9FB;
+  border: 1px solid rgba(20, 23, 28, 0.16);
+  border-left: 5px solid #14171C;
+  border-radius: 3px;
+  padding: clamp(1.4rem, 3.2vw, 2.2rem);
+  display: grid;
+  gap: 0.85rem;
+}
+
+/* Section 4: Unified Split Availability Matrix */
+.af-mt-matrix {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  background: #FFFFFF;
+  border: 1px solid rgba(20, 23, 28, 0.18);
+  border-top: 3px solid #14171C;
+  border-radius: 3px;
+  box-shadow: 0 18px 42px rgba(20, 23, 28, 0.06);
+}
+
+.af-mt-matrix-bay {
+  padding: clamp(1.35rem, 3vw, 2rem);
+  display: grid;
+  gap: 0.75rem;
+  align-content: start;
+}
+
+.af-mt-matrix-bay + .af-mt-matrix-bay {
+  border-left: 1px solid rgba(20, 23, 28, 0.13);
+}
+
+.af-mt-matrix-bay ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  display: grid;
+  gap: 0.48rem;
+  color: #3D434D;
+  font-size: 0.92rem;
+}
+
+/* Section 6: Monochrome Emergency Dispatch Dock */
+.af-mt-cta-dock {
+  background: rgba(255, 255, 255, 0.97);
+  border: 1px solid rgba(20, 23, 28, 0.18);
+  border-top: 4px solid #14171C;
+  border-radius: 3px;
+  padding: clamp(1.65rem, 4vw, 2.75rem);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  box-shadow: 0 22px 48px rgba(20, 23, 28, 0.09);
+}
+
+@media (max-width: 1060px) {
+  .af-mt-phase-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .af-mt-matrix {
+    grid-template-columns: 1fr;
+  }
+  .af-mt-matrix-bay + .af-mt-matrix-bay {
+    border-left: none;
+    border-top: 1px solid rgba(20, 23, 28, 0.13);
+  }
+}
+
+@media (max-width: 640px) {
+  .af-mt-countdown {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .af-mt-phase-strip {
+    grid-template-columns: 1fr;
+  }
+}
+
 .af-editorial-page .af-map-box {
   border-radius: 3px;
   border: 1px solid var(--rule-navy-strong);
