@@ -5066,6 +5066,435 @@ body.af-editorial-page.af-ad-page .af-modal .af-badge--info {
   }
 }
 
+/* ==========================================================================
+   Page 09: Portal Login — Swiss Cobalt Ascent Swoop Gallery
+   (Pure Cloud White · Calligraphic Cobalt Blue #1988D8 · Oxford Ink #0D243C)
+   ========================================================================== */
+body.af-editorial-page.af-lg-page {
+  --lg-white: #FFFFFF;
+  --lg-ice: #F0F7FD;
+  --lg-ice-deep: #E4F2FC;
+  --lg-cobalt: #1988D8;
+  --lg-cobalt-dark: #116BB0;
+  --lg-ink: #0D243C;
+  --lg-slate: #4A637B;
+  --lg-rule: rgba(25, 136, 216, 0.22);
+  --lg-rule-ink: rgba(13, 36, 60, 0.14);
+  background: var(--lg-white);
+  color: var(--lg-ink);
+}
+
+body.af-editorial-page.af-lg-page .af-header {
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid var(--lg-rule);
+}
+
+/* Section 1: Pure White Asymmetric Cobalt Swoop Gallery Hero */
+.af-lg-hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--lg-white);
+  padding-block: clamp(3rem, 5.5vw, 5.25rem) clamp(2.8rem, 4.5vw, 4.5rem);
+  border-bottom: 1px solid var(--lg-rule);
+}
+
+.af-lg-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(300px, 0.88fr);
+  gap: clamp(1.8rem, 4vw, 3.6rem);
+  align-items: center;
+}
+
+.af-lg-hero-copy {
+  display: grid;
+  gap: 1.05rem;
+}
+
+.af-lg-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--lg-cobalt-dark);
+}
+
+.af-lg-hero-title {
+  margin: 0;
+  color: var(--lg-ink);
+  font-size: clamp(2.55rem, 5vw, 4.35rem);
+  line-height: 0.96;
+}
+
+.af-lg-cobalt {
+  color: var(--lg-cobalt);
+}
+
+.af-lg-hero-lead {
+  margin: 0;
+  max-width: 50ch;
+  color: var(--lg-slate);
+  font-size: clamp(0.98rem, 1.3vw, 1.12rem);
+  line-height: 1.62;
+}
+
+.af-lg-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding-top: 0.35rem;
+}
+
+body.af-editorial-page.af-lg-page .af-lg-hero .af-btn--primary {
+  background: var(--lg-cobalt);
+  border-color: var(--lg-cobalt);
+  color: #FFFFFF;
+}
+
+body.af-editorial-page.af-lg-page .af-lg-hero .af-btn--primary:hover {
+  background: var(--lg-ink);
+  border-color: var(--lg-ink);
+  color: #FFFFFF;
+}
+
+body.af-editorial-page.af-lg-page .af-lg-hero .af-btn--glass {
+  background: var(--lg-ice);
+  border: 1px solid rgba(25, 136, 216, 0.42);
+  color: var(--lg-ink);
+}
+
+body.af-editorial-page.af-lg-page .af-lg-hero .af-btn--glass:hover {
+  background: var(--lg-cobalt);
+  border-color: var(--lg-cobalt);
+  color: #FFFFFF;
+}
+
+.af-lg-hero-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--lg-rule);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--lg-slate);
+  text-transform: uppercase;
+}
+
+/* Signature Right Visual Exhibition Panel: Calligraphic Cobalt Swoop + Inset Flight Deck Window */
+.af-lg-swoop-stage {
+  position: relative;
+  min-height: 360px;
+  border-radius: 4px;
+  background: linear-gradient(155deg, var(--lg-white) 0%, var(--lg-ice) 100%);
+  border: 1px solid var(--lg-rule);
+  padding: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-shadow: 0 18px 42px rgba(13, 36, 60, 0.06);
+}
+
+.af-lg-swoop-svg {
+  width: 100%;
+  max-width: 390px;
+  height: auto;
+  display: block;
+  position: relative;
+  z-index: 2;
+}
+
+.af-lg-deck-aperture {
+  position: absolute;
+  bottom: 1.15rem;
+  right: 1.15rem;
+  width: 158px;
+  height: 92px;
+  border-radius: 3px;
+  overflow: hidden;
+  border: 2px solid var(--lg-white);
+  outline: 1px solid var(--lg-rule);
+  box-shadow: 0 10px 26px rgba(13, 36, 60, 0.14);
+  z-index: 3;
+}
+
+.af-lg-deck-aperture img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.af-lg-stage-caption {
+  position: absolute;
+  top: 1rem;
+  left: 1.15rem;
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  color: var(--lg-cobalt-dark);
+  text-transform: uppercase;
+  z-index: 3;
+}
+
+/* Shared Login Band Framing */
+.af-lg-sec--ice {
+  background: var(--lg-ice);
+  border-bottom: 1px solid var(--lg-rule);
+}
+
+.af-lg-sec--white {
+  background: var(--lg-white);
+  border-bottom: 1px solid var(--lg-rule);
+}
+
+.af-lg-sec--ice-deep {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(160deg, var(--lg-ice-deep) 0%, #F5FAFE 100%);
+  border-bottom: 1px solid var(--lg-rule);
+}
+
+.af-lg-sec--navy {
+  position: relative;
+  overflow: hidden;
+  background: #0B2138;
+  color: #FFFFFF;
+}
+
+/* Section 3: Pure White Security Controls Bar */
+.af-lg-ctrl-bar {
+  background: var(--lg-ice);
+  border: 1px solid var(--lg-rule);
+  border-left: 4px solid var(--lg-cobalt);
+  border-radius: 4px;
+  padding: 1.5rem 1.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.15rem;
+}
+
+.af-lg-ctrl-bar h2 {
+  margin: 0.2rem 0 0;
+  color: var(--lg-ink);
+}
+
+.af-lg-ctrl-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.15rem;
+}
+
+body.af-editorial-page.af-lg-page .af-lg-ctrl-bar .af-btn--outline {
+  background: var(--lg-white);
+  border: 1px solid rgba(25, 136, 216, 0.45);
+  color: var(--lg-ink);
+}
+
+body.af-editorial-page.af-lg-page .af-lg-ctrl-bar .af-btn--outline:hover {
+  background: var(--lg-cobalt);
+  border-color: var(--lg-cobalt);
+  color: #FFFFFF;
+}
+
+.af-lg-ctrl-bar input[type="checkbox"] {
+  accent-color: var(--lg-cobalt);
+  width: 1rem;
+  height: 1rem;
+}
+
+.af-lg-ctrl-bar label {
+  color: var(--lg-ink);
+}
+
+/* Section 4: White Cobalt-Crested Portal Launch Card */
+.af-lg-launch-card {
+  position: relative;
+  z-index: 2;
+  background: var(--lg-white);
+  border: 1px solid var(--lg-rule);
+  border-top: 4px solid var(--lg-cobalt);
+  border-radius: 4px;
+  padding: 1.75rem 1.9rem;
+  display: grid;
+  gap: 1.1rem;
+  box-shadow: 0 16px 36px rgba(13, 36, 60, 0.06);
+}
+
+.af-lg-launch-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.af-lg-launch-card h2 {
+  margin: 0;
+  color: var(--lg-ink);
+}
+
+.af-lg-launch-card .af-alert--info {
+  background: var(--lg-ice);
+  border: 1px solid rgba(25, 136, 216, 0.35);
+  border-left: 4px solid var(--lg-cobalt);
+  color: var(--lg-ink);
+}
+
+.af-lg-launch-card .af-alert--success {
+  background: #EAF8F2;
+  border: 1px solid rgba(15, 89, 71, 0.35);
+  border-left: 4px solid #0F5947;
+  color: #0F5947;
+}
+
+.af-lg-launch-card .af-alert--danger {
+  background: #FEF2F2;
+  border: 1px solid #FCA5A5;
+  border-left: 4px solid #991B1B;
+  color: #7F1D1D;
+}
+
+body.af-editorial-page.af-lg-page .af-lg-launch-card .af-btn--primary {
+  background: var(--lg-cobalt);
+  border-color: var(--lg-cobalt);
+  color: #FFFFFF;
+}
+
+body.af-editorial-page.af-lg-page .af-lg-launch-card .af-btn--primary:hover {
+  background: var(--lg-ink);
+  border-color: var(--lg-ink);
+}
+
+body.af-editorial-page.af-lg-page .af-lg-launch-card .af-btn--danger {
+  background: #FEF2F2;
+  border-color: #FCA5A5;
+  color: #991B1B;
+}
+
+body.af-editorial-page.af-lg-page .af-lg-launch-card .af-btn--danger:hover {
+  background: #991B1B;
+  color: #FFFFFF;
+}
+
+/* Section 5: Asymmetric Recovery Split (Left Emblem Badge + Right Airbus Poster Form) */
+.af-lg-recover-split {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.38fr) minmax(0, 1fr);
+  gap: 1.35rem;
+  align-items: stretch;
+}
+
+.af-lg-recover-badge {
+  background: var(--lg-ice);
+  border: 1px solid var(--lg-rule);
+  border-radius: 4px;
+  padding: 1.5rem 1.35rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.9rem;
+}
+
+.af-lg-recover-badge strong {
+  color: var(--lg-ink);
+}
+
+.af-lg-recover-badge p {
+  color: var(--lg-slate);
+  font-size: 0.88rem;
+  margin: 0;
+}
+
+/* Section 6: Closing Oxford & Cobalt Assistance Duo */
+.af-lg-closing-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  position: relative;
+  z-index: 2;
+}
+
+.af-lg-closing-card {
+  background: rgba(16, 46, 76, 0.88);
+  border: 1px solid rgba(114, 193, 248, 0.28);
+  border-top: 3px solid var(--lg-cobalt);
+  border-radius: 4px;
+  padding: 1.7rem;
+  display: grid;
+  gap: 0.85rem;
+}
+
+.af-lg-closing-card h2,
+.af-lg-closing-card h3 {
+  margin: 0;
+  color: #FFFFFF;
+}
+
+.af-lg-closing-card p {
+  margin: 0;
+  color: #CDE0F0;
+  font-size: 0.92rem;
+}
+
+body.af-editorial-page.af-lg-page .af-lg-closing-card .af-btn--primary {
+  background: var(--lg-cobalt);
+  border-color: var(--lg-cobalt);
+  color: #FFFFFF;
+}
+
+body.af-editorial-page.af-lg-page .af-lg-closing-card .af-btn--primary:hover {
+  background: #FFFFFF;
+  border-color: #FFFFFF;
+  color: var(--lg-ink);
+}
+
+body.af-editorial-page.af-lg-page .af-lg-closing-card .af-btn--glass {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(140, 207, 240, 0.42);
+  color: #FFFFFF;
+}
+
+body.af-editorial-page.af-lg-page .af-lg-closing-card .af-btn--glass:hover {
+  background: var(--lg-cobalt);
+  border-color: var(--lg-cobalt);
+  color: #FFFFFF;
+}
+
+@media (max-width: 960px) {
+  .af-lg-hero-grid,
+  .af-lg-recover-split,
+  .af-lg-closing-grid {
+    grid-template-columns: 1fr;
+  }
+  .af-lg-swoop-stage {
+    min-height: 290px;
+  }
+}
+
+@media (max-width: 560px) {
+  .af-lg-ctrl-bar,
+  .af-lg-launch-card,
+  .af-lg-closing-card {
+    padding: 1.25rem;
+  }
+  .af-lg-deck-aperture {
+    width: 126px;
+    height: 76px;
+    bottom: 0.85rem;
+    right: 0.85rem;
+  }
+}
+
 .af-editorial-page .af-map-box {
   border-radius: 3px;
   border: 1px solid var(--rule-navy-strong);

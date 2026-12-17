@@ -15,165 +15,222 @@
   <link rel="stylesheet" href="../assets/css/pages.css" />
   <link rel="stylesheet" href="../assets/css/editorial-pages.css" />
 </head>
-<body class="af-editorial-page">
+<body class="af-editorial-page af-lg-page">
   <a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="af-header" id="af-header"></header>
 
   <main id="main-content">
-    <!-- SECTION 1: Aviation-Inspired Authentication Introduction -->
-    <section class="af-page-hero af-ed-hero--cover" aria-label="AeroFreight Flight Portal Introduction">
-      <div class="af-page-hero__bg">
-        <img src="../assets/images/auth-login-ramp.jpg" alt="Widebody cargo flight deck avionics glowing against deep Atlantic night sky" />
-      </div>
-      <div class="af-page-hero__scrim" aria-hidden="true"></div>
-
-      <div class="af-container af-page-hero__inner">
-        <span class="af-eyebrow">09 · FLIGHT PORTAL AUTHENTICATION</span>
-        <div class="af-page-hero__meta">
-          <div style="max-width:700px;display:grid;gap:1rem;">
-            <h1 class="af-display af-h1">ACCESS YOUR <span class="text-orange">FLIGHT DECK</span>.</h1>
-            <p class="af-lead" style="color:#d2dfef;">
-              Sign in to manage Air Waybill bookings, live shipments, and billing ledgers — or launch one-click demonstration access as a Shipper or Operations Admin.
+    <!-- SECTION 1: Swiss Pure White Gallery + Signature Calligraphic Cobalt Ascent Swoop -->
+    <section class="af-lg-hero" aria-label="AeroFreight Flight Portal Introduction">
+      <div class="af-container">
+        <div class="af-lg-hero-grid">
+          <div class="af-lg-hero-copy">
+            <span class="af-lg-eyebrow">09 · FLIGHT PORTAL AUTHENTICATION</span>
+            <h1 class="af-display af-lg-hero-title">ACCESS YOUR <span class="af-lg-cobalt">FLIGHT DECK.</span></h1>
+            <p class="af-lg-hero-lead">
+              Sign in to manage Air Waybill bookings, inspect live shipments, and settle billing ledgers — or launch one-click demonstration access as a Shipper or Operations Admin.
             </p>
+            <div class="af-lg-hero-actions">
+              <button type="button" class="af-btn af-btn--primary" id="demo-login-customer">Demo Customer Access</button>
+              <button type="button" class="af-btn af-btn--glass" id="demo-login-admin">Demo Admin Ops Access</button>
+            </div>
+            <div class="af-lg-hero-tags">
+              <span>Shipper Role Routing</span>
+              <span>Admin Control Tower</span>
+              <span>Local Demo Session</span>
+            </div>
           </div>
-          <div style="display:flex;gap:0.65rem;flex-wrap:wrap;">
-            <button type="button" class="af-btn af-btn--primary af-btn--sm" id="demo-login-customer">Demo Customer Access</button>
-            <button type="button" class="af-btn af-btn--glass af-btn--sm" id="demo-login-admin">Demo Admin Ops Access</button>
+
+          <div class="af-lg-swoop-stage">
+            <span class="af-lg-stage-caption">ASCENT TRAJECTORY · PORTAL 09</span>
+            <svg class="af-lg-swoop-svg" viewBox="0 0 420 340" aria-hidden="true">
+              <!-- Calligraphic Cobalt Blue Ascent Swoop Loop matching reference silhouette -->
+              <path
+                d="M 294 86 C 242 152 178 268 112 270 C 66 272 52 224 84 184 C 118 140 182 146 212 178 C 186 172 154 172 128 198 C 102 224 114 252 148 242 C 194 228 248 142 294 86 Z"
+                fill="#1988D8"
+              />
+              <!-- Parallel outer calligraphic accent hairline -->
+              <path
+                d="M 94 276 C 146 292 204 244 268 148"
+                fill="none"
+                stroke="#1988D8"
+                stroke-width="3.2"
+                stroke-linecap="round"
+                opacity="0.92"
+              />
+              <!-- Climbing Swept Commercial Aircraft Silhouette along 42-degree ascent -->
+              <g transform="translate(328 52) rotate(-42) scale(1.02)">
+                <path
+                  d="M-24 0 L-6 -4.5 L8 -30 L14.5 -30 L7.5 -4.5 L24 -2.2 L30.5 -12 L34.5 -12 L30 0 L34.5 12 L30.5 12 L24 2.2 L7.5 4.5 L14.5 30 L8 30 L-6 4.5 Z"
+                  fill="#1988D8"
+                />
+              </g>
+            </svg>
+            <figure class="af-lg-deck-aperture">
+              <img src="../assets/images/auth-login-ramp.jpg" alt="Widebody cargo flight deck avionics glowing against deep Atlantic night sky" />
+            </figure>
           </div>
         </div>
       </div>
     </section>
 
-      <!-- SECTION 2: Customer Login Form -->
-      <section class="af-section af-ed-band--white" aria-labelledby="login-form-title">
-        <div class="af-container af-container--narrow">
-          <div class="af-form-poster reveal-item">
-            <div class="af-fp-head">
-              <div class="af-fp-banner">
-                <p class="af-fp-code">AF-AUTH</p>
-                <svg class="af-fp-aircraft" viewBox="0 0 320 90" aria-hidden="true">
-                  <path d="M236,46 L278,6 L306,6 L284,48 Z" fill="#0A2A52"/>
-                  <path d="M276,12 L298,12 L291,26 Z" fill="#86BAE2" opacity="0.5"/>
-                  <path d="M22,52 C32,36 62,28 112,28 C168,28 242,35 288,47 L296,52 C248,58 176,62 96,62 C52,62 28,59 22,52 Z" fill="#FFFFFF"/>
-                  <path d="M36,42 L50,38 L52,44 L34,47 Z" fill="#081E3E"/>
-                  <path d="M254,48 L302,42 L308,45 L278,52 Z" fill="#DCEAF5"/>
-                  <path d="M126,52 L198,48 L186,58 L118,59 Z" fill="#0A2A52"/>
-                  <ellipse cx="144" cy="60" rx="14" ry="6" fill="#DCEAF5" stroke="#0A2A52" stroke-width="1.2"/>
-                  <ellipse cx="176" cy="58" rx="12" ry="5" fill="#DCEAF5" stroke="#0A2A52" stroke-width="1.2"/>
-                  <line x1="62" y1="43" x2="215" y2="43" stroke="#86BAE2" stroke-width="1.8" stroke-dasharray="3 4"/>
-                </svg>
-              </div>
-              <div class="af-fp-rule">
-                <span>02 · CREDENTIALS ENTRY</span>
-                <span>AERO-FREIGHT PORTAL ACCESS · CLIENT DEMO AUTHENTICATION</span>
-              </div>
+    <!-- SECTION 2: Customer Login Form (Approved Airbus Cerulean Monograph) -->
+    <section class="af-section af-lg-sec--ice" aria-labelledby="login-form-title">
+      <div class="af-container af-container--narrow">
+        <div class="af-form-poster reveal-item">
+          <div class="af-fp-head">
+            <div class="af-fp-banner">
+              <p class="af-fp-code">AF-AUTH</p>
+              <svg class="af-fp-aircraft" viewBox="0 0 320 90" aria-hidden="true">
+                <path d="M236,46 L278,6 L306,6 L284,48 Z" fill="#0A2A52"/>
+                <path d="M276,12 L298,12 L291,26 Z" fill="#86BAE2" opacity="0.5"/>
+                <path d="M22,52 C32,36 62,28 112,28 C168,28 242,35 288,47 L296,52 C248,58 176,62 96,62 C52,62 28,59 22,52 Z" fill="#FFFFFF"/>
+                <path d="M36,42 L50,38 L52,44 L34,47 Z" fill="#081E3E"/>
+                <path d="M254,48 L302,42 L308,45 L278,52 Z" fill="#DCEAF5"/>
+                <path d="M126,52 L198,48 L186,58 L118,59 Z" fill="#0A2A52"/>
+                <ellipse cx="144" cy="60" rx="14" ry="6" fill="#DCEAF5" stroke="#0A2A52" stroke-width="1.2"/>
+                <ellipse cx="176" cy="58" rx="12" ry="5" fill="#DCEAF5" stroke="#0A2A52" stroke-width="1.2"/>
+                <line x1="62" y1="43" x2="215" y2="43" stroke="#86BAE2" stroke-width="1.8" stroke-dasharray="3 4"/>
+              </svg>
             </div>
-
-            <div class="af-fp-grid">
-              <form id="af-login-form" novalidate class="af-fp-main">
-                <h2 class="af-h2" id="login-form-title">Sign In With Portal Email</h2>
-                <p>Client-side demonstration authentication using local browser persistence. Do not enter real corporate passwords.</p>
-
-                <div class="af-form-grid-2">
-                  <div class="af-field">
-                    <label class="af-label" for="login-email">Registered Email *</label>
-                    <input class="af-input" id="login-email" type="email" placeholder="logistics@nordicbio.demo" autocomplete="email" required />
-                    <span class="af-field-error" id="err-login-email"></span>
-                  </div>
-                  <div class="af-field">
-                    <label class="af-label" for="login-password">Access Passphrase (6+ chars) *</label>
-                    <input class="af-input" id="login-password" type="password" placeholder="Enter demo passphrase" autocomplete="current-password" required />
-                    <span class="af-field-error" id="err-login-password"></span>
-                  </div>
-                </div>
-              </form>
-
-              <aside class="af-fp-sidebar">
-                <div class="af-fp-callout">
-                  <h3 class="af-fp-callout-title">Portal Role Routing</h3>
-                  <p style="font-size:0.86rem;margin:0;">
-                    Sign in with any registered shipper email for User Dashboard access, or use an operations email containing <code>admin</code> or <code>ops</code> to open Admin Operations.
-                  </p>
-                </div>
-              </aside>
+            <div class="af-fp-rule">
+              <span>02 · CREDENTIALS ENTRY</span>
+              <span>AERO-FREIGHT PORTAL ACCESS · CLIENT DEMO AUTHENTICATION</span>
             </div>
           </div>
-        </div>
-      </section>
 
-      <!-- SECTION 3: Password Visibility Control & Remember-Me Option -->
-      <section class="af-section af-section--compact af-ed-band--grey" aria-labelledby="login-ctrl-title">
-        <div class="af-container af-container--narrow">
-          <div class="af-form-poster af-form-poster--compact reveal-item" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;">
+          <div class="af-fp-grid">
+            <form id="af-login-form" novalidate class="af-fp-main">
+              <h2 class="af-h2" id="login-form-title">Sign In With Portal Email</h2>
+              <p>Client-side demonstration authentication using local browser persistence. Do not enter real corporate passwords.</p>
+
+              <div class="af-form-grid-2">
+                <div class="af-field">
+                  <label class="af-label" for="login-email">Registered Email *</label>
+                  <input class="af-input" id="login-email" type="email" placeholder="logistics@nordicbio.demo" autocomplete="email" required />
+                  <span class="af-field-error" id="err-login-email"></span>
+                </div>
+                <div class="af-field">
+                  <label class="af-label" for="login-password">Access Passphrase (6+ chars) *</label>
+                  <input class="af-input" id="login-password" type="password" placeholder="Enter demo passphrase" autocomplete="current-password" required />
+                  <span class="af-field-error" id="err-login-password"></span>
+                </div>
+              </div>
+            </form>
+
+            <aside class="af-fp-sidebar">
+              <div class="af-fp-callout">
+                <h3 class="af-fp-callout-title">Portal Role Routing</h3>
+                <p style="font-size:0.86rem;margin:0;">
+                  Sign in with any registered shipper email for User Dashboard access, or use an operations email containing <code>admin</code> or <code>ops</code> to open Admin Operations.
+                </p>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: Password Visibility Control & Remember-Me Option -->
+    <section class="af-section af-section--compact af-lg-sec--white" aria-labelledby="login-ctrl-title">
+      <div class="af-container af-container--narrow">
+        <div class="af-lg-ctrl-bar reveal-item">
+          <div>
+            <span class="af-mono" style="font-size:0.74rem;color:#116BB0;font-weight:700;">03 · SECURITY CONTROLS</span>
+            <h2 class="af-h3" id="login-ctrl-title">Session Persistence &amp; Visibility</h2>
+          </div>
+
+          <div class="af-lg-ctrl-actions">
+            <button type="button" class="af-btn af-btn--outline af-btn--sm" id="login-toggle-pass" aria-pressed="false">Show Passphrase</button>
+            <label style="display:inline-flex;align-items:center;gap:0.5rem;cursor:pointer;font-size:0.92rem;font-weight:600;">
+              <input type="checkbox" id="login-remember" form="af-login-form" checked /> <span>Keep session signed in (LocalStorage)</span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: Form Validation, Error States & Submission -->
+    <section class="af-section af-section--compact af-lg-sec--ice-deep" aria-labelledby="login-status-title">
+      <div class="af-container af-container--narrow">
+        <div class="af-lg-launch-card reveal-item">
+          <div class="af-lg-launch-head">
             <div>
-              <span class="af-mono" style="font-size:0.74rem;color:#081E3E;font-weight:700;">03 · SECURITY CONTROLS</span>
-              <h2 class="af-h3" id="login-ctrl-title" style="margin-top:0.25rem;">Session Persistence &amp; Visibility</h2>
+              <span class="af-mono" style="font-size:0.74rem;color:#116BB0;font-weight:700;">04 · VALIDATION &amp; PORTAL LAUNCH</span>
+              <h2 class="af-h3" id="login-status-title">Authenticate &amp; Verify Session</h2>
             </div>
-
-            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:1.2rem;">
-              <button type="button" class="af-btn af-btn--outline af-btn--sm" id="login-toggle-pass" aria-pressed="false">Show Passphrase</button>
-              <label style="display:inline-flex;align-items:center;gap:0.5rem;cursor:pointer;font-size:0.92rem;font-weight:600;">
-                <input type="checkbox" id="login-remember" form="af-login-form" checked /> <span>Keep session signed in (LocalStorage)</span>
-              </label>
-            </div>
+            <svg width="36" height="36" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <path d="M44 16 C 36 26, 26 44, 16 44 C 10 44, 8 36, 13 30 C 18 24, 28 24, 33 29 C 28 28, 22 29, 19 33 C 16 37, 18 41, 23 39 C 30 37, 38 25, 44 16 Z" fill="#1988D8"/>
+              <g transform="translate(50 11) rotate(-42) scale(0.32)">
+                <path d="M-24 0 L-6 -4.5 L8 -30 L14.5 -30 L7.5 -4.5 L24 -2.2 L30.5 -12 L34.5 -12 L30 0 L34.5 12 L30.5 12 L24 2.2 L7.5 4.5 L14.5 30 L8 30 L-6 4.5 Z" fill="#1988D8"/>
+              </g>
+            </svg>
+          </div>
+          <div id="login-alert-box" class="af-alert af-alert--info" role="alert">
+            <span>Ready to authenticate. Tip: emails containing <code>admin</code> or <code>ops</code> launch Admin Operations in demo mode; any valid email launches Customer Dashboard.</span>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:0.85rem;align-items:center;">
+            <button type="submit" form="af-login-form" class="af-btn af-btn--primary af-btn--lg" data-magnetic>Sign In To AeroFreight</button>
+            <button type="button" class="af-btn af-btn--danger af-btn--sm" id="login-signout-btn" style="display:none;">Sign Out Current Session</button>
           </div>
         </div>
-      </section>
-
-      <!-- SECTION 4: Form Validation, Error States & Submission -->
-      <section class="af-section af-section--compact af-ed-band--ice" aria-labelledby="login-status-title">
-        <div class="af-container af-container--narrow">
-          <div class="af-form-poster af-form-poster--compact reveal-item">
-            <span class="af-mono" style="font-size:0.74rem;color:#081E3E;font-weight:700;">04 · VALIDATION &amp; PORTAL LAUNCH</span>
-            <h2 class="af-h3" id="login-status-title">Authenticate &amp; Verify Session</h2>
-            <div id="login-alert-box" class="af-alert af-alert--info" role="alert">
-              <span>Ready to authenticate. Tip: emails containing <code>admin</code> or <code>ops</code> launch Admin Operations in demo mode; any valid email launches Customer Dashboard.</span>
-            </div>
-            <div style="display:flex;flex-wrap:wrap;gap:0.85rem;align-items:center;">
-              <button type="submit" form="af-login-form" class="af-btn af-btn--primary af-btn--lg" data-magnetic>Sign In To AeroFreight</button>
-              <button type="button" class="af-btn af-btn--danger af-btn--sm" id="login-signout-btn" style="display:none;">Sign Out Current Session</button>
-            </div>
-          </div>
-        </div>
-      </section>
+      </div>
+    </section>
 
     <!-- SECTION 5: Password Recovery Navigation -->
-    <section class="af-section af-ed-band--white" aria-labelledby="login-recover-title">
+    <section class="af-section af-lg-sec--white" aria-labelledby="login-recover-title">
       <div class="af-container af-container--narrow">
-        <div class="af-form-poster af-form-poster--compact reveal-item">
-          <div class="af-fp-head">
-            <div class="af-fp-rule" style="border-top:none;border-bottom:1px solid rgba(255,255,255,0.68);padding-top:0;padding-bottom:0.55rem;">
-              <span>05 · CREDENTIAL RECOVERY</span>
-              <span>SIMULATED TOKEN DISPATCH</span>
+        <div class="af-lg-recover-split reveal-item">
+          <div class="af-lg-recover-badge">
+            <span class="af-mono" style="font-size:0.72rem;color:#116BB0;font-weight:700;">05 · RECOVERY DESK</span>
+            <svg width="78" height="68" viewBox="0 0 100 84" fill="none" aria-hidden="true">
+              <path d="M70 22 C 58 38, 42 66, 26 66 C 15 66, 12 54, 20 44 C 28 34, 43 36, 50 43 C 44 41, 36 42, 30 48 C 24 54, 27 60, 35 58 C 46 54, 59 34, 70 22 Z" fill="#1988D8"/>
+              <path d="M22 68 C 35 72, 49 60, 64 37" stroke="#1988D8" stroke-width="1.8" stroke-linecap="round"/>
+              <g transform="translate(80 14) rotate(-42) scale(0.46)">
+                <path d="M-24 0 L-6 -4.5 L8 -30 L14.5 -30 L7.5 -4.5 L24 -2.2 L30.5 -12 L34.5 -12 L30 0 L34.5 12 L30.5 12 L24 2.2 L7.5 4.5 L14.5 30 L8 30 L-6 4.5 Z" fill="#1988D8"/>
+              </g>
+            </svg>
+            <div>
+              <strong>Simulated Reset Dispatch</strong>
+              <p>Generates an instant demo code (`AF-REC-*`) in local memory without sending external email.</p>
             </div>
           </div>
-          <h2 class="af-h2" id="login-recover-title">Forgot Access Passphrase?</h2>
-          <p>Request a simulated recovery reset token for any demonstration account below.</p>
-          <form id="login-recovery-form" style="display:flex;flex-wrap:wrap;gap:0.75rem;align-items:center;">
-            <label for="recover-email" class="sr-only">Account Email for Recovery</label>
-            <input class="af-input" id="recover-email" type="email" placeholder="Enter account email for recovery code" style="flex:1 1 240px;" required />
-            <button type="submit" class="af-btn af-btn--primary">Issue Recovery Token</button>
-          </form>
-          <div id="recover-status-msg" class="af-mono" style="font-size:0.84rem;color:#081E3E;font-weight:700;" aria-live="polite"></div>
+
+          <div class="af-form-poster af-form-poster--compact">
+            <div class="af-fp-head">
+              <div class="af-fp-rule" style="border-top:none;border-bottom:1px solid rgba(255,255,255,0.68);padding-top:0;padding-bottom:0.55rem;">
+                <span>05 · CREDENTIAL RECOVERY</span>
+                <span>SIMULATED TOKEN DISPATCH</span>
+              </div>
+            </div>
+            <h2 class="af-h2" id="login-recover-title">Forgot Access Passphrase?</h2>
+            <p>Request a simulated recovery reset token for any demonstration account below.</p>
+            <form id="login-recovery-form" style="display:flex;flex-wrap:wrap;gap:0.75rem;align-items:center;">
+              <label for="recover-email" class="sr-only">Account Email for Recovery</label>
+              <input class="af-input" id="recover-email" type="email" placeholder="Enter account email for recovery code" style="flex:1 1 220px;" required />
+              <button type="submit" class="af-btn af-btn--primary">Issue Recovery Token</button>
+            </form>
+            <div id="recover-status-msg" class="af-mono" style="font-size:0.84rem;color:#081E3E;font-weight:700;" aria-live="polite"></div>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- SECTION 6: Signup & Customer Support Links -->
-    <section class="af-section af-ed-band--navy" aria-labelledby="login-links-title">
+    <section class="af-section af-lg-sec--navy" aria-labelledby="login-links-title">
       <div class="af-container af-container--narrow">
-        <div class="af-form-grid-2 reveal-item">
-          <article class="af-panel af-panel--elevated" style="display:grid;gap:0.8rem;">
-            <span class="af-mono text-orange" style="font-size:0.74rem;">06 · NEW SHIPPER REGISTRATION</span>
+        <div class="af-lg-closing-grid reveal-item">
+          <article class="af-lg-closing-card">
+            <span class="af-mono" style="font-size:0.74rem;color:#74C2F9;">06 · NEW SHIPPER REGISTRATION</span>
             <h2 class="af-h3" id="login-links-title">Need An AeroFreight Account?</h2>
-            <p class="text-muted" style="font-size:0.9rem;">Register a shipper profile with saved hub defaults, instant AWB issuance, and invoice tracking.</p>
+            <p>Register a shipper profile with saved hub defaults, instant AWB issuance, and invoice tracking.</p>
             <a class="af-btn af-btn--primary" style="width:fit-content;" href="./signup.html">Create Shipper Account →</a>
           </article>
 
-          <article class="af-panel af-panel--elevated" style="display:grid;gap:0.8rem;">
-            <span class="af-mono text-ice" style="font-size:0.74rem;">24/7 ACCESS ASSISTANCE</span>
+          <article class="af-lg-closing-card">
+            <span class="af-mono" style="font-size:0.74rem;color:#74C2F9;">24/7 ACCESS ASSISTANCE</span>
             <h3 class="af-h3">Account Lockout Or EDI Help?</h3>
-            <p class="text-muted" style="font-size:0.9rem;">Contact our regional operations team for corporate portal provisioning or API webhook keys.</p>
+            <p>Contact our regional operations team for corporate portal provisioning or API webhook keys.</p>
             <a class="af-btn af-btn--glass" style="width:fit-content;" href="./contact.html?topic=Partnership">Contact Dispatch Desk</a>
           </article>
         </div>
