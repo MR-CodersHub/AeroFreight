@@ -5704,8 +5704,10 @@ body.af-editorial-page.af-su-page .af-header {
 
 /* Section 3: Asymmetric Company Folio Split (Left Glacier Atlas + Right Form Poster) */
 .af-su-folio-split {
+  max-width: 1060px;
+  margin-inline: auto;
   display: grid;
-  grid-template-columns: minmax(220px, 0.34fr) minmax(0, 1fr);
+  grid-template-columns: minmax(220px, 0.3fr) minmax(0, 1fr);
   gap: 1.35rem;
   align-items: stretch;
 }
