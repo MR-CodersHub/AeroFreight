@@ -5434,8 +5434,10 @@ body.af-editorial-page.af-lg-page .af-lg-launch-card .af-btn--danger:hover {
   gap: 0.85rem;
 }
 
-.af-lg-closing-card h2,
-.af-lg-closing-card h3 {
+body.af-editorial-page.af-lg-page .af-lg-closing-card h2,
+body.af-editorial-page.af-lg-page .af-lg-closing-card h3,
+body.af-editorial-page.af-lg-page .af-lg-closing-card .af-h2,
+body.af-editorial-page.af-lg-page .af-lg-closing-card .af-h3 {
   margin: 0;
   color: #FFFFFF;
 }
@@ -5492,6 +5494,318 @@ body.af-editorial-page.af-lg-page .af-lg-closing-card .af-btn--glass:hover {
     height: 76px;
     bottom: 0.85rem;
     right: 0.85rem;
+  }
+}
+
+/* ==========================================================================
+   Page 10: Shipper Registration — Glacier Atlas & Golden Jumbo Hero
+   (Ice Sky #ECF4F8 · Glacier Land #B7D4E5 · Navy #0F3554 · Amber Gold #F2AF29)
+   ========================================================================== */
+body.af-editorial-page.af-su-page {
+  --su-sky: #ECF4F8;
+  --su-sky-deep: #E2EEF5;
+  --su-land: #B7D4E5;
+  --su-white: #FFFFFF;
+  --su-navy: #0F3554;
+  --su-navy-dark: #092136;
+  --su-slate: #48647C;
+  --su-amber: #F2AF29;
+  --su-amber-ink: #A36600;
+  --su-rule: rgba(15, 53, 84, 0.14);
+  background: var(--su-sky);
+  color: var(--su-navy-dark);
+}
+
+body.af-editorial-page.af-su-page .af-header {
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid var(--su-rule);
+}
+
+/* Section 1: Glacier World Atlas Hero with Golden-Amber & Navy 4-Engine Jet */
+.af-su-hero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(160deg, var(--su-sky) 0%, #F4F9FC 60%, var(--su-sky-deep) 100%);
+  padding-block: clamp(3rem, 5vw, 4.8rem) clamp(2.8rem, 4.5vw, 4.2rem);
+  border-bottom: 1px solid var(--su-rule);
+}
+
+.af-su-hero-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.af-su-hero-backdrop svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.af-su-hero-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(290px, 0.85fr);
+  gap: clamp(1.6rem, 3.6vw, 3.2rem);
+  align-items: center;
+}
+
+.af-su-hero-copy {
+  display: grid;
+  gap: 0.95rem;
+}
+
+.af-su-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: var(--su-amber-ink);
+  text-transform: uppercase;
+}
+
+.af-su-hero-title {
+  margin: 0;
+  color: var(--su-navy-dark);
+  font-size: clamp(2.5rem, 4.8vw, 4.2rem);
+  line-height: 0.96;
+}
+
+.af-su-amber {
+  color: var(--su-amber-ink);
+}
+
+.af-su-hero-lead {
+  margin: 0;
+  max-width: 52ch;
+  color: var(--su-slate);
+  font-size: clamp(0.98rem, 1.28vw, 1.1rem);
+  line-height: 1.6;
+}
+
+.af-su-hero-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+  padding-top: 0.45rem;
+}
+
+.af-su-badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.42rem 0.8rem;
+  background: var(--su-white);
+  border: 1px solid rgba(15, 53, 84, 0.24);
+  border-left: 3px solid var(--su-amber);
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--su-navy);
+}
+
+/* Framed Golden-Jet Atlas Plate on Right Hero Column */
+.af-su-atlas-card {
+  position: relative;
+  min-height: 330px;
+  background: rgba(255, 255, 255, 0.76);
+  border: 1px solid rgba(15, 53, 84, 0.18);
+  border-top: 4px solid var(--su-navy);
+  border-radius: 4px;
+  padding: 1.15rem;
+  display: grid;
+  gap: 0.85rem;
+  box-shadow: 0 18px 40px rgba(15, 53, 84, 0.08);
+  backdrop-filter: blur(4px);
+}
+
+.af-su-atlas-stage {
+  position: relative;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--su-sky);
+  border: 1px solid var(--su-rule);
+  min-height: 225px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.af-su-atlas-stage svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.af-su-fleet-inset {
+  position: absolute;
+  bottom: 0.75rem;
+  left: 0.75rem;
+  width: 138px;
+  height: 78px;
+  border-radius: 3px;
+  overflow: hidden;
+  border: 2px solid var(--su-white);
+  outline: 1px solid var(--su-navy);
+  box-shadow: 0 8px 20px rgba(15, 53, 84, 0.22);
+}
+
+.af-su-fleet-inset img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.af-su-atlas-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  font-weight: 700;
+  color: var(--su-navy);
+  letter-spacing: 0.07em;
+}
+
+/* Section Band Alternation */
+.af-su-sec--white {
+  background: var(--su-white);
+  border-bottom: 1px solid var(--su-rule);
+}
+
+.af-su-sec--ice {
+  position: relative;
+  overflow: hidden;
+  background: var(--su-sky);
+  border-bottom: 1px solid var(--su-rule);
+}
+
+.af-su-sec--ice-deep {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(155deg, var(--su-sky-deep) 0%, var(--su-sky) 100%);
+  border-bottom: 1px solid var(--su-rule);
+}
+
+.af-su-sec--navy {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(145deg, var(--su-navy) 0%, var(--su-navy-dark) 100%);
+  color: #FFFFFF;
+}
+
+/* Section 3: Asymmetric Company Folio Split (Left Glacier Atlas + Right Form Poster) */
+.af-su-folio-split {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.34fr) minmax(0, 1fr);
+  gap: 1.35rem;
+  align-items: stretch;
+}
+
+.af-su-folio-aside {
+  background: var(--su-white);
+  border: 1px solid var(--su-rule);
+  border-top: 3px solid var(--su-amber);
+  border-radius: 4px;
+  padding: 1.35rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.85rem;
+}
+
+.af-su-folio-aside strong {
+  color: var(--su-navy-dark);
+  font-size: 1rem;
+}
+
+.af-su-folio-aside p {
+  color: var(--su-slate);
+  font-size: 0.86rem;
+  margin: 0;
+}
+
+/* Section 6: Deep Navy Closing Confirmation Card */
+body.af-editorial-page.af-su-page .af-su-confirm-panel {
+  background: rgba(9, 33, 54, 0.9);
+  border: 1px solid rgba(183, 212, 229, 0.3);
+  border-left: 5px solid var(--su-amber);
+  border-radius: 4px;
+  padding: clamp(1.5rem, 3vw, 2.2rem);
+  color: #FFFFFF;
+  position: relative;
+  z-index: 2;
+}
+
+body.af-editorial-page.af-su-page .af-su-confirm-panel h2,
+body.af-editorial-page.af-su-page .af-su-confirm-panel .af-h2 {
+  color: #FFFFFF !important;
+  margin: 0;
+}
+
+body.af-editorial-page.af-su-page .af-su-confirm-panel .af-eyebrow {
+  color: var(--su-amber);
+}
+
+body.af-editorial-page.af-su-page .af-su-confirm-panel p,
+body.af-editorial-page.af-su-page .af-su-confirm-panel .text-muted {
+  color: #D2E3EE !important;
+  margin: 0;
+}
+
+body.af-editorial-page.af-su-page .af-su-confirm-panel .af-btn--primary {
+  background: var(--su-amber);
+  border-color: var(--su-amber);
+  color: var(--su-navy-dark);
+  font-weight: 800;
+}
+
+body.af-editorial-page.af-su-page .af-su-confirm-panel .af-btn--primary:hover {
+  background: #FFFFFF;
+  border-color: #FFFFFF;
+  color: var(--su-navy-dark);
+}
+
+body.af-editorial-page.af-su-page .af-su-confirm-panel .af-btn--glass {
+  background: rgba(255, 255, 255, 0.11);
+  border-color: rgba(183, 212, 229, 0.44);
+  color: #FFFFFF;
+}
+
+body.af-editorial-page.af-su-page .af-su-confirm-panel .af-btn--glass:hover {
+  background: var(--su-amber);
+  border-color: var(--su-amber);
+  color: var(--su-navy-dark);
+}
+
+body.af-editorial-page.af-su-page .af-su-confirm-panel .af-badge--success {
+  background: #E6F6F1;
+  border-color: rgba(15, 89, 71, 0.35);
+  color: #0F5947;
+}
+
+@media (max-width: 960px) {
+  .af-su-hero-grid,
+  .af-su-folio-split {
+    grid-template-columns: 1fr;
+  }
+  .af-su-atlas-card {
+    min-height: 290px;
+  }
+}
+
+@media (max-width: 560px) {
+  .af-su-fleet-inset {
+    width: 118px;
+    height: 68px;
   }
 }
 
