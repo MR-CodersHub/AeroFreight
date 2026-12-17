@@ -1028,6 +1028,186 @@ html[data-theme="light"] body.af-editorial-page .af-ed-hero--radar {
 }
 
 /* ==========================================================================
+   Services Section 1 Hero: Silver-Crimson Airlift & Suspended Kraft Parcel
+   (Mist Sky Canvas #F4F7FA · Fluffy White Clouds · Crimson Belly #C82822)
+   ========================================================================== */
+.af-svh-hero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #EEF3F8 0%, #F8FAFC 58%, #EFF4F8 100%);
+  border-bottom: 1px solid var(--rule-navy-strong);
+  padding-block: clamp(2.6rem, 4.5vw, 4.25rem) clamp(2.4rem, 4vw, 3.6rem);
+  color: var(--av-navy);
+}
+
+.af-svh-clouds-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.af-svh-clouds-bg svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.af-svh-hero .af-container {
+  position: relative;
+  z-index: 2;
+}
+
+.af-svh-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 1.04fr);
+  gap: clamp(1.6rem, 3.5vw, 3rem);
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.af-svh-copy {
+  display: grid;
+  gap: 1.05rem;
+}
+
+.af-svh-hero .af-eyebrow {
+  color: #B9201B;
+  font-weight: 700;
+}
+
+.af-svh-hero .af-h1 {
+  color: #0E2338;
+  margin: 0;
+}
+
+.af-svh-crimson {
+  color: #C82822;
+}
+
+.af-svh-lead {
+  margin: 0;
+  max-width: 52ch;
+  color: #3D5266;
+  font-size: clamp(0.98rem, 1.25vw, 1.12rem);
+  line-height: 1.62;
+}
+
+.af-svh-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.af-svh-hero .af-btn--primary {
+  background: #C82822;
+  border-color: #C82822;
+  color: #FFFFFF;
+}
+
+.af-svh-hero .af-btn--primary:hover {
+  background: #0E2338;
+  border-color: #0E2338;
+  color: #FFFFFF;
+}
+
+.af-svh-hero .af-btn--glass {
+  background: #FFFFFF;
+  border: 1px solid rgba(14, 35, 56, 0.28);
+  color: #0E2338;
+}
+
+.af-svh-hero .af-btn--glass:hover {
+  background: #C82822;
+  border-color: #C82822;
+  color: #FFFFFF;
+}
+
+.af-svh-ramp-strip {
+  display: grid;
+  grid-template-columns: 146px minmax(0, 1fr);
+  gap: 0.9rem;
+  align-items: center;
+  max-width: 440px;
+  padding: 0.65rem 0.85rem;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(14, 35, 56, 0.16);
+  border-left: 3px solid #C82822;
+  border-radius: 3px;
+}
+
+.af-svh-ramp-strip figure {
+  margin: 0;
+  aspect-ratio: 16 / 10;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.af-svh-ramp-strip img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.af-svh-ramp-meta {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.af-svh-ramp-meta strong {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.09em;
+  color: #B9201B;
+}
+
+.af-svh-ramp-meta span {
+  font-size: 0.8rem;
+  color: #42586D;
+  line-height: 1.38;
+}
+
+.af-svh-airlift-canvas {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.4rem;
+}
+
+.af-svh-airlift-canvas svg {
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 18px 34px rgba(14, 35, 56, 0.08));
+}
+
+.af-svh-uld-dock .af-vector-uld-stage {
+  border-top: 3px solid #C82822;
+}
+
+.af-svh-uld-dock .af-vector-uld-stage__svg {
+  max-height: 225px;
+}
+
+@media (max-width: 960px) {
+  .af-svh-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .af-svh-ramp-strip {
+    grid-template-columns: 112px minmax(0, 1fr);
+    gap: 0.7rem;
+  }
+}
+
+/* ==========================================================================
    Services Sections 2–6: Dual Flight-Path Editorial Composition
    Inspired by warm alabaster ground + Aviation Blue (#0A62B0) &
    Copper-Orange (#C2380B) dashed trajectories and jet silhouettes.
