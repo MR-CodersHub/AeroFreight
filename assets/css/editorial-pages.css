@@ -2538,6 +2538,260 @@ html[data-theme="light"] body.af-editorial-page .af-rt-sec--panorama {
   }
 }
 
+/* ==========================================================================
+   ABOUT PAGE — Sculpted White Paper-Cut Clouds, Sky Canyon & Crimson-Led
+   Origami Paper Plane Squadron (Sections 2–6, Hero Section 1 Untouched)
+   ========================================================================== */
+.af-ab-sec {
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(11, 33, 66, 0.11);
+}
+
+.af-ab-sec--sky {
+  background: linear-gradient(155deg, #A9DEF6 0%, #C6EAFB 58%, #E1F4FE 100%);
+  color: #0D2239;
+}
+
+.af-ab-sec--cloud {
+  background: #FFFFFF;
+  color: #0D2239;
+}
+
+.af-ab-sec--sky-gorge {
+  background: linear-gradient(160deg, #B4E2F8 0%, #D3EEFC 60%, #ECF7FE 100%);
+  color: #0D2239;
+}
+
+.af-ab-sec--panorama {
+  background: linear-gradient(155deg, #A7DDF6 0%, #C5EAFC 55%, #E0F4FE 100%);
+  color: #0D2239;
+  padding-top: clamp(9.5rem, 15vw, 13.5rem);
+}
+
+html[data-theme="light"] body.af-editorial-page .af-ab-sec--sky,
+html[data-theme="light"] body.af-editorial-page .af-ab-sec--panorama {
+  background: linear-gradient(155deg, #A1DBF5 0%, #BFE7FA 56%, #DCF2FD 100%);
+}
+
+.af-ab-clouds-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.af-ab-clouds-bg svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.af-ab-sec > .af-container {
+  position: relative;
+  z-index: 2;
+}
+
+.af-ab-sec .af-eyebrow {
+  display: inline-flex;
+  width: fit-content;
+  justify-self: start;
+  background: rgba(255, 255, 255, 0.94);
+  padding: 0.28rem 0.68rem;
+  border-radius: 2px;
+  color: #0D2239;
+}
+
+.af-ab-sec .af-h2,
+.af-ab-sec .af-h3 {
+  color: #0B1F36;
+}
+
+.af-ab-sec .af-lead {
+  color: #1D3550;
+}
+
+.af-ab-sec .af-btn--glass {
+  background: #FFFFFF;
+  color: #0B1F36;
+  border: 1px solid rgba(11, 31, 54, 0.28);
+}
+
+.af-ab-sec .af-btn--glass:hover {
+  background: #EAF6FE;
+  border-color: #D61A1A;
+  color: #9E1111;
+}
+
+/* Section 2 Photo Frame & Unified 4-Stage Origami Ledger Strip */
+.af-ab-paper-frame {
+  border: 1px solid rgba(11, 31, 54, 0.16);
+  box-shadow: 0 22px 46px rgba(11, 31, 54, 0.14);
+}
+
+.af-ab-heritage-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  background: rgba(255, 255, 255, 0.97);
+  border: 1px solid rgba(11, 31, 54, 0.15);
+  border-top: 3px solid #D61A1A;
+  border-radius: 3px;
+  box-shadow: 0 20px 44px rgba(11, 31, 54, 0.11);
+}
+
+.af-ab-heritage-bay {
+  min-width: 0;
+  padding: 1.35rem 1.3rem;
+  display: grid;
+  gap: 0.45rem;
+  align-content: start;
+}
+
+.af-ab-heritage-bay + .af-ab-heritage-bay {
+  border-left: 1px solid rgba(11, 31, 54, 0.11);
+}
+
+.af-ab-heritage-bay p {
+  margin: 0;
+  font-size: 0.89rem;
+  line-height: 1.55;
+  color: #3B4F66;
+}
+
+/* Section 3 Origami-White WebGL Deck + Crisp Step Selector */
+.af-ab-sec .af-webgl-overlay-bar .af-mono {
+  color: #EAF6FC;
+}
+
+.af-ab-sec .af-webgl-overlay-bar .af-mode-pill {
+  background: rgba(9, 26, 44, 0.85);
+  border-color: rgba(140, 207, 240, 0.28);
+  color: #EAF6FC;
+}
+
+.af-ab-sec .af-webgl-overlay-bar .af-mode-pill.is-active {
+  background: #D61A1A;
+  border-color: #D61A1A;
+  color: #FFFFFF;
+}
+
+.af-ab-fleet-list {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.af-ab-fleet-list .af-step-card {
+  background: #FFFFFF;
+  border: 1px solid rgba(11, 31, 54, 0.16);
+  border-radius: 3px;
+  color: #0B1F36;
+  text-align: left;
+  box-shadow: 0 8px 20px rgba(11, 31, 54, 0.04);
+}
+
+.af-ab-fleet-list .af-step-card strong {
+  color: #0B1F36;
+}
+
+.af-ab-fleet-list .af-step-card .text-muted {
+  color: #42586F;
+}
+
+.af-ab-fleet-list .af-step-card.is-active {
+  background: #F4FAFE;
+  border-color: rgba(214, 26, 26, 0.45);
+  border-left: 4px solid #D61A1A;
+  box-shadow: 0 14px 30px rgba(11, 31, 54, 0.08);
+}
+
+/* Section 4 Folded Paper Diagram Sheet */
+.af-ab-paper-sheet {
+  background: rgba(255, 255, 255, 0.97);
+  border: 1px solid rgba(11, 31, 54, 0.16);
+  border-top: 3px solid #D61A1A;
+  border-radius: 3px;
+  padding: clamp(1.3rem, 3vw, 1.85rem);
+  display: grid;
+  gap: 1.2rem;
+  box-shadow: 0 20px 44px rgba(11, 31, 54, 0.11);
+}
+
+.af-ab-paper-sheet p {
+  color: #364B61;
+  margin: 0;
+}
+
+/* Section 5 Compliance Audit Dossier */
+.af-ab-audit-dossier {
+  background: #F8FCFF;
+  border: 1px solid rgba(11, 31, 54, 0.16);
+  border-top: 3px solid #D61A1A;
+  border-radius: 3px;
+  padding: clamp(1.35rem, 3vw, 1.9rem);
+  display: grid;
+  gap: 1.1rem;
+  box-shadow: 0 16px 36px rgba(11, 31, 54, 0.07);
+}
+
+.af-ab-audit-dossier .af-telemetry-stat {
+  background: #FFFFFF;
+  border: 1px solid rgba(11, 31, 54, 0.14);
+  border-top: 2px solid #D61A1A;
+}
+
+.af-ab-audit-dossier .af-telemetry-stat small {
+  color: #42586F;
+}
+
+.af-ab-audit-dossier .af-telemetry-stat strong {
+  color: #0B1F36;
+}
+
+/* Section 6 Crimson Origami Leader & Folded Paper CTA Dock */
+.af-ab-cta-dock {
+  background: rgba(255, 255, 255, 0.97);
+  border: 1px solid rgba(11, 31, 54, 0.16);
+  border-top: 4px solid #D61A1A;
+  border-radius: 3px;
+  padding: clamp(1.75rem, 4vw, 2.85rem);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  box-shadow: 0 26px 56px rgba(11, 31, 54, 0.14);
+}
+
+@media (max-width: 1060px) {
+  .af-ab-heritage-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .af-ab-heritage-bay:nth-child(3) {
+    border-left: none;
+  }
+  .af-ab-heritage-bay:nth-child(3),
+  .af-ab-heritage-bay:nth-child(4) {
+    border-top: 1px solid rgba(11, 31, 54, 0.11);
+  }
+}
+
+@media (max-width: 640px) {
+  .af-ab-clouds-bg {
+    opacity: 0.56;
+  }
+  .af-ab-sec--panorama {
+    padding-top: 6.5rem;
+  }
+  .af-ab-heritage-strip {
+    grid-template-columns: 1fr;
+  }
+  .af-ab-heritage-bay + .af-ab-heritage-bay {
+    border-left: none;
+    border-top: 1px solid rgba(11, 31, 54, 0.11);
+  }
+}
+
 .af-editorial-page .af-map-box {
   border-radius: 3px;
   border: 1px solid var(--rule-navy-strong);

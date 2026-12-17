@@ -45,10 +45,42 @@
       </div>
     </section>
 
-    <!-- SECTION 2: Company Story & Logistics Expertise -->
-    <section class="af-section af-ed-band--white" aria-labelledby="about-story-title">
+    <!-- SECTION 2: Company Story & Logistics Expertise (Paper-Cut Cloud Ceiling + Sky Canyon + Heritage Strip) -->
+    <section class="af-section af-ab-sec af-ab-sec--sky" aria-labelledby="about-story-title">
+      <div class="af-ab-clouds-bg" aria-hidden="true">
+        <svg viewBox="0 0 1440 680" preserveAspectRatio="xMidYMax slice">
+          <defs>
+            <filter id="abPaperShadow" x="-8%" y="-8%" width="120%" height="125%">
+              <feDropShadow dx="0" dy="10" stdDeviation="9" flood-color="#28668D" flood-opacity="0.22"/>
+            </filter>
+          </defs>
+          <!-- Sculpted White Paper-Cut Upper Cloud Mass -->
+          <path d="M0,0 L1440,0 L1440,145 Q1340,210 1245,168 Q1175,245 1075,212 Q1005,270 915,242 Q845,278 765,244 Q675,295 570,256 Q485,305 390,260 Q285,290 190,225 Q80,195 0,95 Z" fill="#FFFFFF" filter="url(#abPaperShadow)"/>
+          <!-- Right Cloud Cliff Bank -->
+          <path d="M980,680 Q1015,595 1080,565 Q1090,480 1170,445 Q1200,360 1295,335 Q1345,250 1440,245 L1440,680 Z" fill="#FFFFFF" filter="url(#abPaperShadow)"/>
+          <!-- Climbing Origami White Paper Gliders -->
+          <g transform="translate(210 560) rotate(-18)" opacity="0.88">
+            <polygon points="-22,30 34,12 -4,44" fill="#6398B8" opacity="0.32"/>
+            <polygon points="0,-24 44,4 -16,14" fill="#FFFFFF"/>
+            <polygon points="0,-24 44,4 4,18" fill="#E2EDF4"/>
+          </g>
+          <g transform="translate(490 615) rotate(-22)" opacity="0.9">
+            <polygon points="-18,26 28,10 -2,38" fill="#6398B8" opacity="0.3"/>
+            <polygon points="0,-20 36,4 -14,12" fill="#FFFFFF"/>
+            <polygon points="0,-20 36,4 4,15" fill="#E2EDF4"/>
+          </g>
+          <!-- Signal Crimson Origami Leader Rising Past Cloud Gap -->
+          <g transform="translate(1150 220) rotate(-24)">
+            <polygon points="-24,38 38,16 -4,56" fill="#4E738E" opacity="0.28"/>
+            <polygon points="0,-32 58,4 -20,18" fill="#E32227"/>
+            <polygon points="0,-32 58,4 4,24" fill="#B51217"/>
+            <polygon points="-20,18 4,24 58,4" fill="#F24B4F"/>
+          </g>
+        </svg>
+      </div>
+
       <div class="af-container">
-        <div class="af-editorial-split reveal-item" style="margin-bottom:2.8rem;">
+        <div class="af-editorial-split reveal-item" style="margin-bottom:2.6rem;">
           <div style="display:grid;gap:1.1rem;">
             <span class="af-eyebrow">OUR EVOLUTION IN FLIGHT</span>
             <h2 class="af-h2" id="about-story-title">From Single-Corridor Charter To 148-Airport Authority.</h2>
@@ -56,7 +88,7 @@
               Founded by loadmasters and flight-dispatch engineers tired of opaque passenger-belly brokering, AeroFreight built dedicated freighter lanes engineered strictly around payload integrity and punctual wheels-up execution.
             </p>
           </div>
-          <figure class="af-photo-frame" data-zoomable style="aspect-ratio:16/10;">
+          <figure class="af-photo-frame af-ab-paper-frame" data-zoomable style="aspect-ratio:16/10;">
             <img src="../assets/images/about-story-tarmac.jpg" alt="Ground marshaller directing widebody cargo aircraft onto wet tarmac at night" decoding="async" />
             <figcaption class="af-photo-frame__caption">
               <span>RAMP MARSHALLING PRECISION · SHIFT ALPHA</span>
@@ -65,37 +97,50 @@
           </figure>
         </div>
 
-        <div class="af-heritage-list reveal-item">
-          <article class="af-panel">
-            <span class="af-mono text-orange" style="font-size:0.85rem;font-weight:700;">2014 · INCEPTION</span>
-            <h3 class="af-h3" style="margin-top:0.5rem;">Regional Express Feeders</h3>
-            <p class="text-muted" style="font-size:0.9rem;margin-top:0.45rem;">Launched overnight Memphis–Chicago–Miami industrial freight loops with 99.1% year-one dispatch.</p>
+        <div class="af-ab-heritage-strip reveal-item">
+          <article class="af-ab-heritage-bay">
+            <span class="af-mono" style="font-size:0.84rem;font-weight:700;color:#C81D25;">2014 · INCEPTION</span>
+            <h3 class="af-h3" style="margin-top:0.35rem;">Regional Express Feeders</h3>
+            <p>Launched overnight Memphis–Chicago–Miami industrial freight loops with 99.1% year-one dispatch.</p>
           </article>
-          <article class="af-panel">
-            <span class="af-mono text-ice" style="font-size:0.85rem;font-weight:700;">2018 · TRANS-ATLANTIC</span>
-            <h3 class="af-h3" style="margin-top:0.5rem;">Widebody Nose-Loaders</h3>
-            <p class="text-muted" style="font-size:0.9rem;margin-top:0.45rem;">Commissioned Anchorage &amp; Frankfurt CargoCity gates with B747-8F oversized aerospace lift.</p>
+          <article class="af-ab-heritage-bay">
+            <span class="af-mono" style="font-size:0.84rem;font-weight:700;color:#0E5692;">2018 · TRANS-ATLANTIC</span>
+            <h3 class="af-h3" style="margin-top:0.35rem;">Widebody Nose-Loaders</h3>
+            <p>Commissioned Anchorage &amp; Frankfurt CargoCity gates with B747-8F oversized aerospace lift.</p>
           </article>
-          <article class="af-panel">
-            <span class="af-mono text-orange" style="font-size:0.85rem;font-weight:700;">2022 · PHARMA SHIELD</span>
-            <h3 class="af-h3" style="margin-top:0.5rem;">Active Cold-Chain Hubs</h3>
-            <p class="text-muted" style="font-size:0.9rem;margin-top:0.45rem;">Deployed −20°C to +25°C automated pharma docks across Dubai, Singapore, and London Heathrow.</p>
+          <article class="af-ab-heritage-bay">
+            <span class="af-mono" style="font-size:0.84rem;font-weight:700;color:#C81D25;">2022 · PHARMA SHIELD</span>
+            <h3 class="af-h3" style="margin-top:0.35rem;">Active Cold-Chain Hubs</h3>
+            <p>Deployed −20°C to +25°C automated pharma docks across Dubai, Singapore, and London Heathrow.</p>
           </article>
-          <article class="af-panel">
-            <span class="af-mono" style="font-size:0.85rem;font-weight:700;color:var(--status-success);">2026 · TELEMETRY OS</span>
-            <h3 class="af-h3" style="margin-top:0.5rem;">Digital Flight Twin</h3>
-            <p class="text-muted" style="font-size:0.9rem;margin-top:0.45rem;">Unified online booking, volumetric estimators, and live shock/thermal corridor visibility.</p>
+          <article class="af-ab-heritage-bay">
+            <span class="af-mono" style="font-size:0.84rem;font-weight:700;color:#0F5947;">2026 · TELEMETRY OS</span>
+            <h3 class="af-h3" style="margin-top:0.35rem;">Digital Flight Twin</h3>
+            <p>Unified online booking, volumetric estimators, and live shock/thermal corridor visibility.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 3: Global Air Transportation Capabilities (Interactive 3D WebGL Cutaway + Fleet Specs) -->
-    <section class="af-section af-ed-band--navy" aria-labelledby="about-fleet-title">
+    <!-- SECTION 3: Global Air Transportation Capabilities (Paper White Ground + Interactive 3D WebGL Cutaway + Fleet Specs) -->
+    <section class="af-section af-ab-sec af-ab-sec--cloud" aria-labelledby="about-fleet-title">
+      <div class="af-ab-clouds-bg" aria-hidden="true">
+        <svg viewBox="0 0 1440 600" preserveAspectRatio="xMidYMax slice">
+          <path d="M0,470 Q120,415 245,455 Q375,395 510,445 Q650,410 780,470 L780,600 L0,600 Z" fill="#ECF7FD"/>
+          <path d="M0,515 Q160,465 320,510 Q480,455 640,515 L640,600 L0,600 Z" fill="#D8EFFC"/>
+          <!-- Origami Glider Wing Shadow Accent Lower Right -->
+          <g transform="translate(1285 92) rotate(-18)" opacity="0.92">
+            <polygon points="-20,30 34,12 -4,44" fill="#A0B8C8" opacity="0.24"/>
+            <polygon points="0,-24 44,4 -16,14" fill="#E32227"/>
+            <polygon points="0,-24 44,4 4,18" fill="#B51217"/>
+          </g>
+        </svg>
+      </div>
+
       <div class="af-container">
         <div class="af-section-header reveal-item">
           <div class="af-section-header__copy">
-            <span class="af-eyebrow">03 · DEDICATED FREIGHTER FLEET</span>
+            <span class="af-eyebrow" style="background:#EDF7FD;">03 · DEDICATED FREIGHTER FLEET</span>
             <h2 class="af-h2" id="about-fleet-title">Inspect Our Widebody Lift Architecture In 3D.</h2>
             <p class="af-lead">Drag to rotate the procedural 3D hull blueprint and compare payload envelopes across all four AeroFreight fleet classes.</p>
           </div>
@@ -113,33 +158,33 @@
             </div>
           </div>
 
-          <div style="display:grid;gap:0.9rem;" id="about-fleet-selector">
-            <button type="button" class="af-step-card is-active" data-fleet="b747" style="text-align:left;">
-              <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div class="af-ab-fleet-list" id="about-fleet-selector">
+            <button type="button" class="af-step-card is-active" data-fleet="b747">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;">
                 <strong class="af-h3">Boeing 747-8F</strong>
                 <span class="af-badge af-badge--orange">137.7 TON · NOSE DOOR</span>
               </div>
               <p class="text-muted" style="font-size:0.9rem;margin-top:0.35rem;">34 Main-Deck PMC + 12 Lower-Deck positions · Range 8,130 km · Oversized energy &amp; turbine shafts.</p>
             </button>
 
-            <button type="button" class="af-step-card" data-fleet="b777" style="text-align:left;">
-              <div style="display:flex;justify-content:space-between;align-items:center;">
+            <button type="button" class="af-step-card" data-fleet="b777">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;">
                 <strong class="af-h3">Boeing 777-200F</strong>
                 <span class="af-badge af-badge--info">102.0 TON · ULTRA-LONG</span>
               </div>
               <p class="text-muted" style="font-size:0.9rem;margin-top:0.35rem;">27 Main-Deck + 10 LD3 positions · Range 9,200 km · Polar ANC–FRA &amp; FRA–GRU trunk.</p>
             </button>
 
-            <button type="button" class="af-step-card" data-fleet="a330" style="text-align:left;">
-              <div style="display:flex;justify-content:space-between;align-items:center;">
+            <button type="button" class="af-step-card" data-fleet="a330">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;">
                 <strong class="af-h3">Airbus A330-200F</strong>
                 <span class="af-badge af-badge--info">70.0 TON · HIGH FREQUENCY</span>
               </div>
               <p class="text-muted" style="font-size:0.9rem;margin-top:0.35rem;">23 Main-Deck pallets · Range 7,400 km · Ideal for DXB–MAA &amp; NRT–SIN semiconductor lift.</p>
             </button>
 
-            <button type="button" class="af-step-card" data-fleet="b737" style="text-align:left;">
-              <div style="display:flex;justify-content:space-between;align-items:center;">
+            <button type="button" class="af-step-card" data-fleet="b737">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;">
                 <strong class="af-h3">Boeing 737-800BCF</strong>
                 <span class="af-badge af-badge--success">23.9 TON · EXPRESS FEEDER</span>
               </div>
@@ -150,8 +195,29 @@
       </div>
     </section>
 
-    <!-- SECTION 4: Cargo Infrastructure & Operational Processes (2D SVG Blueprint + Warehouse Photography) -->
-    <section class="af-section af-ed-band--grey" aria-labelledby="about-infra-title">
+    <!-- SECTION 4: Cargo Infrastructure & Operational Processes (Sky Gorge Paper Cloud + Vector Terminal Flow) -->
+    <section class="af-section af-ab-sec af-ab-sec--sky-gorge" aria-labelledby="about-infra-title">
+      <div class="af-ab-clouds-bg" aria-hidden="true">
+        <svg viewBox="0 0 1440 580" preserveAspectRatio="xMidYMax slice">
+          <defs>
+            <filter id="abCloudGorge" x="-8%" y="-8%" width="120%" height="125%">
+              <feDropShadow dx="0" dy="9" stdDeviation="8" flood-color="#28668D" flood-opacity="0.20"/>
+            </filter>
+          </defs>
+          <path d="M0,455 Q110,390 220,445 Q340,380 465,435 Q585,395 695,465 Q820,405 940,460 Q1065,390 1190,450 Q1325,375 1440,430 L1440,580 L0,580 Z" fill="#FFFFFF" filter="url(#abCloudGorge)"/>
+          <g transform="translate(185 450) rotate(-16)" opacity="0.9">
+            <polygon points="-16,24 24,8 -2,34" fill="#6398B8" opacity="0.28"/>
+            <polygon points="0,-18 32,3 -12,11" fill="#FFFFFF"/>
+            <polygon points="0,-18 32,3 3,13" fill="#E2EDF4"/>
+          </g>
+          <g transform="translate(1240 110) rotate(-22)">
+            <polygon points="-20,30 34,12 -4,44" fill="#4E738E" opacity="0.26"/>
+            <polygon points="0,-24 46,4 -16,14" fill="#E32227"/>
+            <polygon points="0,-24 46,4 4,18" fill="#B51217"/>
+          </g>
+        </svg>
+      </div>
+
       <div class="af-container">
         <div class="af-section-header reveal-item">
           <div class="af-section-header__copy">
@@ -161,7 +227,7 @@
         </div>
 
         <div class="af-editorial-split af-editorial-split--reverse reveal-item">
-          <figure class="af-photo-frame" data-zoomable style="aspect-ratio:16/10;">
+          <figure class="af-photo-frame af-ab-paper-frame" data-zoomable style="aspect-ratio:16/10;">
             <img src="../assets/images/about-infra-warehouse.jpg" alt="Automated international air cargo sorting facility with silver ULD racks and roller conveyors" decoding="async" />
             <figcaption class="af-photo-frame__caption">
               <span>AUTOMATED ETV RACKING · 480 ULD SLOTS</span>
@@ -169,16 +235,10 @@
             </figcaption>
           </figure>
 
-          <div class="af-panel af-panel--elevated" style="display:grid;gap:1.25rem;">
-            <span class="af-mono text-ice" style="font-size:0.76rem;letter-spacing:0.12em;">AIRSIDE PROCESS VECTOR FLOW</span>
+          <div class="af-ab-paper-sheet">
+            <span class="af-mono" style="font-size:0.76rem;letter-spacing:0.12em;color:#C81D25;font-weight:700;">AIRSIDE PROCESS VECTOR FLOW</span>
             <!-- Bespoke 2D SVG Terminal Cross-Section Diagram -->
             <svg viewBox="0 0 560 220" role="img" aria-label="4-Stage Air Cargo Terminal Operational Process Diagram" style="width:100%;height:auto;">
-              <defs>
-                <linearGradient id="flowGrad" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0%" stop-color="#6FD6FF" />
-                  <stop offset="100%" stop-color="#FF5A1F" />
-                </linearGradient>
-              </defs>
               <path d="M40 110 H520" stroke="#1769AA" stroke-width="2.5" stroke-dasharray="6 5" fill="none" />
               <g>
                 <rect x="18" y="54" width="110" height="112" rx="3" fill="#FFFFFF" stroke="#1769AA" stroke-width="1.6"/>
@@ -199,13 +259,13 @@
                 <text x="345" y="132" text-anchor="middle" fill="#4C5B69" font-family="Manrope, sans-serif" font-size="10">ETV Buffer</text>
               </g>
               <g>
-                <rect x="426" y="54" width="116" height="112" rx="3" fill="#102C46" stroke="#F28C38" stroke-width="2"/>
-                <text x="484" y="88" text-anchor="middle" fill="#F28C38" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700">04 RAMP</text>
+                <rect x="426" y="54" width="116" height="112" rx="3" fill="#0D2239" stroke="#D61A1A" stroke-width="2"/>
+                <text x="484" y="88" text-anchor="middle" fill="#FF7C70" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700">04 RAMP</text>
                 <text x="484" y="112" text-anchor="middle" fill="#FFFFFF" font-family="Manrope, sans-serif" font-size="12" font-weight="700">Nose Load</text>
                 <text x="484" y="132" text-anchor="middle" fill="#8CCFF0" font-family="Manrope, sans-serif" font-size="10">Main Deck Lock</text>
               </g>
             </svg>
-            <p class="text-muted" style="font-size:0.94rem;">
+            <p style="font-size:0.94rem;">
               Automated Elevating Transfer Vehicles (ETVs) transfer palletized ULDs from climate-controlled racks directly onto motorized apron transporters, eliminating manual forklift transfers between intake and aircraft hold.
             </p>
           </div>
@@ -213,12 +273,18 @@
       </div>
     </section>
 
-    <!-- SECTION 5: Safety, Reliability & Service Commitments -->
-    <section class="af-section af-ed-band--white" aria-labelledby="about-safety-title">
+    <!-- SECTION 5: Safety, Reliability & Service Commitments (Origami Paper White + Audit Dossier) -->
+    <section class="af-section af-ab-sec af-ab-sec--cloud" aria-labelledby="about-safety-title">
+      <div class="af-ab-clouds-bg" aria-hidden="true">
+        <svg viewBox="0 0 1440 460" preserveAspectRatio="xMidYMax slice">
+          <path d="M0,0 L420,0 Q360,70 280,55 Q210,115 120,80 Q40,120 0,60 Z" fill="#EDF7FD"/>
+        </svg>
+      </div>
+
       <div class="af-container">
         <div class="af-section-header reveal-item">
           <div class="af-section-header__copy">
-            <span class="af-eyebrow">05 · SAFETY &amp; COMPLIANCE COMMITMENTS</span>
+            <span class="af-eyebrow" style="background:#EDF7FD;">05 · SAFETY &amp; COMPLIANCE COMMITMENTS</span>
             <h2 class="af-h2" id="about-safety-title">Audited Aviation Standards Across Every Ton Carried.</h2>
           </div>
         </div>
@@ -248,10 +314,10 @@
             </div>
           </div>
 
-          <div class="af-panel af-panel--elevated af-panel--chamfer" style="display:grid;gap:1.1rem;">
+          <div class="af-ab-audit-dossier">
             <span class="af-badge af-badge--success" style="width:fit-content;">SERVICE LEVEL COMMITMENT</span>
             <h3 class="af-h3">100% Electronic Audit Trail</h3>
-            <p class="text-muted">Every weight calibration, temperature log, customs manifest, and custody handoff is timestamped under immutable flight records accessible from your customer dashboard.</p>
+            <p style="color:#364B61;margin:0;">Every weight calibration, temperature log, customs manifest, and custody handoff is timestamped under immutable flight records accessible from your customer dashboard.</p>
             <div class="af-telemetry-grid">
               <div class="af-telemetry-stat">
                 <small>Claims Ratio</small>
@@ -267,12 +333,59 @@
       </div>
     </section>
 
-    <!-- SECTION 6: Partnership & Business Enquiry CTA -->
-    <section class="af-section af-ed-band--ice" aria-labelledby="about-cta-title">
+    <!-- SECTION 6: Partnership & Business Enquiry CTA (Signature Paper-Cut Cloud Gap + White Squadron + Crimson Leader Origami Plane) -->
+    <section class="af-section af-ab-sec af-ab-sec--panorama" aria-labelledby="about-cta-title">
+      <div class="af-ab-clouds-bg" aria-hidden="true">
+        <svg viewBox="0 0 1440 540" preserveAspectRatio="xMidYMax slice">
+          <defs>
+            <filter id="abPanShadow" x="-10%" y="-10%" width="125%" height="130%">
+              <feDropShadow dx="0" dy="10" stdDeviation="9" flood-color="#225F86" flood-opacity="0.24"/>
+            </filter>
+          </defs>
+          <!-- Sculpted White Upper Cloud Canopy parting toward open right gap -->
+          <path d="M55,0 L1440,0 L1440,95 Q1280,145 1095,125 Q975,205 875,185 Q795,220 710,192 Q620,248 515,212 Q415,240 330,185 Q210,165 115,95 Q75,55 55,0 Z" fill="#FFFFFF" filter="url(#abPanShadow)"/>
+          <!-- Right Sweeping Cloud Gorge Edge opening cleanly up to the Crimson Leader -->
+          <path d="M685,540 Q695,455 755,425 Q765,345 835,318 Q860,245 940,222 Q995,155 1105,122 L1440,122 L1440,540 Z" fill="#FFFFFF" filter="url(#abPanShadow)"/>
+
+          <!-- White Origami Paper Plane Squadron climbing upward right through sky gorge -->
+          <g transform="translate(215 295) rotate(-14)">
+            <polygon points="-22,36 34,14 -6,50" fill="#467A9B" opacity="0.32"/>
+            <polygon points="0,-24 48,4 -18,16" fill="#FFFFFF"/>
+            <polygon points="0,-24 48,4 4,20" fill="#E3EDF3"/>
+            <polygon points="-18,16 4,20 48,4" fill="#CBDDE8"/>
+          </g>
+          <g transform="translate(495 335) rotate(-16)">
+            <polygon points="-20,34 32,12 -4,46" fill="#467A9B" opacity="0.32"/>
+            <polygon points="0,-22 44,4 -16,15" fill="#FFFFFF"/>
+            <polygon points="0,-22 44,4 3,18" fill="#E3EDF3"/>
+            <polygon points="-16,15 3,18 44,4" fill="#CBDDE8"/>
+          </g>
+          <g transform="translate(565 450) rotate(-32)">
+            <polygon points="-18,30 28,10 -4,42" fill="#467A9B" opacity="0.32"/>
+            <polygon points="0,-20 40,4 -14,13" fill="#FFFFFF"/>
+            <polygon points="0,-20 40,4 3,16" fill="#E3EDF3"/>
+          </g>
+          <g transform="translate(745 270) rotate(-26)">
+            <polygon points="-20,34 32,12 -4,46" fill="#467A9B" opacity="0.32"/>
+            <polygon points="0,-22 44,4 -16,15" fill="#FFFFFF"/>
+            <polygon points="0,-22 44,4 3,18" fill="#E3EDF3"/>
+            <polygon points="-16,15 3,18 44,4" fill="#CBDDE8"/>
+          </g>
+
+          <!-- Signature Crimson Origami Leader emerging cleanly into open white space above -->
+          <g transform="translate(1155 108) rotate(-22)">
+            <polygon points="-26,42 42,18 -4,60" fill="#6F8696" opacity="0.28"/>
+            <polygon points="0,-34 62,6 -22,20" fill="#E32227"/>
+            <polygon points="0,-34 62,6 5,26" fill="#B51217"/>
+            <polygon points="-22,20 5,26 62,6" fill="#F04D52"/>
+          </g>
+        </svg>
+      </div>
+
       <div class="af-container">
-        <div class="af-panel af-panel--elevated reveal-item" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:clamp(1.1rem,3vw,2rem);padding:clamp(1.25rem,4vw,3.4rem);border-left:5px solid var(--av-blue);">
+        <div class="af-ab-cta-dock reveal-item">
           <div style="max-width:660px;display:grid;gap:0.85rem;">
-            <span class="af-eyebrow">06 · ENTERPRISE BLOCK-SPACE &amp; CHARTER</span>
+            <span class="af-eyebrow" style="background:#EDF7FD;">06 · ENTERPRISE BLOCK-SPACE &amp; CHARTER</span>
             <h2 class="af-h2" id="about-cta-title">Partner With AeroFreight For Guaranteed Seasonal Lift.</h2>
             <p class="af-lead">Secure weekly main-deck ULD allocations, dedicated B777F charter missions, or API telemetry integration for your logistics enterprise.</p>
           </div>

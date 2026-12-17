@@ -311,6 +311,8 @@
             <div class="af-profile-menu__dropdown" id="af-profile-dropdown" role="menu" aria-label="Profile menu">
               <a role="menuitem" class="af-profile-menu__item" href="${resolveUrl('pages/user-dashboard.html')}">User Dashboard</a>
               <a role="menuitem" class="af-profile-menu__item" href="${resolveUrl('pages/admin-dashboard.html')}">Admin Dashboard</a>
+              <a role="menuitem" class="af-profile-menu__item" href="${resolveUrl('pages/login.html')}">Login</a>
+              <a role="menuitem" class="af-profile-menu__item" href="${resolveUrl('pages/signup.html')}">Sign Up</a>
             </div>
           </div>
           <button type="button" class="af-icon-btn" data-theme-toggle aria-label="Toggle theme"></button>
