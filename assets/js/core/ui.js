@@ -718,6 +718,100 @@
         });
       });
     }
+
+    initDashboardSidebarSpy();
+  }
+
+  function initDashboardSidebarSpy() {
+    const nav = document.querySelector('.af-dash-nav');
+    if (!nav) return;
+
+    const links = Array.from(nav.querySelectorAll('a[href^="#"]'));
+    if (!links.length) return;
+
+    const sections = links
+      .map((link) => {
+        const id = decodeURIComponent(link.getAttribute('href') || '').slice(1);
+        const section = id ? document.getElementById(id) : null;
+        return section ? { link, section } : null;
+      })
+      .filter(Boolean);
+
+    if (!sections.length) return;
+
+    const setActive = (id) => {
+      links.forEach((link) => {
+        const linkId = decodeURIComponent(link.getAttribute('href') || '').slice(1);
+        const isActive = linkId === id;
+        link.classList.toggle('is-active', isActive);
+        if (isActive) link.setAttribute('aria-current', 'true');
+        else link.removeAttribute('aria-current');
+      });
+    };
+
+    // Click: set active immediately for responsive feedback.
+    links.forEach((link) => {
+      link.addEventListener('click', () => {
+        const id = decodeURIComponent(link.getAttribute('href') || '').slice(1);
+        if (id) setActive(id);
+      });
+    });
+
+    const getOffset = () => {
+      const header = document.getElementById('af-header');
+      const headerH = header ? header.offsetHeight : 0;
+      return headerH + 28;
+    };
+
+    const syncOnScroll = () => {
+      const offset = getOffset();
+      const activationLine = offset + 140;
+      let currentId = sections[0].section.id;
+
+      sections.forEach(({ section }) => {
+        const top = section.getBoundingClientRect().top;
+        if (top <= activationLine) currentId = section.id;
+      });
+
+      // If near page bottom, highlight the last section.
+      const doc = document.documentElement;
+      const scrollTop = global.scrollY || doc.scrollTop || document.body.scrollTop || 0;
+      const scrollHeight = Math.max(doc.scrollHeight, document.body.scrollHeight);
+      const nearBottom = global.innerHeight + scrollTop >= scrollHeight - 60;
+      if (nearBottom) currentId = sections[sections.length - 1].section.id;
+
+      setActive(currentId);
+    };
+
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      global.requestAnimationFrame(() => {
+        syncOnScroll();
+        ticking = false;
+      });
+    };
+
+    const scrollTargets = [global, document, document.body, document.documentElement];
+    scrollTargets.forEach((t) => {
+      if (t && t.addEventListener) t.addEventListener('scroll', onScroll, { passive: true });
+    });
+    global.addEventListener('resize', onScroll);
+    global.addEventListener('hashchange', () => {
+      const id = (global.location.hash || '').slice(1);
+      if (id && sections.some((s) => s.section.id === id)) setActive(id);
+      global.requestAnimationFrame(syncOnScroll);
+    });
+
+    // Initial sync (respect hash if present).
+    const hashId = (global.location.hash || '').slice(1);
+    if (hashId && sections.some((s) => s.section.id === hashId)) {
+      setActive(hashId);
+      global.requestAnimationFrame(syncOnScroll);
+    } else {
+      syncOnScroll();
+    }
   }
 
   AF.initShell = function () {

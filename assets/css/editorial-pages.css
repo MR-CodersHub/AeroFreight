@@ -3727,6 +3727,1332 @@ html[data-theme="light"] body.af-editorial-page .af-doc-sec--panorama {
   }
 }
 
+/* ==========================================================================
+   Page 11: User Dashboard — Glacier Aqua World Cartography Edition
+   (Seafoam Aqua Ocean · Pure White Continents · Gold Waypoints · Obsidian Airframes)
+   ========================================================================== */
+.af-editorial-page.af-ud-page {
+  --ud-aqua: #D8EEF3;
+  --ud-aqua-soft: #E5F4F7;
+  --ud-aqua-deep: #CBE6EE;
+  --ud-white: #FFFFFF;
+  --ud-ink: #16232E;
+  --ud-ink-muted: #466070;
+  --ud-plane: #1B232B;
+  --ud-gold: #C59424;
+  --ud-gold-dark: #9D7112;
+  --ud-gold-soft: #FCF6E8;
+  --ud-route: #699AA6;
+  --ud-rule: rgba(27, 35, 43, 0.13);
+  --ud-rule-strong: rgba(27, 35, 43, 0.24);
+  background: var(--ud-aqua);
+  color: var(--ud-ink);
+}
+
+.af-editorial-page.af-ud-page .af-header {
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid var(--ud-rule);
+}
+
+/* Sidebar Obsidian Console Frame */
+.af-editorial-page.af-ud-page .af-dash-shell {
+  background: var(--ud-aqua);
+}
+
+.af-editorial-page.af-ud-page .af-dash-sidebar {
+  background: #16232E;
+  border-right: 1px solid rgba(216, 238, 243, 0.2);
+  color: #FFFFFF;
+}
+
+[data-theme="light"] .af-editorial-page.af-ud-page .af-dash-sidebar {
+  background: #1E303E;
+}
+
+.af-editorial-page.af-ud-page .af-dash-sidebar .af-panel {
+  background: rgba(216, 238, 243, 0.08);
+  border: 1px solid rgba(216, 238, 243, 0.22);
+  border-left: 3px solid var(--ud-gold);
+  border-radius: 3px;
+  color: #FFFFFF;
+}
+
+.af-editorial-page.af-ud-page .af-dash-sidebar .text-orange {
+  color: #E7B84E !important;
+}
+
+.af-editorial-page.af-ud-page .af-dash-sidebar .text-muted {
+  color: #B4CED7 !important;
+}
+
+.af-editorial-page.af-ud-page .af-ud-side-route-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.35rem;
+  padding-top: 0.45rem;
+  border-top: 1px dashed rgba(216, 238, 243, 0.22);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  color: var(--ud-aqua);
+  text-transform: uppercase;
+}
+
+.af-editorial-page.af-ud-page .af-dash-nav a,
+.af-editorial-page.af-ud-page .af-dash-nav button {
+  color: #D2E4EC;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.af-editorial-page.af-ud-page .af-dash-nav a:hover,
+.af-editorial-page.af-ud-page .af-dash-nav a.is-active,
+.af-editorial-page.af-ud-page .af-dash-nav button:hover,
+.af-editorial-page.af-ud-page .af-dash-nav button.is-active {
+  background: rgba(216, 238, 243, 0.14);
+  border-color: rgba(197, 148, 36, 0.42);
+  color: #FFFFFF;
+}
+
+.af-editorial-page.af-ud-page .af-dash-nav a.is-active {
+  border-left: 3px solid var(--ud-gold);
+}
+
+.af-editorial-page.af-ud-page .af-dash-sidebar .af-btn--primary {
+  background: var(--ud-gold);
+  border-color: var(--ud-gold);
+  color: #16232E;
+  font-weight: 800;
+}
+
+.af-editorial-page.af-ud-page .af-dash-sidebar .af-btn--primary:hover {
+  background: #DFAA32;
+  border-color: #DFAA32;
+  color: #111A22;
+}
+
+/* Main Workspace Sections (Glacier Aqua Ocean <-> Crisp White Continents) */
+body.af-editorial-page.af-ud-page .af-dash-main {
+  background: var(--ud-white);
+}
+
+body.af-editorial-page.af-ud-page .af-dash-main > section.af-ud-sec {
+  position: relative;
+  overflow: hidden;
+  padding-block: 3.1rem;
+  border-bottom: 1px solid var(--ud-rule);
+}
+
+body.af-editorial-page.af-ud-page .af-dash-main > section.af-ud-sec--aqua {
+  background: linear-gradient(155deg, var(--ud-aqua) 0%, var(--ud-aqua-soft) 56%, var(--ud-aqua-deep) 100%);
+  color: var(--ud-ink);
+}
+
+body.af-editorial-page.af-ud-page .af-dash-main > section.af-ud-sec--white {
+  background: var(--ud-white);
+  color: var(--ud-ink);
+}
+
+.af-ud-sec .af-container {
+  position: relative;
+  z-index: 2;
+}
+
+.af-ud-sec .af-eyebrow {
+  color: var(--ud-gold-dark);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.af-ud-sec h1,
+.af-ud-sec h2,
+.af-ud-sec h3,
+.af-ud-sec .af-h1,
+.af-ud-sec .af-h2,
+.af-ud-sec .af-h3,
+.af-ud-sec strong {
+  color: var(--ud-ink);
+}
+
+.af-ud-sec p,
+.af-ud-sec .af-lead,
+.af-ud-sec .text-muted {
+  color: var(--ud-ink-muted);
+}
+
+.af-ud-sec .text-orange {
+  color: var(--ud-gold-dark) !important;
+}
+
+.af-ud-sec .text-ice {
+  color: #2B6D7D !important;
+}
+
+/* Full-Bleed White Continent Map Backdrop Layer */
+.af-ud-map-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.af-ud-map-backdrop svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Top Section Header & Route Metadata Strip */
+.af-ud-masthead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.2rem;
+  padding-bottom: 1.35rem;
+  margin-bottom: 1.6rem;
+  border-bottom: 1px solid var(--ud-rule);
+}
+
+.af-ud-masthead__copy {
+  display: grid;
+  gap: 0.38rem;
+}
+
+.af-ud-masthead__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.af-ud-corridor-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.36rem 0.75rem;
+  background: var(--ud-white);
+  border: 1px solid var(--ud-rule);
+  border-left: 3px solid var(--ud-gold);
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--ud-ink);
+  text-transform: uppercase;
+}
+
+/* Badges & Action Controls inside User Dashboard Sections */
+.af-ud-sec .af-badge {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  border-radius: 3px;
+}
+
+.af-ud-sec .af-badge--info {
+  background: var(--ud-white);
+  border: 1px solid #7AAAB5;
+  color: #164454;
+}
+
+.af-ud-sec .af-badge--warning {
+  background: var(--ud-gold-soft);
+  border: 1px solid rgba(197, 148, 36, 0.48);
+  color: #7D5608;
+}
+
+.af-ud-sec .af-badge--success {
+  background: #E7F6F1;
+  border: 1px solid rgba(15, 89, 71, 0.35);
+  color: #0F5947;
+}
+
+.af-ud-sec .af-badge--danger {
+  background: #FEF2F2;
+  border: 1px solid #FCA5A5;
+  color: #991B1B;
+}
+
+.af-ud-sec .af-btn--primary {
+  background: var(--ud-plane);
+  border: 1px solid var(--ud-plane);
+  border-bottom: 2px solid var(--ud-gold);
+  color: #FFFFFF;
+}
+
+.af-ud-sec .af-btn--primary:hover {
+  background: var(--ud-gold-dark);
+  border-color: var(--ud-gold-dark);
+  color: #FFFFFF;
+}
+
+.af-ud-sec .af-btn--glass {
+  background: var(--ud-aqua-soft);
+  border: 1px solid #89B5C0;
+  color: var(--ud-ink);
+}
+
+.af-ud-sec .af-btn--glass:hover {
+  background: var(--ud-plane);
+  border-color: var(--ud-plane);
+  color: #FFFFFF;
+}
+
+.af-ud-sec .af-btn--outline {
+  background: var(--ud-white);
+  border: 1px solid var(--ud-rule-strong);
+  color: var(--ud-ink);
+}
+
+.af-ud-sec .af-btn--outline:hover {
+  background: var(--ud-aqua);
+  border-color: #699AA6;
+  color: var(--ud-ink);
+}
+
+.af-ud-sec .af-btn--danger {
+  background: #FEF2F2;
+  border: 1px solid #FCA5A5;
+  color: #991B1B;
+}
+
+.af-ud-sec .af-btn--danger:hover {
+  background: #991B1B;
+  border-color: #991B1B;
+  color: #FFFFFF;
+}
+
+/* Inputs & Selects outside the Airbus Cerulean Monograph Form */
+.af-ud-sec .af-input,
+.af-ud-sec .af-select {
+  background: var(--ud-white);
+  border: 1px solid #8FB9C4;
+  color: var(--ud-ink);
+  border-radius: 3px;
+}
+
+.af-ud-sec .af-input::placeholder {
+  color: #5C7788;
+}
+
+.af-ud-sec .af-input:focus,
+.af-ud-sec .af-select:focus {
+  border-color: var(--ud-gold-dark);
+  box-shadow: 0 0 0 3px rgba(197, 148, 36, 0.18);
+}
+
+/* Section 1: Pure White KPI Ribbon + Analytics Charts over Glacier Aqua Ocean */
+.af-ud-kpi-ribbon {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.45rem;
+}
+
+body.af-editorial-page.af-ud-page .af-ud-kpi-ribbon .af-kpi-card {
+  background: var(--ud-white);
+  border: 1px solid var(--ud-rule);
+  border-top: 3px solid var(--ud-gold);
+  border-radius: 4px;
+  padding: 1.2rem 1.25rem;
+  box-shadow: 0 12px 28px rgba(22, 35, 46, 0.06);
+  display: grid;
+  gap: 0.4rem;
+}
+
+.af-ud-kpi-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+body.af-editorial-page.af-ud-page .af-ud-kpi-ribbon .af-kpi-card__num {
+  color: var(--ud-ink) !important;
+  font-size: clamp(1.7rem, 2.5vw, 2.25rem);
+  line-height: 1.05;
+}
+
+.af-ud-charts-deck {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+.af-ud-chart-card {
+  background: var(--ud-white);
+  border: 1px solid var(--ud-rule);
+  border-radius: 4px;
+  padding: 1.25rem 1.35rem;
+  box-shadow: 0 14px 32px rgba(22, 35, 46, 0.06);
+  display: grid;
+  gap: 0.75rem;
+}
+
+.af-ud-chart-card__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.65rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px dashed rgba(105, 154, 166, 0.45);
+}
+
+/* Section 2: Active Bookings Split + Transatlantic Mini-Cartography Plate */
+.af-ud-split-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(260px, 0.7fr);
+  gap: 1.35rem;
+  align-items: stretch;
+  margin-bottom: 1.25rem;
+}
+
+.af-ud-split-copy {
+  display: grid;
+  gap: 0.75rem;
+  align-content: start;
+}
+
+.af-ud-route-vignette {
+  position: relative;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--ud-aqua);
+  border: 1px solid rgba(105, 154, 166, 0.45);
+  min-height: 162px;
+  padding: 0.95rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.af-ud-route-vignette svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.af-ud-route-vignette__meta {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 0.24rem 0.55rem;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid var(--ud-rule);
+  border-left: 3px solid var(--ud-gold);
+  border-radius: 2px;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: var(--ud-ink);
+  letter-spacing: 0.06em;
+}
+
+/* Shared User Dashboard Data Tables */
+.af-ud-sec .af-table-wrap {
+  background: var(--ud-white);
+  border: 1px solid var(--ud-rule);
+  border-top: 3px solid var(--ud-gold);
+  border-radius: 4px;
+  box-shadow: 0 12px 28px rgba(22, 35, 46, 0.05);
+}
+
+.af-ud-sec .af-table th {
+  background: rgba(216, 238, 243, 0.65);
+  color: var(--ud-ink);
+  border-bottom: 1px solid var(--ud-rule-strong);
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+}
+
+.af-ud-sec .af-table td {
+  color: var(--ud-ink);
+  border-bottom: 1px solid rgba(27, 35, 43, 0.09);
+}
+
+.af-ud-sec .af-table td .af-badge {
+  white-space: nowrap;
+}
+
+.af-ud-sec .af-table td .af-btn--sm {
+  padding: 0.34rem 0.62rem;
+  font-size: 0.73rem;
+  white-space: nowrap;
+}
+
+.af-ud-sec .af-table tbody tr:hover td {
+  background: rgba(216, 238, 243, 0.34);
+}
+
+.af-ud-sec .af-sort-btn {
+  background: transparent;
+  border: none;
+  color: var(--ud-ink);
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  cursor: pointer;
+  padding: 0;
+}
+
+.af-ud-sec .af-sort-btn:hover {
+  color: var(--ud-gold-dark);
+}
+
+/* Section 3: Live Delivery Progress & Waypoint Spotlight */
+.af-ud-sec #ud-trk-selector .af-mode-pill {
+  background: var(--ud-white);
+  border: 1px solid #86B3BE;
+  color: var(--ud-ink);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  border-radius: 3px;
+}
+
+.af-ud-sec #ud-trk-selector .af-mode-pill:hover {
+  border-color: var(--ud-plane);
+  background: var(--ud-aqua-soft);
+}
+
+.af-ud-sec #ud-trk-selector .af-mode-pill.is-active {
+  background: var(--ud-plane);
+  border-color: var(--ud-plane);
+  border-bottom: 2px solid var(--ud-gold);
+  color: #FFFFFF;
+}
+
+.af-ud-sec #ud-trk-spotlight {
+  background: var(--ud-white);
+  border: 1px solid var(--ud-rule);
+  border-top: 3px solid var(--ud-gold);
+  border-radius: 4px;
+  padding: 1.5rem 1.6rem;
+  box-shadow: 0 16px 36px rgba(22, 35, 46, 0.08);
+  color: var(--ud-ink);
+}
+
+.af-ud-sec #ud-trk-spotlight > div[style*="border-radius:999px"] {
+  background: var(--ud-aqua) !important;
+  border: 1px solid rgba(105, 154, 166, 0.4);
+}
+
+.af-ud-sec #ud-trk-spotlight .af-telemetry-stat {
+  background: #EDF8FA !important;
+  border: 1px solid rgba(105, 154, 166, 0.35);
+  border-top: 2px solid var(--ud-gold);
+  color: var(--ud-ink);
+}
+
+.af-ud-sec #ud-trk-spotlight .af-telemetry-stat small {
+  color: var(--ud-ink-muted) !important;
+}
+
+.af-ud-sec #ud-trk-spotlight .af-telemetry-stat strong {
+  color: var(--ud-ink) !important;
+}
+
+/* Section 4: Asymmetric Archive Split (Left Glacier Aqua Folio + Right White Ledger) */
+.af-ud-archive-split {
+  display: grid;
+  grid-template-columns: minmax(250px, 0.34fr) minmax(0, 1fr);
+  gap: 1.35rem;
+  align-items: start;
+}
+
+.af-ud-folio-card {
+  position: relative;
+  overflow: hidden;
+  background: var(--ud-aqua);
+  border: 1px solid rgba(105, 154, 166, 0.45);
+  border-radius: 4px;
+  padding: 1.4rem 1.25rem;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.af-ud-folio-card svg.af-ud-folio-map {
+  position: relative;
+  width: 100%;
+  height: 120px;
+  display: block;
+  border-radius: 3px;
+}
+
+/* Section 5: Billing Clearinghouse Band */
+.af-ud-clearing-rule {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  padding-bottom: 1.2rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px dashed rgba(105, 154, 166, 0.55);
+}
+
+/* Section 6: Shipper Dossier Summary Strip above Airbus Form Poster */
+.af-ud-prof-strip {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(240px, 0.7fr);
+  gap: 1.15rem;
+  background: var(--ud-aqua);
+  border: 1px solid rgba(105, 154, 166, 0.45);
+  border-left: 4px solid var(--ud-gold);
+  border-radius: 4px;
+  padding: 1.25rem 1.4rem;
+  margin-bottom: 1.4rem;
+  align-items: center;
+}
+
+.af-ud-prof-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: flex-end;
+}
+
+.af-ud-prof-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.38rem 0.7rem;
+  background: var(--ud-white);
+  border: 1px solid var(--ud-rule);
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--ud-ink);
+}
+
+/* Theme toggle label clarity inside User Dashboard Airbus Profile Form */
+body.af-editorial-page.af-ud-page #ud-profile-form [data-theme-toggle] {
+  background: #FFFFFF;
+  border-color: #081E3E;
+  color: #081E3E;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+body.af-editorial-page.af-ud-page #ud-profile-form [data-theme-toggle]::after {
+  content: "SWITCH THEME";
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+body.af-editorial-page.af-ud-page #ud-profile-form [data-theme-toggle]:hover {
+  background: #D8EEF3;
+  border-color: #081E3E;
+  color: #081E3E;
+}
+
+/* Modals triggered inside User Dashboard */
+.af-editorial-page.af-ud-page .af-modal .af-telemetry-stat {
+  background: #EDF8FA !important;
+  border: 1px solid var(--ud-rule);
+  border-top: 2px solid var(--ud-gold);
+}
+
+.af-editorial-page.af-ud-page .af-modal .af-telemetry-stat small {
+  color: var(--ud-ink-muted) !important;
+}
+
+.af-editorial-page.af-ud-page .af-modal .af-telemetry-stat strong {
+  color: var(--ud-ink) !important;
+}
+
+.af-editorial-page.af-ud-page .af-modal .af-btn--glass {
+  background: var(--ud-aqua-soft);
+  border-color: #89B5C0;
+  color: var(--ud-ink);
+}
+
+/* Responsive Adjustments for Glacier Aqua User Dashboard */
+@media (max-width: 1120px) {
+  .af-ud-kpi-ribbon {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .af-ud-archive-split,
+  .af-ud-split-head,
+  .af-ud-prof-strip {
+    grid-template-columns: 1fr;
+  }
+  .af-ud-prof-pills {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 980px) {
+  .af-ud-charts-deck {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  body.af-editorial-page.af-ud-page .af-dash-main > section.af-ud-sec {
+    padding-block: 1.65rem 2rem;
+  }
+  .af-ud-masthead {
+    padding-bottom: 1rem;
+    margin-bottom: 1.15rem;
+  }
+  .af-ud-kpi-ribbon {
+    grid-template-columns: 1fr;
+  }
+  .af-ud-sec #ud-trk-spotlight {
+    padding: 1.15rem;
+  }
+}
+
+/* ==========================================================================
+   Page 12: Admin Operations Control Tower — Glacial Teal & Ice Mist Cartography
+   (Ice Mist Sky · Soft Glacial Teal Continents · Coral Pins · Steel-Blue Jets)
+   ========================================================================== */
+body.af-editorial-page.af-ad-page {
+  --ad-mist: #EDF6F8;
+  --ad-mist-soft: #F4FAFB;
+  --ad-teal-land: #C4E4EB;
+  --ad-white: #FFFFFF;
+  --ad-ink: #102636;
+  --ad-ink-muted: #46657A;
+  --ad-steel: #32607D;
+  --ad-steel-dark: #21455C;
+  --ad-coral: #F06449;
+  --ad-coral-dark: #C8442B;
+  --ad-coral-soft: #FEF1EE;
+  --ad-arc: #2B4D61;
+  --ad-rule: rgba(16, 38, 54, 0.13);
+  --ad-rule-strong: rgba(16, 38, 54, 0.24);
+  background: var(--ad-mist);
+  color: var(--ad-ink);
+}
+
+body.af-editorial-page.af-ad-page .af-header {
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid var(--ad-rule);
+}
+
+/* Admin Sidebar Console (Deep Marine Obsidian + Coral Accent Rail) */
+body.af-editorial-page.af-ad-page .af-dash-shell {
+  background: var(--ad-mist);
+}
+
+body.af-editorial-page.af-ad-page .af-dash-sidebar {
+  background: #102636;
+  border-right: 1px solid rgba(196, 228, 235, 0.2);
+  color: #FFFFFF;
+}
+
+[data-theme="light"] body.af-editorial-page.af-ad-page .af-dash-sidebar {
+  background: #1C394E;
+}
+
+body.af-editorial-page.af-ad-page .af-dash-sidebar .af-panel {
+  background: rgba(196, 228, 235, 0.09);
+  border: 1px solid rgba(196, 228, 235, 0.24);
+  border-left: 3px solid var(--ad-coral);
+  border-radius: 3px;
+  color: #FFFFFF;
+}
+
+body.af-editorial-page.af-ad-page .af-dash-sidebar .text-orange {
+  color: #FF8E77 !important;
+}
+
+body.af-editorial-page.af-ad-page .af-dash-sidebar .text-muted {
+  color: #B4D4DF !important;
+}
+
+.af-ad-side-route-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  margin-top: 0.35rem;
+  padding-top: 0.45rem;
+  border-top: 1px dashed rgba(196, 228, 235, 0.24);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  color: var(--ad-teal-land);
+  text-transform: uppercase;
+}
+
+body.af-editorial-page.af-ad-page .af-dash-nav a,
+body.af-editorial-page.af-ad-page .af-dash-nav button {
+  color: #D2E8EF;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+body.af-editorial-page.af-ad-page .af-dash-nav a:hover,
+body.af-editorial-page.af-ad-page .af-dash-nav a.is-active,
+body.af-editorial-page.af-ad-page .af-dash-nav button:hover,
+body.af-editorial-page.af-ad-page .af-dash-nav button.is-active {
+  background: rgba(196, 228, 235, 0.14);
+  border-color: rgba(240, 100, 73, 0.45);
+  color: #FFFFFF;
+}
+
+body.af-editorial-page.af-ad-page .af-dash-nav a.is-active {
+  border-left: 3px solid var(--ad-coral);
+}
+
+/* Main Admin Sections (Ice-Mist Cartography <-> Pure White Ledgers) */
+body.af-editorial-page.af-ad-page .af-dash-main {
+  background: var(--ad-white);
+}
+
+body.af-editorial-page.af-ad-page .af-dash-main > section.af-ad-sec {
+  position: relative;
+  overflow: hidden;
+  padding-block: 3rem;
+  border-bottom: 1px solid var(--ad-rule);
+}
+
+body.af-editorial-page.af-ad-page .af-dash-main > section.af-ad-sec--mist {
+  background: linear-gradient(160deg, var(--ad-mist) 0%, var(--ad-mist-soft) 55%, #E3F0F4 100%);
+  color: var(--ad-ink);
+}
+
+body.af-editorial-page.af-ad-page .af-dash-main > section.af-ad-sec--white {
+  background: var(--ad-white);
+  color: var(--ad-ink);
+}
+
+.af-ad-sec .af-container {
+  position: relative;
+  z-index: 2;
+}
+
+.af-ad-sec .af-eyebrow {
+  color: var(--ad-coral-dark);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.af-ad-sec h1,
+.af-ad-sec h2,
+.af-ad-sec h3,
+.af-ad-sec .af-h1,
+.af-ad-sec .af-h2,
+.af-ad-sec .af-h3,
+.af-ad-sec strong {
+  color: var(--ad-ink);
+}
+
+.af-ad-sec p,
+.af-ad-sec .af-lead,
+.af-ad-sec .text-muted {
+  color: var(--ad-ink-muted);
+}
+
+.af-ad-sec .text-orange {
+  color: var(--ad-coral-dark) !important;
+}
+
+.af-ad-sec .text-ice {
+  color: var(--ad-steel) !important;
+}
+
+.af-ad-map-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.af-ad-map-backdrop svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Section 1: Masthead + KPI Ribbon + Analytics Charts */
+.af-ad-masthead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.2rem;
+  padding-bottom: 1.3rem;
+  margin-bottom: 1.45rem;
+  border-bottom: 1px solid var(--ad-rule);
+}
+
+.af-ad-masthead__copy {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.af-ad-masthead__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.af-ad-corridor-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.36rem 0.75rem;
+  background: var(--ad-white);
+  border: 1px solid var(--ad-rule);
+  border-left: 3px solid var(--ad-steel);
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--ad-ink);
+  text-transform: uppercase;
+}
+
+.af-ad-sec .af-badge {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  border-radius: 3px;
+}
+
+.af-ad-sec .af-badge--orange {
+  background: var(--ad-coral-soft);
+  border: 1px solid rgba(240, 100, 73, 0.48);
+  color: var(--ad-coral-dark);
+}
+
+.af-ad-sec .af-badge--info {
+  background: var(--ad-mist);
+  border: 1px solid #96C1CD;
+  color: var(--ad-steel-dark);
+}
+
+.af-ad-sec .af-badge--warning {
+  background: #FEF7E7;
+  border: 1px solid #E3BA63;
+  color: #825407;
+}
+
+.af-ad-sec .af-badge--success {
+  background: #E6F6F1;
+  border: 1px solid rgba(15, 89, 71, 0.36);
+  color: #0F5947;
+}
+
+.af-ad-sec .af-badge--danger {
+  background: #FEF2F2;
+  border: 1px solid #FCA5A5;
+  color: #991B1B;
+}
+
+.af-ad-sec .af-btn--primary {
+  background: var(--ad-steel);
+  border: 1px solid var(--ad-steel);
+  border-bottom: 2px solid var(--ad-coral);
+  color: #FFFFFF;
+}
+
+.af-ad-sec .af-btn--primary:hover {
+  background: var(--ad-coral-dark);
+  border-color: var(--ad-coral-dark);
+  color: #FFFFFF;
+}
+
+.af-ad-sec .af-btn--glass {
+  background: var(--ad-mist);
+  border: 1px solid #96C1CD;
+  color: var(--ad-ink);
+}
+
+.af-ad-sec .af-btn--glass:hover {
+  background: var(--ad-steel);
+  border-color: var(--ad-steel);
+  color: #FFFFFF;
+}
+
+.af-ad-sec .af-btn--outline {
+  background: var(--ad-white);
+  border: 1px solid var(--ad-rule-strong);
+  color: var(--ad-ink);
+}
+
+.af-ad-sec .af-btn--outline:hover {
+  background: var(--ad-mist);
+  border-color: var(--ad-steel);
+  color: var(--ad-ink);
+}
+
+.af-ad-sec .af-btn--danger {
+  background: #FEF2F2;
+  border: 1px solid #FCA5A5;
+  color: #991B1B;
+}
+
+.af-ad-sec .af-btn--danger:hover {
+  background: #991B1B;
+  border-color: #991B1B;
+  color: #FFFFFF;
+}
+
+.af-ad-sec .af-input,
+.af-ad-sec .af-select {
+  background: var(--ad-white);
+  border: 1px solid #99C2CD;
+  color: var(--ad-ink);
+  border-radius: 3px;
+}
+
+.af-ad-sec .af-input::placeholder {
+  color: #5A7688;
+}
+
+.af-ad-sec .af-input:focus,
+.af-ad-sec .af-select:focus {
+  border-color: var(--ad-coral-dark);
+  box-shadow: 0 0 0 3px rgba(240, 100, 73, 0.16);
+}
+
+.af-ad-sec .af-alert--danger {
+  background: #FEF2F2;
+  border: 1px solid #FCA5A5;
+  border-left: 4px solid #991B1B;
+  color: #7F1D1D;
+}
+
+/* KPI Ribbon Cards */
+.af-ad-kpi-ribbon {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.45rem;
+}
+
+body.af-editorial-page.af-ad-page .af-ad-kpi-ribbon .af-kpi-card {
+  background: var(--ad-white);
+  border: 1px solid var(--ad-rule);
+  border-top: 3px solid var(--ad-coral);
+  border-radius: 4px;
+  padding: 1.2rem 1.25rem;
+  box-shadow: 0 12px 28px rgba(16, 38, 54, 0.06);
+  display: grid;
+  gap: 0.4rem;
+}
+
+.af-ad-kpi-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+body.af-editorial-page.af-ad-page .af-ad-kpi-ribbon .af-kpi-card__num {
+  color: var(--ad-ink) !important;
+  font-size: clamp(1.7rem, 2.5vw, 2.25rem);
+  line-height: 1.05;
+}
+
+.af-ad-charts-deck {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+.af-ad-chart-card {
+  background: var(--ad-white);
+  border: 1px solid var(--ad-rule);
+  border-radius: 4px;
+  padding: 1.25rem 1.35rem;
+  box-shadow: 0 14px 32px rgba(16, 38, 54, 0.06);
+  display: grid;
+  gap: 0.75rem;
+}
+
+.af-ad-chart-card__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.65rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px dashed rgba(43, 77, 97, 0.3);
+}
+
+/* Section 2: Bookings CRUD Split + Ice-Mist World Corridor Vignette */
+.af-ad-crud-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.32fr) minmax(260px, 0.68fr);
+  gap: 1.35rem;
+  align-items: stretch;
+  margin-bottom: 1.25rem;
+}
+
+.af-ad-crud-copy {
+  display: grid;
+  gap: 0.7rem;
+  align-content: start;
+}
+
+.af-ad-world-vignette {
+  position: relative;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--ad-mist);
+  border: 1px solid rgba(50, 96, 125, 0.28);
+  min-height: 164px;
+  padding: 0.95rem 1.05rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.af-ad-world-vignette svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.af-ad-world-vignette__meta {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 0.22rem 0.54rem;
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid var(--ad-rule);
+  border-left: 3px solid var(--ad-coral);
+  border-radius: 2px;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: var(--ad-ink);
+  letter-spacing: 0.06em;
+}
+
+/* Shared Admin Data Tables */
+.af-ad-sec .af-table-wrap {
+  background: var(--ad-white);
+  border: 1px solid var(--ad-rule);
+  border-top: 3px solid var(--ad-steel);
+  border-radius: 4px;
+  box-shadow: 0 12px 28px rgba(16, 38, 54, 0.05);
+}
+
+.af-ad-sec .af-table th {
+  background: var(--ad-mist);
+  color: var(--ad-ink);
+  border-bottom: 1px solid var(--ad-rule-strong);
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+}
+
+.af-ad-sec .af-table td {
+  color: var(--ad-ink);
+  border-bottom: 1px solid rgba(16, 38, 54, 0.09);
+}
+
+.af-ad-sec .af-table td .af-badge {
+  white-space: nowrap;
+}
+
+.af-ad-sec .af-table td .af-btn--sm {
+  padding: 0.34rem 0.62rem;
+  font-size: 0.73rem;
+  white-space: nowrap;
+}
+
+.af-ad-sec .af-table tbody tr:hover td {
+  background: rgba(196, 228, 235, 0.25);
+}
+
+.af-ad-sec .af-sort-btn {
+  background: transparent;
+  border: none;
+  color: var(--ad-ink);
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  cursor: pointer;
+  padding: 0;
+}
+
+.af-ad-sec .af-sort-btn:hover {
+  color: var(--ad-coral-dark);
+}
+
+/* Section 3: Tracking Milestone Console Strip */
+.af-ad-ms-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1.15rem;
+}
+
+.af-ad-ms-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.34rem 0.68rem;
+  background: var(--ad-white);
+  border: 1px solid var(--ad-rule);
+  border-left: 3px solid var(--ad-steel);
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--ad-ink);
+}
+
+/* Section 4: Flight Rotations Asymmetric Folio Split */
+.af-ad-rotations-split {
+  display: grid;
+  grid-template-columns: minmax(250px, 0.34fr) minmax(0, 1fr);
+  gap: 1.35rem;
+  align-items: start;
+}
+
+.af-ad-rotation-card {
+  position: relative;
+  overflow: hidden;
+  background: var(--ad-mist);
+  border: 1px solid rgba(50, 96, 125, 0.28);
+  border-top: 3px solid var(--ad-coral);
+  border-radius: 4px;
+  padding: 1.35rem 1.25rem;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.af-ad-rotation-card svg.af-ad-rotation-map {
+  width: 100%;
+  height: 122px;
+  display: block;
+  border-radius: 3px;
+}
+
+/* Section 5: Tariff Engine Header Rule */
+.af-ad-tariff-rule {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  padding-bottom: 1.15rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px dashed rgba(43, 77, 97, 0.36);
+}
+
+/* Section 6: Customer Directory Banner */
+.af-ad-cust-banner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  background: var(--ad-mist);
+  border: 1px solid rgba(50, 96, 125, 0.28);
+  border-left: 4px solid var(--ad-coral);
+  border-radius: 4px;
+  padding: 1.15rem 1.35rem;
+  margin-bottom: 1.35rem;
+}
+
+.af-ad-cust-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.af-ad-cust-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.34rem 0.65rem;
+  background: var(--ad-white);
+  border: 1px solid var(--ad-rule);
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  font-weight: 700;
+  color: var(--ad-ink);
+}
+
+/* Modals triggered inside Admin Operations Console */
+body.af-editorial-page.af-ad-page .af-modal .af-btn--primary {
+  background: var(--ad-steel);
+  border-color: var(--ad-steel);
+  color: #FFFFFF;
+}
+
+body.af-editorial-page.af-ad-page .af-modal .af-btn--primary:hover {
+  background: var(--ad-coral-dark);
+  border-color: var(--ad-coral-dark);
+}
+
+body.af-editorial-page.af-ad-page .af-modal .af-btn--glass {
+  background: var(--ad-mist);
+  border-color: #96C1CD;
+  color: var(--ad-ink);
+}
+
+body.af-editorial-page.af-ad-page .af-modal .af-badge--info {
+  background: var(--ad-mist);
+  border-color: #96C1CD;
+  color: var(--ad-steel-dark);
+}
+
+/* Responsive Admin Control Tower */
+@media (max-width: 1120px) {
+  .af-ad-kpi-ribbon {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .af-ad-crud-split,
+  .af-ad-rotations-split {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 980px) {
+  .af-ad-charts-deck {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  body.af-editorial-page.af-ad-page .af-dash-main > section.af-ad-sec {
+    padding-block: 1.75rem 2rem;
+  }
+  .af-ad-masthead {
+    padding-bottom: 1rem;
+    margin-bottom: 1.15rem;
+  }
+  .af-ad-kpi-ribbon {
+    grid-template-columns: 1fr;
+  }
+}
+
 .af-editorial-page .af-map-box {
   border-radius: 3px;
   border: 1px solid var(--rule-navy-strong);
