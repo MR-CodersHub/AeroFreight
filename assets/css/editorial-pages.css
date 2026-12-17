@@ -2917,6 +2917,165 @@ html[data-theme="light"] body.af-editorial-page .af-cnt-sec--world-end {
 }
 
 /* ==========================================================================
+   Rates Section 1 Hero: Terminal Skyline, Royal-Blue Airlift & Tariff Pods
+   (Pure Studio White #FFFFFF · Electric Blue #276BF0 · Deep Navy #183566)
+   ========================================================================== */
+.af-rth-hero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 76%, #F5F9FF 100%);
+  border-bottom: 1px solid rgba(24, 53, 102, 0.12);
+  padding-block: clamp(2.4rem, 4.2vw, 3.9rem) clamp(2.2rem, 3.8vw, 3.3rem);
+  color: #183566;
+}
+
+.af-rth-hero .af-container {
+  position: relative;
+  z-index: 2;
+}
+
+.af-rth-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(320px, 0.98fr);
+  gap: clamp(1.6rem, 3.5vw, 3rem);
+  align-items: center;
+}
+
+.af-rth-copy {
+  display: grid;
+  gap: 1.05rem;
+}
+
+.af-rth-hero .af-eyebrow {
+  color: #276BF0;
+  font-weight: 700;
+}
+
+.af-rth-hero .af-eyebrow::before {
+  background: #183566;
+}
+
+.af-rth-hero .af-h1 {
+  color: #12274A;
+  margin: 0;
+}
+
+.af-rth-cobalt {
+  color: #276BF0;
+}
+
+.af-rth-lead {
+  margin: 0;
+  max-width: 54ch;
+  color: #44556E;
+  font-size: clamp(0.98rem, 1.25vw, 1.12rem);
+  line-height: 1.62;
+}
+
+.af-rth-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  align-items: center;
+}
+
+.af-rth-hero .af-badge--warning {
+  background: #FFF6E8;
+  border: 1px solid rgba(154, 80, 4, 0.28);
+  color: #8A4400;
+}
+
+.af-rth-hero .af-btn--primary {
+  background: #276BF0;
+  border-color: #276BF0;
+  color: #FFFFFF;
+}
+
+.af-rth-hero .af-btn--primary:hover {
+  background: #183566;
+  border-color: #183566;
+  color: #FFFFFF;
+}
+
+.af-rth-hold-strip {
+  display: grid;
+  grid-template-columns: 146px minmax(0, 1fr);
+  gap: 0.92rem;
+  align-items: center;
+  max-width: 470px;
+  padding: 0.65rem 0.88rem;
+  background: #FFFFFF;
+  border: 1px solid #D5DFED;
+  border-left: 4px solid #276BF0;
+  border-radius: 3px;
+}
+
+.af-rth-hold-strip figure {
+  margin: 0;
+  aspect-ratio: 16 / 10;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.af-rth-hold-strip img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.af-rth-hold-meta {
+  display: grid;
+  gap: 0.22rem;
+}
+
+.af-rth-hold-meta strong {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  color: #276BF0;
+}
+
+.af-rth-hold-meta span {
+  font-size: 0.8rem;
+  color: #44556E;
+  line-height: 1.4;
+}
+
+.af-rth-skyline-canvas {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.2rem;
+}
+
+.af-rth-skyline-canvas svg {
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  display: block;
+}
+
+html[data-theme="light"] body.af-editorial-page .af-rth-hero {
+  background: linear-gradient(180deg, #FFFFFF 0%, #F7FAFF 78%, #EBF3FF 100%);
+}
+
+@media (max-width: 960px) {
+  .af-rth-grid {
+    grid-template-columns: 1fr;
+    gap: 1.6rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .af-rth-hold-strip {
+    grid-template-columns: 108px minmax(0, 1fr);
+    gap: 0.7rem;
+  }
+}
+
+/* ==========================================================================
    RATES PAGE — Periwinkle Sky Ridges, Cumulus Cloud Horizon & Climbing
    White Twin-Jet (Sections 2–6, Hero Section 1 Untouched)
    ========================================================================== */
@@ -3539,6 +3698,165 @@ html[data-theme="light"] body.af-editorial-page .af-ab-sec--panorama {
   .af-ab-heritage-bay + .af-ab-heritage-bay {
     border-left: none;
     border-top: 1px solid rgba(11, 31, 54, 0.11);
+  }
+}
+
+/* ==========================================================================
+   Docs Section 1 Hero: T-Tail Heavy Freighter & Corrugated Container Rigging
+   (Crisp White Technical Studio #FFFFFF · Ink #1C2127 · Olive Khaki #6E6623)
+   ========================================================================== */
+.af-dch-hero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 76%, #F1F3F5 100%);
+  border-bottom: 1px solid rgba(28, 33, 39, 0.12);
+  padding-block: clamp(2.4rem, 4.2vw, 3.9rem) clamp(2.2rem, 3.8vw, 3.3rem);
+  color: #1C2127;
+}
+
+.af-dch-hero .af-container {
+  position: relative;
+  z-index: 2;
+}
+
+.af-dch-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(320px, 0.98fr);
+  gap: clamp(1.6rem, 3.5vw, 3rem);
+  align-items: center;
+}
+
+.af-dch-copy {
+  display: grid;
+  gap: 1.05rem;
+}
+
+.af-dch-hero .af-eyebrow {
+  color: #6B6321;
+  font-weight: 700;
+}
+
+.af-dch-hero .af-eyebrow::before {
+  background: #1C2127;
+}
+
+.af-dch-hero .af-h1 {
+  color: #14191E;
+  margin: 0;
+}
+
+.af-dch-olive {
+  color: #6B6321;
+}
+
+.af-dch-lead {
+  margin: 0;
+  max-width: 54ch;
+  color: #3E4854;
+  font-size: clamp(0.98rem, 1.25vw, 1.12rem);
+  line-height: 1.62;
+}
+
+.af-dch-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  align-items: center;
+}
+
+.af-dch-hero .af-badge--info {
+  background: #EFF5FB;
+  border: 1px solid rgba(17, 83, 136, 0.25);
+  color: #115388;
+}
+
+.af-dch-hero .af-btn--primary {
+  background: #1C2127;
+  border-color: #1C2127;
+  color: #FFFFFF;
+}
+
+.af-dch-hero .af-btn--primary:hover {
+  background: #6B6321;
+  border-color: #6B6321;
+  color: #FFFFFF;
+}
+
+.af-dch-desk-strip {
+  display: grid;
+  grid-template-columns: 146px minmax(0, 1fr);
+  gap: 0.92rem;
+  align-items: center;
+  max-width: 470px;
+  padding: 0.65rem 0.88rem;
+  background: #FFFFFF;
+  border: 1px solid #D4DAE1;
+  border-left: 4px solid #6B6321;
+  border-radius: 3px;
+}
+
+.af-dch-desk-strip figure {
+  margin: 0;
+  aspect-ratio: 16 / 10;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.af-dch-desk-strip img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.af-dch-desk-meta {
+  display: grid;
+  gap: 0.22rem;
+}
+
+.af-dch-desk-meta strong {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  color: #6B6321;
+}
+
+.af-dch-desk-meta span {
+  font-size: 0.8rem;
+  color: #3E4854;
+  line-height: 1.4;
+}
+
+.af-dch-airlift-canvas {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.2rem;
+}
+
+.af-dch-airlift-canvas svg {
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  display: block;
+}
+
+html[data-theme="light"] body.af-editorial-page .af-dch-hero {
+  background: linear-gradient(180deg, #FFFFFF 0%, #F7F9FB 78%, #EAEDF0 100%);
+}
+
+@media (max-width: 960px) {
+  .af-dch-grid {
+    grid-template-columns: 1fr;
+    gap: 1.6rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .af-dch-desk-strip {
+    grid-template-columns: 108px minmax(0, 1fr);
+    gap: 0.7rem;
   }
 }
 
