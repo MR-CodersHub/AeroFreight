@@ -43,9 +43,13 @@
             </div>
           </div>
 
-          <div class="af-webgl-stage af-webgl-stage--hero">
-            <canvas id="services-uld-webgl" aria-label="Interactive 3D Aviation ULD Container Visualizer"></canvas>
-            <div class="af-webgl-overlay-bar">
+          <div class="af-vector-uld-stage" aria-label="Interactive Vector Aviation ULD Container Explorer">
+            <div class="af-vector-uld-stage__head">
+              <span>FIG. 01 // VECTOR ULD ARCHITECTURE</span>
+              <span>ISO CONTI-SPEC</span>
+            </div>
+            <svg id="services-uld-vector" class="af-vector-uld-stage__svg" viewBox="0 0 660 275" role="img" aria-label="Interactive vector diagram of AeroFreight ULD cargo containment"></svg>
+            <div class="af-vector-uld-stage__bar">
               <span class="af-mono" style="font-size:0.72rem;" id="uld-variant-label">LD3 CONTOURED ULD · 1,588 KG MAX</span>
               <div class="af-mode-pills">
                 <button type="button" class="af-mode-pill is-active" data-uld-var="ld3">LD3</button>
@@ -268,8 +272,6 @@
 
   <script defer src="../assets/js/core/store.js"></script>
   <script defer src="../assets/js/core/ui.js"></script>
-  <script defer src="../assets/js/webgl/webgl-aircraft-hero.js"></script>
-  <script defer src="../assets/js/webgl/webgl-cargo-uld.js"></script>
   <script defer src="../assets/js/pages/about-services.js"></script>
 </body>
 </html>

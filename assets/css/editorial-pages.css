@@ -958,6 +958,75 @@ html[data-theme="light"] body.af-editorial-page .af-ed-hero--radar {
   border-radius: 2px;
 }
 
+/* Interactive 2D Vector ULD Blueprint Stage (Services Hero) */
+.af-vector-uld-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding: 1.1rem;
+  border-radius: 3px;
+  border: 1px solid rgba(140, 207, 240, 0.32);
+  background: radial-gradient(ellipse 88% 72% at 50% 42%, #133960 0%, #091B2E 92%);
+  box-shadow: var(--shadow-lg);
+  color: var(--av-white);
+  overflow: hidden;
+}
+
+.af-vector-uld-stage__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid rgba(140, 207, 240, 0.16);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--av-sky);
+}
+
+.af-vector-uld-stage__svg {
+  width: 100%;
+  height: auto;
+  max-height: 290px;
+  display: block;
+}
+
+.af-vector-uld-stage__bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.65rem 0.9rem;
+  padding: 0.72rem 0.95rem;
+  background: rgba(8, 22, 37, 0.9);
+  border: 1px solid rgba(140, 207, 240, 0.24);
+  border-radius: 2px;
+}
+
+.af-vector-uld-stage__bar .af-mode-pill {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(140, 207, 240, 0.34);
+  color: #EAF6FC;
+}
+
+.af-vector-uld-stage__bar .af-mode-pill:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: var(--av-sky);
+  color: #FFFFFF;
+}
+
+.af-vector-uld-stage__bar .af-mode-pill.is-active {
+  background: var(--av-orange);
+  border-color: var(--av-orange);
+  color: #0B2034;
+  font-weight: 700;
+}
+
 .af-editorial-page .af-map-box {
   border-radius: 3px;
   border: 1px solid var(--rule-navy-strong);
