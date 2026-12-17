@@ -301,9 +301,9 @@
 
         <div class="af-services-route-stage">
           <!-- Looped Dashed Route Arc Connecting Origin Pin to Upper-Right Aircraft -->
-          <svg class="af-services-route-svg" viewBox="0 0 1360 660" preserveAspectRatio="none" fill="none" aria-hidden="true">
+          <svg class="af-services-route-svg" viewBox="0 0 1360 720" preserveAspectRatio="none" fill="none" aria-hidden="true">
             <defs>
-              <linearGradient id="svcDashGrad" x1="40" y1="600" x2="1280" y2="20" gradientUnits="userSpaceOnUse">
+              <linearGradient id="svcDashGrad" x1="40" y1="640" x2="1285" y2="20" gradientUnits="userSpaceOnUse">
                 <stop offset="0%" stop-color="#1E82CE" />
                 <stop offset="48%" stop-color="#1769AA" />
                 <stop offset="100%" stop-color="#102C46" />
@@ -316,19 +316,19 @@
 
             <!-- Sweeping Dashed Path with Central Signature Loop in Open Channel -->
             <path
-              d="M 46 575 C 120 620, 320 555, 515 415 C 625 335, 745 270, 745 190 C 745 120, 625 120, 625 195 C 625 275, 745 340, 880 280 C 1030 212, 1185 110, 1270 14"
+              d="M 46 620 C 125 668, 320 605, 515 462 C 625 382, 745 316, 745 236 C 745 166, 625 166, 625 241 C 625 321, 745 386, 880 326 C 1035 256, 1215 148, 1296 18"
               stroke="url(#svcDashGrad)" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="9 8" />
 
             <!-- Origin Location Teardrop Pin at Bottom-Left -->
-            <g transform="translate(18, 494)">
+            <g transform="translate(18, 538)">
               <path d="M28 0 C12.5 0, 0 12.5, 0 28 C0 48, 28 80, 28 80 C28 80, 56 48, 56 28 C56 12.5, 43.5 0, 28 0 Z" fill="url(#svcPinGrad)" stroke="#102C46" stroke-width="2" />
               <circle cx="28" cy="27" r="14" fill="#FFFFFF" />
               <circle cx="28" cy="27" r="5" fill="#F28C38" />
             </g>
 
             <!-- Loop Corridor Waypoint Dots -->
-            <circle cx="625" cy="195" r="5" fill="#FFFFFF" stroke="#1769AA" stroke-width="2.5" />
-            <circle cx="745" cy="190" r="5" fill="#FFFFFF" stroke="#102C46" stroke-width="2.5" />
+            <circle cx="625" cy="241" r="5" fill="#FFFFFF" stroke="#1769AA" stroke-width="2.5" />
+            <circle cx="745" cy="236" r="5" fill="#FFFFFF" stroke="#102C46" stroke-width="2.5" />
           </svg>
 
           <div class="af-mag-services-grid reveal-item" id="home-service-tiers">
@@ -437,7 +437,8 @@
     <!-- SECTION 4: Operations Story (Midnight Navy Ascent Trajectory & Precision Ramp Choreography) -->
     <section class="af-section af-mag-section--navy af-section-ops-arc" aria-labelledby="home-ops-title">
       <!-- Sweeping Beveled White Ascent Trajectory & Climbing Cargo Jet SVG -->
-      <svg class="af-ops-arc-svg" viewBox="0 0 1360 760" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
+      <svg class="af-ops-arc-svg" viewBox="0 0 1360 760" preserveAspectRatio="xMidYMid slice" fill="none"
+        aria-hidden="true">
         <defs>
           <linearGradient id="opsRibbonTop" x1="180" y1="90" x2="1280" y2="700" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stop-color="#FFFFFF" />
@@ -470,37 +471,45 @@
         <!-- Sculptural 3D Beveled Flight Ribbon: Fine Origin Bottom-Right -> Soaring Climb Left -> Jet Wake Top-Left -->
         <g filter="url(#opsArcGlow)">
           <!-- Undershadow Bevel Plane -->
-          <path d="M1316 640 C1336 692, 1280 732, 1138 730 C760 726, 210 568, 86 384 C26 296, 62 178, 224 128 L256 154 C118 206, 86 300, 146 376 C268 532, 772 708, 1142 722 C1268 726, 1320 692, 1312 640 Z" fill="url(#opsRibbonBevel)" />
+          <path
+            d="M1316 640 C1336 692, 1280 732, 1138 730 C760 726, 210 568, 86 384 C26 296, 62 178, 224 128 L256 154 C118 206, 86 300, 146 376 C268 532, 772 708, 1142 722 C1268 726, 1320 692, 1312 640 Z"
+            fill="url(#opsRibbonBevel)" />
           <!-- Crisp Pure-White Primary Trajectory Ribbon -->
-          <path d="M1316 640 C1332 690, 1272 726, 1138 722 C768 712, 222 544, 102 368 C48 288, 82 176, 228 124 L268 148 C134 196, 102 288, 160 364 C284 522, 778 698, 1142 716 C1264 722, 1316 688, 1314 640 Z" fill="url(#opsRibbonTop)" />
+          <path
+            d="M1316 640 C1332 690, 1272 726, 1138 722 C768 712, 222 544, 102 368 C48 288, 82 176, 228 124 L268 148 C134 196, 102 288, 160 364 C284 522, 778 698, 1142 716 C1264 722, 1316 688, 1314 640 Z"
+            fill="url(#opsRibbonTop)" />
         </g>
 
         <!-- Climbing Windowless Cargo Freighter Jet at Upper-Left Crest -->
-        <g transform="translate(88, 12) scale(1.12)">
-          <!-- Port Upper Swept Wing (extending left-upward) -->
-          <path d="M212 94 L82 36 L68 38 L174 104 Z" fill="url(#opsJetWing)" />
-          <!-- Port Vertical & Horizontal Stabilizers -->
-          <path d="M148 118 L92 103 L95 111 L142 125 Z" fill="#C4D4E4" />
-          <path d="M146 119 L139 62 L152 64 L168 115 Z" fill="#DCE6F0" />
-          <path d="M143 68 L150 69 L154 114 L150 114 Z" fill="#1769AA" />
-          <path d="M140 64 L152 65 L153 69 L141 68 Z" fill="#F28C38" />
+        <g transform="translate(88, 14) scale(1.12)">
+          <!-- Port Upper Swept Wing -->
+          <path d="M214 96 L96 42 L84 44 L178 106 Z" fill="url(#opsJetWing)" />
+          <!-- Tail Stabilizers -->
+          <path d="M150 118 L92 104 L96 112 L144 126 Z" fill="#C4D4E4" />
+          <path d="M148 119 L142 66 L154 68 L170 116 Z" fill="#D5E2EE" />
+          <path d="M145 72 L152 73 L156 114 L152 114 Z" fill="#1769AA" />
 
-          <!-- Freighter Hull (Smooth Windowless White Upper Fuselage + Atlantic Blue Belly Cheatline) -->
-          <path d="M136 124 C178 104, 256 75, 330 52 C352 46, 368 49, 370 57 C372 66, 358 79, 332 89 C264 117, 188 134, 146 132 Z" fill="url(#opsJetHull)" />
-          <path d="M146 128 C196 120, 272 95, 344 67 C355 63, 363 62, 365 65 C358 74, 342 83, 320 91 C256 116, 186 132, 148 132 Z" fill="#1769AA" />
-          <!-- Crisp Cockpit Windshield Glazing -->
-          <path d="M339 55 L355 52 C357 53, 358 56, 355 58 L341 61 Z" fill="#0B2034" />
+          <!-- Freighter Hull (White Upper Fuselage + AeroFreight Blue Belly Cheatline) -->
+          <path
+            d="M138 124 C178 106, 256 76, 328 54 C350 47, 366 50, 368 58 C370 67, 356 80, 332 90 C264 118, 188 134, 148 132 Z"
+            fill="url(#opsJetHull)" />
+          <!-- Atlantic Blue Freighter Cheatline & Nose Curve -->
+          <path
+            d="M148 128 C196 120, 272 96, 344 68 C355 64, 362 63, 364 66 C358 75, 342 84, 320 92 C256 116, 188 132, 150 132 Z"
+            fill="#1769AA" />
+          <!-- Dark Cockpit Windshield Panes -->
+          <path d="M338 56 L354 53 C356 54, 357 57, 354 59 L340 62 Z" fill="#0B2034" />
 
-          <!-- Port Underwing Turbofan Pod -->
-          <path d="M196 86 L228 76 C234 75, 236 92, 230 95 L198 104 C192 103, 190 89, 196 86 Z" fill="url(#opsJetPod)" />
-          <ellipse cx="229" cy="85" rx="4.2" ry="9" transform="rotate(-17 229 85)" fill="#0B2034" />
+          <!-- Near Port Underwing Engine -->
+          <ellipse cx="212" cy="96" rx="18" ry="11" transform="rotate(-17 212 96)" fill="url(#opsJetPod)" />
+          <ellipse cx="227" cy="91" rx="5.5" ry="9" transform="rotate(-17 227 91)" fill="#0B2034" />
 
-          <!-- Starboard Wing Banking Down-Right Cleanly -->
-          <path d="M234 104 L322 146 L306 150 L212 115 Z" fill="#E3EDF7" />
-          <path d="M322 146 L328 144 L312 149 Z" fill="#F28C38" />
-          <!-- Starboard Underwing Turbofan Pod + Smooth Pylon Blend -->
-          <path d="M276 116 L309 107 C315 106, 317 123, 311 126 L279 135 C272 133, 270 119, 276 116 Z" fill="url(#opsJetPod)" />
-          <ellipse cx="310" cy="116.5" rx="4.2" ry="8.8" transform="rotate(-16 310 116.5)" fill="#0B2034" />
+          <!-- Starboard Wing Banking Down-Right -->
+          <path d="M236 106 L316 144 L302 146 L216 116 Z" fill="#E3EDF7" />
+          <path d="M316 144 L322 142 L308 146 Z" fill="#F28C38" />
+          <!-- Starboard Turbofan Pod -->
+          <ellipse cx="294" cy="128" rx="17" ry="10.5" transform="rotate(-16 294 128)" fill="url(#opsJetPod)" />
+          <ellipse cx="308" cy="124" rx="5" ry="8.5" transform="rotate(-16 308 124)" fill="#0B2034" />
         </g>
       </svg>
 

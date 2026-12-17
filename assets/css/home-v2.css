@@ -783,9 +783,9 @@ body.af-home-editorial {
 
 .af-services-route-svg {
   position: absolute;
-  inset: -1.4rem 0 -0.5rem;
+  inset: -4.2rem 0 -0.5rem;
   width: 100%;
-  height: calc(100% + 1.9rem);
+  height: calc(100% + 4.7rem);
   z-index: 0;
   pointer-events: none;
 }
