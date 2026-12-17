@@ -407,9 +407,90 @@
     if (!footer) return;
 
     footer.innerHTML = `
-      <div class="af-container">
+      <div class="af-footer__map-backdrop" aria-hidden="true">
+        <svg viewBox="0 0 1440 440" preserveAspectRatio="xMidYMid slice">
+          <!-- Deep Midnight Navy World Continents over Royal Aviation Cobalt -->
+          <g fill="#072448">
+            <!-- Greenland & Northern Islands -->
+            <path d="M402 18L478 10L518 46L482 94L420 112L386 72Z"/>
+            <path d="M524 62L546 58L554 74L532 80Z"/>
+            <!-- North & Central America -->
+            <path d="M62 84L174 52L292 66L378 112L346 164L276 202L218 228L164 218L116 184L68 158Z"/>
+            <!-- South America -->
+            <path d="M236 244L306 236L378 274L412 332L376 398L318 434L284 426L258 362L224 300Z"/>
+            <!-- UK, Europe & Scandinavia -->
+            <path d="M618 74L694 42L756 62L774 114L724 148L682 172L618 180L590 148L606 106Z"/>
+            <path d="M566 112L588 108L592 134L568 136Z"/>
+            <!-- Africa & Madagascar -->
+            <path d="M564 198L668 186L764 212L814 268L852 302L808 362L766 414L702 428L662 378L644 318L574 294L538 242Z"/>
+            <path d="M826 352L844 344L848 386L824 390Z"/>
+            <!-- Eurasia, India, SE Asia & Japan -->
+            <path d="M778 66L942 44L1154 36L1342 66L1410 112L1354 188L1286 198L1224 238L1166 220L1118 286L1076 286L1044 226L992 216L944 228L902 198L828 230L776 198Z"/>
+            <path d="M1284 148L1306 136L1318 158L1292 172Z"/>
+            <!-- Maritime SE Asia & Australia -->
+            <path d="M1112 292L1158 286L1172 308L1122 314Z"/>
+            <path d="M1214 334L1336 318L1386 368L1356 418L1254 422L1204 380Z"/>
+          </g>
+
+          <!-- Dashed Pale-Ice Intercontinental Route Network -->
+          <g fill="none" stroke="#CFE5F8" stroke-width="1.8" stroke-dasharray="6 6" stroke-linecap="round" opacity="0.78">
+            <path d="M168 134 C 242 114, 304 114, 344 128"/>
+            <path d="M344 128 C 446 74, 542 74, 636 122"/>
+            <path d="M168 134 C 318 188, 496 206, 636 122"/>
+            <path d="M168 134 C 234 198, 286 238, 344 294"/>
+            <path d="M262 192 C 308 228, 326 258, 344 294"/>
+            <path d="M344 294 C 464 218, 544 166, 636 122"/>
+            <path d="M344 378 C 482 346, 588 348, 728 386"/>
+            <path d="M636 122 C 632 214, 668 296, 728 386"/>
+            <path d="M636 122 C 742 146, 864 176, 976 196"/>
+            <path d="M746 138 C 896 68, 1028 68, 1144 156"/>
+            <path d="M728 386 C 836 312, 916 254, 976 196"/>
+            <path d="M728 386 C 924 334, 1094 334, 1308 388"/>
+            <path d="M976 196 C 1038 176, 1092 162, 1144 156"/>
+            <path d="M976 196 C 1042 238, 1094 268, 1134 292"/>
+            <path d="M1134 292 C 1212 318, 1266 346, 1308 388"/>
+            <path d="M1144 156 C 1224 222, 1278 294, 1308 388"/>
+            <path d="M1144 156 L 1286 148"/>
+          </g>
+
+          <!-- Glowing Concentric Beacon Hub Waypoints -->
+          <g>
+            <g transform="translate(168 134)"><circle r="8.5" fill="#7AB3E3" stroke="#E8F4FE" stroke-width="2"/><circle r="3.2" fill="#FFFFFF"/></g>
+            <g transform="translate(262 192)"><circle r="8" fill="#7AB3E3" stroke="#E8F4FE" stroke-width="2"/><circle r="3" fill="#FFFFFF"/></g>
+            <g transform="translate(344 128)"><circle r="8" fill="#7AB3E3" stroke="#E8F4FE" stroke-width="2"/><circle r="3" fill="#FFFFFF"/></g>
+            <g transform="translate(344 294)"><circle r="8" fill="#7AB3E3" stroke="#E8F4FE" stroke-width="2"/><circle r="3" fill="#FFFFFF"/></g>
+            <g transform="translate(344 378)"><circle r="8.5" fill="#7AB3E3" stroke="#E8F4FE" stroke-width="2"/><circle r="3.2" fill="#FFFFFF"/></g>
+            <g transform="translate(636 122)"><circle r="9" fill="#7AB3E3" stroke="#E8F4FE" stroke-width="2.2"/><circle r="3.4" fill="#FFFFFF"/></g>
+            <g transform="translate(746 138)"><circle r="8" fill="#7AB3E3" stroke="#E8F4FE" stroke-width="2"/><circle r="3" fill="#FFFFFF"/></g>
+            <g transform="translate(728 386)"><circle r="8.5" fill="#7AB3E3" stroke="#E8F4FE" stroke-width="2"/><circle r="3.2" fill="#FFFFFF"/></g>
+            <g transform="translate(976 196)"><circle r="9" fill="#7AB3E3" stroke="#E8F4FE" stroke-width="2.2"/><circle r="3.4" fill="#FFFFFF"/></g>
+            <g transform="translate(1144 156)"><circle r="8.5" fill="#7AB3E3" stroke="#E8F4FE" stroke-width="2"/><circle r="3.2" fill="#FFFFFF"/></g>
+            <g transform="translate(1134 292)"><circle r="8" fill="#7AB3E3" stroke="#E8F4FE" stroke-width="2"/><circle r="3" fill="#FFFFFF"/></g>
+            <g transform="translate(1308 388)"><circle r="8.5" fill="#7AB3E3" stroke="#E8F4FE" stroke-width="2"/><circle r="3.2" fill="#FFFFFF"/></g>
+            <g transform="translate(1286 148)"><circle r="8" fill="#7AB3E3" stroke="#E8F4FE" stroke-width="2"/><circle r="3" fill="#FFFFFF"/></g>
+          </g>
+
+          <!-- Crisp Pure White Commercial Freighter Silhouettes along Corridors -->
+          <g fill="#FFFFFF">
+            <g transform="translate(492 86) rotate(4) scale(0.58)"><path d="M-22 0 L-6 -4 L8 -28 L14 -28 L7 -4 L22 -2 L28 -11 L32 -11 L28 0 L32 11 L28 11 L22 2 L7 4 L14 28 L8 28 L-6 4 Z"/></g>
+            <g transform="translate(966 96) rotate(12) scale(0.56)"><path d="M-22 0 L-6 -4 L8 -28 L14 -28 L7 -4 L22 -2 L28 -11 L32 -11 L28 0 L32 11 L28 11 L22 2 L7 4 L14 28 L8 28 L-6 4 Z"/></g>
+            <g transform="translate(264 114) rotate(-8) scale(0.52)"><path d="M-22 0 L-6 -4 L8 -28 L14 -28 L7 -4 L22 -2 L28 -11 L32 -11 L28 0 L32 11 L28 11 L22 2 L7 4 L14 28 L8 28 L-6 4 Z"/></g>
+            <g transform="translate(508 192) rotate(-18) scale(0.54)"><path d="M-22 0 L-6 -4 L8 -28 L14 -28 L7 -4 L22 -2 L28 -11 L32 -11 L28 0 L32 11 L28 11 L22 2 L7 4 L14 28 L8 28 L-6 4 Z"/></g>
+            <g transform="translate(860 170) rotate(14) scale(0.54)"><path d="M-22 0 L-6 -4 L8 -28 L14 -28 L7 -4 L22 -2 L28 -11 L32 -11 L28 0 L32 11 L28 11 L22 2 L7 4 L14 28 L8 28 L-6 4 Z"/></g>
+            <g transform="translate(1056 176) rotate(-16) scale(0.52)"><path d="M-22 0 L-6 -4 L8 -28 L14 -28 L7 -4 L22 -2 L28 -11 L32 -11 L28 0 L32 11 L28 11 L22 2 L7 4 L14 28 L8 28 L-6 4 Z"/></g>
+            <g transform="translate(546 358) rotate(6) scale(0.54)"><path d="M-22 0 L-6 -4 L8 -28 L14 -28 L7 -4 L22 -2 L28 -11 L32 -11 L28 0 L32 11 L28 11 L22 2 L7 4 L14 28 L8 28 L-6 4 Z"/></g>
+            <g transform="translate(854 292) rotate(-32) scale(0.52)"><path d="M-22 0 L-6 -4 L8 -28 L14 -28 L7 -4 L22 -2 L28 -11 L32 -11 L28 0 L32 11 L28 11 L22 2 L7 4 L14 28 L8 28 L-6 4 Z"/></g>
+            <g transform="translate(1018 344) rotate(4) scale(0.54)"><path d="M-22 0 L-6 -4 L8 -28 L14 -28 L7 -4 L22 -2 L28 -11 L32 -11 L28 0 L32 11 L28 11 L22 2 L7 4 L14 28 L8 28 L-6 4 Z"/></g>
+            <g transform="translate(1242 292) rotate(48) scale(0.52)"><path d="M-22 0 L-6 -4 L8 -28 L14 -28 L7 -4 L22 -2 L28 -11 L32 -11 L28 0 L32 11 L28 11 L22 2 L7 4 L14 28 L8 28 L-6 4 Z"/></g>
+          </g>
+        </svg>
+      </div>
+
+      <div class="af-container af-footer__inner">
+        <div class="af-footer__atlas-crest" aria-hidden="true"></div>
+
         <div class="af-footer__grid">
-          <div style="display:grid;gap:1rem;align-content:start;">
+          <div class="af-footer__brand">
             <a class="af-logo" href="${resolveUrl('index.html')}">
               ${LOGO_SVG}
               <span class="af-logo__wordmark">
@@ -417,7 +498,7 @@
                 <span class="af-logo__sub">AVIATION CARGO PLATFORM</span>
               </span>
             </a>
-            <p style="color:#a6b7ce;font-size:0.92rem;max-width:340px;">
+            <p class="af-footer__desc">
               Precision widebody air cargo scheduling, temperature-assured ULD handling, and real-time flight corridor telemetry across 148 international airports.
             </p>
             <div class="af-badge af-badge--info" style="width:fit-content;">

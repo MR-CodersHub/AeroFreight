@@ -6075,11 +6075,11 @@ body.af-editorial-page.af-su-page .af-su-confirm-panel .af-badge--success {
 }
 
 /* ==========================================================================
-   Footer, Modals, Toasts & Curtain (Matches index.html Approved Chrome)
+   Footer, Modals, Toasts & Curtain (Royal Aviation Cobalt World Network)
    ========================================================================== */
 .af-editorial-page .af-footer {
-  background: var(--av-navy-deep);
-  border-top: 1px solid rgba(140, 207, 240, 0.22);
+  background: linear-gradient(170deg, #0E4588 0%, #0C3B74 62%, #082D5C 100%);
+  border-top: 2px solid #75BCEF;
   color: var(--av-white);
 }
 

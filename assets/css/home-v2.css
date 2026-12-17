@@ -1667,11 +1667,11 @@ body.af-home-editorial {
 }
 
 /* ==========================================================================
-   Footer & Utility Controls (Deep Aviation Navy)
+   Footer & Utility Controls (Royal Aviation Cobalt World Network)
    ========================================================================== */
 .af-home-editorial .af-footer {
-  background: var(--av-navy-deep);
-  border-top: 1px solid rgba(140, 207, 240, 0.22);
+  background: linear-gradient(170deg, #0E4588 0%, #0C3B74 62%, #082D5C 100%);
+  border-top: 2px solid #75BCEF;
   color: var(--av-white);
 }
 
