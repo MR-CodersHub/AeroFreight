@@ -306,9 +306,8 @@ body.af-home-editorial {
   z-index: 1;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 46% 32% at 88% 98%, rgba(255, 255, 255, 0.86) 0%, rgba(255, 255, 255, 0.42) 55%, transparent 100%),
-    linear-gradient(96deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.80) 18%, rgba(234, 246, 252, 0.34) 36%, rgba(234, 246, 252, 0.08) 48%, rgba(23, 105, 170, 0.0) 60%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0) 22%, rgba(16, 44, 70, 0.04) 100%);
+    linear-gradient(96deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.92) 26%, rgba(255, 255, 255, 0.72) 40%, rgba(234, 246, 252, 0.20) 51%, rgba(23, 105, 170, 0.0) 62%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0) 22%, rgba(16, 44, 70, 0.04) 100%);
 }
 
 /* Monumental background editorial folio & datum notation */
@@ -363,9 +362,13 @@ body.af-home-editorial {
 }
 
 .af-cover-copy {
-  max-width: 650px;
+  max-width: 620px;
   display: grid;
   gap: 1.1rem;
+}
+
+.af-home-editorial .af-hero .af-eyebrow {
+  color: var(--av-navy);
 }
 
 .af-cover-kicker {
@@ -400,8 +403,8 @@ body.af-home-editorial {
 }
 
 .af-home-editorial .af-hero .af-lead {
-  color: var(--av-charcoal);
-  max-width: 52ch;
+  color: var(--av-navy);
+  max-width: 46ch;
 }
 
 .af-home-editorial .af-hero__actions {
@@ -411,14 +414,16 @@ body.af-home-editorial {
   margin-top: 0.35rem;
 }
 
-/* Editorial Widebody Plate Annotation (Borderless Print Colophon) */
+/* Editorial Widebody Plate Annotation (High-Contrast Print Colophon) */
 .af-cover-plate-note {
   justify-self: end;
   text-align: right;
   display: grid;
   gap: 0.28rem;
-  padding-top: 0.75rem;
-  border-top: 1px solid rgba(16, 44, 70, 0.32);
+  padding: 0.78rem 1rem;
+  background: rgba(255, 255, 255, 0.92);
+  border-top: 2px solid var(--av-navy);
+  border-radius: 2px;
 }
 
 .af-cover-plate-note__kicker {
