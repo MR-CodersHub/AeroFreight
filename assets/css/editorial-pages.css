@@ -2109,11 +2109,12 @@ html[data-theme="light"] body.af-editorial-page .af-cnt-sec--world-end {
   color: #081E3E;
 }
 
+.af-form-poster .af-fp-code,
 .af-form-poster .af-fp-callout-title {
-  color: #FFFFFF;
+  color: #FFFFFF !important;
 }
 
-.af-form-poster p,
+.af-form-poster p:not(.af-fp-code),
 .af-form-poster .text-muted,
 .af-form-poster label span {
   color: #0E284C !important;
@@ -2182,6 +2183,10 @@ html[data-theme="light"] body.af-editorial-page .af-cnt-sec--world-end {
   border-top: 2px solid #081E3E;
   border-radius: 2px;
   color: #081E3E;
+}
+
+.af-form-poster .af-bk-stat-line {
+  padding: 0.9rem 1.05rem;
 }
 
 .af-form-poster .af-telemetry-stat small,
