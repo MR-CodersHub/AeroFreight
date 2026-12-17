@@ -1,100 +1,115 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AeroFreight — Global Air Cargo Booking &amp; Precision Flight Telemetry</title>
-  <meta name="description" content="AeroFreight delivers international widebody air cargo booking, temperature-controlled ULD handling, and real-time flight shipment tracking across 148 global airports." />
+  <meta name="description"
+    content="AeroFreight delivers international widebody air cargo booking, temperature-controlled ULD handling, and real-time flight shipment tracking across 148 global airports." />
   <link rel="icon" type="image/svg+xml" href="./assets/images/favicon.svg" />
   <link rel="icon" type="image/x-icon" href="./favicon.ico" />
-  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@700,800,900&display=swap" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Mono:wght@500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./assets/css/tokens.css" />
   <link rel="stylesheet" href="./assets/css/global.css" />
   <link rel="stylesheet" href="./assets/css/pages.css" />
   <link rel="stylesheet" href="./assets/css/home-v2.css" />
 </head>
+
 <body class="af-home af-home-editorial">
   <a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="af-header" id="af-header"></header>
 
   <main id="main-content">
-    <!-- SECTION 1: Full-Bleed Carbon Apron WebGL Aircraft Hero + Integrated Tarmac Dock -->
-    <section class="af-hero" aria-label="AeroFreight 3D Interactive Air Cargo Hero">
-      <div class="af-hero__canvas-layer">
-        <canvas id="home-hero-webgl" aria-label="Interactive 3D widebody cargo freighter aircraft — drag to rotate"></canvas>
+    <!-- SECTION 1: Bright Editorial Magazine Cover Hero + Live 3D Inspector + Horizon Action Console -->
+    <section class="af-hero" aria-label="AeroFreight Editorial Cover &amp; 3D Air Cargo Inspector">
+      <div class="af-cover-backdrop">
+        <picture>
+          <source srcset="./assets/images/home-hero-sky.webp" type="image/webp" />
+          <img src="./assets/images/home-hero-sky.jpg" width="1344" height="756" alt="AeroFreight white and navy 747-8F cargo freighter climbing above sunlit clouds" decoding="async" />
+        </picture>
       </div>
-      <div class="af-hero__vignette" aria-hidden="true"></div>
+      <div class="af-cover-scrim" aria-hidden="true"></div>
+      <div class="af-cover-folio-ghost" aria-hidden="true">AF·804</div>
 
-      <div class="af-hero-upper">
+      <div class="af-cover-stage">
         <div class="af-container">
-          <div class="af-hero-upper__copy">
-            <span class="af-eyebrow">FLT AF-804 · GLOBAL AIR CARGO INFRASTRUCTURE</span>
-            <h1 class="af-display af-h1">
-              PRECISION AT <span class="text-orange">38,000</span> FEET.
-            </h1>
-            <p class="af-lead">
-              High-velocity widebody air freight across 148 international terminals. Reserve main-deck ULD positions, calculate instant volumetric tariffs, and inspect live flight corridors in real time.
-            </p>
-            <div class="af-hero__actions">
-              <a class="af-btn af-btn--primary af-btn--lg" href="./pages/booking.html">Book Air Shipment</a>
-              <a class="af-btn af-btn--glass af-btn--lg" href="./pages/rates.html">Estimate Freight Rate</a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="af-hero-dock-strip" role="region" aria-label="Flight Tracking &amp; 3D Aircraft Inspection Controls">
-        <div class="af-container">
-          <div class="af-hero-dock-strip__grid">
-            <div class="af-dock-cell">
-              <div class="af-dock-label">
-                <span>QUICK AIR WAYBILL LOOKUP</span>
-                <span class="af-mono">9 MILESTONES</span>
+          <div class="af-cover-grid">
+            <div class="af-cover-copy">
+              <div class="af-cover-kicker">
+                <span class="af-cover-edition-pill">ISSUE NO. 01</span>
+                <span class="af-eyebrow">FLT AF-804 · GLOBAL AIR CARGO INFRASTRUCTURE</span>
               </div>
-              <form class="af-hero__quick-track" id="home-quick-track-form" aria-label="Quick Air Waybill Shipment Lookup">
-                <label for="home-awb-input" class="sr-only">Enter Air Waybill Number</label>
-                <input id="home-awb-input" type="text" placeholder="Track AWB (e.g. AF-774-902184)" value="AF-774-902184" autocomplete="off" />
-                <button type="submit" class="af-btn af-btn--primary af-btn--sm">Track Flight</button>
-              </form>
+              <h1 class="af-display af-h1">
+                PRECISION<br />AT <span class="text-blue-accent">38,000</span> FEET<span class="text-orange-rule" aria-hidden="true"></span>
+              </h1>
+              <p class="af-lead">
+                High-velocity widebody air freight across 148 international terminals. Reserve main-deck ULD positions, calculate instant volumetric tariffs, and inspect live flight corridors in real time.
+              </p>
+              <div class="af-hero__actions">
+                <a class="af-btn af-btn--primary af-btn--lg" href="./pages/booking.html">Book Air Shipment</a>
+                <a class="af-btn af-btn--glass af-btn--lg" href="./pages/rates.html">Estimate Freight Rate</a>
+              </div>
             </div>
 
-            <div class="af-dock-cell">
-              <div class="af-dock-label">
-                <span>3D AIRCRAFT INSPECTOR · DRAG TO ORBIT</span>
-                <span class="af-badge">LIVE WEBGL</span>
+            <aside class="af-cover-3d-insert" aria-label="3D Aircraft Flight Inspection Controls">
+              <div class="af-cover-3d-insert__head">
+                <span class="af-cover-3d-insert__title">3D AIRCRAFT INSPECTOR <span class="af-cover-3d-insert__hint">· DRAG TO ORBIT</span></span>
+                <span class="af-cover-3d-insert__badge">LIVE WEBGL</span>
               </div>
-              <div class="af-mode-pills" role="group" aria-label="3D Camera View Modes">
+              <div class="af-cover-3d-insert__canvas">
+                <canvas id="home-hero-webgl" aria-label="Interactive 3D widebody cargo freighter aircraft — drag to rotate"></canvas>
+              </div>
+              <div class="af-cover-3d-insert__modes" role="group" aria-label="3D Camera View Modes">
                 <button type="button" class="af-mode-pill is-active" data-hero-mode="cruise">Cruise Flight</button>
                 <button type="button" class="af-mode-pill" data-hero-mode="cutaway">Hull Blueprint</button>
                 <button type="button" class="af-mode-pill" data-hero-mode="approach">Final Approach</button>
               </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+
+      <div class="af-horizon-console" role="region" aria-label="AWB Tracking &amp; Fleet Specifications">
+        <div class="af-container">
+          <div class="af-horizon-console__grid">
+            <div class="af-horizon-cell">
+              <div class="af-horizon-kicker">
+                <span>INSTANT AWB TRACKING</span>
+                <span>9 CHECKPOINTS</span>
+              </div>
+              <form class="af-hero__quick-track" id="home-quick-track-form"
+                aria-label="Quick Air Waybill Shipment Lookup">
+                <label for="home-awb-input" class="sr-only">Enter Air Waybill Number</label>
+                <input id="home-awb-input" type="text" placeholder="Track AWB (e.g. AF-774-902184)"
+                  value="AF-774-902184" autocomplete="off" />
+                <button type="submit" class="af-btn af-btn--primary af-btn--sm">Track Flight</button>
+              </form>
             </div>
 
-            <div class="af-dock-cell">
-              <div class="af-dock-label">
-                <span>MAINLINE FREIGHTER ENVELOPE</span>
-                <span class="af-mono">ACTIVE FLEET</span>
+            <div class="af-horizon-cell">
+              <div class="af-horizon-kicker">
+                <span>MAINLINE CARGO ENVELOPE</span>
+                <span>WIDEBODY FLEET</span>
               </div>
-              <div class="af-dock-telemetry-row">
-                <div class="af-dock-metric">
-                  <small>Fleet Type</small>
+              <div class="af-horizon-specs">
+                <div class="af-horizon-spec">
+                  <small>Active Fleet</small>
                   <strong>B747-8F / 777F</strong>
                 </div>
-                <div class="af-dock-metric">
-                  <small>Payload</small>
-                  <strong>137.7 Tons</strong>
+                <div class="af-horizon-spec">
+                  <small>Main-Deck</small>
+                  <strong>137.7 Metric Tons</strong>
                 </div>
-                <div class="af-dock-metric">
-                  <small>Speed</small>
-                  <strong>Mach 0.855</strong>
+                <div class="af-horizon-spec">
+                  <small>Cruise Speed</small>
+                  <strong>Mach 0.855 · 918 km/h</strong>
                 </div>
-                <div class="af-dock-metric">
+                <div class="af-horizon-spec">
                   <small>Ramp Turn</small>
-                  <strong>&lt; 18 Min</strong>
+                  <strong>&lt; 18 Minutes</strong>
                 </div>
               </div>
             </div>
@@ -103,105 +118,32 @@
       </div>
     </section>
 
-    <!-- SECTION 2: Cargo Services Discovery (Runway Chalk Architectural Ledger) -->
-    <section class="af-section af-section-monograph" aria-labelledby="home-services-title">
+    <!-- SECTION 2: Global Cargo Network (Editorial Cartographic Spread) -->
+    <section class="af-section af-section-network-spread" aria-labelledby="home-network-title">
       <div class="af-container">
-        <div class="af-monograph-head reveal-item">
-          <div class="af-monograph-head__copy">
-            <span class="af-eyebrow">02 · ENGINEERED FREIGHT ARCHITECTURES</span>
-            <h2 class="af-h2" id="home-services-title">Tailored Lift For Critical Global Supply Chains.</h2>
-          </div>
-          <a class="af-btn af-btn--glass" href="./pages/services.html">Explore All Services</a>
-        </div>
-
-        <div class="af-ledger-split reveal-item">
-          <div class="af-service-tiers" id="home-service-tiers">
-            <article class="af-tier-row is-active" tabindex="0" data-tier="domestic">
-              <span class="af-tier-num">01</span>
-              <div>
-                <h3 class="af-h3">Domestic Overnight Air</h3>
-                <p class="text-muted" style="font-size:0.94rem;">Dedicated narrowbody freighters connecting major industrial hubs before dawn.</p>
-              </div>
-              <span class="af-badge af-badge--info">4–10 HRS</span>
-            </article>
-
-            <article class="af-tier-row" tabindex="0" data-tier="intl">
-              <span class="af-tier-num">02</span>
-              <div>
-                <h3 class="af-h3">International Mainline ULD</h3>
-                <p class="text-muted" style="font-size:0.94rem;">High-volume nose-loading B747-8F &amp; B777F corridors with bonded customs transit.</p>
-              </div>
-              <span class="af-badge af-badge--info">12–24 HRS</span>
-            </article>
-
-            <article class="af-tier-row" tabindex="0" data-tier="express">
-              <span class="af-tier-num">03</span>
-              <div>
-                <h3 class="af-h3">Next-Flight-Out Express</h3>
-                <p class="text-muted" style="font-size:0.94rem;">Guaranteed first-available departure with 18-minute tarmac cutoffs for AOG parts.</p>
-              </div>
-              <span class="af-badge af-badge--orange">PRIORITY</span>
-            </article>
-
-            <article class="af-tier-row" tabindex="0" data-tier="special">
-              <span class="af-tier-num">04</span>
-              <div>
-                <h3 class="af-h3">Pharma &amp; Heavy Specialized</h3>
-                <p class="text-muted" style="font-size:0.94rem;">Active −20°C to +25°C thermal containers, IATA DGR compliance, and aerospace tooling.</p>
-              </div>
-              <span class="af-badge af-badge--success">CEIV PHARMA</span>
-            </article>
-          </div>
-
-          <div class="af-placard-column">
-            <figure class="af-photo-frame" data-zoomable style="aspect-ratio:16/10;">
-              <picture>
-                <source srcset="./assets/images/home-services-freighter.webp" type="image/webp" />
-                <img src="./assets/images/home-services-freighter.jpg" width="1344" height="756" alt="Widebody cargo freighter docked beside AeroFreight terminal at dusk" decoding="async" />
-              </picture>
-              <figcaption class="af-photo-frame__caption">
-                <span id="home-tier-caption">REGIONAL OVERNIGHT TRUNK · B737-800BCF FREIGHTER</span>
-                <span>CLICK TO ENLARGE</span>
-              </figcaption>
-            </figure>
-
-            <div class="af-placard-card">
-              <div>
-                <span class="af-placard-card__kicker">SELECTED SPECIFICATION</span>
-                <p id="home-tier-summary">Same-night regional trunk departures with automated ramp priority and door-to-airport tracking.</p>
-              </div>
-              <a id="home-tier-link" class="af-btn af-btn--primary af-btn--sm" href="./pages/booking.html?service=Standard%20Air">Book Tier</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 3: Global Cargo Network (Carbon Apron Interactive 2D Route Topology) -->
-    <section class="af-section af-section-carbon" aria-labelledby="home-network-title">
-      <div class="af-container">
-        <div class="af-monograph-head reveal-item">
-          <div class="af-monograph-head__copy">
-            <span class="af-eyebrow">03 · INTERCONTINENTAL ROUTE TOPOLOGY</span>
+        <div class="af-mag-head reveal-item">
+          <div class="af-mag-head__copy">
+            <span class="af-eyebrow">02 · INTERCONTINENTAL ROUTE TOPOLOGY</span>
             <h2 class="af-h2" id="home-network-title">Twelve Mega-Hubs. One Synchronized Skyway.</h2>
-            <p class="af-lead">Select any AeroFreight hub on the cartographic radar to inspect active great-circle lanes, daily widebody departures, and direct ramp booking availability.</p>
+            <p class="af-lead">Select any AeroFreight hub on the cartographic radar to inspect active great-circle
+              lanes, daily widebody departures, and direct ramp booking availability.</p>
           </div>
-          <a class="af-btn af-btn--outline" href="./pages/booking.html">Schedule Corridor Slot</a>
+          <a class="af-btn af-btn--glass" href="./pages/booking.html">Schedule Corridor Slot</a>
         </div>
 
         <div class="af-network-stage reveal-item">
           <div class="af-map-box">
             <canvas id="home-route-map" aria-label="Interactive 2D Global Air Cargo Route Map"></canvas>
             <div class="af-map-legend">
-              <span><strong style="color:#FF6B35;">●</strong> Active Selected Hub</span>
-              <span><strong style="color:#5CE0C0;">●</strong> Partner Cargo Gate</span>
-              <span>Click any hub code to filter corridors</span>
+              <span><strong style="color:#F28C38;">●</strong> Active Selected Hub</span>
+              <span><strong style="color:#8CCFF0;">●</strong> Partner Cargo Gate</span>
+              <span>12 Hubs · 18 Corridors</span>
             </div>
           </div>
 
           <aside class="af-panel af-hub-inspector" aria-live="polite">
             <div style="display:grid;gap:1rem;">
-              <span class="af-mono" style="font-size:0.74rem;color:var(--clearance-mint);letter-spacing:0.12em;">HUB TELEMETRY SELECTOR</span>
+              <span class="af-mono" style="font-size:0.74rem;color:var(--av-blue);letter-spacing:0.12em;">HUB TELEMETRY SELECTOR</span>
               <div class="af-hub-chips" id="home-hub-chips"></div>
               <div style="border-top:1px solid var(--border-subtle);padding-top:1rem;display:grid;gap:0.55rem;">
                 <div style="display:flex;justify-content:space-between;align-items:baseline;gap:0.5rem;">
@@ -216,13 +158,14 @@
                   </div>
                   <div class="af-telemetry-stat">
                     <small>Active Zone</small>
-                    <strong id="hub-detail-zone">US · Polar Hub</strong>
+                    <strong id="hub-detail-zone">US · North America</strong>
                   </div>
                 </div>
               </div>
             </div>
             <div style="display:flex;gap:0.65rem;flex-wrap:wrap;">
-              <a class="af-btn af-btn--primary" style="flex:1;" id="hub-book-link" href="./pages/booking.html?origin=ANC">Book From ANC</a>
+              <a class="af-btn af-btn--primary" style="flex:1;" id="hub-book-link"
+                href="./pages/booking.html?origin=ANC">Book From ANC</a>
               <a class="af-btn af-btn--glass" href="./pages/rates.html">View Tariffs</a>
             </div>
           </aside>
@@ -230,15 +173,109 @@
       </div>
     </section>
 
-    <!-- SECTION 4: AeroFreight Operations (Limestone Sticky Tarmac Choreography) -->
-    <section class="af-section af-section-limestone" aria-labelledby="home-ops-title">
+    <!-- SECTION 3: Cargo Services Portfolio (Asymmetric Editorial Magazine Layouts) -->
+    <section class="af-section af-mag-section--white" aria-labelledby="home-services-title">
       <div class="af-container">
-        <div class="af-monograph-head reveal-item">
-          <div class="af-monograph-head__copy">
+        <div class="af-mag-head reveal-item">
+          <div class="af-mag-head__copy">
+            <span class="af-eyebrow">03 · ENGINEERED FREIGHT ARCHITECTURES</span>
+            <h2 class="af-h2" id="home-services-title">Tailored Lift For Critical Global Supply Chains.</h2>
+          </div>
+          <a class="af-btn af-btn--glass" href="./pages/services.html">Explore All Services</a>
+        </div>
+
+        <div class="af-mag-services-grid reveal-item" id="home-service-tiers">
+          <!-- Tier 01: Ice Blue Horizontal Editorial Feature -->
+          <article class="af-tier-row af-svc-feature af-svc-feature--domestic is-active" tabindex="0" data-tier="domestic">
+            <div class="af-svc-head">
+              <span class="af-svc-index">01</span>
+              <span class="af-badge af-svc-badge-std">4–10 HRS</span>
+            </div>
+            <div>
+              <h3 class="af-h3">Domestic Overnight Air</h3>
+              <p style="font-size:0.96rem;margin-top:0.35rem;">Dedicated narrowbody freighters connecting major industrial hubs before dawn.</p>
+            </div>
+            <div class="af-svc-meta">
+              <span>B737-800BCF REGIONAL TRUNK</span>
+              <span>MEM · ORD · MIA</span>
+            </div>
+          </article>
+
+          <!-- Tier 02: Vertical Tall Aviation Navy Photo Feature -->
+          <article class="af-tier-row af-svc-feature af-svc-feature--intl" tabindex="0" data-tier="intl">
+            <div class="af-svc-feature__media">
+              <picture>
+                <source srcset="./assets/images/home-services-freighter.webp" type="image/webp" />
+                <img src="./assets/images/home-services-freighter.jpg" width="1344" height="756" alt="Widebody AeroFreight cargo freighter docked beside modern airside terminal" decoding="async" />
+              </picture>
+            </div>
+            <div class="af-svc-feature__body">
+              <div class="af-svc-head">
+                <span class="af-svc-index">02</span>
+                <span class="af-badge af-svc-badge-sky">12–24 HRS</span>
+              </div>
+              <h3 class="af-h3">International Mainline ULD</h3>
+              <p style="font-size:0.94rem;">High-volume nose-loading B747-8F &amp; B777F corridors with bonded customs transit.</p>
+            </div>
+          </article>
+
+          <!-- Tier 03: Deep Navy Priority Tarmac Split -->
+          <article class="af-tier-row af-svc-feature af-svc-feature--express" tabindex="0" data-tier="express">
+            <div class="af-svc-feature__media">
+              <picture>
+                <source srcset="./assets/images/home-service-express-day.webp" type="image/webp" />
+                <img src="./assets/images/home-service-express-day.jpg" width="1344" height="756" alt="Priority airport electric tractor towing aluminum aviation ULD containers under bright morning blue sky" decoding="async" />
+              </picture>
+            </div>
+            <div class="af-svc-feature__body">
+              <div class="af-svc-head">
+                <span class="af-svc-index">03</span>
+                <span class="af-badge af-svc-badge-priority">PRIORITY</span>
+              </div>
+              <h3 class="af-h3">Next-Flight-Out Express</h3>
+              <p style="font-size:0.94rem;">Guaranteed first-available departure with 18-minute tarmac cutoffs for AOG parts.</p>
+            </div>
+          </article>
+
+          <!-- Tier 04: Panoramic Soft Grey Pharma & Heavy Specialized Spread -->
+          <article class="af-tier-row af-svc-feature af-svc-feature--special" tabindex="0" data-tier="special">
+            <div class="af-svc-feature__body">
+              <div class="af-svc-head">
+                <span class="af-svc-index">04</span>
+                <span class="af-badge af-svc-badge-pharma">CEIV PHARMA</span>
+              </div>
+              <h3 class="af-h3">Pharma &amp; Heavy Specialized</h3>
+              <p style="font-size:0.96rem;max-width:48ch;">Active −20°C to +25°C thermal containers, IATA DGR compliance, and aerospace tooling.</p>
+              <span class="af-mono" style="font-size:0.72rem;color:var(--av-blue);margin-top:0.25rem;">±0.2°C THERMAL HOLD TELEMETRY</span>
+            </div>
+            <div class="af-svc-feature__media">
+              <picture>
+                <source srcset="./assets/images/home-service-pharma-day.webp" type="image/webp" />
+                <img src="./assets/images/home-service-pharma-day.jpg" width="1344" height="756" alt="Bright pharmaceutical air-cargo cold-chain bay with Envirotainer thermal ULDs" decoding="async" />
+              </picture>
+            </div>
+          </article>
+        </div>
+
+        <div class="af-service-selected-bar reveal-item">
+          <div>
+            <span class="af-service-selected-bar__kicker" id="home-tier-caption">REGIONAL OVERNIGHT TRUNK · B737-800BCF FREIGHTER</span>
+            <strong id="home-tier-summary">Same-night regional trunk departures with automated ramp priority and door-to-airport tracking.</strong>
+          </div>
+          <a id="home-tier-link" class="af-btn af-btn--primary af-btn--sm" href="./pages/booking.html?service=Standard%20Air">Book Tier</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: Operations Story (Deep Aviation Navy #102C46 Editorial Choreography) -->
+    <section class="af-section af-mag-section--navy" aria-labelledby="home-ops-title">
+      <div class="af-container">
+        <div class="af-mag-head reveal-item">
+          <div class="af-mag-head__copy">
             <span class="af-eyebrow">04 · PRECISION RAMP CHOREOGRAPHY</span>
             <h2 class="af-h2" id="home-ops-title">From Tarmac Acceptance To Airborne Telemetry.</h2>
           </div>
-          <span class="af-badge af-isago-badge">IATA ISAGO CERTIFIED HANDLING</span>
+          <span class="af-badge af-isago-navy-badge">IATA ISAGO CERTIFIED HANDLING</span>
         </div>
 
         <div class="af-ops-showcase reveal-item">
@@ -246,7 +283,7 @@
             <figure class="af-photo-frame" data-zoomable style="aspect-ratio:16/10;">
               <picture>
                 <source srcset="./assets/images/home-ops-noseload.webp" type="image/webp" />
-                <img src="./assets/images/home-ops-noseload.jpg" width="1344" height="756" alt="Boeing 747-8F freighter with raised nose door loading aluminum ULD containers on twilight tarmac" decoding="async" />
+                <img src="./assets/images/home-ops-noseload.jpg" width="1344" height="756" alt="Boeing 747-8F freighter with raised nose door loading aluminum ULD containers on twilight wet tarmac" decoding="async" />
               </picture>
               <figcaption class="af-photo-frame__caption">
                 <span id="home-ops-cap-left">STAGE 01 · TARMAC INTAKE &amp; DUAL-BEAM X-RAY</span>
@@ -258,40 +295,43 @@
           <div class="af-ops-stepper" id="home-ops-stepper">
             <button type="button" class="af-step-card is-active" data-ops-step="0" style="text-align:left;">
               <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.45rem 0.75rem;">
-                <span class="af-mono af-step-stage-tag--orange" style="font-size:0.78rem;font-weight:600;">STAGE 01 · TARMAC INTAKE</span>
+                <span class="af-mono af-step-kicker-orange" style="font-size:0.78rem;font-weight:600;">STAGE 01 · TARMAC INTAKE</span>
                 <span class="af-badge">18 MIN CUTOFF</span>
               </div>
               <h3 class="af-h3" style="margin-top:0.45rem;">Dual-Beam X-Ray &amp; Laser Cubing</h3>
-              <p class="text-muted" style="font-size:0.92rem;margin-top:0.35rem;">Every pallet passes optical volumetric scanning and trace security verification directly at the airside dock.</p>
+              <p class="text-muted" style="font-size:0.92rem;margin-top:0.35rem;">Every pallet passes optical volumetric
+                scanning and trace security verification directly at the airside dock.</p>
             </button>
 
             <button type="button" class="af-step-card" data-ops-step="1" style="text-align:left;">
               <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.45rem 0.75rem;">
-                <span class="af-mono af-step-stage-tag--ink" style="font-size:0.78rem;font-weight:600;">STAGE 02 · LOADMASTER BALANCE</span>
+                <span class="af-mono af-step-kicker-sky" style="font-size:0.78rem;font-weight:600;">STAGE 02 · LOADMASTER BALANCE</span>
                 <span class="af-badge">PMC / LD3 LOCK</span>
               </div>
               <h3 class="af-h3" style="margin-top:0.45rem;">Automated Center-of-Gravity Trim</h3>
-              <p class="text-muted" style="font-size:0.92rem;margin-top:0.35rem;">Hydrostatic scissor high-loaders elevate contoured ULDs into main-deck roller tracks with real-time weight balance checks.</p>
+              <p class="text-muted" style="font-size:0.92rem;margin-top:0.35rem;">Hydrostatic scissor high-loaders
+                elevate contoured ULDs into main-deck roller tracks with real-time weight balance checks.</p>
             </button>
 
             <button type="button" class="af-step-card" data-ops-step="2" style="text-align:left;">
               <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.45rem 0.75rem;">
-                <span class="af-mono af-step-stage-tag--emerald" style="font-size:0.78rem;font-weight:600;">STAGE 03 · CRUISE TELEMETRY</span>
+                <span class="af-mono af-step-kicker-sky" style="font-size:0.78rem;font-weight:600;">STAGE 03 · CRUISE TELEMETRY</span>
                 <span class="af-badge af-badge--success">LIVE SENSORS</span>
               </div>
               <h3 class="af-h3" style="margin-top:0.45rem;">Continuous Thermal &amp; Shock Logging</h3>
-              <p class="text-muted" style="font-size:0.92rem;margin-top:0.35rem;">Satellite ACARS streams cabin pressure, active thermal hold temperature, and shock-axis integrity until POD signature.</p>
+              <p class="text-muted" style="font-size:0.92rem;margin-top:0.35rem;">Satellite ACARS streams cabin
+                pressure, active thermal hold temperature, and shock-axis integrity until POD signature.</p>
             </button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 5: Measured Operational Trust (Open Architectural Ledger + Cockpit Dossier) -->
-    <section class="af-section af-section-monograph" aria-labelledby="home-why-title">
+    <!-- SECTION 5: Reliability & Trust (Oversized Magazine Spread + Cockpit Dossier) -->
+    <section class="af-section af-mag-section--soft" aria-labelledby="home-why-title">
       <div class="af-container">
-        <div class="af-monograph-head reveal-item">
-          <div class="af-monograph-head__copy">
+        <div class="af-mag-head reveal-item">
+          <div class="af-mag-head__copy">
             <span class="af-eyebrow">05 · MEASURED OPERATIONAL TRUST</span>
             <h2 class="af-h2" id="home-why-title">Engineered For Zero-Surprise Dispatch.</h2>
           </div>
@@ -317,9 +357,10 @@
             <p>Chocks-on to customs release readiness on NFO flights.</p>
           </div>
 
-          <div class="af-ledger-stat af-ledger-stat--emerald">
+          <div class="af-ledger-stat af-ledger-stat--highlight">
             <span class="af-ledger-stat__kicker">COLD-CHAIN PRECISION</span>
-            <div class="af-ledger-stat__val" data-counter="0.2" data-decimals="1" data-prefix="±" data-suffix="°C">±0.2°C</div>
+            <div class="af-ledger-stat__val" data-counter="0.2" data-decimals="1" data-prefix="±" data-suffix="°C">
+              ±0.2°C</div>
             <p>Thermal variance stability in active pharma containers.</p>
           </div>
         </div>
@@ -333,7 +374,8 @@
               </button>
               <div class="af-accordion__body">
                 <div class="af-accordion__content">
-                  <div class="af-accordion__inner">Unlike passenger-belly brokers exposed to seasonal luggage bumps, AeroFreight operates dedicated freighter fleets with locked pallet allocations.</div>
+                  <div class="af-accordion__inner">Unlike passenger-belly brokers exposed to seasonal luggage bumps,
+                    AeroFreight operates dedicated freighter fleets with locked pallet allocations.</div>
                 </div>
               </div>
             </div>
@@ -345,7 +387,8 @@
               </button>
               <div class="af-accordion__body">
                 <div class="af-accordion__content">
-                  <div class="af-accordion__inner">Digital e-AWB manifests transmit hours before wheels-down so customs brokers initiate clearance while freight is still cruising at altitude.</div>
+                  <div class="af-accordion__inner">Digital e-AWB manifests transmit hours before wheels-down so customs
+                    brokers initiate clearance while freight is still cruising at altitude.</div>
                 </div>
               </div>
             </div>
@@ -357,7 +400,8 @@
               </button>
               <div class="af-accordion__body">
                 <div class="af-accordion__content">
-                  <div class="af-accordion__inner">Instant 1:6000 IATA volumetric estimators ensure exact tariff clarity before cargo arrives at the airport receiving bay.</div>
+                  <div class="af-accordion__inner">Instant 1:6000 IATA volumetric estimators ensure exact tariff clarity
+                    before cargo arrives at the airport receiving bay.</div>
                 </div>
               </div>
             </div>
@@ -366,7 +410,8 @@
           <figure class="af-photo-frame" data-zoomable style="aspect-ratio:16/9;">
             <picture>
               <source srcset="./assets/images/home-trust-cockpit.webp" type="image/webp" />
-              <img src="./assets/images/home-trust-cockpit.jpg" width="1344" height="756" alt="Modern glass cockpit avionics displays overlooking twilight stratosphere" decoding="async" />
+              <img src="./assets/images/home-trust-cockpit.jpg" width="1344" height="756"
+                alt="Modern glass cockpit avionics displays overlooking twilight stratosphere" decoding="async" />
             </picture>
             <figcaption class="af-photo-frame__caption">
               <span>FL380 AVIONICS TELEMETRY LINK</span>
@@ -377,13 +422,13 @@
       </div>
     </section>
 
-    <!-- SECTION 6: Full-Bleed Twilight Runway Conversion Band -->
+    <!-- SECTION 6: Closing Cinematic Runway Spread -->
     <section class="af-section af-section-runway-cta" aria-labelledby="home-cta-title">
       <div class="af-cta-cinema reveal-item">
         <div class="af-cta-cinema__img">
           <picture>
             <source srcset="./assets/images/home-cta-runway.webp" type="image/webp" />
-            <img src="./assets/images/home-cta-runway.jpg" width="1344" height="756" alt="International cargo airport runway illuminated at twilight with signal-orange approach lights" decoding="async" />
+            <img src="./assets/images/home-cta-runway.jpg" width="1344" height="756" alt="International cargo airport runway illuminated at twilight with approach lighting" decoding="async" />
           </picture>
         </div>
         <div class="af-cta-cinema__scrim" aria-hidden="true"></div>
@@ -394,12 +439,13 @@
             <h2 class="af-display af-h2" id="home-cta-title">
               RESERVE YOUR NEXT <span class="text-orange">FLIGHT CORRIDOR</span> IN MINUTES.
             </h2>
-            <p class="af-lead" style="color:#D2D5DD;">
-              Launch an instant volumetric freight estimate, issue a demonstration Air Waybill, or track an active consignment across all nine international checkpoints.
+            <p class="af-lead" style="color:#EAF6FC;">
+              Launch an instant volumetric freight estimate, issue a demonstration Air Waybill, or track an active
+              consignment across all nine international checkpoints.
             </p>
             <div style="display:flex;flex-wrap:wrap;gap:0.9rem;">
-              <a class="af-btn af-btn--primary af-btn--lg" href="./pages/booking.html">Start Shipment Booking</a>
-              <a class="af-btn af-btn--glass af-btn--lg" href="./pages/tracking.html">Live Shipment Tracker</a>
+              <a class="af-btn af-btn--orange-cta af-btn--lg" href="./pages/booking.html">Book Air Cargo</a>
+              <a class="af-btn af-btn--blue-cta af-btn--lg" href="./pages/tracking.html">Live Shipment Tracker</a>
               <a class="af-btn af-btn--outline af-btn--lg" href="./pages/contact.html">24/7 Charter Desk</a>
             </div>
           </div>
@@ -416,4 +462,5 @@
   <script defer src="./assets/js/viz/viz-2d.js"></script>
   <script defer src="./assets/js/pages/home.js"></script>
 </body>
+
 </html>

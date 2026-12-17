@@ -167,7 +167,15 @@
         staticCtx.fillStyle = isSel ? palette.dotActive : palette.dotIdle;
         staticCtx.fill();
         staticCtx.fillStyle = isSel ? palette.labelActive : palette.labelIdle;
-        staticCtx.fillText(hub.code, hx + 8 * dpr, hy + 3.5 * dpr);
+        if (options.preventLabelOverlap && hub.code === 'LHR') {
+          staticCtx.textAlign = 'right';
+          staticCtx.fillText(hub.code, hx - 7 * dpr, hy - 5 * dpr);
+          staticCtx.textAlign = 'left';
+        } else if (options.preventLabelOverlap && hub.code === 'FRA') {
+          staticCtx.fillText(hub.code, hx + 8 * dpr, hy + 9 * dpr);
+        } else {
+          staticCtx.fillText(hub.code, hx + 8 * dpr, hy + 3.5 * dpr);
+        }
       });
     }
 

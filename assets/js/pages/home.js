@@ -10,7 +10,9 @@
   function initHome() {
     // 1. Mount WebGL 3D Hero Aircraft
     const heroCanvas = document.getElementById('home-hero-webgl');
-    const hero3d = AF.WebGLAircraftHero ? AF.WebGLAircraftHero(heroCanvas, { initialMode: 'cruise' }) : null;
+    const hero3d = AF.WebGLAircraftHero
+      ? AF.WebGLAircraftHero(heroCanvas, { initialMode: 'cruise', centerAircraft: true, cameraDistanceScale: 1.18 })
+      : null;
 
     document.querySelectorAll('[data-hero-mode]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -54,21 +56,22 @@
     const routeMap = AF.RouteMap2D
       ? AF.RouteMap2D(mapCanvas, {
           initialHub: 'ANC',
+          preventLabelOverlap: true,
           onSelectHub: updateHubDetail,
           palette: {
-            glowInner: 'rgba(255, 107, 53, 0.14)',
-            glowOuter: 'rgba(17, 19, 22, 0.0)',
-            landFill: 'rgba(34, 38, 46, 0.94)',
-            landStroke: 'rgba(244, 241, 234, 0.18)',
-            laneActive: 'rgba(255, 107, 53, 0.94)',
-            laneIdle: 'rgba(92, 224, 192, 0.26)',
-            dotActive: '#FF6B35',
-            dotIdle: '#5CE0C0',
-            labelActive: '#F4F1EA',
-            labelIdle: 'rgba(244, 241, 234, 0.78)',
-            pulseActive: '#FF6B35',
-            pulseIdle: '#5CE0C0',
-            ringHalo: 'rgba(255, 107, 53, 0.26)',
+            glowInner: 'rgba(140, 207, 240, 0.24)',
+            glowOuter: 'rgba(16, 44, 70, 0.0)',
+            landFill: 'rgba(23, 105, 170, 0.42)',
+            landStroke: 'rgba(140, 207, 240, 0.45)',
+            laneActive: 'rgba(242, 140, 56, 0.96)',
+            laneIdle: 'rgba(140, 207, 240, 0.34)',
+            dotActive: '#F28C38',
+            dotIdle: '#8CCFF0',
+            labelActive: '#FFFFFF',
+            labelIdle: '#EAF6FC',
+            pulseActive: '#F28C38',
+            pulseIdle: '#8CCFF0',
+            ringHalo: 'rgba(242, 140, 56, 0.32)',
             fontFamily: '"IBM Plex Mono", monospace'
           }
         })

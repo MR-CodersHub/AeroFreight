@@ -561,8 +561,8 @@
 
       const aspect = canvas.width / Math.max(1, canvas.height);
       mat4SetPerspective(proj, (42 * Math.PI) / 180, aspect, 0.1, 45);
-      const camOffsetX = aspect > 1.25 ? 0.90 : 0.0;
-      const baseZoom = mode === 'approach' ? 7.2 : 8.4 - scrollFactor * 1.1;
+      const camOffsetX = options.centerAircraft ? 0.0 : (aspect > 1.25 ? 0.90 : 0.0);
+      const baseZoom = (mode === 'approach' ? 7.2 : 8.4 - scrollFactor * 1.1) * (options.cameraDistanceScale || 1.0);
       const zoomDist = aspect < 1.0 ? baseZoom * 1.26 : baseZoom;
 
       mat4SetIdentity(view);
