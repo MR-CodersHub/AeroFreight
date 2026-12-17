@@ -589,13 +589,87 @@ body.af-home-editorial {
 }
 
 /* ==========================================================================
-   Section 02: Global Network Spread (Diagonal Sky Accent + Blue Cartography)
+   Section 02: Global Network Spread (Diagonal Atlantic Navy & Ice White Split)
    ========================================================================== */
 .af-section-network-spread {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(155deg, var(--av-white) 0%, var(--av-white) 62%, var(--av-ice) 100%);
+  background: linear-gradient(112deg, #DCEAF5 0%, #EDF4FA 50%, #FFFFFF 100%);
   border-bottom: 1px solid var(--rule-navy);
+}
+
+.af-network-diag-navy {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(155deg, #073D5E 0%, #0B4F78 52%, #102C46 100%);
+  clip-path: polygon(0 0, 44% 0, 14% 100%, 0 100%);
+}
+
+.af-network-diag-rule {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.af-network-overhead-jet {
+  position: absolute;
+  top: clamp(0.8rem, 2.4vw, 1.8rem);
+  left: clamp(4.5rem, 16.2vw, 18.2rem);
+  width: clamp(235px, 22vw, 315px);
+  height: auto;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.af-network-container {
+  position: relative;
+  z-index: 3;
+}
+
+.af-network-split-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  gap: clamp(2.2rem, 4vw, 3.8rem);
+  align-items: center;
+  min-height: 255px;
+  margin-bottom: clamp(2rem, 3.8vw, 3rem);
+}
+
+.af-network-split-intro__copy {
+  max-width: none;
+  display: grid;
+  gap: 0.78rem;
+}
+
+.af-network-split-intro__copy .af-h2 {
+  color: var(--av-navy);
+}
+
+.af-network-split-intro__copy .af-lead {
+  color: var(--av-charcoal);
+  max-width: 56ch;
+}
+
+.af-network-split-intro__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem 1.35rem;
+  margin-top: 0.35rem;
+}
+
+.af-network-meta-tag {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--av-navy);
+  padding-left: 0.9rem;
+  border-left: 1px solid var(--rule-navy-strong);
 }
 
 .af-home-editorial .af-network-stage {
@@ -605,7 +679,7 @@ body.af-home-editorial {
   border-radius: 2px;
   overflow: hidden;
   background: var(--av-white);
-  box-shadow: none;
+  box-shadow: 0 18px 42px rgba(10, 42, 72, 0.08);
 }
 
 .af-home-editorial .af-map-box {
@@ -1531,6 +1605,29 @@ html[data-theme="light"] body.af-home-editorial .af-mag-section--navy {
     padding-top: 2.2rem;
   }
   .af-cover-folio-ghost {
+    display: none;
+  }
+  .af-network-diag-navy {
+    clip-path: polygon(0 0, 100% 0, 100% 210px, 0 265px);
+  }
+  .af-network-diag-rule {
+    display: none;
+  }
+  .af-network-overhead-jet {
+    position: relative;
+    top: 0;
+    left: 0;
+    margin: 0 auto -1rem;
+    width: 195px;
+    display: block;
+  }
+  .af-network-split-intro {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    margin-bottom: 1.75rem;
+    padding-top: 1.4rem;
+  }
+  .af-network-split-intro__spacer {
     display: none;
   }
   .af-home-editorial .af-network-stage {
