@@ -47,8 +47,37 @@
       </div>
     </section>
 
-    <!-- SECTION 2: Domestic Destination Pricing -->
-    <section class="af-section af-ed-band--white" aria-labelledby="rates-dom-title">
+    <!-- SECTION 2: Domestic Destination Pricing (Periwinkle Mist + Climbing Twin-Jet) -->
+    <section class="af-section af-rt-sec af-rt-sec--mist" aria-labelledby="rates-dom-title">
+      <div class="af-rt-horizon-bg" aria-hidden="true">
+        <svg viewBox="0 0 1440 480" preserveAspectRatio="xMidYMax slice">
+          <defs>
+            <linearGradient id="rtMistRidge1" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#D9E8FE" stop-opacity="0.72"/>
+              <stop offset="100%" stop-color="#C6DCFC" stop-opacity="0.9"/>
+            </linearGradient>
+            <linearGradient id="rtMistFuse" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#FFFFFF"/>
+              <stop offset="100%" stop-color="#CFE1FC"/>
+            </linearGradient>
+          </defs>
+          <path d="M90,104 C105,84 134,82 152,98 C168,84 196,90 206,108 L224,108 C234,114 230,124 214,124 L82,124 C68,124 68,108 90,104 Z" fill="#FFFFFF" opacity="0.78"/>
+          <path d="M0,360 Q320,255 680,340 T1440,305 L1440,480 L0,480 Z" fill="url(#rtMistRidge1)"/>
+          <path d="M0,415 Q380,330 780,415 T1440,395 L1440,480 L0,480 Z" fill="rgba(189,215,252,0.52)"/>
+          <!-- Climbing 3/4 Twin-Jet Silhouette upper right -->
+          <g transform="translate(1150 95) scale(0.56)">
+            <path d="M126,-16 L186,-88 L206,-86 L182,-4 Z" fill="#9AC0FA"/>
+            <path d="M-206,-28 C-214,-48 -178,-64 -132,-52 C-42,-28 74,4 166,22 L176,34 C72,32 -54,18 -148,-4 C-188,-14 -202,-20 -206,-28 Z" fill="url(#rtMistFuse)"/>
+            <path d="M-192,-46 L-156,-42 L-160,-32 L-196,-38 Z" fill="#96BDF9"/>
+            <path d="M-4,4 L240,-10 L256,-4 L20,18 Z" fill="#FFFFFF" stroke="#B6D2FC" stroke-width="2"/>
+            <ellipse cx="94" cy="14" rx="22" ry="20" fill="#B6D2FC" stroke="#FFFFFF" stroke-width="4"/>
+            <ellipse cx="94" cy="14" rx="12" ry="11" fill="#7EAFF6"/>
+            <ellipse cx="-82" cy="-2" rx="18" ry="16" fill="#B6D2FC" stroke="#FFFFFF" stroke-width="3.5"/>
+            <ellipse cx="-82" cy="-2" rx="10" ry="9" fill="#7EAFF6"/>
+          </g>
+        </svg>
+      </div>
+
       <div class="af-container">
         <div class="af-section-header reveal-item">
           <div class="af-section-header__copy">
@@ -80,8 +109,15 @@
       </div>
     </section>
 
-    <!-- SECTION 3: International Destination Pricing -->
-    <section class="af-section af-ed-band--grey" aria-labelledby="rates-intl-title">
+    <!-- SECTION 3: International Destination Pricing (Pure Cloud White + Faint Sky-Blue Horizon) -->
+    <section class="af-section af-rt-sec af-rt-sec--cloud" aria-labelledby="rates-intl-title">
+      <div class="af-rt-horizon-bg" aria-hidden="true">
+        <svg viewBox="0 0 1440 480" preserveAspectRatio="xMidYMax slice">
+          <path d="M0,395 Q420,295 860,385 T1440,340 L1440,480 L0,480 Z" fill="#F1F6FF"/>
+          <path d="M0,430 Q360,360 720,425 T1440,400 L1440,480 L0,480 Z" fill="#E6F0FE"/>
+        </svg>
+      </div>
+
       <div class="af-container">
         <div class="af-section-header reveal-item">
           <div class="af-section-header__copy">
@@ -113,8 +149,16 @@
       </div>
     </section>
 
-    <!-- SECTION 4: Weight-Based & Volumetric Pricing Explanation -->
-    <section class="af-section af-ed-band--white" aria-labelledby="rates-vol-title">
+    <!-- SECTION 4: Weight-Based & Volumetric Pricing Explanation (Layered Periwinkle Ridges + Formula + SVG Chart) -->
+    <section class="af-section af-rt-sec af-rt-sec--sky" aria-labelledby="rates-vol-title">
+      <div class="af-rt-horizon-bg" aria-hidden="true">
+        <svg viewBox="0 0 1440 520" preserveAspectRatio="xMidYMax slice">
+          <path d="M180,96 C198,74 226,74 242,90 C258,76 286,82 296,100 L314,100 C324,106 320,118 304,118 L172,118 C158,118 158,100 180,96 Z" fill="#FFFFFF" opacity="0.72"/>
+          <path d="M0,330 Q350,210 740,315 T1440,270 L1440,520 L0,520 Z" fill="rgba(255,255,255,0.48)"/>
+          <path d="M0,390 Q410,290 830,385 T1440,340 L1440,520 L0,520 Z" fill="rgba(196,220,253,0.62)"/>
+        </svg>
+      </div>
+
       <div class="af-container">
         <div class="af-editorial-split reveal-item">
           <div style="display:grid;gap:1.1rem;">
@@ -123,32 +167,37 @@
             <p class="af-lead">
               Aircraft lift is governed by both payload tonnage and fuselage volume. AeroFreight follows the international aviation standard dividing cubic centimeters by <strong>6,000</strong>:
             </p>
-            <div class="af-panel" style="font-family:var(--font-mono);font-size:0.95rem;border-left:4px solid var(--accent-secondary);">
+            <div class="af-rt-formula-box">
               Volumetric Weight (kg) = (Length × Width × Height in cm) ÷ 6,000<br/>
               Chargeable Weight = MAX(Actual Mass, Volumetric Weight)
             </div>
-            <div class="af-panel" style="display:grid;gap:0.75rem;">
+            <div class="af-rt-slider-panel">
               <label class="af-label" for="vol-demo-slider">
                 <span>Interactive Crate Volume Preview</span>
-                <strong class="af-mono text-orange" id="vol-demo-readout">120 × 100 × 100 cm → 200.0 kg Vol</strong>
+                <strong class="af-mono" id="vol-demo-readout">120 × 100 × 100 cm → 200.0 kg Vol</strong>
               </label>
               <input id="vol-demo-slider" type="range" min="40" max="200" value="100" />
-              <p class="text-muted" style="font-size:0.86rem;" id="vol-demo-caption">
+              <p class="text-muted" style="font-size:0.86rem;color:#3E5470;margin:0;" id="vol-demo-caption">
                 With 140 kg actual dead weight inside a 120×100×100 cm crate, volumetric mass (200.0 kg) governs chargeable weight.
               </p>
             </div>
           </div>
 
-          <div class="af-panel af-panel--elevated" style="display:grid;gap:1rem;">
-            <span class="af-mono text-ice" style="font-size:0.76rem;">2D VECTOR COMPARISON · MASS VS CUBING</span>
+          <div class="af-rt-chart-frame">
+            <span class="af-mono" style="font-size:0.76rem;color:#0D4B8C;font-weight:700;">2D VECTOR COMPARISON · MASS VS CUBING</span>
             <svg id="rates-vol-svg" viewBox="0 0 440 260" role="img" aria-label="Volumetric vs Actual Weight visual diagram" style="width:100%;height:auto;"></svg>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 5: Interactive Freight Cost Estimator -->
-    <section class="af-section af-ed-band--ice" id="rates-calculator" aria-labelledby="rates-calc-title">
+    <!-- SECTION 5: Interactive Freight Cost Estimator (Cloud Horizon + Airbus Cerulean Poster Estimator) -->
+    <section class="af-section af-rt-sec af-rt-sec--cloud" id="rates-calculator" aria-labelledby="rates-calc-title">
+      <div class="af-rt-horizon-bg" aria-hidden="true">
+        <svg viewBox="0 0 1440 480" preserveAspectRatio="xMidYMax slice">
+          <path d="M0,400 Q450,310 920,395 T1440,360 L1440,480 L0,480 Z" fill="#F2F7FF"/>
+        </svg>
+      </div>
       <div class="af-container">
         <div class="af-form-poster reveal-item">
           <div class="af-fp-head">
@@ -288,10 +337,90 @@
       </div>
     </section>
 
-    <!-- SECTION 6: Rate Enquiry & Booking CTA -->
-    <section class="af-section af-ed-band--navy" aria-labelledby="rates-cta-title">
+    <!-- SECTION 6: Rate Enquiry & Booking CTA (Signature Ascending 3/4 Pearl-White Twin-Jet + Periwinkle Sky Ridges) -->
+    <section class="af-section af-rt-sec af-rt-sec--panorama" aria-labelledby="rates-cta-title">
+      <div class="af-rt-horizon-bg" aria-hidden="true">
+        <svg viewBox="0 0 1440 520" preserveAspectRatio="xMidYMax slice">
+          <defs>
+            <linearGradient id="rtPanFuse" x1="0.2" y1="0" x2="0.4" y2="1">
+              <stop offset="0%" stop-color="#FFFFFF"/>
+              <stop offset="58%" stop-color="#F1F6FF"/>
+              <stop offset="100%" stop-color="#C8DCFD"/>
+            </linearGradient>
+            <linearGradient id="rtPanEngine" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#DCEAFF"/>
+              <stop offset="100%" stop-color="#8BB6F7"/>
+            </linearGradient>
+            <linearGradient id="rtPanRidgeBack" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#EDF4FF" stop-opacity="0.72"/>
+              <stop offset="100%" stop-color="#D5E5FD" stop-opacity="0.92"/>
+            </linearGradient>
+            <linearGradient id="rtPanRidgeFront" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#D5E6FD"/>
+              <stop offset="100%" stop-color="#BDD7FC"/>
+            </linearGradient>
+          </defs>
+          <!-- Soft drifting white cloud puff on left sky -->
+          <path d="M98,94 C112,68 148,66 168,84 C186,68 218,74 230,94 L254,94 C268,94 274,108 260,114 L82,114 C64,114 64,96 98,94 Z" fill="#FFFFFF" opacity="0.86"/>
+          <!-- Back atmospheric hills -->
+          <path d="M0,255 Q270,130 560,210 T1180,205 T1440,185 L1440,520 L0,520 Z" fill="url(#rtPanRidgeBack)"/>
+          <!-- Smooth mid-horizon ridge -->
+          <path d="M0,285 Q340,210 720,275 T1440,250 L1440,520 L0,520 Z" fill="#DCEAFF" opacity="0.85"/>
+          <!-- Treeline & cloud foreground silhouette strip -->
+          <path d="M0,410 L36,392 L78,408 L130,382 L185,405 L240,390 L290,412 L345,385 L410,405 L475,388 L540,408 L610,394 L680,410 L750,385 L825,406 L900,390 L975,412 L1050,382 L1130,408 L1210,388 L1295,410 L1375,386 L1440,402 L1440,520 L0,520 Z" fill="url(#rtPanRidgeFront)"/>
+
+          <!-- Ascending 3/4 Front-View Pearl-White & Soft-Periwinkle Twin-Jet -->
+          <g transform="translate(885 112) scale(1.06)">
+            <!-- Vertical tail fin -->
+            <path d="M188,-8 L254,-84 L274,-82 L248,6 Z" fill="#9AC0FA" stroke="#85B1F5" stroke-width="1.5"/>
+            <path d="M236,-58 L266,-56 L252,-30 Z" fill="#B5D3FC" opacity="0.65"/>
+            <!-- Horizontal right stabilizer -->
+            <path d="M242,4 L318,-10 L328,-4 L268,16 Z" fill="#FFFFFF" stroke="#B7D2FC" stroke-width="1.2"/>
+            <!-- Main swept wing (viewer right / port wing) -->
+            <path d="M22,8 L345,-6 L372,4 L182,24 L36,24 Z" fill="#FFFFFF" stroke="#B9D3FC" stroke-width="1.5"/>
+            <path d="M36,16 L345,2 L182,24 Z" fill="#C9DEFD" opacity="0.72"/>
+            <!-- Main swept wing (viewer left / starboard stub) -->
+            <path d="M-85,8 L-172,18 L-156,28 L-65,24 Z" fill="#DCEAFF" stroke="#B9D3FC" stroke-width="1.2"/>
+            <!-- Sleek fuselage curving upward left -->
+            <path d="M-212,-42 C-222,-66 -184,-86 -134,-72 C-40,-44 82,2 252,10 L262,24 C106,30 -34,14 -146,-14 C-188,-24 -204,-30 -212,-42 Z" fill="url(#rtPanFuse)" stroke="#B6D1FC" stroke-width="1.5"/>
+            <!-- Soft nose shadow -->
+            <path d="M-196,-56 C-182,-64 -158,-68 -134,-62" fill="none" stroke="#FFFFFF" stroke-width="2.5" opacity="0.9"/>
+            <!-- Cockpit windshield glazing -->
+            <path d="M-188,-66 L-170,-67 L-172,-57 L-194,-59 Z" fill="#9BBFF9"/>
+            <path d="M-166,-67 L-150,-64 L-152,-54 L-168,-57 Z" fill="#9BBFF9"/>
+            <!-- Cabin porthole windows -->
+            <g fill="#A8C8FA" opacity="0.88">
+              <ellipse cx="-122" cy="-49" rx="2.4" ry="3.8"/>
+              <ellipse cx="-109" cy="-45" rx="2.4" ry="3.8"/>
+              <ellipse cx="-96" cy="-41" rx="2.4" ry="3.8"/>
+              <ellipse cx="-83" cy="-37" rx="2.4" ry="3.8"/>
+              <ellipse cx="-70" cy="-33" rx="2.4" ry="3.8"/>
+              <ellipse cx="-57" cy="-29" rx="2.4" ry="3.8"/>
+              <ellipse cx="-44" cy="-25" rx="2.4" ry="3.8"/>
+              <ellipse cx="-31" cy="-21" rx="2.4" ry="3.8"/>
+              <ellipse cx="-18" cy="-17" rx="2.4" ry="3.8"/>
+              <ellipse cx="-5" cy="-13" rx="2.4" ry="3.8"/>
+              <ellipse cx="8" cy="-9" rx="2.4" ry="3.8"/>
+            </g>
+            <!-- Port-side large foreground turbofan nacelle -->
+            <g transform="translate(88 18)">
+              <path d="M-6,-22 L38,-14 L36,16 L-4,20 Z" fill="#E3EEFF" stroke="#B6D1FC" stroke-width="1.2"/>
+              <ellipse cx="-8" cy="0" rx="23" ry="22" fill="#FFFFFF" stroke="#B4D0FC" stroke-width="2"/>
+              <ellipse cx="-10" cy="0" rx="16.5" ry="15.5" fill="url(#rtPanEngine)" stroke="#88B4F6" stroke-width="1.5"/>
+              <ellipse cx="-11" cy="0" rx="6" ry="5.5" fill="#70A3F4"/>
+            </g>
+            <!-- Starboard turbofan nacelle -->
+            <g transform="translate(-96 -4)">
+              <ellipse cx="-6" cy="0" rx="18" ry="17" fill="#FFFFFF" stroke="#B4D0FC" stroke-width="1.8"/>
+              <ellipse cx="-8" cy="0" rx="12.5" ry="12" fill="url(#rtPanEngine)" stroke="#88B4F6" stroke-width="1.4"/>
+              <ellipse cx="-9" cy="0" rx="4.5" ry="4" fill="#70A3F4"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+
       <div class="af-container">
-        <div class="af-panel af-panel--elevated reveal-item" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1.5rem;padding:clamp(1.8rem,4vw,3rem);">
+        <div class="af-rt-cta-dock reveal-item">
           <div style="max-width:650px;display:grid;gap:0.75rem;">
             <span class="af-eyebrow">06 · CONTRACT &amp; CHARTER RATES</span>
             <h2 class="af-h2" id="rates-cta-title">Shipping Over 5 Metric Tons Weekly?</h2>

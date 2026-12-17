@@ -2343,6 +2343,201 @@ html[data-theme="light"] body.af-editorial-page .af-cnt-sec--world-end {
   }
 }
 
+/* ==========================================================================
+   RATES PAGE — Periwinkle Sky Ridges, Cumulus Cloud Horizon & Climbing
+   White Twin-Jet (Sections 2–6, Hero Section 1 Untouched)
+   ========================================================================== */
+.af-rt-sec {
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(11, 33, 66, 0.10);
+}
+
+.af-rt-sec--mist {
+  background: linear-gradient(180deg, #F5F9FF 0%, #E7F0FE 62%, #D7E7FD 100%);
+  color: #0B2142;
+}
+
+.af-rt-sec--cloud {
+  background: #FFFFFF;
+  color: #0B2142;
+}
+
+.af-rt-sec--sky {
+  background: linear-gradient(180deg, #F0F6FF 0%, #E2EDFE 60%, #D1E3FD 100%);
+  color: #0B2142;
+}
+
+.af-rt-sec--panorama {
+  background: linear-gradient(180deg, #F3F8FF 0%, #E0ECFE 52%, #CCE0FC 100%);
+  color: #0B2142;
+  padding-top: clamp(9.5rem, 15vw, 13.5rem);
+}
+
+html[data-theme="light"] body.af-editorial-page .af-rt-sec--mist {
+  background: linear-gradient(180deg, #F0F6FF 0%, #E2ECFD 62%, #D2E4FC 100%);
+}
+
+html[data-theme="light"] body.af-editorial-page .af-rt-sec--panorama {
+  background: linear-gradient(180deg, #EFF5FF 0%, #DCE9FE 52%, #C7DCFB 100%);
+}
+
+.af-rt-horizon-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.af-rt-horizon-bg svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.af-rt-sec > .af-container {
+  position: relative;
+  z-index: 2;
+}
+
+.af-rt-sec > .af-container .af-eyebrow {
+  display: inline-flex;
+  width: fit-content;
+  justify-self: start;
+  background: rgba(255, 255, 255, 0.92);
+  padding: 0.28rem 0.65rem;
+  border-radius: 2px;
+  color: #0D4B8C;
+}
+
+.af-rt-sec .af-h2,
+.af-rt-sec .af-h3 {
+  color: #0B2142;
+}
+
+.af-rt-sec--panorama .af-lead,
+.af-rt-sec--sky .af-lead,
+.af-rt-sec--mist .af-lead {
+  color: #213A5E;
+}
+
+.af-rt-sec .af-table-wrap .af-btn--glass,
+.af-rt-cta-dock .af-btn--glass {
+  background: #FFFFFF;
+  color: #0B2142;
+  border: 1px solid rgba(11, 33, 66, 0.28);
+}
+
+.af-rt-sec .af-table-wrap .af-btn--glass:hover,
+.af-rt-cta-dock .af-btn--glass:hover {
+  background: #E9F2FE;
+  border-color: #1769AA;
+  color: #084382;
+}
+
+/* Pastel Periwinkle Ledger Tables (Sections 2 & 3) */
+.af-rt-sec .af-table-wrap {
+  background: rgba(255, 255, 255, 0.97);
+  border: 1px solid rgba(91, 151, 232, 0.30);
+  border-top: 3px solid #67A3F2;
+  border-radius: 3px;
+  box-shadow: 0 20px 46px rgba(11, 33, 66, 0.08);
+}
+
+.af-rt-sec--cloud .af-table-wrap {
+  border-top-color: #1769AA;
+}
+
+.af-rt-sec .af-table th {
+  background: #F0F6FE;
+  color: #0B2142;
+  border-bottom: 1px solid rgba(91, 151, 232, 0.34);
+}
+
+.af-rt-sec .af-table td {
+  color: #1C314F;
+  border-bottom: 1px solid rgba(91, 151, 232, 0.16);
+}
+
+.af-rt-sec .af-table tbody tr:hover td {
+  background: #F6FAFF;
+}
+
+/* Section 4 Volumetric Engineering Panels */
+.af-rt-formula-box {
+  background: rgba(255, 255, 255, 0.97);
+  border: 1px solid rgba(91, 151, 232, 0.30);
+  border-left: 4px solid #5B97E8;
+  border-radius: 3px;
+  padding: 1.15rem 1.35rem;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: #0B2142;
+  box-shadow: 0 14px 32px rgba(11, 33, 66, 0.06);
+}
+
+.af-rt-slider-panel {
+  background: rgba(255, 255, 255, 0.97);
+  border: 1px solid rgba(91, 151, 232, 0.30);
+  border-top: 3px solid #1769AA;
+  border-radius: 3px;
+  padding: 1.3rem 1.35rem;
+  display: grid;
+  gap: 0.8rem;
+  box-shadow: 0 16px 36px rgba(11, 33, 66, 0.07);
+}
+
+.af-rt-slider-panel .af-label {
+  color: #0B2142;
+  font-weight: 700;
+}
+
+.af-rt-slider-panel .af-label strong {
+  color: #C2380B;
+}
+
+#vol-demo-slider {
+  accent-color: #1769AA;
+  cursor: pointer;
+}
+
+.af-rt-chart-frame {
+  background: rgba(255, 255, 255, 0.97);
+  border: 1px solid rgba(91, 151, 232, 0.30);
+  border-top: 3px solid #67A3F2;
+  border-radius: 3px;
+  padding: clamp(1.25rem, 3vw, 1.75rem);
+  display: grid;
+  gap: 1rem;
+  box-shadow: 0 20px 44px rgba(11, 33, 66, 0.08);
+}
+
+/* Section 6 Closing Horizon Dock */
+.af-rt-cta-dock {
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(91, 151, 232, 0.34);
+  border-top: 4px solid #5B97E8;
+  border-radius: 3px;
+  padding: clamp(1.75rem, 4vw, 2.85rem);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  box-shadow: 0 24px 52px rgba(11, 33, 66, 0.11);
+}
+
+@media (max-width: 640px) {
+  .af-rt-horizon-bg {
+    opacity: 0.62;
+  }
+  .af-rt-sec--panorama {
+    padding-top: 6.5rem;
+  }
+}
+
 .af-editorial-page .af-map-box {
   border-radius: 3px;
   border: 1px solid var(--rule-navy-strong);
