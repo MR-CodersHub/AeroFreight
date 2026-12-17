@@ -264,12 +264,12 @@
 
     const navItems = [
       { label: 'Home', file: 'index.html', href: resolveUrl('index.html'), code: '01' },
+      { label: 'About', file: 'about.html', href: resolveUrl('pages/about.html'), code: '02' },
       { label: 'Services', file: 'services.html', href: resolveUrl('pages/services.html'), code: '03' },
       { label: 'Booking', file: 'booking.html', href: resolveUrl('pages/booking.html'), code: '04' },
       { label: 'Tracking', file: 'tracking.html', href: resolveUrl('pages/tracking.html'), code: '05' },
       { label: 'Rates', file: 'rates.html', href: resolveUrl('pages/rates.html'), code: '06' },
       { label: 'Docs', file: 'documentation.html', href: resolveUrl('pages/documentation.html'), code: '07' },
-      { label: 'About', file: 'about.html', href: resolveUrl('pages/about.html'), code: '02' },
       { label: 'Contact', file: 'contact.html', href: resolveUrl('pages/contact.html'), code: '08' }
     ];
 
@@ -337,7 +337,6 @@
         <p class="af-eyebrow" style="margin-bottom:1.2rem;">Flight Deck Navigation</p>
         <div class="af-mobile-nav">
           ${navItems.map((i) => `<a href="${i.href}"><span>${i.label}</span><span class="code">${i.code}</span></a>`).join('')}
-          <a href="${resolveUrl('pages/user-dashboard.html')}"><span>User Dashboard</span><span class="code">11</span></a>
         </div>
       </div>
       <div style="display:grid;gap:0.75rem;margin-top:1.5rem;">

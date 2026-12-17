@@ -1900,19 +1900,15 @@ html[data-theme="light"] body.af-home-editorial .af-mag-section--navy {
 
 @media (max-width: 1060px) {
   .af-home-editorial .af-ops-showcase {
-    grid-template-columns: 1fr;
-    gap: 1.65rem;
-  }
-  .af-ops-sticky {
-    position: static;
+    grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+    gap: 1.5rem;
   }
   .af-home-editorial .af-ops-stepper {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.95rem;
-    align-items: stretch;
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
   }
-  .af-home-editorial .af-step-card {
-    height: 100%;
+  .af-ops-arc-svg {
+    opacity: 0.24;
   }
 }
 
@@ -1990,9 +1986,9 @@ html[data-theme="light"] body.af-home-editorial .af-mag-section--navy {
   .af-ops-arc-head {
     grid-template-columns: 1fr;
     gap: 1rem;
-    padding-top: 1.4rem;
+    padding-top: 1.25rem;
     padding-bottom: 1.35rem;
-    margin-bottom: 1.65rem;
+    margin-bottom: 1.5rem;
   }
   .af-ops-arc-head__spacer {
     display: none;
@@ -2000,7 +1996,15 @@ html[data-theme="light"] body.af-home-editorial .af-mag-section--navy {
   .af-ops-arc-svg {
     height: auto;
     min-height: 100%;
-    opacity: 0.18;
+    opacity: 0.1;
+  }
+  .af-home-editorial .af-ops-showcase {
+    grid-template-columns: 1fr;
+    gap: 1.45rem;
+  }
+  .af-section-ops-arc .af-photo-frame {
+    aspect-ratio: 16 / 9 !important;
+    max-height: 360px;
   }
   .af-ops-sticky {
     position: static;
@@ -2110,6 +2114,14 @@ html[data-theme="light"] body.af-home-editorial .af-mag-section--navy {
   .af-home-editorial .af-ops-showcase {
     gap: 1.25rem;
   }
+  .af-section-ops-arc .af-photo-frame {
+    aspect-ratio: auto !important;
+    max-height: none;
+  }
+  .af-section-ops-arc .af-photo-frame picture {
+    aspect-ratio: 16 / 10;
+    height: auto;
+  }
   .af-section-ops-arc .af-photo-frame__caption {
     position: static;
     border-radius: 0;
@@ -2117,6 +2129,7 @@ html[data-theme="light"] body.af-home-editorial .af-mag-section--navy {
     border-right: none;
     border-bottom: none;
     padding: 0.62rem 0.82rem;
+    font-size: 0.7rem;
   }
   .af-home-editorial .af-ops-stepper {
     gap: 0.78rem;
