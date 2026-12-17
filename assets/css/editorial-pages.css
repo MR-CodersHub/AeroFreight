@@ -2566,7 +2566,7 @@ html[data-theme="light"] body.af-editorial-page .af-rt-sec--panorama {
 .af-ab-sec--panorama {
   background: linear-gradient(155deg, #A7DDF6 0%, #C5EAFC 55%, #E0F4FE 100%);
   color: #0D2239;
-  padding-top: clamp(9.5rem, 15vw, 13.5rem);
+  padding-top: clamp(12.5rem, 18vw, 15.5rem);
 }
 
 html[data-theme="light"] body.af-editorial-page .af-ab-sec--sky,
@@ -2789,6 +2789,609 @@ html[data-theme="light"] body.af-editorial-page .af-ab-sec--panorama {
   .af-ab-heritage-bay + .af-ab-heritage-bay {
     border-left: none;
     border-top: 1px solid rgba(11, 31, 54, 0.11);
+  }
+}
+
+/* ==========================================================================
+   DOCUMENTATION PAGE — Minimalist Light Chalk Ground & Tapered Cerulean-Cyan
+   Contrail Loop Silhouette (Sections 2–6, Hero Section 1 Untouched)
+   ========================================================================== */
+.af-doc-sec {
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(11, 33, 61, 0.10);
+}
+
+.af-doc-sec--chalk {
+  background: #ECEEEF;
+  color: #0B213D;
+}
+
+.af-doc-sec--white {
+  background: #FFFFFF;
+  color: #0B213D;
+}
+
+.af-doc-sec--panorama {
+  background: linear-gradient(180deg, #ECEEEF 0%, #E7EAEC 100%);
+  color: #0B213D;
+  padding-top: clamp(9.5rem, 15vw, 13.5rem);
+}
+
+html[data-theme="light"] body.af-editorial-page .af-doc-sec--chalk,
+html[data-theme="light"] body.af-editorial-page .af-doc-sec--panorama {
+  background: #EAEDF0;
+}
+
+.af-doc-ribbon-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.af-doc-ribbon-bg svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.af-doc-sec > .af-container {
+  position: relative;
+  z-index: 2;
+}
+
+.af-doc-sec .af-eyebrow {
+  display: inline-flex;
+  width: fit-content;
+  justify-self: start;
+  background: rgba(255, 255, 255, 0.94);
+  padding: 0.28rem 0.65rem;
+  border-radius: 2px;
+  color: #0B5E86;
+}
+
+.af-doc-sec .af-h2,
+.af-doc-sec .af-h3 {
+  color: #0B213D;
+}
+
+.af-doc-sec .af-lead {
+  color: #253A52;
+}
+
+.af-doc-sec .af-btn--primary {
+  background: #0B213D;
+  border-color: #0B213D;
+  color: #FFFFFF;
+}
+
+.af-doc-sec .af-btn--primary:hover {
+  background: #0C6FA0;
+  border-color: #0C6FA0;
+  color: #FFFFFF;
+}
+
+.af-doc-sec .af-btn--glass {
+  background: #FFFFFF;
+  border: 1px solid rgba(11, 33, 61, 0.28);
+  color: #0B213D;
+}
+
+.af-doc-sec .af-btn--glass:hover {
+  background: #EFF8FD;
+  border-color: #19A7DE;
+  color: #0B5E86;
+}
+
+/* Section 2: Folded Chalk Checklist Grid */
+.af-doc-checklist-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.1rem;
+}
+
+.af-doc-check-item {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  background: rgba(255, 255, 255, 0.97);
+  border: 1px solid rgba(11, 33, 61, 0.14);
+  border-left: 4px solid #19A7DE;
+  border-radius: 3px;
+  padding: 1.25rem 1.35rem;
+  cursor: pointer;
+  box-shadow: 0 12px 28px rgba(11, 33, 61, 0.05);
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.af-doc-check-item:hover {
+  border-left-color: #0B213D;
+  transform: translateY(-2px);
+  box-shadow: 0 16px 34px rgba(11, 33, 61, 0.08);
+}
+
+.af-doc-check-item input[type="checkbox"] {
+  accent-color: #0C6FA0;
+  width: 1.1rem;
+  height: 1.1rem;
+  margin-top: 0.22rem;
+  flex-shrink: 0;
+}
+
+.af-doc-check-item strong {
+  color: #0B213D;
+  display: block;
+}
+
+.af-doc-check-item p {
+  margin: 0.35rem 0 0;
+  color: #41556B;
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+/* Section 3: Architectural 3x2 Ruled Document Matrix */
+.af-doc-dossier-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  background: #FFFFFF;
+  border: 1px solid rgba(11, 33, 61, 0.16);
+  border-top: 3px solid #19A7DE;
+  border-radius: 3px;
+  box-shadow: 0 18px 42px rgba(11, 33, 61, 0.06);
+}
+
+.af-doc-dossier-cell {
+  padding: 1.4rem 1.45rem;
+  display: grid;
+  gap: 0.45rem;
+  align-content: start;
+  border-bottom: 1px solid rgba(11, 33, 61, 0.11);
+}
+
+.af-doc-dossier-cell:nth-child(3n+2),
+.af-doc-dossier-cell:nth-child(3n+3) {
+  border-left: 1px solid rgba(11, 33, 61, 0.11);
+}
+
+.af-doc-dossier-cell:nth-child(n+4) {
+  border-bottom: none;
+}
+
+.af-doc-dossier-num {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #0B5E86;
+}
+
+.af-doc-dossier-cell p {
+  margin: 0.25rem 0 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: #41556B;
+}
+
+/* Section 4: Regulatory Advisories & Cyan Tabs */
+.af-doc-sec #doc-commodity-tabs .af-mode-pill {
+  background: #FFFFFF;
+  border: 1px solid rgba(11, 33, 61, 0.22);
+  color: #0B213D;
+  border-radius: 2px;
+}
+
+.af-doc-sec #doc-commodity-tabs .af-mode-pill.is-active {
+  background: #0B213D;
+  border-color: #0B213D;
+  border-bottom: 3px solid #19A7DE;
+  color: #FFFFFF;
+}
+
+.af-doc-advisory-sheet {
+  background: rgba(255, 255, 255, 0.97);
+  border: 1px solid rgba(11, 33, 61, 0.16);
+  border-top: 3px solid #19A7DE;
+  border-radius: 3px;
+  padding: clamp(1.35rem, 3vw, 2rem);
+  display: grid;
+  gap: 1.05rem;
+  box-shadow: 0 18px 42px rgba(11, 33, 61, 0.07);
+}
+
+.af-doc-advisory-sheet p {
+  color: #364B62;
+  margin: 0;
+}
+
+/* Section 5: Blueprint Sheet */
+.af-doc-blueprint-card {
+  background: #FFFFFF;
+  border: 1px solid rgba(11, 33, 61, 0.16);
+  border-left: 4px solid #19A7DE;
+  border-radius: 3px;
+  padding: clamp(1.25rem, 3vw, 1.75rem);
+  display: grid;
+  gap: 1.1rem;
+  box-shadow: 0 18px 42px rgba(11, 33, 61, 0.06);
+}
+
+/* Section 6: Chalk Support Dock */
+.af-doc-support-card {
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(11, 33, 61, 0.16);
+  border-top: 4px solid #19A7DE;
+  border-radius: 3px;
+  padding: clamp(1.4rem, 3.2vw, 2.15rem);
+  display: grid;
+  gap: 1rem;
+  box-shadow: 0 22px 48px rgba(11, 33, 61, 0.09);
+}
+
+@media (max-width: 1060px) {
+  .af-doc-dossier-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .af-doc-dossier-cell:nth-child(3n+2),
+  .af-doc-dossier-cell:nth-child(3n+3) {
+    border-left: none;
+  }
+  .af-doc-dossier-cell:nth-child(2n) {
+    border-left: 1px solid rgba(11, 33, 61, 0.11);
+  }
+  .af-doc-dossier-cell:nth-child(n+4) {
+    border-bottom: 1px solid rgba(11, 33, 61, 0.11);
+  }
+  .af-doc-dossier-cell:nth-child(n+5) {
+    border-bottom: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .af-doc-ribbon-bg {
+    opacity: 0.56;
+  }
+  .af-doc-checklist-grid,
+  .af-doc-dossier-grid {
+    grid-template-columns: 1fr;
+  }
+  .af-doc-dossier-cell + .af-doc-dossier-cell {
+    border-left: none !important;
+    border-top: 1px solid rgba(11, 33, 61, 0.11);
+    border-bottom: none;
+  }
+  .af-doc-dossier-cell {
+    border-bottom: none !important;
+  }
+  .af-doc-sec--panorama {
+    padding-top: 6.5rem;
+  }
+}
+
+/* ==========================================================================
+   404 PAGE — Crisp White Gallery Ground & Steel-Slate Blue (#4B7A96)
+   Twin-Loop Dashed Flight Trajectory + Hollow Teardrop Waypoint Pins (6 Secs)
+   ========================================================================== */
+.af-404-sec {
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(75, 122, 150, 0.16);
+}
+
+.af-404-sec--white {
+  background: #FFFFFF;
+  color: #0B213D;
+}
+
+.af-404-sec--mist {
+  background: #F4F8FB;
+  color: #0B213D;
+}
+
+.af-404-sec--slate {
+  background: linear-gradient(180deg, #ECF3F8 0%, #E1ECF4 100%);
+  color: #0B213D;
+}
+
+.af-404-sec--hero {
+  padding-block: clamp(2.6rem, 5.5vw, 4.75rem);
+}
+
+.af-404-path-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.af-404-path-bg svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.af-404-sec > .af-container {
+  position: relative;
+  z-index: 2;
+}
+
+.af-404-sec .af-eyebrow {
+  display: inline-flex;
+  width: fit-content;
+  justify-self: start;
+  background: #EAF2F7;
+  color: #2E5B77;
+  padding: 0.28rem 0.65rem;
+  border-radius: 2px;
+}
+
+.af-404-sec .af-h1,
+.af-404-sec .af-h2,
+.af-404-sec .af-h3 {
+  color: #0B213D;
+}
+
+.af-404-sec .af-lead {
+  color: #364E66;
+}
+
+.af-404-sec .af-btn--primary {
+  background: #0B213D;
+  border-color: #0B213D;
+  color: #FFFFFF;
+}
+
+.af-404-sec .af-btn--primary:hover {
+  background: #4B7A96;
+  border-color: #4B7A96;
+  color: #FFFFFF;
+}
+
+.af-404-sec .af-btn--glass {
+  background: #FFFFFF;
+  border: 1px solid rgba(75, 122, 150, 0.42);
+  color: #0B213D;
+}
+
+.af-404-sec .af-btn--glass:hover {
+  background: #EFF5F9;
+  border-color: #0B213D;
+}
+
+.af-404-code-num {
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: clamp(4.5rem, 10vw, 8.2rem);
+  font-weight: 800;
+  line-height: 0.85;
+  color: #0B213D;
+  margin: 0;
+}
+
+.af-404-code-num span {
+  color: #4B7A96;
+}
+
+.af-404-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.36rem 0.78rem;
+  border-radius: 999px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: #FFF4EC;
+  border: 1px solid rgba(194, 56, 11, 0.35);
+  color: #9C2C08;
+}
+
+.af-404-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #C2380B;
+}
+
+.af-404-diagram-card {
+  background: #FFFFFF;
+  border: 1px solid rgba(75, 122, 150, 0.28);
+  border-top: 3px solid #4B7A96;
+  border-radius: 3px;
+  padding: clamp(1rem, 2.5vw, 1.45rem);
+  box-shadow: 0 22px 46px rgba(11, 33, 61, 0.08);
+  display: grid;
+  gap: 0.85rem;
+}
+
+.af-404-diagram-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(75, 122, 150, 0.18);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #2E5B77;
+  text-transform: uppercase;
+}
+
+/* Section 2: Interactive Horizontal Waypoint Beacon Strip */
+.af-404-wp-rail {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  position: relative;
+}
+
+.af-404-wp-btn {
+  background: #FFFFFF;
+  border: 1px solid rgba(75, 122, 150, 0.26);
+  border-top: 3px solid #9CB9CB;
+  border-radius: 3px;
+  padding: 1.15rem 1rem;
+  display: grid;
+  gap: 0.45rem;
+  text-align: left;
+  cursor: pointer;
+  color: #0B213D;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.af-404-wp-btn:hover {
+  transform: translateY(-2px);
+  border-color: #4B7A96;
+}
+
+.af-404-wp-btn.is-active {
+  border-color: #4B7A96;
+  border-top-color: #0B213D;
+  background: #EFF6FA;
+  box-shadow: 0 14px 30px rgba(75, 122, 150, 0.14);
+}
+
+.af-404-wp-readout {
+  margin-top: 1.15rem;
+  background: #FFFFFF;
+  border: 1px solid rgba(75, 122, 150, 0.26);
+  border-left: 4px solid #4B7A96;
+  border-radius: 3px;
+  padding: 1.2rem 1.4rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* Section 3: Ruled Diagnostic Ledger */
+.af-404-diag-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  background: #FFFFFF;
+  border: 1px solid rgba(75, 122, 150, 0.26);
+  border-top: 3px solid #4B7A96;
+  border-radius: 3px;
+  box-shadow: 0 18px 40px rgba(11, 33, 61, 0.06);
+}
+
+.af-404-diag-cell {
+  padding: 1.45rem 1.4rem;
+  display: grid;
+  gap: 0.45rem;
+  align-content: start;
+}
+
+.af-404-diag-cell + .af-404-diag-cell {
+  border-left: 1px solid rgba(75, 122, 150, 0.16);
+}
+
+.af-404-diag-cell p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: #415A70;
+}
+
+/* Section 4: Animated Loop Path Showcase */
+.af-404-loop-stage {
+  background: #FFFFFF;
+  border: 1px solid rgba(75, 122, 150, 0.28);
+  border-top: 3px solid #4B7A96;
+  border-radius: 3px;
+  padding: clamp(1rem, 2.8vw, 2rem);
+  box-shadow: 0 20px 44px rgba(11, 33, 61, 0.07);
+}
+
+.af-404-anim-dash {
+  stroke-dasharray: 9 9;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .af-404-anim-dash {
+    animation: af404DashFlow 18s linear infinite;
+  }
+}
+
+@keyframes af404DashFlow {
+  to {
+    stroke-dashoffset: -180;
+  }
+}
+
+/* Section 5 & Section 6 */
+.af-404-links-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.1rem;
+}
+
+.af-404-link-card {
+  display: grid;
+  gap: 0.5rem;
+  padding: 1.3rem 1.2rem;
+  background: #F9FCFE;
+  border: 1px solid rgba(75, 122, 150, 0.24);
+  border-top: 3px solid #4B7A96;
+  border-radius: 3px;
+  text-decoration: none;
+  color: #0B213D;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.af-404-link-card:hover {
+  transform: translateY(-2px);
+  background: #FFFFFF;
+  border-top-color: #0B213D;
+  box-shadow: 0 16px 34px rgba(11, 33, 61, 0.08);
+}
+
+.af-404-link-card p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: #415A70;
+}
+
+.af-404-cta-dock {
+  background: rgba(255, 255, 255, 0.97);
+  border: 1px solid rgba(75, 122, 150, 0.30);
+  border-top: 4px solid #4B7A96;
+  border-radius: 3px;
+  padding: clamp(1.65rem, 4vw, 2.75rem);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  box-shadow: 0 22px 48px rgba(11, 33, 61, 0.10);
+}
+
+@media (max-width: 1060px) {
+  .af-404-wp-rail,
+  .af-404-links-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .af-404-diag-strip {
+    grid-template-columns: 1fr;
+  }
+  .af-404-diag-cell + .af-404-diag-cell {
+    border-left: none;
+    border-top: 1px solid rgba(75, 122, 150, 0.16);
+  }
+}
+
+@media (max-width: 640px) {
+  .af-404-wp-rail,
+  .af-404-links-grid {
+    grid-template-columns: 1fr;
   }
 }
 

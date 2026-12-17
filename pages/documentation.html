@@ -47,8 +47,17 @@
       </div>
     </section>
 
-    <!-- SECTION 2: Domestic Shipment Documentation -->
-    <section class="af-section af-ed-band--grey" aria-labelledby="doc-dom-title">
+    <!-- SECTION 2: Domestic Shipment Documentation (Light Chalk + Sweeping Tapered Cyan Contrail + Checklist) -->
+    <section class="af-section af-doc-sec af-doc-sec--chalk" aria-labelledby="doc-dom-title">
+      <div class="af-doc-ribbon-bg" aria-hidden="true">
+        <svg viewBox="0 0 1440 460" preserveAspectRatio="xMidYMax slice">
+          <path d="M980,415 C1060,415 1190,415 1235,345 C1275,282 1170,225 1125,295 C1085,358 1190,340 1310,165 C1325,142 1340,122 1352,106 L1344,100 C1312,140 1230,262 1162,282 C1112,296 1138,242 1195,280 C1235,308 1170,395 980,400 Z" fill="#19A7DE" opacity="0.22"/>
+          <g transform="translate(1360 88) rotate(36)" opacity="0.32">
+            <path d="M0,-32 L5,-11 L32,6 L32,12 L5,3 L4,20 L13,27 L13,32 L0,27 L-13,32 L-13,27 L-4,20 L-5,3 L-32,12 L-32,6 L-5,-11 Z" fill="#19A7DE"/>
+          </g>
+        </svg>
+      </div>
+
       <div class="af-container">
         <div class="af-section-header reveal-item">
           <div class="af-section-header__copy">
@@ -58,75 +67,90 @@
           <span class="af-badge af-badge--success" id="doc-dom-progress">0 / 4 CHECKED</span>
         </div>
 
-        <div class="af-form-grid-2 reveal-item" id="doc-dom-checklist">
-          <label class="af-panel" style="display:flex;gap:1rem;align-items:flex-start;cursor:pointer;">
-            <input type="checkbox" class="doc-dom-chk" style="margin-top:0.3rem;" />
-            <div><strong>Domestic Air Waybill (e-AWB)</strong><p class="text-muted" style="font-size:0.9rem;">Contains shipper, consignee, piece count, actual &amp; chargeable mass, and declared routing hubs.</p></div>
+        <div class="af-doc-checklist-grid reveal-item" id="doc-dom-checklist">
+          <label class="af-doc-check-item">
+            <input type="checkbox" class="doc-dom-chk" />
+            <div><strong>Domestic Air Waybill (e-AWB)</strong><p>Contains shipper, consignee, piece count, actual &amp; chargeable mass, and declared routing hubs.</p></div>
           </label>
-          <label class="af-panel" style="display:flex;gap:1rem;align-items:flex-start;cursor:pointer;">
-            <input type="checkbox" class="doc-dom-chk" style="margin-top:0.3rem;" />
-            <div><strong>Itemized Packing List</strong><p class="text-muted" style="font-size:0.9rem;">Package-by-package dimension and content summary matched to barcode labels.</p></div>
+          <label class="af-doc-check-item">
+            <input type="checkbox" class="doc-dom-chk" />
+            <div><strong>Itemized Packing List</strong><p>Package-by-package dimension and content summary matched to barcode labels.</p></div>
           </label>
-          <label class="af-panel" style="display:flex;gap:1rem;align-items:flex-start;cursor:pointer;">
-            <input type="checkbox" class="doc-dom-chk" style="margin-top:0.3rem;" />
-            <div><strong>Known Shipper Security Declaration</strong><p class="text-muted" style="font-size:0.9rem;">Confirms cargo contains no undeclared explosives, pressurized canisters, or prohibited items.</p></div>
+          <label class="af-doc-check-item">
+            <input type="checkbox" class="doc-dom-chk" />
+            <div><strong>Known Shipper Security Declaration</strong><p>Confirms cargo contains no undeclared explosives, pressurized canisters, or prohibited items.</p></div>
           </label>
-          <label class="af-panel" style="display:flex;gap:1rem;align-items:flex-start;cursor:pointer;">
-            <input type="checkbox" class="doc-dom-chk" style="margin-top:0.3rem;" />
-            <div><strong>National Transit / Delivery Waybill (where required)</strong><p class="text-muted" style="font-size:0.9rem;">Regional tax movement manifest or electronic transit pass where mandated by domestic jurisdiction.</p></div>
+          <label class="af-doc-check-item">
+            <input type="checkbox" class="doc-dom-chk" />
+            <div><strong>National Transit / Delivery Waybill (where required)</strong><p>Regional tax movement manifest or electronic transit pass where mandated by domestic jurisdiction.</p></div>
           </label>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 3: International Shipping Documentation -->
-    <section class="af-section af-ed-band--white" aria-labelledby="doc-intl-title">
+    <!-- SECTION 3: International Shipping Documentation (Pure White Paper + Ruled 3x2 Document Matrix) -->
+    <section class="af-section af-doc-sec af-doc-sec--white" aria-labelledby="doc-intl-title">
+      <div class="af-doc-ribbon-bg" aria-hidden="true">
+        <svg viewBox="0 0 1440 480" preserveAspectRatio="xMidYMax slice">
+          <path d="M18,415 C160,415 310,410 345,355 C382,298 282,265 246,320 C214,370 320,382 470,220 L463,215 C325,352 248,342 268,308 C294,264 358,312 316,356 C276,396 140,400 18,402 Z" fill="#19A7DE" opacity="0.14"/>
+        </svg>
+      </div>
+
       <div class="af-container">
         <div class="af-section-header reveal-item">
           <div class="af-section-header__copy">
-            <span class="af-eyebrow">03 · INTERNATIONAL AIR FREIGHT DOCUMENTS</span>
+            <span class="af-eyebrow" style="background:#EFF8FD;">03 · INTERNATIONAL AIR FREIGHT DOCUMENTS</span>
             <h2 class="af-h2" id="doc-intl-title">Export, Commercial &amp; Customs Border Packet.</h2>
           </div>
           <button type="button" class="af-btn af-btn--primary af-btn--sm" id="doc-download-checklist">Download Checklist (.TXT)</button>
         </div>
 
-        <div class="af-form-grid-3 reveal-item">
-          <article class="af-panel">
-            <span class="af-mono text-orange" style="font-size:0.75rem;">DOC 01</span>
-            <h3 class="af-h3" style="margin-top:0.4rem;">Master / House AWB</h3>
-            <p class="text-muted" style="font-size:0.9rem;margin-top:0.4rem;">Contract of carriage issued digitally upon acceptance with standardized IATA 11-digit numbering.</p>
+        <div class="af-doc-dossier-grid reveal-item">
+          <article class="af-doc-dossier-cell">
+            <span class="af-doc-dossier-num">DOC 01</span>
+            <h3 class="af-h3">Master / House AWB</h3>
+            <p>Contract of carriage issued digitally upon acceptance with standardized IATA 11-digit numbering.</p>
           </article>
-          <article class="af-panel">
-            <span class="af-mono text-ice" style="font-size:0.75rem;">DOC 02</span>
-            <h3 class="af-h3" style="margin-top:0.4rem;">Commercial Invoice</h3>
-            <p class="text-muted" style="font-size:0.9rem;margin-top:0.4rem;">Detailed buyer/seller details, 6–10 digit HS tariff codes, unit values, currency, and selected Incoterms.</p>
+          <article class="af-doc-dossier-cell">
+            <span class="af-doc-dossier-num">DOC 02</span>
+            <h3 class="af-h3">Commercial Invoice</h3>
+            <p>Detailed buyer/seller details, 6–10 digit HS tariff codes, unit values, currency, and selected Incoterms.</p>
           </article>
-          <article class="af-panel">
-            <span class="af-mono text-orange" style="font-size:0.75rem;">DOC 03</span>
-            <h3 class="af-h3" style="margin-top:0.4rem;">Certificate of Origin</h3>
-            <p class="text-muted" style="font-size:0.9rem;margin-top:0.4rem;">Chamber-endorsed origin attestation when preferential duty treaties apply between origin and destination.</p>
+          <article class="af-doc-dossier-cell">
+            <span class="af-doc-dossier-num">DOC 03</span>
+            <h3 class="af-h3">Certificate of Origin</h3>
+            <p>Chamber-endorsed origin attestation when preferential duty treaties apply between origin and destination.</p>
           </article>
-          <article class="af-panel">
-            <span class="af-mono text-ice" style="font-size:0.75rem;">DOC 04</span>
-            <h3 class="af-h3" style="margin-top:0.4rem;">Export Customs Filing</h3>
-            <p class="text-muted" style="font-size:0.9rem;margin-top:0.4rem;">Authorized export declaration reference (e.g. AES/EX-1/Shipping Bill) prior to tarmac uplift.</p>
+          <article class="af-doc-dossier-cell">
+            <span class="af-doc-dossier-num">DOC 04</span>
+            <h3 class="af-h3">Export Customs Filing</h3>
+            <p>Authorized export declaration reference (e.g. AES/EX-1/Shipping Bill) prior to tarmac uplift.</p>
           </article>
-          <article class="af-panel">
-            <span class="af-mono text-orange" style="font-size:0.75rem;">DOC 05</span>
-            <h3 class="af-h3" style="margin-top:0.4rem;">Packing &amp; Weight List</h3>
-            <p class="text-muted" style="font-size:0.9rem;margin-top:0.4rem;">Net/gross mass per crate, wood pallet ISPM-15 fumigation stamp mark, and serial range.</p>
+          <article class="af-doc-dossier-cell">
+            <span class="af-doc-dossier-num">DOC 05</span>
+            <h3 class="af-h3">Packing &amp; Weight List</h3>
+            <p>Net/gross mass per crate, wood pallet ISPM-15 fumigation stamp mark, and serial range.</p>
           </article>
-          <article class="af-panel">
-            <span class="af-mono" style="font-size:0.75rem;color:var(--status-success);">DOC 06</span>
-            <h3 class="af-h3" style="margin-top:0.4rem;">Special Permits / DGD</h3>
-            <p class="text-muted" style="font-size:0.9rem;margin-top:0.4rem;">IATA Shipper’s Declaration for Dangerous Goods, health certificates, or dual-use export licenses where applicable.</p>
+          <article class="af-doc-dossier-cell">
+            <span class="af-doc-dossier-num" style="color:#0F5947;">DOC 06</span>
+            <h3 class="af-h3">Special Permits / DGD</h3>
+            <p>IATA Shipper’s Declaration for Dangerous Goods, health certificates, or dual-use export licenses where applicable.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 4: Customs & Regulatory Documentation Guidance -->
-    <section class="af-section af-ed-band--ice" aria-labelledby="doc-reg-title">
+    <!-- SECTION 4: Customs & Regulatory Documentation Guidance (Light Chalk + Tapered Cyan Loop + Commodity Matrix) -->
+    <section class="af-section af-doc-sec af-doc-sec--chalk" aria-labelledby="doc-reg-title">
+      <div class="af-doc-ribbon-bg" aria-hidden="true">
+        <svg viewBox="0 0 1440 460" preserveAspectRatio="xMidYMax slice">
+          <path d="M840,395 C960,395 1135,380 1190,305 C1245,230 1125,180 1075,260 C1030,332 1175,345 1335,140 L1327,134 C1180,316 1068,308 1098,255 C1132,196 1216,246 1166,304 C1116,362 960,378 840,382 Z" fill="#19A7DE" opacity="0.28"/>
+          <g transform="translate(1344 118) rotate(38)" opacity="0.48">
+            <path d="M0,-32 L5,-11 L32,6 L32,12 L5,3 L4,20 L13,27 L13,32 L0,27 L-13,32 L-13,27 L-4,20 L-5,3 L-32,12 L-32,6 L-5,-11 Z" fill="#19A7DE"/>
+          </g>
+        </svg>
+      </div>
+
       <div class="af-container">
         <div class="af-section-header reveal-item">
           <div class="af-section-header__copy">
@@ -141,12 +165,12 @@
           </div>
         </div>
 
-        <div class="af-panel af-panel--elevated reveal-item" id="doc-commodity-box" style="display:grid;gap:1rem;">
+        <div class="af-doc-advisory-sheet reveal-item" id="doc-commodity-box">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;">
             <h3 class="af-h3" id="comm-title">Precision Electronics &amp; Cleanroom Hardware</h3>
             <span class="af-badge af-badge--warning">VERIFY WITH DESTINATION CUSTOMS</span>
           </div>
-          <p class="text-muted" id="comm-body">
+          <p id="comm-body">
             Typically requires exact HS subheadings, serial number schedules on the Commercial Invoice, anti-static ESD packaging verification, and confirmation of whether integrated backup cells fall under UN3481 Section II limits.
           </p>
           <div class="af-alert af-alert--warning">
@@ -156,18 +180,18 @@
       </div>
     </section>
 
-    <!-- SECTION 5: Cargo Packaging, Labeling & Handling Requirements -->
-    <section class="af-section af-ed-band--white" id="doc-packaging" aria-labelledby="doc-pack-title">
+    <!-- SECTION 5: Cargo Packaging, Labeling & Handling Requirements (White Paper + Crate Marking Vector) -->
+    <section class="af-section af-doc-sec af-doc-sec--white" id="doc-packaging" aria-labelledby="doc-pack-title">
       <div class="af-container">
         <div class="af-section-header reveal-item">
           <div class="af-section-header__copy">
-            <span class="af-eyebrow">05 · CRATE ENGINEERING &amp; MARKING</span>
+            <span class="af-eyebrow" style="background:#EFF8FD;">05 · CRATE ENGINEERING &amp; MARKING</span>
             <h2 class="af-h2" id="doc-pack-title">Packaging, Strapping &amp; Airside Label Placement.</h2>
           </div>
         </div>
 
         <div class="af-editorial-split reveal-item">
-          <figure class="af-photo-frame" data-zoomable style="aspect-ratio:16/10;">
+          <figure class="af-photo-frame" data-zoomable style="aspect-ratio:16/10;border:1px solid rgba(11,33,61,0.16);box-shadow:0 18px 40px rgba(11,33,61,0.08);">
             <img src="../assets/images/docs-packing-crates.jpg" alt="Widebody cargo freighter operations with secured aviation containers and freight crating" decoding="async" />
             <figcaption class="af-photo-frame__caption">
               <span>ISPM-15 HEAT-TREATED CRATING &amp; ULD RESTRAINT</span>
@@ -175,38 +199,48 @@
             </figcaption>
           </figure>
 
-          <div class="af-panel af-panel--elevated" style="display:grid;gap:1.1rem;">
-            <span class="af-mono text-ice" style="font-size:0.75rem;">2D VECTOR CRATE LABELING BLUEPRINT</span>
+          <div class="af-doc-blueprint-card">
+            <span class="af-mono" style="font-size:0.75rem;color:#0B5E86;font-weight:700;">2D VECTOR CRATE LABELING BLUEPRINT</span>
             <svg viewBox="0 0 460 220" role="img" aria-label="Air Cargo Crate Marking and Handling Labels Guide" style="width:100%;height:auto;">
-              <rect x="30" y="34" width="210" height="150" rx="4" fill="#0B2034" stroke="#1769AA" stroke-width="1.8"/>
+              <rect x="30" y="34" width="210" height="150" rx="4" fill="#0B213D" stroke="#19A7DE" stroke-width="2"/>
               <rect x="48" y="54" width="84" height="46" rx="2" fill="#FFFFFF"/>
-              <text x="90" y="75" text-anchor="middle" fill="#102C46" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="700">AWB LABEL</text>
-              <text x="90" y="90" text-anchor="middle" fill="#A84F0B" font-family="IBM Plex Mono, monospace" font-size="8" font-weight="700">ANC → FRA</text>
+              <text x="90" y="75" text-anchor="middle" fill="#0B213D" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="700">AWB LABEL</text>
+              <text x="90" y="90" text-anchor="middle" fill="#C2380B" font-family="IBM Plex Mono, monospace" font-size="8" font-weight="700">ANC → FRA</text>
               <rect x="150" y="54" width="32" height="32" rx="2" fill="#F28C38"/>
-              <text x="166" y="74" text-anchor="middle" fill="#102C46" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700">↑↑</text>
+              <text x="166" y="74" text-anchor="middle" fill="#0B213D" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700">↑↑</text>
               <rect x="190" y="54" width="32" height="32" rx="2" fill="#8CCFF0"/>
-              <text x="206" y="74" text-anchor="middle" fill="#102C46" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="700">DRY</text>
-              <line x1="30" y1="145" x2="240" y2="145" stroke="#F28C38" stroke-width="4"/>
-              <text x="264" y="64" fill="#102C46" font-family="Manrope, sans-serif" font-size="12" font-weight="700">1. Dual-Side AWB Barcodes</text>
-              <text x="264" y="83" fill="#4C5B69" font-family="Manrope, sans-serif" font-size="10.5">Apply on 2 adjacent upright faces.</text>
-              <text x="264" y="114" fill="#102C46" font-family="Manrope, sans-serif" font-size="12" font-weight="700">2. Orientation &amp; ISO Marks</text>
-              <text x="264" y="133" fill="#4C5B69" font-family="Manrope, sans-serif" font-size="10.5">This Way Up + Keep Dry + Center Gravity.</text>
-              <text x="264" y="164" fill="#102C46" font-family="Manrope, sans-serif" font-size="12" font-weight="700">3. Cross-Strapped Pallet Base</text>
-              <text x="264" y="183" fill="#4C5B69" font-family="Manrope, sans-serif" font-size="10.5">4-way forklift clearance + ISPM-15 stamp.</text>
+              <text x="206" y="74" text-anchor="middle" fill="#0B213D" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="700">DRY</text>
+              <line x1="30" y1="145" x2="240" y2="145" stroke="#19A7DE" stroke-width="4"/>
+              <text x="264" y="64" fill="#0B213D" font-family="Manrope, sans-serif" font-size="12" font-weight="700">1. Dual-Side AWB Barcodes</text>
+              <text x="264" y="83" fill="#41556B" font-family="Manrope, sans-serif" font-size="10.5">Apply on 2 adjacent upright faces.</text>
+              <text x="264" y="114" fill="#0B213D" font-family="Manrope, sans-serif" font-size="12" font-weight="700">2. Orientation &amp; ISO Marks</text>
+              <text x="264" y="133" fill="#41556B" font-family="Manrope, sans-serif" font-size="10.5">This Way Up + Keep Dry + Center Gravity.</text>
+              <text x="264" y="164" fill="#0B213D" font-family="Manrope, sans-serif" font-size="12" font-weight="700">3. Cross-Strapped Pallet Base</text>
+              <text x="264" y="183" fill="#41556B" font-family="Manrope, sans-serif" font-size="10.5">4-way forklift clearance + ISPM-15 stamp.</text>
             </svg>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 6: Documentation Assistance & Support Enquiry -->
-    <section class="af-section af-ed-band--grey" aria-labelledby="doc-help-title">
+    <!-- SECTION 6: Documentation Assistance & Support Enquiry (Signature Light Chalk Canvas + Continuous Tapered Cyan Loop Jet) -->
+    <section class="af-section af-doc-sec af-doc-sec--panorama" aria-labelledby="doc-help-title">
+      <div class="af-doc-ribbon-bg" aria-hidden="true">
+        <svg viewBox="0 0 1440 520" preserveAspectRatio="xMidYMax slice">
+          <!-- Continuous Variable-Width Tapered Cyan Contrail Loop + Cyan Jet Silhouette (Directly echoing Visual Reference) -->
+          <path d="M90,262 C330,262 630,264 760,342 C875,412 790,510 610,502 C435,495 345,380 420,255 C485,148 635,98 765,58 L759,48 C610,92 448,148 386,258 C312,390 425,512 612,516 C815,520 912,410 780,326 C645,240 345,244 102,242 Z" fill="#19A7DE"/>
+          <g transform="translate(776 50) rotate(52)">
+            <path d="M0,-44 L7,-16 L46,10 L46,18 L7,4 L5,28 L17,38 L17,44 L0,38 L-17,44 L-17,38 L-5,28 L-7,4 L-46,18 L-46,10 L-7,-16 Z" fill="#19A7DE"/>
+          </g>
+        </svg>
+      </div>
+
       <div class="af-container">
         <div class="af-editorial-split reveal-item" style="align-items:start;">
-          <div style="display:grid;gap:1rem;">
-            <span class="af-eyebrow">06 · DOCUMENTATION DESK SUPPORT</span>
+          <div class="af-doc-support-card">
+            <span class="af-eyebrow" style="background:#EFF8FD;">06 · DOCUMENTATION DESK SUPPORT</span>
             <h2 class="af-h2" id="doc-help-title">Unsure About DGR Or Customs Declarations?</h2>
-            <p class="af-lead">Send your draft packing list or commodity HS classification to our pre-flight documentation specialists before tendering freight to the terminal.</p>
+            <p class="af-lead" style="margin:0;">Send your draft packing list or commodity HS classification to our pre-flight documentation specialists before tendering freight to the terminal.</p>
             <div style="display:flex;gap:0.85rem;flex-wrap:wrap;">
               <a class="af-btn af-btn--primary" href="./contact.html?topic=Customs%20Desk">Ask Documentation Desk</a>
               <a class="af-btn af-btn--glass" href="./booking.html">Proceed To Booking</a>
