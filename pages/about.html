@@ -9,18 +9,19 @@
   <link rel="icon" type="image/x-icon" href="../favicon.ico" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@800;900&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../assets/css/tokens.css" />
   <link rel="stylesheet" href="../assets/css/global.css" />
   <link rel="stylesheet" href="../assets/css/pages.css" />
+  <link rel="stylesheet" href="../assets/css/editorial-pages.css" />
 </head>
-<body>
+<body class="af-editorial-page">
   <a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="af-header" id="af-header"></header>
 
   <main id="main-content">
     <!-- SECTION 1: Brand Introduction & Aviation Identity -->
-    <section class="af-page-hero" aria-label="About AeroFreight Brand Manifesto">
+    <section class="af-page-hero af-ed-hero--cover" aria-label="About AeroFreight Brand Manifesto">
       <div class="af-page-hero__bg">
         <img src="../assets/images/about-hero-hangar.jpg" alt="Widebody AeroFreight aircraft silhouette inside dark architectural steel hangar" />
       </div>
@@ -45,7 +46,7 @@
     </section>
 
     <!-- SECTION 2: Company Story & Logistics Expertise -->
-    <section class="af-section af-section--navy" aria-labelledby="about-story-title">
+    <section class="af-section af-ed-band--white" aria-labelledby="about-story-title">
       <div class="af-container">
         <div class="af-editorial-split reveal-item" style="margin-bottom:2.8rem;">
           <div style="display:grid;gap:1.1rem;">
@@ -90,7 +91,7 @@
     </section>
 
     <!-- SECTION 3: Global Air Transportation Capabilities (Interactive 3D WebGL Cutaway + Fleet Specs) -->
-    <section class="af-section af-section--void" aria-labelledby="about-fleet-title">
+    <section class="af-section af-ed-band--navy" aria-labelledby="about-fleet-title">
       <div class="af-container">
         <div class="af-section-header reveal-item">
           <div class="af-section-header__copy">
@@ -150,7 +151,7 @@
     </section>
 
     <!-- SECTION 4: Cargo Infrastructure & Operational Processes (2D SVG Blueprint + Warehouse Photography) -->
-    <section class="af-section af-section--atlantic" aria-labelledby="about-infra-title">
+    <section class="af-section af-ed-band--grey" aria-labelledby="about-infra-title">
       <div class="af-container">
         <div class="af-section-header reveal-item">
           <div class="af-section-header__copy">
@@ -178,30 +179,30 @@
                   <stop offset="100%" stop-color="#FF5A1F" />
                 </linearGradient>
               </defs>
-              <path d="M40 110 H520" stroke="url(#flowGrad)" stroke-width="3" stroke-dasharray="7 6" fill="none" />
+              <path d="M40 110 H520" stroke="#1769AA" stroke-width="2.5" stroke-dasharray="6 5" fill="none" />
               <g>
-                <rect x="18" y="54" width="110" height="112" rx="14" fill="rgba(14,29,53,0.9)" stroke="#6FD6FF" stroke-width="1.5"/>
-                <text x="73" y="88" text-anchor="middle" fill="#6FD6FF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">01 DOCK</text>
-                <text x="73" y="112" text-anchor="middle" fill="#F4F7FB" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">Laser Cubing</text>
-                <text x="73" y="132" text-anchor="middle" fill="#8EA3BE" font-family="Plus Jakarta Sans, sans-serif" font-size="10">AWB Scan</text>
+                <rect x="18" y="54" width="110" height="112" rx="3" fill="#FFFFFF" stroke="#1769AA" stroke-width="1.6"/>
+                <text x="73" y="88" text-anchor="middle" fill="#1769AA" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700">01 DOCK</text>
+                <text x="73" y="112" text-anchor="middle" fill="#102C46" font-family="Manrope, sans-serif" font-size="12" font-weight="700">Laser Cubing</text>
+                <text x="73" y="132" text-anchor="middle" fill="#4C5B69" font-family="Manrope, sans-serif" font-size="10">AWB Scan</text>
               </g>
               <g>
-                <rect x="154" y="54" width="110" height="112" rx="14" fill="rgba(14,29,53,0.9)" stroke="rgba(200,211,227,0.4)" stroke-width="1.5"/>
-                <text x="209" y="88" text-anchor="middle" fill="#FF7847" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">02 SCREEN</text>
-                <text x="209" y="112" text-anchor="middle" fill="#F4F7FB" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">Dual X-Ray</text>
-                <text x="209" y="132" text-anchor="middle" fill="#8EA3BE" font-family="Plus Jakarta Sans, sans-serif" font-size="10">DGR Verify</text>
+                <rect x="154" y="54" width="110" height="112" rx="3" fill="#FFFFFF" stroke="#102C46" stroke-opacity="0.35" stroke-width="1.5"/>
+                <text x="209" y="88" text-anchor="middle" fill="#A84F0B" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700">02 SCREEN</text>
+                <text x="209" y="112" text-anchor="middle" fill="#102C46" font-family="Manrope, sans-serif" font-size="12" font-weight="700">Dual X-Ray</text>
+                <text x="209" y="132" text-anchor="middle" fill="#4C5B69" font-family="Manrope, sans-serif" font-size="10">DGR Verify</text>
               </g>
               <g>
-                <rect x="290" y="54" width="110" height="112" rx="14" fill="rgba(14,29,53,0.9)" stroke="rgba(200,211,227,0.4)" stroke-width="1.5"/>
-                <text x="345" y="88" text-anchor="middle" fill="#6FD6FF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">03 BUILD</text>
-                <text x="345" y="112" text-anchor="middle" fill="#F4F7FB" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">ULD Contour</text>
-                <text x="345" y="132" text-anchor="middle" fill="#8EA3BE" font-family="Plus Jakarta Sans, sans-serif" font-size="10">ETV Buffer</text>
+                <rect x="290" y="54" width="110" height="112" rx="3" fill="#FFFFFF" stroke="#102C46" stroke-opacity="0.35" stroke-width="1.5"/>
+                <text x="345" y="88" text-anchor="middle" fill="#1769AA" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700">03 BUILD</text>
+                <text x="345" y="112" text-anchor="middle" fill="#102C46" font-family="Manrope, sans-serif" font-size="12" font-weight="700">ULD Contour</text>
+                <text x="345" y="132" text-anchor="middle" fill="#4C5B69" font-family="Manrope, sans-serif" font-size="10">ETV Buffer</text>
               </g>
               <g>
-                <rect x="426" y="54" width="116" height="112" rx="14" fill="rgba(255,90,31,0.16)" stroke="#FF5A1F" stroke-width="1.8"/>
-                <text x="484" y="88" text-anchor="middle" fill="#FF5A1F" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">04 RAMP</text>
-                <text x="484" y="112" text-anchor="middle" fill="#F4F7FB" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">Nose Load</text>
-                <text x="484" y="132" text-anchor="middle" fill="#F4F7FB" font-family="Plus Jakarta Sans, sans-serif" font-size="10">Main Deck Lock</text>
+                <rect x="426" y="54" width="116" height="112" rx="3" fill="#102C46" stroke="#F28C38" stroke-width="2"/>
+                <text x="484" y="88" text-anchor="middle" fill="#F28C38" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700">04 RAMP</text>
+                <text x="484" y="112" text-anchor="middle" fill="#FFFFFF" font-family="Manrope, sans-serif" font-size="12" font-weight="700">Nose Load</text>
+                <text x="484" y="132" text-anchor="middle" fill="#8CCFF0" font-family="Manrope, sans-serif" font-size="10">Main Deck Lock</text>
               </g>
             </svg>
             <p class="text-muted" style="font-size:0.94rem;">
@@ -213,7 +214,7 @@
     </section>
 
     <!-- SECTION 5: Safety, Reliability & Service Commitments -->
-    <section class="af-section af-section--halo" aria-labelledby="about-safety-title">
+    <section class="af-section af-ed-band--white" aria-labelledby="about-safety-title">
       <div class="af-container">
         <div class="af-section-header reveal-item">
           <div class="af-section-header__copy">
@@ -252,11 +253,11 @@
             <h3 class="af-h3">100% Electronic Audit Trail</h3>
             <p class="text-muted">Every weight calibration, temperature log, customs manifest, and custody handoff is timestamped under immutable flight records accessible from your customer dashboard.</p>
             <div class="af-telemetry-grid">
-              <div class="af-telemetry-stat" style="background:var(--bg-void);">
+              <div class="af-telemetry-stat">
                 <small>Claims Ratio</small>
                 <strong>&lt; 0.04%</strong>
               </div>
-              <div class="af-telemetry-stat" style="background:var(--bg-void);">
+              <div class="af-telemetry-stat">
                 <small>Customs Pre-Clear</small>
                 <strong>96.8%</strong>
               </div>
@@ -267,9 +268,9 @@
     </section>
 
     <!-- SECTION 6: Partnership & Business Enquiry CTA -->
-    <section class="af-section af-section--navy" aria-labelledby="about-cta-title">
+    <section class="af-section af-ed-band--ice" aria-labelledby="about-cta-title">
       <div class="af-container">
-        <div class="af-panel af-panel--elevated reveal-item" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:clamp(1.1rem,3vw,2rem);padding:clamp(1.15rem,4vw,3.5rem);border-left:5px solid var(--accent-primary);">
+        <div class="af-panel af-panel--elevated reveal-item" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:clamp(1.1rem,3vw,2rem);padding:clamp(1.25rem,4vw,3.4rem);border-left:5px solid var(--av-blue);">
           <div style="max-width:660px;display:grid;gap:0.85rem;">
             <span class="af-eyebrow">06 · ENTERPRISE BLOCK-SPACE &amp; CHARTER</span>
             <h2 class="af-h2" id="about-cta-title">Partner With AeroFreight For Guaranteed Seasonal Lift.</h2>

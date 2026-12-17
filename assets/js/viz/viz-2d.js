@@ -334,10 +334,11 @@
       const values = [42.5, 58.0, 51.4, 67.8, 74.2, 62.6, Math.round((48 + liveExtraTons) * 10) / 10];
       const maxVal = Math.max(...values, 85);
 
-      const isLight = document.documentElement.getAttribute('data-theme') === 'light';
-      const labelColor = isLight ? '#4A5D78' : '#8EA3BE';
+      const isEditorial = document.body.classList.contains('af-editorial-page') || document.body.classList.contains('af-home-editorial');
+      const isLight = isEditorial || document.documentElement.getAttribute('data-theme') === 'light';
+      const labelColor = isEditorial ? '#4C5B69' : isLight ? '#4A5D78' : '#8EA3BE';
 
-      ctx.strokeStyle = isLight ? 'rgba(8,18,33,0.16)' : 'rgba(200,211,227,0.18)';
+      ctx.strokeStyle = isEditorial ? 'rgba(16, 44, 70, 0.16)' : isLight ? 'rgba(8,18,33,0.16)' : 'rgba(200,211,227,0.18)';
       ctx.lineWidth = 1 * dpr;
       ctx.beginPath();
       ctx.moveTo(pad.l, pad.t + plotH);
@@ -355,15 +356,15 @@
         pts.push([x + barW * 0.5, y]);
 
         const grad = ctx.createLinearGradient(0, y, 0, pad.t + plotH);
-        grad.addColorStop(0, '#FF5A1F');
-        grad.addColorStop(1, 'rgba(255, 90, 31, 0.22)');
+        grad.addColorStop(0, isEditorial ? '#1769AA' : '#FF5A1F');
+        grad.addColorStop(1, isEditorial ? 'rgba(23, 105, 170, 0.18)' : 'rgba(255, 90, 31, 0.22)');
         ctx.fillStyle = grad;
         ctx.beginPath();
-        ctx.roundRect ? ctx.roundRect(x, y, barW, barH, [6 * dpr, 6 * dpr, 0, 0]) : ctx.rect(x, y, barW, barH);
+        ctx.roundRect ? ctx.roundRect(x, y, barW, barH, [3 * dpr, 3 * dpr, 0, 0]) : ctx.rect(x, y, barW, barH);
         ctx.fill();
 
-        ctx.font = `600 ${Math.round(10 * dpr)}px "JetBrains Mono", monospace`;
-        ctx.fillStyle = labelColor;
+        ctx.font = `600 ${Math.round(10 * dpr)}px "IBM Plex Mono", "JetBrains Mono", monospace`;
+        ctx.fillStyle = isEditorial ? '#102C46' : labelColor;
         ctx.textAlign = 'center';
         ctx.fillText(labels[i], x + barW * 0.5, h - 10 * dpr);
         ctx.fillText(`${v}t`, x + barW * 0.5, y - 6 * dpr);
@@ -374,14 +375,14 @@
         if (i === 0) ctx.moveTo(px, py);
         else ctx.lineTo(px, py);
       });
-      ctx.strokeStyle = '#6FD6FF';
+      ctx.strokeStyle = isEditorial ? '#F28C38' : '#6FD6FF';
       ctx.lineWidth = 2 * dpr;
       ctx.stroke();
 
       pts.forEach(([px, py]) => {
         ctx.beginPath();
         ctx.arc(px, py, 3.5 * dpr, 0, Math.PI * 2);
-        ctx.fillStyle = '#6FD6FF';
+        ctx.fillStyle = isEditorial ? '#F28C38' : '#6FD6FF';
         ctx.fill();
       });
     },
@@ -396,11 +397,12 @@
       canvas.height = h;
       ctx.clearRect(0, 0, w, h);
 
+      const isEditorial = document.body.classList.contains('af-editorial-page') || document.body.classList.contains('af-home-editorial');
       const groups = [
-        { label: 'Airborne / Transit', count: 0, color: '#FF5A1F' },
-        { label: 'Clearance / Final', count: 0, color: '#6FD6FF' },
-        { label: 'Pre-Departure', count: 0, color: '#F5A623' },
-        { label: 'Delivered', count: 0, color: '#22C58B' }
+        { label: 'Airborne / Transit', count: 0, color: isEditorial ? '#F28C38' : '#FF5A1F' },
+        { label: 'Clearance / Final', count: 0, color: isEditorial ? '#1769AA' : '#6FD6FF' },
+        { label: 'Pre-Departure', count: 0, color: isEditorial ? '#4C8DC2' : '#F5A623' },
+        { label: 'Delivered', count: 0, color: isEditorial ? '#156150' : '#22C58B' }
       ];
 
       bookings.forEach((b) => {
@@ -429,13 +431,13 @@
         }
       });
 
-      const isLight = document.documentElement.getAttribute('data-theme') === 'light';
-      ctx.fillStyle = isLight ? '#081221' : '#F4F7FB';
-      ctx.font = `800 ${Math.round(22 * dpr)}px "Syne", sans-serif`;
+      const isLight = isEditorial || document.documentElement.getAttribute('data-theme') === 'light';
+      ctx.fillStyle = isEditorial ? '#102C46' : isLight ? '#081221' : '#F4F7FB';
+      ctx.font = `800 ${Math.round(24 * dpr)}px "${isEditorial ? 'Barlow Condensed' : 'Syne'}", sans-serif`;
       ctx.textAlign = 'center';
       ctx.fillText(String(bookings.length), cx, cy + 5 * dpr);
-      ctx.font = `600 ${Math.round(9 * dpr)}px "JetBrains Mono", monospace`;
-      ctx.fillStyle = isLight ? '#586C86' : '#8EA3BE';
+      ctx.font = `600 ${Math.round(9 * dpr)}px "IBM Plex Mono", "JetBrains Mono", monospace`;
+      ctx.fillStyle = isEditorial ? '#4C5B69' : isLight ? '#586C86' : '#8EA3BE';
       ctx.fillText('AWBs', cx, cy + 20 * dpr);
 
       groups.forEach((g, idx) => {
@@ -447,8 +449,8 @@
         ctx.fill();
 
         ctx.textAlign = 'left';
-        ctx.font = `600 ${Math.round(10.5 * dpr)}px "Plus Jakarta Sans", sans-serif`;
-        ctx.fillStyle = isLight ? '#2D4059' : '#D5E0F0';
+        ctx.font = `600 ${Math.round(10.5 * dpr)}px "${isEditorial ? 'Manrope' : 'Plus Jakarta Sans'}", sans-serif`;
+        ctx.fillStyle = isEditorial ? '#202B35' : isLight ? '#2D4059' : '#D5E0F0';
         ctx.fillText(`${g.label} (${g.count})`, lx + 12 * dpr, ly + 4 * dpr);
       });
     }

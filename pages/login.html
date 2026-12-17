@@ -9,18 +9,19 @@
   <link rel="icon" type="image/x-icon" href="../favicon.ico" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@800;900&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../assets/css/tokens.css" />
   <link rel="stylesheet" href="../assets/css/global.css" />
   <link rel="stylesheet" href="../assets/css/pages.css" />
+  <link rel="stylesheet" href="../assets/css/editorial-pages.css" />
 </head>
-<body>
+<body class="af-editorial-page">
   <a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="af-header" id="af-header"></header>
 
   <main id="main-content">
     <!-- SECTION 1: Aviation-Inspired Authentication Introduction -->
-    <section class="af-page-hero" aria-label="AeroFreight Flight Portal Introduction">
+    <section class="af-page-hero af-ed-hero--cover" aria-label="AeroFreight Flight Portal Introduction">
       <div class="af-page-hero__bg">
         <img src="../assets/images/auth-login-ramp.jpg" alt="Widebody cargo flight deck avionics glowing against deep Atlantic night sky" />
       </div>
@@ -44,7 +45,7 @@
     </section>
 
       <!-- SECTION 2: Customer Login Form -->
-      <section class="af-section af-section--navy" aria-labelledby="login-form-title">
+      <section class="af-section af-ed-band--white" aria-labelledby="login-form-title">
         <div class="af-container af-container--narrow">
           <form id="af-login-form" novalidate class="af-panel af-panel--elevated reveal-item" style="display:grid;gap:1.3rem;">
             <div>
@@ -70,7 +71,7 @@
       </section>
 
       <!-- SECTION 3: Password Visibility Control & Remember-Me Option -->
-      <section class="af-section af-section--compact af-section--void" aria-labelledby="login-ctrl-title">
+      <section class="af-section af-section--compact af-ed-band--grey" aria-labelledby="login-ctrl-title">
         <div class="af-container af-container--narrow">
           <div class="af-panel reveal-item" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;">
             <div>
@@ -89,7 +90,7 @@
       </section>
 
       <!-- SECTION 4: Form Validation, Error States & Submission -->
-      <section class="af-section af-section--compact af-section--atlantic" aria-labelledby="login-status-title">
+      <section class="af-section af-section--compact af-ed-band--ice" aria-labelledby="login-status-title">
         <div class="af-container af-container--narrow">
           <div class="af-panel af-panel--elevated reveal-item" style="display:grid;gap:1.1rem;">
             <span class="af-mono text-orange" style="font-size:0.74rem;">04 · VALIDATION &amp; PORTAL LAUNCH</span>
@@ -106,7 +107,7 @@
       </section>
 
     <!-- SECTION 5: Password Recovery Navigation -->
-    <section class="af-section af-section--halo" aria-labelledby="login-recover-title">
+    <section class="af-section af-ed-band--white" aria-labelledby="login-recover-title">
       <div class="af-container af-container--narrow">
         <div class="af-panel reveal-item" style="display:grid;gap:1rem;">
           <span class="af-eyebrow">05 · CREDENTIAL RECOVERY</span>
@@ -123,7 +124,7 @@
     </section>
 
     <!-- SECTION 6: Signup & Customer Support Links -->
-    <section class="af-section af-section--navy" aria-labelledby="login-links-title">
+    <section class="af-section af-ed-band--navy" aria-labelledby="login-links-title">
       <div class="af-container af-container--narrow">
         <div class="af-form-grid-2 reveal-item">
           <article class="af-panel af-panel--elevated" style="display:grid;gap:0.8rem;">

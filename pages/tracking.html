@@ -9,18 +9,19 @@
   <link rel="icon" type="image/x-icon" href="../favicon.ico" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@800;900&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../assets/css/tokens.css" />
   <link rel="stylesheet" href="../assets/css/global.css" />
   <link rel="stylesheet" href="../assets/css/pages.css" />
+  <link rel="stylesheet" href="../assets/css/editorial-pages.css" />
 </head>
-<body>
+<body class="af-editorial-page">
   <a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="af-header" id="af-header"></header>
 
   <main id="main-content">
     <!-- SECTION 1: Tracking Hero with Prominent AWB Search -->
-    <section class="af-page-hero" aria-label="Shipment Tracking Search">
+    <section class="af-page-hero af-ed-hero--radar" aria-label="Shipment Tracking Search">
       <div class="af-page-hero__bg">
         <img src="../assets/images/tracking-hero-tower.jpg" alt="Airport air traffic control tower overlooking illuminated night cargo runways" />
       </div>
@@ -48,7 +49,7 @@
     </section>
 
     <!-- SECTION 2: Shipment Overview & Booking Information -->
-    <section class="af-section af-section--navy" id="trk-overview-section" aria-labelledby="trk-overview-title">
+    <section class="af-section af-ed-band--white" id="trk-overview-section" aria-labelledby="trk-overview-title">
       <div class="af-container">
         <div id="trk-not-found" class="af-alert af-alert--danger" style="display:none;margin-bottom:1.5rem;">
           <div>
@@ -95,7 +96,7 @@
     </section>
 
     <!-- SECTION 3: Visual Shipment Journey Timeline (All 9 Required Milestones + SVG Altitude Arc) -->
-    <section class="af-section af-section--void" aria-labelledby="trk-timeline-title">
+    <section class="af-section af-ed-band--grey" aria-labelledby="trk-timeline-title">
       <div class="af-container">
         <div class="af-section-header reveal-item">
           <div class="af-section-header__copy">
@@ -115,7 +116,7 @@
     </section>
 
     <!-- SECTION 4: Current Shipment Status & Latest Update -->
-    <section class="af-section af-section--atlantic" aria-labelledby="trk-status-title">
+    <section class="af-section af-ed-band--white" aria-labelledby="trk-status-title">
       <div class="af-container">
         <div class="af-editorial-split reveal-item" style="align-items:start;">
           <div class="af-panel af-panel--elevated" style="display:grid;gap:1.2rem;border-left:4px solid var(--accent-primary);">
@@ -126,19 +127,19 @@
             </div>
             <p class="af-lead" id="trk-latest-note">Cruising 495 kts; active telemetry nominal (+4.1°C).</p>
             <div class="af-telemetry-grid">
-              <div class="af-telemetry-stat" style="background:var(--bg-void);">
+              <div class="af-telemetry-stat">
                 <small>Last Checkpoint</small>
                 <strong id="trk-latest-loc">Polar Corridor · FL370</strong>
               </div>
-              <div class="af-telemetry-stat" style="background:var(--bg-void);">
+              <div class="af-telemetry-stat">
                 <small>Timestamp (UTC)</small>
                 <strong id="trk-latest-time">2026-12-11 02:15 UTC</strong>
               </div>
-              <div class="af-telemetry-stat" style="background:var(--bg-void);">
+              <div class="af-telemetry-stat">
                 <small>Thermal Hold Sensor</small>
                 <strong id="trk-sensor-temp">+4.1°C</strong>
               </div>
-              <div class="af-telemetry-stat" style="background:var(--bg-void);">
+              <div class="af-telemetry-stat">
                 <small>Peak Shock Axis</small>
                 <strong id="trk-sensor-shock">0.08 G</strong>
               </div>
@@ -154,7 +155,7 @@
     </section>
 
     <!-- SECTION 5: Flight, Transit & Delivery Information -->
-    <section class="af-section af-section--halo" aria-labelledby="trk-flight-title">
+    <section class="af-section af-ed-band--navy" aria-labelledby="trk-flight-title">
       <div class="af-container">
         <div class="af-section-header reveal-item">
           <div class="af-section-header__copy">
@@ -179,17 +180,17 @@
           </article>
 
           <article class="af-panel af-panel--elevated" style="display:grid;gap:0.55rem;">
-            <span class="af-mono" style="font-size:0.76rem;color:var(--status-success);">CUSTOMS &amp; POD PROTOCOL</span>
+            <span class="af-mono" style="font-size:0.76rem;color:#6EE7B7;">CUSTOMS &amp; POD PROTOCOL</span>
             <h3 class="af-h3">Digital Pre-Clearance</h3>
             <p class="text-muted">Final release requires consignee airside ID match or bonded broker authorization upon destination gate offload.</p>
-            <a href="./documentation.html" style="color:var(--accent-primary);font-weight:700;font-size:0.9rem;">Check Clearance Checklist →</a>
+            <a href="./documentation.html" style="color:var(--av-sky);font-weight:700;font-size:0.9rem;">Check Clearance Checklist →</a>
           </article>
         </div>
       </div>
     </section>
 
     <!-- SECTION 6: Tracking Assistance & Support CTA -->
-    <section class="af-section af-section--navy" aria-labelledby="trk-help-title">
+    <section class="af-section af-ed-band--ice" aria-labelledby="trk-help-title">
       <div class="af-container">
         <div class="af-editorial-split reveal-item" style="align-items:start;">
           <div style="display:grid;gap:1rem;">

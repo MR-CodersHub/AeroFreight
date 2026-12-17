@@ -16,23 +16,32 @@
     const px = inv * inv * 70 + 2 * inv * t * 410 + t * t * 750;
     const py = inv * inv * 115 + 2 * inv * t * 10 + t * t * 115;
 
+    const isEditorial = document.body.classList.contains('af-editorial-page');
+    const railBase = isEditorial ? 'rgba(16,44,70,0.16)' : 'rgba(200,211,227,0.18)';
+    const railRest = isEditorial ? 'rgba(23,105,170,0.22)' : 'rgba(111,214,255,0.22)';
+    const labelColor = isEditorial ? '#102C46' : '#F4F7FB';
+    const destFill = milestoneIdx >= 5 ? (isEditorial ? '#156150' : '#22C58B') : (isEditorial ? '#1769AA' : '#6FD6FF');
+    const origFill = isEditorial ? '#156150' : '#22C58B';
+    const dotFill = isEditorial ? '#F28C38' : '#FF5A1F';
+    const glowFill = isEditorial ? 'rgba(242,140,56,0.28)' : 'rgba(255,90,31,0.25)';
+
     svg.innerHTML = `
       <defs>
         <linearGradient id="trkArcGrad" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stop-color="#22C58B" />
-          <stop offset="${Math.round(progress * 100)}%" stop-color="#FF5A1F" />
-          <stop offset="100%" stop-color="rgba(111,214,255,0.22)" />
+          <stop offset="0%" stop-color="${origFill}" />
+          <stop offset="${Math.round(progress * 100)}%" stop-color="${dotFill}" />
+          <stop offset="100%" stop-color="${railRest}" />
         </linearGradient>
       </defs>
-      <path d="M70 115 Q410 10 750 115" fill="none" stroke="rgba(200,211,227,0.18)" stroke-width="3" stroke-dasharray="6 6"/>
+      <path d="M70 115 Q410 10 750 115" fill="none" stroke="${railBase}" stroke-width="3" stroke-dasharray="6 6"/>
       <path d="M70 115 Q410 10 750 115" fill="none" stroke="url(#trkArcGrad)" stroke-width="4" stroke-linecap="round"/>
-      <circle cx="70" cy="115" r="8" fill="#22C58B"/>
-      <circle cx="750" cy="115" r="8" fill="${milestoneIdx >= 5 ? '#22C58B' : '#6FD6FF'}"/>
-      <text x="70" y="138" text-anchor="middle" fill="#F4F7FB" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">${origin}</text>
-      <text x="750" y="138" text-anchor="middle" fill="#F4F7FB" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">${destination}</text>
+      <circle cx="70" cy="115" r="8" fill="${origFill}"/>
+      <circle cx="750" cy="115" r="8" fill="${destFill}"/>
+      <text x="70" y="138" text-anchor="middle" fill="${labelColor}" font-family="IBM Plex Mono, JetBrains Mono, monospace" font-size="13" font-weight="700">${origin}</text>
+      <text x="750" y="138" text-anchor="middle" fill="${labelColor}" font-family="IBM Plex Mono, JetBrains Mono, monospace" font-size="13" font-weight="700">${destination}</text>
       <g transform="translate(${px.toFixed(1)}, ${py.toFixed(1)})">
-        <circle r="13" fill="rgba(255,90,31,0.25)"/>
-        <circle r="6" fill="#FF5A1F"/>
+        <circle r="13" fill="${glowFill}"/>
+        <circle r="6" fill="${dotFill}"/>
       </g>
     `;
   }
@@ -87,7 +96,7 @@
       .reverse()
       .map(
         (ev) => `
-        <div class="af-panel" style="padding:0.9rem 1rem;background:var(--bg-void);">
+        <div class="af-panel af-trk-event-row" style="padding:0.95rem 1.05rem;">
           <div style="display:flex;justify-content:space-between;gap:0.5rem;flex-wrap:wrap;">
             <strong class="text-orange" style="font-size:0.88rem;">${AF.escapeHtml(ev.status)}</strong>
             <span class="af-mono text-muted" style="font-size:0.74rem;">${AF.escapeHtml(ev.time)}</span>

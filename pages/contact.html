@@ -9,18 +9,19 @@
   <link rel="icon" type="image/x-icon" href="../favicon.ico" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@800;900&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../assets/css/tokens.css" />
   <link rel="stylesheet" href="../assets/css/global.css" />
   <link rel="stylesheet" href="../assets/css/pages.css" />
+  <link rel="stylesheet" href="../assets/css/editorial-pages.css" />
 </head>
-<body>
+<body class="af-editorial-page">
   <a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="af-header" id="af-header"></header>
 
   <main id="main-content">
     <!-- SECTION 1: Creative Contact Hero -->
-    <section class="af-page-hero" aria-label="Contact AeroFreight Operations">
+    <section class="af-page-hero af-ed-hero--cover" aria-label="Contact AeroFreight Operations">
       <div class="af-page-hero__bg">
         <img src="../assets/images/contact-hero-tower.jpg" alt="Airport air traffic control tower silhouetted against warm sunset sky" />
       </div>
@@ -41,7 +42,7 @@
     </section>
 
     <!-- SECTION 2: Global Office & Logistics Contact Information -->
-    <section class="af-section af-section--navy" aria-labelledby="cnt-hubs-title">
+    <section class="af-section af-ed-band--navy" aria-labelledby="cnt-hubs-title">
       <div class="af-container">
         <div class="af-section-header reveal-item">
           <div class="af-section-header__copy">
@@ -84,7 +85,7 @@
     </section>
 
     <!-- SECTION 3: Shipment Enquiry Form -->
-    <section class="af-section af-section--void" aria-labelledby="cnt-form-title">
+    <section class="af-section af-ed-band--white" aria-labelledby="cnt-form-title">
       <div class="af-container">
         <div class="af-editorial-split reveal-item" style="align-items:start;">
           <form class="af-panel af-panel--elevated" id="contact-enquiry-form" novalidate style="display:grid;gap:1.1rem;">
@@ -138,11 +139,11 @@
               Every message filed through this operations form generates a demonstration ticket ID stored locally in browser state and routes to the relevant cargo desk.
             </p>
             <div class="af-telemetry-grid">
-              <div class="af-telemetry-stat" style="background:var(--bg-void);">
+              <div class="af-telemetry-stat">
                 <small>AOG / NFO Desk</small>
                 <strong>&lt; 15 Minutes</strong>
               </div>
-              <div class="af-telemetry-stat" style="background:var(--bg-void);">
+              <div class="af-telemetry-stat">
                 <small>Charter &amp; Contracts</small>
                 <strong>&lt; 2 Hours</strong>
               </div>
@@ -153,7 +154,7 @@
     </section>
 
     <!-- SECTION 4: Customer Service & Cargo Assistance Channels -->
-    <section class="af-section af-section--atlantic" aria-labelledby="cnt-channels-title">
+    <section class="af-section af-ed-band--grey" aria-labelledby="cnt-channels-title">
       <div class="af-container">
         <div class="af-section-header reveal-item">
           <div class="af-section-header__copy">
@@ -183,24 +184,24 @@
     </section>
 
     <!-- SECTION 5: Office Location, Business Hours & Location Visualization -->
-    <section class="af-section af-section--halo" aria-labelledby="cnt-loc-title">
+    <section class="af-section af-ed-band--white" aria-labelledby="cnt-loc-title">
       <div class="af-container">
         <div class="af-editorial-split reveal-item">
           <div class="af-panel af-panel--elevated" style="display:grid;gap:1rem;">
             <span class="af-mono text-ice" style="font-size:0.76rem;">2D TERMINAL ZONE VISUALIZATION · FRA CARGOCITY</span>
             <svg viewBox="0 0 480 230" role="img" aria-label="AeroFreight Frankfurt CargoCity Apron Zone Map" style="width:100%;height:auto;">
-              <rect x="20" y="25" width="440" height="180" rx="16" fill="rgba(6,13,25,0.85)" stroke="rgba(111,214,255,0.3)" stroke-width="1.5"/>
-              <path d="M40 70 H440" stroke="#6FD6FF" stroke-width="4" stroke-dasharray="14 8" opacity="0.5"/>
-              <rect x="55" y="102" width="130" height="72" rx="10" fill="rgba(255,90,31,0.18)" stroke="#FF5A1F" stroke-width="1.6"/>
-              <text x="120" y="136" text-anchor="middle" fill="#fff" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">GATE B2</text>
-              <text x="120" y="154" text-anchor="middle" fill="#FF7847" font-family="Plus Jakarta Sans, sans-serif" font-size="10">Intake &amp; X-Ray</text>
-              <rect x="205" y="102" width="115" height="72" rx="10" fill="rgba(14,29,53,0.9)" stroke="#6FD6FF" stroke-width="1.4"/>
-              <text x="262" y="136" text-anchor="middle" fill="#fff" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">COLD DOCK</text>
-              <text x="262" y="154" text-anchor="middle" fill="#6FD6FF" font-family="Plus Jakarta Sans, sans-serif" font-size="10">-20°C / +8°C</text>
-              <rect x="338" y="102" width="90" height="72" rx="10" fill="rgba(34,197,139,0.16)" stroke="#22C58B" stroke-width="1.4"/>
-              <text x="383" y="136" text-anchor="middle" fill="#fff" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">APRON 4</text>
-              <text x="383" y="154" text-anchor="middle" fill="#22C58B" font-family="Plus Jakarta Sans, sans-serif" font-size="10">B747-8F Ramp</text>
-              <text x="240" y="54" text-anchor="middle" fill="#8EA3BE" font-family="JetBrains Mono, monospace" font-size="10">RUNWAY 25R / CARGO TAXIWAY NOVEMBER</text>
+              <rect x="20" y="25" width="440" height="180" rx="6" fill="#0B2034" stroke="#1769AA" stroke-width="1.6"/>
+              <path d="M40 70 H440" stroke="#8CCFF0" stroke-width="3.5" stroke-dasharray="14 8" opacity="0.65"/>
+              <rect x="55" y="102" width="130" height="72" rx="4" fill="rgba(242,140,56,0.22)" stroke="#F28C38" stroke-width="1.6"/>
+              <text x="120" y="136" text-anchor="middle" fill="#FFFFFF" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700">GATE B2</text>
+              <text x="120" y="154" text-anchor="middle" fill="#F28C38" font-family="Manrope, sans-serif" font-size="10" font-weight="600">Intake &amp; X-Ray</text>
+              <rect x="205" y="102" width="115" height="72" rx="4" fill="rgba(23,105,170,0.28)" stroke="#8CCFF0" stroke-width="1.4"/>
+              <text x="262" y="136" text-anchor="middle" fill="#FFFFFF" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700">COLD DOCK</text>
+              <text x="262" y="154" text-anchor="middle" fill="#8CCFF0" font-family="Manrope, sans-serif" font-size="10" font-weight="600">-20°C / +8°C</text>
+              <rect x="338" y="102" width="90" height="72" rx="4" fill="rgba(21,97,80,0.34)" stroke="#4ADE80" stroke-width="1.4"/>
+              <text x="383" y="136" text-anchor="middle" fill="#FFFFFF" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700">APRON 4</text>
+              <text x="383" y="154" text-anchor="middle" fill="#6EE7B7" font-family="Manrope, sans-serif" font-size="10" font-weight="600">B747-8F Ramp</text>
+              <text x="240" y="54" text-anchor="middle" fill="#D2E1EE" font-family="IBM Plex Mono, monospace" font-size="10">RUNWAY 25R / CARGO TAXIWAY NOVEMBER</text>
             </svg>
           </div>
 
@@ -215,7 +216,7 @@
     </section>
 
     <!-- SECTION 6: Final Contact & Booking CTA -->
-    <section class="af-section af-section--navy" aria-labelledby="cnt-cta-title">
+    <section class="af-section af-ed-band--ice" aria-labelledby="cnt-cta-title">
       <div class="af-container">
         <div class="af-panel af-panel--elevated reveal-item" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1.5rem;padding:clamp(1.8rem,4vw,3rem);">
           <div style="max-width:650px;display:grid;gap:0.75rem;">

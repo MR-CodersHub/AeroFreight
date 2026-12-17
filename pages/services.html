@@ -9,18 +9,19 @@
   <link rel="icon" type="image/x-icon" href="../favicon.ico" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@800;900&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../assets/css/tokens.css" />
   <link rel="stylesheet" href="../assets/css/global.css" />
   <link rel="stylesheet" href="../assets/css/pages.css" />
+  <link rel="stylesheet" href="../assets/css/editorial-pages.css" />
 </head>
-<body>
+<body class="af-editorial-page">
   <a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="af-header" id="af-header"></header>
 
   <main id="main-content">
     <!-- SECTION 1: Cinematic Cargo Services Introduction + Interactive 3D ULD Container Explorer -->
-    <section class="af-page-hero" aria-label="AeroFreight Cargo Services Introduction">
+    <section class="af-page-hero af-ed-hero--cover" aria-label="AeroFreight Cargo Services Introduction">
       <div class="af-page-hero__bg">
         <img src="../assets/images/services-hero-terminal.jpg" alt="International air cargo terminal ramp at blue hour with freighter aircraft lined at gates" />
       </div>
@@ -58,7 +59,7 @@
     </section>
 
     <!-- SECTION 2: Domestic Air Freight Showcase -->
-    <section class="af-section af-section--navy" id="svc-domestic" aria-labelledby="svc-domestic-title">
+    <section class="af-section af-ed-band--grey" id="svc-domestic" aria-labelledby="svc-domestic-title">
       <div class="af-container">
         <div class="af-editorial-split reveal-item">
           <div style="display:grid;gap:1.15rem;">
@@ -102,7 +103,7 @@
     </section>
 
     <!-- SECTION 3: International Air Freight Showcase -->
-    <section class="af-section af-section--void" id="svc-international" aria-labelledby="svc-intl-title">
+    <section class="af-section af-ed-band--white" id="svc-international" aria-labelledby="svc-intl-title">
       <div class="af-container">
         <div class="af-editorial-split af-editorial-split--reverse reveal-item">
           <figure class="af-photo-frame" data-zoomable style="aspect-ratio:16/10;">
@@ -123,15 +124,15 @@
             <div class="af-panel" style="padding:1.1rem;">
               <span class="af-mono text-ice" style="font-size:0.72rem;display:block;margin-bottom:0.65rem;">FUSELAGE DECK ENVELOPE ARCHITECTURE</span>
               <svg viewBox="0 0 430 140" role="img" aria-label="Aircraft Main Deck vs Lower Hold ULD Cross Section" style="width:100%;height:auto;">
-                <circle cx="90" cy="72" r="56" fill="rgba(14,29,53,0.9)" stroke="#6FD6FF" stroke-width="1.8"/>
-                <rect x="48" y="34" width="84" height="44" rx="4" fill="rgba(255,90,31,0.22)" stroke="#FF5A1F" stroke-width="1.4"/>
-                <polygon points="56,86 124,86 116,116 64,116" fill="rgba(111,214,255,0.2)" stroke="#6FD6FF" stroke-width="1.4"/>
-                <text x="90" y="60" text-anchor="middle" fill="#fff" font-family="JetBrains Mono, monospace" font-size="9">MAIN DECK</text>
-                <text x="90" y="105" text-anchor="middle" fill="#6FD6FF" font-family="JetBrains Mono, monospace" font-size="8">LD3 HOLD</text>
-                <text x="166" y="46" fill="#F4F7FB" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700">Main Deck Pallet (PMC)</text>
-                <text x="166" y="63" fill="#8EA3BE" font-family="JetBrains Mono, monospace" font-size="10">318 × 244 × 299 cm · up to 6,800 kg</text>
-                <text x="166" y="96" fill="#F4F7FB" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700">Lower Hold Contour (LD3)</text>
-                <text x="166" y="113" fill="#8EA3BE" font-family="JetBrains Mono, monospace" font-size="10">200 × 153 × 162 cm · up to 1,588 kg</text>
+                <circle cx="90" cy="72" r="56" fill="#0B2034" stroke="#1769AA" stroke-width="2"/>
+                <rect x="48" y="34" width="84" height="44" rx="3" fill="rgba(242,140,56,0.24)" stroke="#F28C38" stroke-width="1.5"/>
+                <polygon points="56,86 124,86 116,116 64,116" fill="rgba(140,207,240,0.22)" stroke="#8CCFF0" stroke-width="1.5"/>
+                <text x="90" y="60" text-anchor="middle" fill="#FFFFFF" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="700">MAIN DECK</text>
+                <text x="90" y="105" text-anchor="middle" fill="#8CCFF0" font-family="IBM Plex Mono, monospace" font-size="8" font-weight="700">LD3 HOLD</text>
+                <text x="166" y="46" fill="#102C46" font-family="Manrope, sans-serif" font-size="11.5" font-weight="700">Main Deck Pallet (PMC)</text>
+                <text x="166" y="63" fill="#4C5B69" font-family="IBM Plex Mono, monospace" font-size="10">318 × 244 × 299 cm · up to 6,800 kg</text>
+                <text x="166" y="96" fill="#102C46" font-family="Manrope, sans-serif" font-size="11.5" font-weight="700">Lower Hold Contour (LD3)</text>
+                <text x="166" y="113" fill="#4C5B69" font-family="IBM Plex Mono, monospace" font-size="10">200 × 153 × 162 cm · up to 1,588 kg</text>
               </svg>
             </div>
             <div>
@@ -143,9 +144,9 @@
     </section>
 
     <!-- SECTION 4: Express Cargo Transportation -->
-    <section class="af-section af-section--halo" id="svc-express" aria-labelledby="svc-express-title">
+    <section class="af-section af-ed-band--navy" id="svc-express" aria-labelledby="svc-express-title">
       <div class="af-container">
-        <div class="af-panel af-panel--elevated reveal-item" style="border-top:4px solid var(--accent-primary);padding:clamp(1.05rem,4vw,3rem);">
+        <div class="af-panel af-panel--elevated reveal-item" style="border-top:4px solid var(--av-orange);padding:clamp(1.2rem,4vw,3rem);">
           <div class="af-editorial-split">
             <div style="display:grid;gap:1.15rem;">
               <span class="af-badge af-badge--orange" style="width:fit-content;">TIER 03 · NEXT-FLIGHT-OUT (NFO)</span>
@@ -154,16 +155,16 @@
                 Express Cargo bypasses consolidated warehouse staging. Dedicated electric ramp tugs transfer priority ULDs straight to aircraft side within 18 minutes of acceptance.
               </p>
               <div style="display:grid;gap:0.65rem;">
-                <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:0.3rem 0.75rem;padding:0.75rem 1rem;border-radius:var(--radius-sm);background:var(--bg-void);">
+                <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:0.3rem 0.75rem;padding:0.78rem 1rem;border-radius:3px;background:rgba(11,32,52,0.72);border:1px solid rgba(140,207,240,0.2);">
                   <span class="af-mono text-orange">T-20 MIN</span>
                   <span>Direct Airside Gate Drop-Off &amp; Trace Clear</span>
                 </div>
-                <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:0.3rem 0.75rem;padding:0.75rem 1rem;border-radius:var(--radius-sm);background:var(--bg-void);">
+                <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:0.3rem 0.75rem;padding:0.78rem 1rem;border-radius:3px;background:rgba(11,32,52,0.72);border:1px solid rgba(140,207,240,0.2);">
                   <span class="af-mono text-ice">T-00 MIN</span>
                   <span>Priority Last-On / First-Off Hold Position</span>
                 </div>
-                <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:0.3rem 0.75rem;padding:0.75rem 1rem;border-radius:var(--radius-sm);background:var(--bg-void);">
-                  <span class="af-mono" style="color:var(--status-success);">ARR +15M</span>
+                <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:0.3rem 0.75rem;padding:0.78rem 1rem;border-radius:3px;background:rgba(11,32,52,0.72);border:1px solid rgba(140,207,240,0.2);">
+                  <span class="af-mono" style="color:#4ADE80;">ARR +15M</span>
                   <span>Expedited Ramp Release &amp; Courier Dispatch</span>
                 </div>
               </div>
@@ -185,7 +186,7 @@
     </section>
 
     <!-- SECTION 5: Specialized Cargo Handling -->
-    <section class="af-section af-section--atlantic" id="svc-specialized" aria-labelledby="svc-special-title">
+    <section class="af-section af-ed-band--ice" id="svc-specialized" aria-labelledby="svc-special-title">
       <div class="af-container">
         <div class="af-section-header reveal-item">
           <div class="af-section-header__copy">
@@ -230,7 +231,7 @@
     </section>
 
     <!-- SECTION 6: Service Enquiry & Quick Booking Launcher CTA -->
-    <section class="af-section af-section--void" aria-labelledby="svc-cta-title">
+    <section class="af-section af-ed-band--white" aria-labelledby="svc-cta-title">
       <div class="af-container">
         <div class="af-panel af-panel--elevated reveal-item" style="display:grid;gap:1.35rem;padding:clamp(1.1rem,4vw,3.2rem);">
           <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:1rem;">
@@ -238,7 +239,7 @@
               <span class="af-eyebrow">06 · DIRECT DISPATCH LAUNCHER</span>
               <h2 class="af-h2" id="svc-cta-title" style="margin-top:0.5rem;">Configure Your Route &amp; Launch Booking.</h2>
             </div>
-            <a class="af-btn af-btn--outline" href="./rates.html">Check Freight Rates First</a>
+            <a class="af-btn af-btn--glass" href="./rates.html">Check Freight Rates First</a>
           </div>
 
           <form id="services-quick-launch" class="af-form-grid-3" style="align-items:end;">

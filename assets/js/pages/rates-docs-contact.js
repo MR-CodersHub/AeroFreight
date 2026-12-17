@@ -85,17 +85,24 @@
 
       const svg = document.getElementById('rates-vol-svg');
       if (svg) {
+        const isEditorial = document.body.classList.contains('af-editorial-page');
+        const axisStroke = isEditorial ? 'rgba(16,44,70,0.24)' : 'rgba(200,211,227,0.3)';
+        const actBar = isEditorial ? '#1769AA' : '#6FD6FF';
+        const actTxt = isEditorial ? '#102C46' : '#6FD6FF';
+        const lblTxt = isEditorial ? '#202B35' : '#D5E0F0';
+        const volBar = isEditorial ? '#F28C38' : '#FF5A1F';
+        const volTxt = isEditorial ? '#A84F0B' : '#FF7847';
         const barHActual = 115;
         const barHVol = Math.min(180, Math.round((Number(vol) / 280) * 180));
         svg.innerHTML = `
-          <line x1="40" y1="215" x2="400" y2="215" stroke="rgba(200,211,227,0.3)" stroke-width="1.5"/>
-          <rect x="85" y="${215 - barHActual}" width="88" height="${barHActual}" rx="8" fill="#6FD6FF" fill-opacity="0.82"/>
-          <text x="129" y="${205 - barHActual}" text-anchor="middle" fill="#6FD6FF" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">140 kg</text>
-          <text x="129" y="236" text-anchor="middle" fill="#D5E0F0" font-family="Plus Jakarta Sans, sans-serif" font-size="11">Actual Mass</text>
+          <line x1="40" y1="215" x2="400" y2="215" stroke="${axisStroke}" stroke-width="1.5"/>
+          <rect x="85" y="${215 - barHActual}" width="88" height="${barHActual}" rx="3" fill="${actBar}" fill-opacity="0.92"/>
+          <text x="129" y="${205 - barHActual}" text-anchor="middle" fill="${actTxt}" font-family="IBM Plex Mono, JetBrains Mono, monospace" font-size="12" font-weight="700">140 kg</text>
+          <text x="129" y="236" text-anchor="middle" fill="${lblTxt}" font-family="Manrope, Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600">Actual Mass</text>
 
-          <rect x="255" y="${215 - barHVol}" width="88" height="${barHVol}" rx="8" fill="#FF5A1F" fill-opacity="0.9"/>
-          <text x="299" y="${205 - barHVol}" text-anchor="middle" fill="#FF7847" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">${vol} kg</text>
-          <text x="299" y="236" text-anchor="middle" fill="#D5E0F0" font-family="Plus Jakarta Sans, sans-serif" font-size="11">Volumetric (1:6000)</text>
+          <rect x="255" y="${215 - barHVol}" width="88" height="${barHVol}" rx="3" fill="${volBar}" fill-opacity="0.94"/>
+          <text x="299" y="${205 - barHVol}" text-anchor="middle" fill="${volTxt}" font-family="IBM Plex Mono, JetBrains Mono, monospace" font-size="12" font-weight="700">${vol} kg</text>
+          <text x="299" y="236" text-anchor="middle" fill="${lblTxt}" font-family="Manrope, Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600">Volumetric (1:6000)</text>
         `;
       }
     };

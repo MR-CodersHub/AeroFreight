@@ -1,0 +1,1324 @@
+/* ==========================================================================
+   AeroFreight — Aviation Editorial Secondary Pages Design System
+   Scoped exclusively to secondary pages (body.af-editorial-page).
+   Never affects index.html (body.af-home-editorial).
+   Palette: Aviation Blue #1769AA, Deep Navy #102C46, Sky Blue #8CCFF0,
+   Ice Blue #EAF6FC, White #FFFFFF, Soft Grey #F3F6F8, Charcoal #202B35,
+   Restrained Signal Orange #F28C38 / #A84F0B.
+   ========================================================================== */
+
+body.af-editorial-page {
+  --font-display: 'Barlow Condensed', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-brand: 'Barlow Condensed', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Editorial Brand Tokens */
+  --av-blue: #1769AA;
+  --av-blue-deep: #115388;
+  --av-navy: #102C46;
+  --av-navy-deep: #0B2034;
+  --av-sky: #8CCFF0;
+  --av-ice: #EAF6FC;
+  --av-white: #FFFFFF;
+  --av-soft-grey: #F3F6F8;
+  --av-charcoal: #202B35;
+  --av-charcoal-muted: #4C5B69;
+  --av-orange: #F28C38;
+  --av-orange-ink: #A84F0B;
+
+  --rule-ice: rgba(23, 105, 170, 0.16);
+  --rule-navy: rgba(16, 44, 70, 0.14);
+  --rule-navy-strong: rgba(16, 44, 70, 0.28);
+  --rule-white: rgba(255, 255, 255, 0.18);
+  --rule-white-strong: rgba(255, 255, 255, 0.34);
+
+  /* Map shared tokens so legacy components & JS inherit high-contrast editorial values */
+  --bg-void: var(--av-soft-grey);
+  --bg-navy: var(--av-soft-grey);
+  --bg-atlantic: var(--av-ice);
+  --bg-elevated: var(--av-ice);
+  --bg-panel: var(--av-white);
+  --bg-panel-solid: var(--av-white);
+  --bg-surface: var(--av-white);
+  --bg-glass: rgba(255, 255, 255, 0.94);
+  --bg-input: var(--av-white);
+
+  --text-primary: var(--av-charcoal);
+  --text-secondary: var(--av-charcoal-muted);
+  --text-muted: #566573;
+  --text-inverse: var(--av-white);
+
+  --accent-primary: var(--av-blue);
+  --accent-primary-hover: var(--av-blue-deep);
+  --accent-secondary: var(--av-navy);
+  --accent-secondary-soft: rgba(23, 105, 170, 0.11);
+
+  --border-subtle: var(--rule-navy);
+  --border-strong: var(--rule-navy-strong);
+  --border-accent: rgba(23, 105, 170, 0.42);
+  --signal-orange-glow: rgba(23, 105, 170, 0.16);
+
+  --status-success: #156150;
+  --status-success-bg: rgba(21, 97, 80, 0.11);
+  --status-warning: #9A5004;
+  --status-warning-bg: rgba(242, 140, 56, 0.16);
+  --status-danger: #B91C1C;
+  --status-danger-bg: rgba(185, 28, 28, 0.10);
+  --status-info-bg: rgba(23, 105, 170, 0.11);
+
+  --shadow-sm: 0 4px 16px rgba(16, 44, 70, 0.05);
+  --shadow-md: 0 14px 34px rgba(16, 44, 70, 0.08);
+  --shadow-lg: 0 24px 56px rgba(16, 44, 70, 0.12);
+
+  --radius-xs: 2px;
+  --radius-sm: 3px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --radius-xl: 8px;
+
+  font-family: var(--font-sans);
+  background: var(--av-white);
+  color: var(--av-charcoal);
+}
+
+/* Theme Toggle Support (Maintains clean contrast on html[data-theme="light"]) */
+html[data-theme="light"] body.af-editorial-page {
+  --av-soft-grey: #EDF3F8;
+  --av-ice: #E1F2FB;
+}
+
+html[data-theme="light"] body.af-editorial-page .af-header {
+  background: var(--av-ice);
+  border-bottom-color: rgba(23, 105, 170, 0.22);
+}
+
+html[data-theme="light"] body.af-editorial-page .af-ed-band--navy,
+html[data-theme="light"] body.af-editorial-page .af-ed-hero--radar {
+  background: linear-gradient(155deg, #174978 0%, #102C46 100%);
+}
+
+/* ==========================================================================
+   Typography & Editorial Hierarchy
+   ========================================================================== */
+.af-editorial-page .af-display,
+.af-editorial-page .af-h1,
+.af-editorial-page .af-h2 {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  color: var(--av-navy);
+}
+
+.af-editorial-page .af-h3,
+.af-editorial-page h3.af-h3,
+.af-editorial-page h4.af-h3 {
+  font-family: var(--font-display);
+  letter-spacing: 0.012em;
+  color: var(--av-navy);
+}
+
+.af-editorial-page .af-h1 {
+  font-size: clamp(2.65rem, 1.45rem + 4.4vw, 5.2rem);
+  font-weight: 800;
+  line-height: 0.91;
+  letter-spacing: -0.014em;
+}
+
+.af-editorial-page .af-h2 {
+  font-size: clamp(1.9rem, 1.2rem + 2.4vw, 3.35rem);
+  font-weight: 700;
+  line-height: 0.96;
+  letter-spacing: -0.01em;
+}
+
+.af-editorial-page .af-h3 {
+  font-size: clamp(1.28rem, 1.02rem + 0.8vw, 1.78rem);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.af-editorial-page .af-lead {
+  font-family: var(--font-sans);
+  font-size: clamp(0.96rem, 0.9rem + 0.3vw, 1.14rem);
+  font-weight: 500;
+  line-height: 1.64;
+  color: var(--av-charcoal-muted);
+}
+
+.af-editorial-page .af-eyebrow {
+  font-family: var(--font-mono);
+  font-size: clamp(0.68rem, 0.65rem + 0.12vw, 0.76rem);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--av-blue);
+}
+
+.af-editorial-page .af-eyebrow::before {
+  width: 24px;
+  height: 2px;
+  border-radius: 0;
+  background: var(--av-orange);
+}
+
+.af-editorial-page .text-orange {
+  color: var(--av-orange-ink);
+}
+
+.af-editorial-page .text-ice {
+  color: var(--av-blue);
+}
+
+.af-editorial-page .text-muted {
+  color: var(--av-charcoal-muted);
+}
+
+/* ==========================================================================
+   Editorial Header & Navigation (Matches index.html Daylight Masthead)
+   ========================================================================== */
+.af-editorial-page .af-header {
+  background: var(--av-white);
+  border-bottom: 1px solid var(--rule-navy);
+  color: var(--av-navy);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.af-editorial-page .af-header.is-scrolled {
+  box-shadow: 0 10px 28px rgba(16, 44, 70, 0.08);
+  border-bottom-color: var(--rule-navy-strong);
+}
+
+.af-editorial-page .af-header .af-logo__name {
+  font-family: var(--font-brand);
+  font-size: 1.52rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  color: var(--av-navy);
+}
+
+.af-editorial-page .af-header .af-logo__accent {
+  color: var(--av-blue);
+}
+
+.af-editorial-page .af-header .af-logo__sub {
+  color: var(--av-charcoal-muted);
+}
+
+.af-editorial-page .af-header .af-nav__link {
+  color: var(--av-charcoal-muted);
+  border-radius: 3px;
+  font-weight: 600;
+}
+
+.af-editorial-page .af-header .af-nav__link:hover,
+.af-editorial-page .af-header .af-nav__link.is-active {
+  color: var(--av-navy);
+  background: var(--av-ice);
+}
+
+.af-editorial-page .af-header .af-nav__link.is-active::after {
+  background: var(--av-orange);
+  border-radius: 0;
+  width: 18px;
+  height: 2px;
+}
+
+.af-editorial-page .af-header .af-icon-btn,
+.af-editorial-page .af-header .af-burger {
+  border-radius: 3px;
+  background: var(--av-soft-grey);
+  border-color: var(--rule-navy);
+  color: var(--av-navy);
+}
+
+.af-editorial-page .af-header .af-icon-btn:hover,
+.af-editorial-page .af-header .af-burger:hover {
+  border-color: var(--av-blue);
+  background: var(--av-ice);
+}
+
+.af-editorial-page .af-profile-menu__dropdown {
+  background: var(--av-white);
+  border: 1px solid var(--rule-navy-strong);
+  border-radius: 4px;
+  box-shadow: 0 18px 36px rgba(16, 44, 70, 0.14);
+}
+
+.af-editorial-page .af-profile-menu__item {
+  color: var(--av-charcoal);
+  border-radius: 3px;
+}
+
+.af-editorial-page .af-profile-menu__item:hover,
+.af-editorial-page .af-profile-menu__item:focus-visible {
+  background: var(--av-ice);
+  color: var(--av-blue);
+}
+
+.af-editorial-page .af-mobile-drawer {
+  background: var(--av-white);
+  color: var(--av-navy);
+}
+
+.af-editorial-page .af-mobile-nav a {
+  border-bottom-color: var(--rule-navy);
+  color: var(--av-navy);
+}
+
+.af-editorial-page .af-mobile-nav a span.code {
+  color: var(--av-blue);
+}
+
+/* ==========================================================================
+   Buttons, Badges, Panels, Forms & Tables
+   ========================================================================== */
+.af-editorial-page .af-btn {
+  border-radius: 2px;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  letter-spacing: 0.015em;
+  box-shadow: none;
+}
+
+.af-editorial-page .af-btn--primary {
+  background: var(--av-blue);
+  border-color: var(--av-blue);
+  color: var(--av-white);
+}
+
+.af-editorial-page .af-btn--primary:hover {
+  background: var(--av-blue-deep);
+  border-color: var(--av-blue-deep);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgba(23, 105, 170, 0.22);
+}
+
+.af-editorial-page .af-btn--orange {
+  background: var(--av-orange);
+  border-color: var(--av-orange);
+  color: #102C46;
+}
+
+.af-editorial-page .af-btn--orange:hover {
+  background: #E27A24;
+  border-color: #E27A24;
+  color: #0B2034;
+  transform: translateY(-1px);
+}
+
+.af-editorial-page .af-btn--glass {
+  background: var(--av-white);
+  border: 1px solid var(--rule-navy-strong);
+  color: var(--av-navy);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.af-editorial-page .af-btn--glass:hover {
+  border-color: var(--av-blue);
+  color: var(--av-blue);
+  background: var(--av-ice);
+  transform: translateY(-1px);
+}
+
+.af-editorial-page .af-btn--outline {
+  background: transparent;
+  border: 1.5px solid var(--av-blue);
+  color: var(--av-blue);
+}
+
+.af-editorial-page .af-btn--outline:hover {
+  background: var(--av-blue);
+  color: var(--av-white);
+  transform: translateY(-1px);
+}
+
+.af-editorial-page .af-badge {
+  border-radius: 2px;
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  border-color: var(--rule-navy-strong);
+  background: var(--av-soft-grey);
+  color: var(--av-navy);
+}
+
+.af-editorial-page .af-badge--info {
+  background: var(--av-ice);
+  border-color: rgba(23, 105, 170, 0.34);
+  color: var(--av-blue);
+}
+
+.af-editorial-page .af-badge--orange {
+  background: rgba(242, 140, 56, 0.16);
+  border-color: rgba(168, 79, 11, 0.36);
+  color: var(--av-orange-ink);
+}
+
+.af-editorial-page .af-badge--success {
+  background: var(--status-success-bg);
+  border-color: rgba(21, 97, 80, 0.34);
+  color: var(--status-success);
+}
+
+.af-editorial-page .af-badge--warning {
+  background: var(--status-warning-bg);
+  border-color: rgba(154, 80, 4, 0.34);
+  color: var(--status-warning);
+}
+
+.af-editorial-page .af-badge--danger {
+  background: var(--status-danger-bg);
+  border-color: rgba(185, 28, 28, 0.34);
+  color: var(--status-danger);
+}
+
+.af-editorial-page .af-panel {
+  background: var(--av-white);
+  border: 1px solid var(--rule-navy);
+  border-radius: 3px;
+  box-shadow: var(--shadow-sm);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.af-editorial-page .af-mode-pill {
+  border-radius: 2px;
+  border: 1px solid var(--rule-navy-strong);
+  background: var(--av-white);
+  color: var(--av-navy);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+.af-editorial-page .af-mode-pill:hover {
+  border-color: var(--av-blue);
+  background: var(--av-ice);
+  color: var(--av-blue);
+}
+
+.af-editorial-page .af-mode-pill.is-active {
+  background: var(--av-navy);
+  border-color: var(--av-navy);
+  color: var(--av-white);
+}
+
+.af-editorial-page .af-input,
+.af-editorial-page .af-select,
+.af-editorial-page .af-textarea {
+  border-radius: 2px;
+  border: 1px solid var(--rule-navy-strong);
+  background: var(--av-white);
+  color: var(--av-charcoal);
+}
+
+.af-editorial-page .af-input:focus,
+.af-editorial-page .af-select:focus,
+.af-editorial-page .af-textarea:focus {
+  border-color: var(--av-blue);
+  box-shadow: 0 0 0 3px rgba(23, 105, 170, 0.14);
+}
+
+.af-editorial-page .af-label {
+  color: var(--av-navy);
+  font-weight: 700;
+  font-size: 0.82rem;
+}
+
+.af-editorial-page .af-telemetry-stat {
+  background: var(--av-soft-grey);
+  border: 1px solid var(--rule-navy);
+  border-radius: 3px;
+}
+
+.af-editorial-page .af-telemetry-stat small {
+  color: var(--av-charcoal-muted);
+}
+
+.af-editorial-page .af-telemetry-stat strong {
+  color: var(--av-navy);
+}
+
+/* Data Tables */
+.af-editorial-page .af-table-wrap {
+  border-radius: 3px;
+  border: 1px solid var(--rule-navy-strong);
+  background: var(--av-white);
+}
+
+.af-editorial-page .af-table th {
+  background: var(--av-soft-grey);
+  color: var(--av-navy);
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  border-bottom: 1px solid var(--rule-navy-strong);
+}
+
+.af-editorial-page .af-table td {
+  color: var(--av-charcoal);
+  border-bottom: 1px solid var(--rule-navy);
+}
+
+.af-editorial-page .af-table tbody tr:hover td {
+  background: var(--av-ice);
+}
+
+/* Accordions */
+.af-editorial-page .af-accordion__item {
+  border-radius: 3px;
+  background: var(--av-white);
+  border: 1px solid var(--rule-navy);
+}
+
+.af-editorial-page .af-accordion__item.is-open {
+  border-color: var(--av-blue);
+}
+
+.af-editorial-page .af-accordion__trigger {
+  color: var(--av-navy);
+}
+
+.af-editorial-page .af-accordion__item.is-open .af-accordion__icon {
+  background: var(--av-blue);
+  border-color: var(--av-blue);
+  color: var(--av-white);
+}
+
+/* ==========================================================================
+   Magazine Surface Bands & Asymmetric Framing
+   ========================================================================== */
+.af-ed-band--white {
+  background: var(--av-white);
+  border-bottom: 1px solid var(--rule-navy);
+}
+
+.af-ed-band--grey {
+  background: var(--av-soft-grey);
+  border-bottom: 1px solid var(--rule-navy);
+}
+
+.af-ed-band--ice {
+  background: var(--av-ice);
+  border-bottom: 1px solid var(--rule-ice);
+}
+
+.af-ed-band--navy {
+  background: linear-gradient(155deg, #133555 0%, var(--av-navy-deep) 100%);
+  color: var(--av-white);
+  border-bottom: 1px solid rgba(140, 207, 240, 0.2);
+}
+
+.af-ed-band--navy .af-h1,
+.af-editorial-page .af-ed-band--navy .af-h2,
+.af-editorial-page .af-ed-band--navy .af-h3,
+.af-editorial-page .af-ed-band--navy h2,
+.af-editorial-page .af-ed-band--navy h3,
+.af-editorial-page .af-ed-band--navy strong {
+  color: var(--av-white);
+}
+
+.af-editorial-page .af-ed-band--navy .af-lead,
+.af-editorial-page .af-ed-band--navy p,
+.af-editorial-page .af-ed-band--navy .text-muted {
+  color: #D2E1EE;
+}
+
+.af-editorial-page .af-ed-band--navy .af-eyebrow,
+.af-editorial-page .af-ed-band--navy .text-ice {
+  color: var(--av-sky);
+}
+
+.af-editorial-page .af-ed-band--navy .text-orange {
+  color: var(--av-orange);
+}
+
+.af-editorial-page .af-ed-band--navy .af-panel {
+  background: rgba(16, 44, 70, 0.85);
+  border-color: rgba(140, 207, 240, 0.24);
+  color: var(--av-white);
+}
+
+.af-editorial-page .af-ed-band--navy .af-telemetry-stat {
+  background: rgba(9, 26, 44, 0.72);
+  border-color: rgba(140, 207, 240, 0.22);
+}
+
+.af-editorial-page .af-ed-band--navy .af-telemetry-stat small {
+  color: #B4CBDF;
+}
+
+.af-editorial-page .af-ed-band--navy .af-telemetry-stat strong {
+  color: var(--av-white);
+}
+
+.af-editorial-page .af-ed-band--navy .af-btn--glass {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.34);
+  color: var(--av-white);
+}
+
+.af-editorial-page .af-ed-band--navy .af-btn--glass:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: var(--av-sky);
+  color: var(--av-white);
+}
+
+.af-editorial-page .af-ed-band--navy .af-badge--info,
+.af-editorial-page .af-ed-hero--cover .af-badge--info,
+.af-editorial-page .af-ed-hero--radar .af-badge--info,
+.af-editorial-page .af-webgl-overlay-bar .af-badge--info {
+  background: rgba(140, 207, 240, 0.16);
+  border-color: rgba(140, 207, 240, 0.44);
+  color: #EAF6FC;
+}
+
+.af-editorial-page .af-ed-band--navy .af-badge--orange,
+.af-editorial-page .af-ed-hero--cover .af-badge--orange,
+.af-editorial-page .af-ed-hero--radar .af-badge--orange,
+.af-editorial-page .af-webgl-overlay-bar .af-badge--orange {
+  background: rgba(242, 140, 56, 0.18);
+  border-color: rgba(242, 140, 56, 0.52);
+  color: #FFB169;
+}
+
+.af-editorial-page .af-ed-band--navy .af-badge--success,
+.af-editorial-page .af-ed-hero--cover .af-badge--success,
+.af-editorial-page .af-ed-hero--radar .af-badge--success {
+  background: rgba(16, 185, 129, 0.18);
+  border-color: rgba(110, 231, 183, 0.46);
+  color: #6EE7B7;
+}
+
+.af-editorial-page .af-ed-band--navy .af-badge--warning,
+.af-editorial-page .af-ed-hero--cover .af-badge--warning,
+.af-editorial-page .af-ed-hero--radar .af-badge--warning {
+  background: rgba(245, 158, 11, 0.20);
+  border-color: rgba(252, 211, 77, 0.50);
+  color: #FDE68A;
+}
+
+.af-editorial-page .af-ed-band--navy .af-step-card {
+  background: rgba(11, 32, 52, 0.84);
+  border-color: rgba(140, 207, 240, 0.24);
+  color: var(--av-white);
+}
+
+.af-editorial-page .af-ed-band--navy .af-step-card.is-active {
+  background: rgba(23, 105, 170, 0.40);
+  border-color: var(--av-orange);
+}
+
+.af-editorial-page .af-ed-band--navy .af-step-card strong {
+  color: var(--av-white);
+}
+
+.af-editorial-page .af-ed-band--navy .af-step-card .text-muted {
+  color: #C4D9EC;
+}
+
+.af-editorial-page .af-ed-band--navy .af-mode-pill {
+  background: rgba(9, 26, 44, 0.85);
+  border-color: rgba(140, 207, 240, 0.28);
+  color: #EAF6FC;
+}
+
+.af-editorial-page .af-ed-band--navy .af-mode-pill.is-active {
+  background: var(--av-orange);
+  border-color: var(--av-orange);
+  color: #0B2034;
+}
+
+/* ==========================================================================
+   Distinctive Page Hero Compositions
+   ========================================================================== */
+
+/* 1. Editorial Masthead + Asymmetric Photographic Feature (Services / Docs) */
+.af-ed-hero--magazine {
+  padding-block: clamp(2.8rem, 5vw, 4.4rem);
+  background: linear-gradient(125deg, var(--av-white) 0%, var(--av-soft-grey) 62%, var(--av-ice) 100%);
+  border-bottom: 1px solid var(--rule-navy-strong);
+}
+
+.af-ed-hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(1.8rem, 4vw, 3.6rem);
+  align-items: end;
+}
+
+/* 2. Full-Bleed Architectural Cover Hero with Deep Aviation Scrim (About / Contact) */
+.af-ed-hero--cover {
+  position: relative;
+  min-height: clamp(460px, 58vh, 590px);
+  display: flex;
+  align-items: flex-end;
+  padding-block: clamp(4rem, 7vw, 6rem) clamp(2.6rem, 4.5vw, 3.8rem);
+  color: var(--av-white);
+  background: var(--av-navy-deep);
+  overflow: hidden;
+  border-bottom: 1px solid var(--av-navy);
+}
+
+.af-ed-hero--cover .af-page-hero__bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: contrast(1.06) brightness(0.84);
+}
+
+.af-ed-hero--cover .af-page-hero__scrim {
+  background: linear-gradient(100deg, rgba(11, 32, 52, 0.92) 0%, rgba(16, 44, 70, 0.72) 52%, rgba(16, 44, 70, 0.36) 100%),
+              linear-gradient(180deg, rgba(11, 32, 52, 0.35) 0%, rgba(11, 32, 52, 0.84) 100%);
+}
+
+.af-editorial-page .af-ed-hero--cover .af-h1,
+.af-editorial-page .af-ed-hero--cover .af-h2,
+.af-editorial-page .af-ed-hero--cover h1,
+.af-editorial-page .af-ed-hero--cover strong {
+  color: var(--av-white);
+}
+
+.af-editorial-page .af-ed-hero--cover .text-orange,
+.af-editorial-page .af-ed-hero--radar .text-orange {
+  color: var(--av-orange);
+}
+
+/* Daylight Asymmetric Editorial Cover (Rates & Documentation) */
+.af-ed-hero--daylight {
+  position: relative;
+  padding-block: clamp(2.8rem, 5vw, 4.4rem);
+  background: linear-gradient(120deg, var(--av-white) 0%, var(--av-soft-grey) 54%, var(--av-ice) 100%);
+  border-bottom: 1px solid var(--rule-navy-strong);
+  color: var(--av-navy);
+}
+
+.af-ed-hero--daylight--ice {
+  background: linear-gradient(125deg, var(--av-ice) 0%, var(--av-white) 62%, #E3F2FB 100%);
+}
+
+.af-ed-hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+  gap: clamp(1.8rem, 4vw, 3.6rem);
+  align-items: center;
+}
+
+.af-ed-hero__meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  align-items: center;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--rule-navy);
+}
+
+.af-editorial-page .af-ed-hero--cover .af-lead {
+  color: #DCE9F5;
+}
+
+.af-editorial-page .af-ed-hero--cover .af-eyebrow {
+  color: var(--av-sky);
+}
+
+.af-editorial-page .af-ed-hero--cover .af-btn--glass {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.38);
+  color: var(--av-white);
+}
+
+.af-editorial-page .af-ed-hero--cover .af-btn--glass:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: var(--av-sky);
+}
+
+.af-editorial-page .af-ed-hero--cover .af-telemetry-stat {
+  background: rgba(11, 32, 52, 0.84);
+  border-color: rgba(140, 207, 240, 0.3);
+}
+
+.af-editorial-page .af-ed-hero--cover .af-telemetry-stat small {
+  color: #9CC0DC;
+}
+
+.af-editorial-page .af-ed-hero--cover .af-telemetry-stat strong {
+  color: var(--av-white);
+}
+
+/* 3. Deep Navy Radar Command Hero (Tracking) */
+.af-ed-hero--radar {
+  position: relative;
+  min-height: clamp(470px, 56vh, 560px);
+  display: flex;
+  align-items: center;
+  padding-block: clamp(3.6rem, 6vw, 5.2rem);
+  background: linear-gradient(145deg, #0D263E 0%, #102C46 58%, #15436E 100%);
+  color: var(--av-white);
+  overflow: hidden;
+  border-bottom: 1px solid rgba(140, 207, 240, 0.22);
+}
+
+.af-ed-hero--radar .af-page-hero__bg img {
+  opacity: 0.28;
+  object-fit: cover;
+  filter: contrast(1.08) saturate(0.85);
+}
+
+.af-ed-hero--radar .af-page-hero__scrim {
+  background: linear-gradient(95deg, rgba(11, 32, 52, 0.96) 0%, rgba(16, 44, 70, 0.86) 55%, rgba(23, 105, 170, 0.44) 100%);
+}
+
+.af-editorial-page .af-ed-hero--radar .af-h1 {
+  color: var(--av-white);
+}
+
+.af-editorial-page .af-ed-hero--radar .af-lead,
+.af-editorial-page .af-ed-hero--radar p {
+  color: #D2E1EE;
+}
+
+.af-editorial-page .af-ed-hero--radar .af-eyebrow {
+  color: var(--av-sky);
+}
+
+.af-editorial-page .af-hero__quick-track {
+  background: var(--av-white);
+  border: 1px solid rgba(16, 44, 70, 0.22);
+  border-radius: 3px;
+  padding: 0.45rem;
+  box-shadow: 0 18px 36px rgba(6, 17, 29, 0.28);
+}
+
+.af-editorial-page .af-hero__quick-track input {
+  color: var(--av-navy);
+  font-weight: 600;
+}
+
+.af-editorial-page .af-hero__quick-track input::placeholder {
+  color: #6B7B8B;
+}
+
+.af-editorial-page .af-ed-hero--radar .af-mode-pill {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(140, 207, 240, 0.36);
+  color: #EAF6FC;
+}
+
+.af-editorial-page .af-ed-hero--radar .af-mode-pill:hover {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: var(--av-sky);
+  color: #FFFFFF;
+}
+
+.af-editorial-page .af-ed-hero--radar .af-mode-pill.is-active {
+  background: var(--av-orange);
+  border-color: var(--av-orange);
+  color: #0B2034;
+  font-weight: 700;
+}
+
+/* 4. Architectural Dispatch Band (Booking) */
+.af-ed-hero--ledger {
+  position: relative;
+  padding-block: clamp(2.8rem, 5vw, 4.2rem);
+  background: linear-gradient(125deg, var(--av-white) 0%, var(--av-ice) 68%, #D3ECF9 100%);
+  border-bottom: 1px solid var(--rule-navy-strong);
+  overflow: hidden;
+}
+
+/* ==========================================================================
+   Magazine Plate Headings, Dividers, Photo Captions & Folios
+   ========================================================================== */
+.af-mag-toprule {
+  display: grid;
+  grid-template-columns: minmax(170px, 0.28fr) minmax(0, 1fr);
+  gap: 1.5rem 2.5rem;
+  align-items: end;
+  padding-bottom: clamp(1.3rem, 2.5vw, 2rem);
+  margin-bottom: clamp(1.8rem, 3.2vw, 2.6rem);
+  border-bottom: 1px solid var(--rule-navy-strong);
+}
+
+.af-ed-band--navy .af-mag-toprule {
+  border-bottom-color: var(--rule-white-strong);
+}
+
+.af-plate-tag {
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--av-blue);
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.af-plate-tag::before {
+  content: '';
+  width: 18px;
+  height: 2px;
+  background: var(--av-orange);
+}
+
+.af-ed-band--navy .af-plate-tag {
+  color: var(--av-sky);
+}
+
+.af-editorial-page .af-photo-frame {
+  border-radius: 3px;
+  border: 1px solid var(--rule-navy-strong);
+  background: var(--av-navy-deep);
+  box-shadow: var(--shadow-md);
+}
+
+.af-editorial-page .af-photo-frame__caption {
+  background: rgba(11, 32, 52, 0.9);
+  border-color: rgba(140, 207, 240, 0.26);
+  color: #EAF6FC;
+  border-radius: 2px;
+}
+
+/* Hairline Ledger Cells (Avoids SaaS Card Boxes) */
+.af-ledger-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--rule-navy-strong);
+  border-bottom: 1px solid var(--rule-navy-strong);
+}
+
+.af-ledger-cell {
+  padding: clamp(1.25rem, 2.2vw, 1.85rem);
+  display: grid;
+  gap: 0.55rem;
+  align-content: start;
+}
+
+.af-ledger-cell + .af-ledger-cell {
+  border-left: 1px solid var(--rule-navy);
+}
+
+.af-ed-band--navy .af-ledger-grid {
+  border-color: var(--rule-white-strong);
+}
+
+.af-ed-band--navy .af-ledger-cell + .af-ledger-cell {
+  border-left-color: var(--rule-white);
+}
+
+/* Spec Rule List */
+.af-spec-list {
+  display: grid;
+}
+
+.af-spec-item {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr);
+  gap: 1rem;
+  padding: 0.88rem 0;
+  border-bottom: 1px solid var(--rule-navy);
+  align-items: baseline;
+}
+
+.af-spec-item:first-child {
+  border-top: 1px solid var(--rule-navy);
+}
+
+.af-spec-item dt {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--av-blue);
+}
+
+.af-spec-item dd {
+  font-size: 0.94rem;
+  color: var(--av-charcoal);
+  font-weight: 500;
+}
+
+/* WebGL & Map Dark Precision Frames on White Paper */
+.af-editorial-page .af-webgl-stage {
+  border-radius: 3px;
+  border: 1px solid var(--rule-navy-strong);
+  background: radial-gradient(ellipse 80% 70% at 50% 45%, #163C66 0%, #091B2E 85%);
+  box-shadow: var(--shadow-lg);
+}
+
+.af-editorial-page .af-webgl-overlay-bar {
+  background: rgba(11, 32, 52, 0.92);
+  border: 1px solid rgba(140, 207, 240, 0.28);
+  border-radius: 2px;
+}
+
+.af-editorial-page .af-map-box {
+  border-radius: 3px;
+  border: 1px solid var(--rule-navy-strong);
+  background: radial-gradient(ellipse 75% 65% at 50% 50%, #113154 0%, #08192B 85%);
+  box-shadow: var(--shadow-md);
+}
+
+.af-editorial-page .af-map-box .af-badge {
+  background: rgba(11, 32, 52, 0.9);
+  border-color: rgba(140, 207, 240, 0.34);
+  color: #EAF6FC;
+}
+
+/* ==========================================================================
+   Booking Stepper & Choice Selectors (Crisp High-Contrast Daylight Nodes)
+   ========================================================================== */
+.af-editorial-page .af-progress-node {
+  background: var(--av-white);
+  border: 1px solid var(--rule-navy-strong);
+  color: var(--av-navy);
+  box-shadow: none;
+  border-radius: 3px;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.af-editorial-page .af-progress-node small,
+.af-editorial-page .af-progress-node .text-muted {
+  color: var(--av-charcoal-muted) !important;
+}
+
+.af-editorial-page .af-progress-node strong {
+  color: var(--av-navy) !important;
+}
+
+.af-editorial-page .af-progress-node__num {
+  background: var(--av-soft-grey);
+  border: 1px solid var(--rule-navy-strong);
+  color: var(--av-navy);
+}
+
+.af-editorial-page .af-progress-node.is-active {
+  border-color: var(--av-blue);
+  background: var(--av-ice);
+  box-shadow: inset 0 3px 0 var(--av-blue);
+}
+
+.af-editorial-page .af-progress-node.is-active .af-progress-node__num {
+  background: var(--av-blue);
+  border-color: var(--av-blue);
+  color: var(--av-white);
+}
+
+.af-editorial-page .af-progress-node.is-done {
+  border-color: #156150;
+  background: #EFFAF6;
+}
+
+.af-editorial-page .af-progress-node.is-done .af-progress-node__num {
+  background: #156150;
+  border-color: #156150;
+  color: var(--av-white);
+}
+
+.af-editorial-page .af-choice-card {
+  background: var(--av-white);
+  border: 1px solid var(--rule-navy-strong);
+  border-radius: 3px;
+  color: var(--av-charcoal);
+}
+
+.af-editorial-page .af-choice-card:hover {
+  border-color: var(--av-blue);
+  background: var(--av-soft-grey);
+}
+
+.af-editorial-page .af-choice-card.is-selected {
+  border-color: var(--av-blue);
+  background: var(--av-ice);
+  box-shadow: inset 0 3px 0 var(--av-orange);
+}
+
+/* ==========================================================================
+   Tracking Milestones & Event Rows
+   ========================================================================== */
+.af-editorial-page .af-milestone-step {
+  background: var(--av-white);
+  border: 1px solid var(--rule-navy-strong);
+  border-radius: 3px;
+}
+
+.af-editorial-page .af-milestone-step.is-reached {
+  border-color: rgba(21, 97, 80, 0.45);
+  background: #F1FAF6;
+}
+
+.af-editorial-page .af-milestone-step.is-current {
+  border-color: var(--av-orange);
+  background: #FFF7F0;
+  box-shadow: 0 8px 20px rgba(242, 140, 56, 0.16);
+}
+
+.af-editorial-page .af-milestone-step.is-reached .af-milestone-dot {
+  background: #156150;
+}
+
+.af-editorial-page .af-milestone-step.is-current .af-milestone-dot {
+  background: var(--av-orange);
+  box-shadow: 0 0 0 4px rgba(242, 140, 56, 0.25);
+}
+
+.af-editorial-page .af-trk-event-row {
+  background: var(--av-soft-grey);
+  border: 1px solid var(--rule-navy);
+  box-shadow: none;
+}
+
+/* ==========================================================================
+   Aviation Operations Dashboards (User & Admin Workspace UI)
+   ========================================================================== */
+.af-editorial-page .af-dash-shell {
+  background: var(--av-soft-grey);
+}
+
+.af-editorial-page .af-dash-sidebar {
+  background: var(--av-navy-deep);
+  border-right: 1px solid rgba(140, 207, 240, 0.2);
+  color: var(--av-white);
+}
+
+.af-editorial-page .af-dash-sidebar strong,
+.af-editorial-page .af-dash-sidebar h2,
+.af-editorial-page .af-dash-sidebar h3 {
+  color: var(--av-white);
+}
+
+.af-editorial-page .af-dash-sidebar .text-muted {
+  color: #9CC0DC;
+}
+
+.af-editorial-page .af-dash-sidebar .text-ice {
+  color: var(--av-sky);
+}
+
+.af-editorial-page .af-dash-sidebar .text-orange {
+  color: var(--av-orange);
+}
+
+.af-editorial-page .af-dash-sidebar .af-panel {
+  background: rgba(16, 44, 70, 0.85);
+  border-color: rgba(140, 207, 240, 0.24);
+  color: var(--av-white);
+  box-shadow: none;
+}
+
+.af-editorial-page .af-dash-sidebar .af-btn--glass,
+.af-editorial-page .af-dash-sidebar .af-btn--outline {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(140, 207, 240, 0.34);
+  color: var(--av-white);
+}
+
+.af-editorial-page .af-dash-sidebar .af-btn--glass:hover,
+.af-editorial-page .af-dash-sidebar .af-btn--outline:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: var(--av-sky);
+  color: var(--av-white);
+}
+
+.af-editorial-page .af-dash-sidebar .af-btn--danger {
+  background: rgba(185, 28, 28, 0.25);
+  border-color: rgba(252, 165, 165, 0.45);
+  color: #FECACA;
+}
+
+.af-editorial-page .af-dash-sidebar .af-btn--danger:hover {
+  background: #B91C1C;
+  border-color: #FCA5A5;
+  color: var(--av-white);
+}
+
+.af-editorial-page .af-dash-sidebar .af-nav__link,
+.af-editorial-page .af-dash-nav a,
+.af-editorial-page .af-dash-nav button {
+  color: #C4D9EC;
+  border-radius: 3px;
+}
+
+.af-editorial-page .af-dash-nav a:hover,
+.af-editorial-page .af-dash-nav a.is-active,
+.af-editorial-page .af-dash-nav button:hover,
+.af-editorial-page .af-dash-nav button.is-active {
+  background: rgba(23, 105, 170, 0.34);
+  border-color: rgba(140, 207, 240, 0.28);
+  color: var(--av-white);
+}
+
+.af-editorial-page .af-dash-nav a.is-active {
+  border-left: 3px solid var(--av-orange);
+}
+
+.af-editorial-page .af-dash-main {
+  background: var(--av-soft-grey);
+}
+
+.af-editorial-page .af-dash-main > .af-section {
+  background: var(--av-soft-grey);
+  border-bottom: 1px solid var(--rule-navy);
+}
+
+.af-editorial-page .af-dash-main > .af-section:nth-child(even) {
+  background: var(--av-white);
+}
+
+.af-editorial-page .af-kpi-card {
+  background: var(--av-white);
+  border: 1px solid var(--rule-navy-strong);
+  border-top: 3px solid var(--av-blue);
+  border-radius: 3px;
+  box-shadow: var(--shadow-sm);
+}
+
+.af-editorial-page .af-kpi-card__num {
+  color: var(--av-navy);
+}
+
+/* ==========================================================================
+   Closing Photographic Spread (High-Contrast Aviation Navy Scrim)
+   ========================================================================== */
+.af-editorial-page .af-cta-cinema {
+  border-radius: 4px;
+  border: 1px solid var(--av-navy);
+  box-shadow: var(--shadow-lg);
+}
+
+.af-editorial-page .af-cta-cinema__scrim {
+  background: linear-gradient(100deg, rgba(11, 32, 52, 0.94) 0%, rgba(16, 44, 70, 0.78) 54%, rgba(23, 105, 170, 0.44) 100%);
+}
+
+.af-editorial-page .af-cta-cinema .af-h2,
+.af-editorial-page .af-cta-cinema h2 {
+  color: var(--av-white);
+}
+
+.af-editorial-page .af-cta-cinema .af-eyebrow {
+  color: var(--av-sky);
+}
+
+.af-editorial-page .af-cta-cinema p {
+  color: #D7E5F2;
+}
+
+.af-editorial-page .af-cta-cinema .af-btn--glass {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.36);
+  color: var(--av-white);
+}
+
+.af-editorial-page .af-cta-cinema .af-btn--glass:hover {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: var(--av-sky);
+}
+
+/* ==========================================================================
+   Footer, Modals, Toasts & Curtain (Matches index.html Approved Chrome)
+   ========================================================================== */
+.af-editorial-page .af-footer {
+  background: var(--av-navy-deep);
+  border-top: 1px solid rgba(140, 207, 240, 0.22);
+  color: var(--av-white);
+}
+
+.af-editorial-page .af-footer__col h4 {
+  font-family: var(--font-mono);
+  color: var(--av-sky);
+}
+
+.af-editorial-page .af-footer .af-logo__name {
+  font-family: var(--font-brand);
+  font-weight: 800;
+  color: var(--av-white);
+}
+
+.af-editorial-page .af-footer .af-logo__accent {
+  color: var(--av-orange);
+}
+
+.af-editorial-page .af-footer .af-badge--info {
+  background: rgba(140, 207, 240, 0.14);
+  border-color: rgba(140, 207, 240, 0.36);
+  color: var(--av-ice);
+}
+
+.af-editorial-page .af-back-top {
+  background: var(--av-navy);
+  border-color: rgba(140, 207, 240, 0.38);
+  color: var(--av-white);
+  border-radius: 3px;
+}
+
+.af-editorial-page .af-back-top:hover {
+  background: var(--av-blue);
+  border-color: var(--av-sky);
+}
+
+.af-editorial-page .af-toast,
+.af-editorial-page .af-modal {
+  background: var(--av-white);
+  border-color: var(--rule-navy-strong);
+  color: var(--av-navy);
+  border-radius: 4px;
+}
+
+.af-editorial-page .af-page-curtain {
+  background: radial-gradient(circle at 68% 35%, var(--av-blue) 0%, var(--av-navy-deep) 74%);
+}
+
+/* ==========================================================================
+   Responsive Design (Desktop -> Tablet -> 320px Mobile)
+   ========================================================================== */
+@media (max-width: 980px) {
+  .af-ed-hero__grid {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+  .af-mag-toprule {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+  .af-ledger-grid {
+    grid-template-columns: 1fr;
+  }
+  .af-ledger-cell + .af-ledger-cell {
+    border-left: none;
+    border-top: 1px solid var(--rule-navy);
+  }
+  .af-ed-band--navy .af-ledger-cell + .af-ledger-cell {
+    border-top-color: var(--rule-white);
+  }
+}
+
+@media (max-width: 640px) {
+  .af-spec-item {
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+  }
+  .af-ed-hero--cover,
+  .af-ed-hero--radar {
+    min-height: auto;
+    padding-block: 2.5rem 2.25rem;
+  }
+  .af-editorial-page .af-hero__quick-track {
+    flex-wrap: wrap;
+  }
+  .af-editorial-page .af-hero__quick-track input {
+    flex: 1 1 180px;
+  }
+}
+
+@media (max-width: 420px) {
+  .af-editorial-page .af-hero__quick-track .af-btn {
+    width: 100%;
+  }
+}

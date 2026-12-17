@@ -9,34 +9,46 @@
   <link rel="icon" type="image/x-icon" href="../favicon.ico" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@800;900&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../assets/css/tokens.css" />
   <link rel="stylesheet" href="../assets/css/global.css" />
   <link rel="stylesheet" href="../assets/css/pages.css" />
+  <link rel="stylesheet" href="../assets/css/editorial-pages.css" />
 </head>
-<body>
+<body class="af-editorial-page">
   <a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="af-header" id="af-header"></header>
 
   <main id="main-content">
-    <!-- SECTION 1: Documentation Introduction -->
-    <section class="af-page-hero" aria-label="Documentation Guidance Introduction">
-      <div class="af-page-hero__bg">
-        <img src="../assets/images/docs-hero-desk.jpg" alt="International airport cargo apron and terminal operations plaza" />
-      </div>
-      <div class="af-page-hero__scrim" aria-hidden="true"></div>
+    <!-- SECTION 1: Documentation Introduction (Daylight Compliance Folio) -->
+    <section class="af-ed-hero--daylight" aria-label="Documentation Guidance Introduction">
+      <div class="af-container">
+        <div class="af-ed-hero__grid">
+          <div style="display:grid;gap:1.15rem;">
+            <span class="af-eyebrow">07 · CLEARANCE &amp; COMPLIANCE BRIEFING</span>
+            <h1 class="af-display af-h1">AIRWORTHY <span class="text-orange">PAPERWORK</span> &amp; LABELING.</h1>
+            <p class="af-lead" style="max-width:600px;">
+              Interactive checklists and configurable regulatory guidance for smooth customs release. Always verify destination-specific requirements with licensed local customs brokers prior to tender.
+            </p>
+            <div class="af-ed-hero__meta-row">
+              <span class="af-badge af-badge--info">E-AWB READY STANDARDS</span>
+              <a class="af-btn af-btn--primary af-btn--sm" href="#doc-packaging">Crate &amp; Label Guide →</a>
+            </div>
+          </div>
 
-      <div class="af-container af-page-hero__inner">
-        <span class="af-eyebrow">07 · CLEARANCE &amp; COMPLIANCE BRIEFING</span>
-        <h1 class="af-display af-h1">AIRWORTHY <span class="text-orange">PAPERWORK</span> &amp; LABELING.</h1>
-        <p class="af-lead" style="color:#d2dfef;max-width:720px;">
-          Interactive checklists and configurable regulatory guidance for smooth customs release. Always verify destination-specific requirements with licensed local customs brokers prior to tender.
-        </p>
+          <figure class="af-photo-frame" data-zoomable style="aspect-ratio:16/10;">
+            <img src="../assets/images/docs-hero-desk.jpg" alt="International airport cargo apron and terminal operations plaza" />
+            <figcaption class="af-photo-frame__caption">
+              <span>PLATE 07 // CUSTOMS BORDER &amp; AIRSIDE ACCEPTANCE</span>
+              <span>CHECKLIST LIBRARY</span>
+            </figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
     <!-- SECTION 2: Domestic Shipment Documentation -->
-    <section class="af-section af-section--navy" aria-labelledby="doc-dom-title">
+    <section class="af-section af-ed-band--grey" aria-labelledby="doc-dom-title">
       <div class="af-container">
         <div class="af-section-header reveal-item">
           <div class="af-section-header__copy">
@@ -68,7 +80,7 @@
     </section>
 
     <!-- SECTION 3: International Shipping Documentation -->
-    <section class="af-section af-section--void" aria-labelledby="doc-intl-title">
+    <section class="af-section af-ed-band--white" aria-labelledby="doc-intl-title">
       <div class="af-container">
         <div class="af-section-header reveal-item">
           <div class="af-section-header__copy">
@@ -114,7 +126,7 @@
     </section>
 
     <!-- SECTION 4: Customs & Regulatory Documentation Guidance -->
-    <section class="af-section af-section--atlantic" aria-labelledby="doc-reg-title">
+    <section class="af-section af-ed-band--ice" aria-labelledby="doc-reg-title">
       <div class="af-container">
         <div class="af-section-header reveal-item">
           <div class="af-section-header__copy">
@@ -145,7 +157,7 @@
     </section>
 
     <!-- SECTION 5: Cargo Packaging, Labeling & Handling Requirements -->
-    <section class="af-section af-section--halo" id="doc-packaging" aria-labelledby="doc-pack-title">
+    <section class="af-section af-ed-band--white" id="doc-packaging" aria-labelledby="doc-pack-title">
       <div class="af-container">
         <div class="af-section-header reveal-item">
           <div class="af-section-header__copy">
@@ -166,21 +178,21 @@
           <div class="af-panel af-panel--elevated" style="display:grid;gap:1.1rem;">
             <span class="af-mono text-ice" style="font-size:0.75rem;">2D VECTOR CRATE LABELING BLUEPRINT</span>
             <svg viewBox="0 0 460 220" role="img" aria-label="Air Cargo Crate Marking and Handling Labels Guide" style="width:100%;height:auto;">
-              <rect x="30" y="34" width="210" height="150" rx="10" fill="rgba(14,29,53,0.92)" stroke="#C8D3E3" stroke-width="1.6"/>
-              <rect x="48" y="54" width="84" height="46" rx="4" fill="#F4F7FB"/>
-              <text x="90" y="75" text-anchor="middle" fill="#081221" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700">AWB LABEL</text>
-              <text x="90" y="90" text-anchor="middle" fill="#FF5A1F" font-family="JetBrains Mono, monospace" font-size="8">ANC → FRA</text>
-              <rect x="150" y="54" width="32" height="32" rx="3" fill="#FF5A1F"/>
-              <text x="166" y="74" text-anchor="middle" fill="#fff" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">↑↑</text>
-              <rect x="190" y="54" width="32" height="32" rx="3" fill="#6FD6FF"/>
-              <text x="206" y="74" text-anchor="middle" fill="#081221" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700">DRY</text>
-              <line x1="30" y1="145" x2="240" y2="145" stroke="#FF5A1F" stroke-width="4"/>
-              <text x="264" y="64" fill="#F4F7FB" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">1. Dual-Side AWB Barcodes</text>
-              <text x="264" y="83" fill="#8EA3BE" font-family="Plus Jakarta Sans, sans-serif" font-size="10">Apply on 2 adjacent upright faces.</text>
-              <text x="264" y="114" fill="#F4F7FB" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">2. Orientation &amp; ISO Marks</text>
-              <text x="264" y="133" fill="#8EA3BE" font-family="Plus Jakarta Sans, sans-serif" font-size="10">This Way Up + Keep Dry + Center Gravity.</text>
-              <text x="264" y="164" fill="#F4F7FB" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">3. Cross-Strapped Pallet Base</text>
-              <text x="264" y="183" fill="#8EA3BE" font-family="Plus Jakarta Sans, sans-serif" font-size="10">4-way forklift clearance + ISPM-15 stamp.</text>
+              <rect x="30" y="34" width="210" height="150" rx="4" fill="#0B2034" stroke="#1769AA" stroke-width="1.8"/>
+              <rect x="48" y="54" width="84" height="46" rx="2" fill="#FFFFFF"/>
+              <text x="90" y="75" text-anchor="middle" fill="#102C46" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="700">AWB LABEL</text>
+              <text x="90" y="90" text-anchor="middle" fill="#A84F0B" font-family="IBM Plex Mono, monospace" font-size="8" font-weight="700">ANC → FRA</text>
+              <rect x="150" y="54" width="32" height="32" rx="2" fill="#F28C38"/>
+              <text x="166" y="74" text-anchor="middle" fill="#102C46" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700">↑↑</text>
+              <rect x="190" y="54" width="32" height="32" rx="2" fill="#8CCFF0"/>
+              <text x="206" y="74" text-anchor="middle" fill="#102C46" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="700">DRY</text>
+              <line x1="30" y1="145" x2="240" y2="145" stroke="#F28C38" stroke-width="4"/>
+              <text x="264" y="64" fill="#102C46" font-family="Manrope, sans-serif" font-size="12" font-weight="700">1. Dual-Side AWB Barcodes</text>
+              <text x="264" y="83" fill="#4C5B69" font-family="Manrope, sans-serif" font-size="10.5">Apply on 2 adjacent upright faces.</text>
+              <text x="264" y="114" fill="#102C46" font-family="Manrope, sans-serif" font-size="12" font-weight="700">2. Orientation &amp; ISO Marks</text>
+              <text x="264" y="133" fill="#4C5B69" font-family="Manrope, sans-serif" font-size="10.5">This Way Up + Keep Dry + Center Gravity.</text>
+              <text x="264" y="164" fill="#102C46" font-family="Manrope, sans-serif" font-size="12" font-weight="700">3. Cross-Strapped Pallet Base</text>
+              <text x="264" y="183" fill="#4C5B69" font-family="Manrope, sans-serif" font-size="10.5">4-way forklift clearance + ISPM-15 stamp.</text>
             </svg>
           </div>
         </div>
@@ -188,7 +200,7 @@
     </section>
 
     <!-- SECTION 6: Documentation Assistance & Support Enquiry -->
-    <section class="af-section af-section--navy" aria-labelledby="doc-help-title">
+    <section class="af-section af-ed-band--grey" aria-labelledby="doc-help-title">
       <div class="af-container">
         <div class="af-editorial-split reveal-item" style="align-items:start;">
           <div style="display:grid;gap:1rem;">

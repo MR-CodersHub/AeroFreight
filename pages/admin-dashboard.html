@@ -9,19 +9,20 @@
   <link rel="icon" type="image/x-icon" href="../favicon.ico" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@800;900&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../assets/css/tokens.css" />
   <link rel="stylesheet" href="../assets/css/global.css" />
   <link rel="stylesheet" href="../assets/css/pages.css" />
+  <link rel="stylesheet" href="../assets/css/editorial-pages.css" />
 </head>
-<body>
+<body class="af-editorial-page">
   <a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="af-header" id="af-header"></header>
 
   <div class="af-dash-shell">
     <aside class="af-dash-sidebar" aria-label="Admin Operations Sidebar">
       <div style="display:grid;gap:1.25rem;">
-        <div class="af-panel" style="padding:1rem;background:var(--bg-elevated);border-left:3px solid var(--accent-primary);display:grid;gap:0.35rem;">
+        <div class="af-panel" style="padding:1rem;border-left:3px solid var(--av-orange);display:grid;gap:0.35rem;">
           <span class="af-mono text-orange" style="font-size:0.7rem;">CONTROL TOWER · 12</span>
           <strong id="ad-side-name">Capt. Vikram Narayanan</strong>
           <small class="text-muted">Global Cargo Operations</small>
@@ -46,7 +47,7 @@
 
     <main class="af-dash-main" id="main-content">
       <!-- SECTION 1: Operations Overview & Analytics -->
-      <section class="af-section af-section--navy" id="ad-overview" aria-labelledby="ad-ov-title">
+      <section class="af-section af-ed-band--grey" id="ad-overview" aria-labelledby="ad-ov-title">
         <div class="af-container">
           <div class="af-section-header" style="margin-bottom:1.4rem;">
             <div class="af-section-header__copy">
@@ -95,7 +96,7 @@
       </section>
 
       <!-- SECTION 2: Cargo Booking Management (Full CRUD + Search/Sort/Filter/Pagination) -->
-      <section class="af-section af-section--void" id="ad-bookings" aria-labelledby="ad-bk-title">
+      <section class="af-section af-ed-band--white" id="ad-bookings" aria-labelledby="ad-bk-title">
         <div class="af-container">
           <div class="af-section-header" style="margin-bottom:1.2rem;">
             <div class="af-section-header__copy">
@@ -146,7 +147,7 @@
       </section>
 
       <!-- SECTION 3: Shipment Records & Tracking Status Management -->
-      <section class="af-section af-section--atlantic" id="ad-tracking" aria-labelledby="ad-trk-title">
+      <section class="af-section af-ed-band--ice" id="ad-tracking" aria-labelledby="ad-trk-title">
         <div class="af-container">
           <div class="af-section-header" style="margin-bottom:1.2rem;">
             <div class="af-section-header__copy">
@@ -182,7 +183,7 @@
       </section>
 
       <!-- SECTION 4: Flight Schedule Management -->
-      <section class="af-section af-section--halo" id="ad-flights" aria-labelledby="ad-flt-title">
+      <section class="af-section af-ed-band--white" id="ad-flights" aria-labelledby="ad-flt-title">
         <div class="af-container">
           <div class="af-section-header" style="margin-bottom:1.2rem;">
             <div class="af-section-header__copy">
@@ -212,7 +213,7 @@
       </section>
 
       <!-- SECTION 5: Freight Rate Management -->
-      <section class="af-section af-section--navy" id="ad-rates" aria-labelledby="ad-rate-title">
+      <section class="af-section af-ed-band--grey" id="ad-rates" aria-labelledby="ad-rate-title">
         <div class="af-container">
           <div class="af-section-header" style="margin-bottom:1.2rem;">
             <div class="af-section-header__copy">
@@ -243,7 +244,7 @@
       </section>
 
       <!-- SECTION 6: Customer Management, Delivery Control & Operational Settings -->
-      <section class="af-section af-section--void" id="ad-customers" aria-labelledby="ad-cust-title">
+      <section class="af-section af-ed-band--white" id="ad-customers" aria-labelledby="ad-cust-title">
         <div class="af-container">
           <div class="af-section-header" style="margin-bottom:1.2rem;">
             <div class="af-section-header__copy">
