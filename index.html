@@ -546,40 +546,34 @@
           </div>
 
           <div class="af-ops-stepper" id="home-ops-stepper">
-            <button type="button" class="af-step-card is-active" data-ops-step="0" style="text-align:left;">
-              <div
-                style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.45rem 0.75rem;">
-                <span class="af-mono af-step-kicker-orange" style="font-size:0.78rem;font-weight:600;">STAGE 01 · TARMAC
-                  INTAKE</span>
+            <button type="button" class="af-step-card is-active" data-ops-step="0">
+              <div class="af-step-card__top">
+                <span class="af-mono af-step-kicker af-step-kicker-orange">STAGE 01 · TARMAC INTAKE</span>
                 <span class="af-badge">18 MIN CUTOFF</span>
               </div>
-              <h3 class="af-h3" style="margin-top:0.45rem;">Dual-Beam X-Ray &amp; Laser Cubing</h3>
-              <p class="text-muted" style="font-size:0.92rem;margin-top:0.35rem;">Every pallet passes optical volumetric
-                scanning and trace security verification directly at the airside dock.</p>
+              <h3 class="af-h3 af-step-card__title">Dual-Beam X-Ray &amp; Laser Cubing</h3>
+              <p class="text-muted af-step-card__desc">Every pallet passes optical volumetric scanning and trace
+                security verification directly at the airside dock.</p>
             </button>
 
-            <button type="button" class="af-step-card" data-ops-step="1" style="text-align:left;">
-              <div
-                style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.45rem 0.75rem;">
-                <span class="af-mono af-step-kicker-sky" style="font-size:0.78rem;font-weight:600;">STAGE 02 ·
-                  LOADMASTER BALANCE</span>
+            <button type="button" class="af-step-card" data-ops-step="1">
+              <div class="af-step-card__top">
+                <span class="af-mono af-step-kicker af-step-kicker-sky">STAGE 02 · LOADMASTER BALANCE</span>
                 <span class="af-badge">PMC / LD3 LOCK</span>
               </div>
-              <h3 class="af-h3" style="margin-top:0.45rem;">Automated Center-of-Gravity Trim</h3>
-              <p class="text-muted" style="font-size:0.92rem;margin-top:0.35rem;">Hydrostatic scissor high-loaders
-                elevate contoured ULDs into main-deck roller tracks with real-time weight balance checks.</p>
+              <h3 class="af-h3 af-step-card__title">Automated Center-of-Gravity Trim</h3>
+              <p class="text-muted af-step-card__desc">Hydrostatic scissor high-loaders elevate contoured ULDs into
+                main-deck roller tracks with real-time weight balance checks.</p>
             </button>
 
-            <button type="button" class="af-step-card" data-ops-step="2" style="text-align:left;">
-              <div
-                style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.45rem 0.75rem;">
-                <span class="af-mono af-step-kicker-sky" style="font-size:0.78rem;font-weight:600;">STAGE 03 · CRUISE
-                  TELEMETRY</span>
+            <button type="button" class="af-step-card" data-ops-step="2">
+              <div class="af-step-card__top">
+                <span class="af-mono af-step-kicker af-step-kicker-sky">STAGE 03 · CRUISE TELEMETRY</span>
                 <span class="af-badge af-badge--success">LIVE SENSORS</span>
               </div>
-              <h3 class="af-h3" style="margin-top:0.45rem;">Continuous Thermal &amp; Shock Logging</h3>
-              <p class="text-muted" style="font-size:0.92rem;margin-top:0.35rem;">Satellite ACARS streams cabin
-                pressure, active thermal hold temperature, and shock-axis integrity until POD signature.</p>
+              <h3 class="af-h3 af-step-card__title">Continuous Thermal &amp; Shock Logging</h3>
+              <p class="text-muted af-step-card__desc">Satellite ACARS streams cabin pressure, active thermal hold
+                temperature, and shock-axis integrity until POD signature.</p>
             </button>
           </div>
         </div>
@@ -589,11 +583,12 @@
     <!-- SECTION 5: Reliability & Trust (Ice-Sky Sweep & Upward Ascent Curve + Cockpit Dossier) -->
     <section class="af-section af-mag-section--soft af-section-trust-arc" aria-labelledby="home-why-title">
       <!-- Sweeping Sky-to-Cobalt Swoosh Ascending Toward Upper-Left Freighter -->
-      <svg class="af-trust-arc-svg" viewBox="0 0 1360 880" preserveAspectRatio="xMidYMid meet" fill="none" aria-hidden="true">
+      <svg class="af-trust-arc-svg" viewBox="0 0 1360 760" preserveAspectRatio="xMidYMid slice" fill="none"
+        aria-hidden="true">
         <defs>
-          <linearGradient id="trustSweepGrad" x1="280" y1="220" x2="1360" y2="700" gradientUnits="userSpaceOnUse">
+          <linearGradient id="trustSweepGrad" x1="190" y1="220" x2="1360" y2="620" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stop-color="#0D4B86" />
-            <stop offset="48%" stop-color="#1769AA" />
+            <stop offset="45%" stop-color="#1769AA" />
             <stop offset="100%" stop-color="#009CEE" />
           </linearGradient>
           <linearGradient id="trustJetBlue" x1="110" y1="120" x2="220" y2="230" gradientUnits="userSpaceOnUse">
@@ -604,12 +599,11 @@
         </defs>
 
         <!-- Sweeping Tapered Ribbon Curve Rising From Broad Right Horizon to Upper-Left Tail -->
-        <path
-          d="M 1360 660 C 980 735, 560 620, 290 228 L 287 232 C 528 655, 955 815, 1360 795 Z"
+        <path d="M 1360 540 C 980 610, 520 535, 225 224 L 222 227 C 495 572, 955 688, 1360 668 Z"
           fill="url(#trustSweepGrad)" />
 
-        <!-- Widebody Freighter Jet Banking Upward-Left (Entirely Unclipped inside Upper-Left Frame) -->
-        <g transform="translate(132, 34) rotate(-42 120 120)">
+        <!-- Widebody Freighter Jet Banking Upward-Left (Integrated cleanly on Left Crest) -->
+        <g transform="translate(88, 42) rotate(-42 120 120)">
           <!-- Port & Starboard Engines -->
           <rect x="74" y="106" width="12" height="22" rx="4" fill="#102C46" />
           <rect x="154" y="106" width="12" height="22" rx="4" fill="#102C46" />
@@ -620,7 +614,9 @@
           <path d="M114 168 L78 192 L82 200 L115 186 Z" fill="#102C46" />
           <path d="M126 168 L162 192 L158 200 L125 186 Z" fill="#102C46" />
           <!-- Fuselage Spine -->
-          <path d="M120 26 C129 26, 132 45, 132 70 L129 170 C127 190, 123 198, 120 202 C117 198, 113 190, 111 170 L108 70 C108 45, 111 26, 120 26 Z" fill="url(#trustJetBlue)" />
+          <path
+            d="M120 26 C129 26, 132 45, 132 70 L129 170 C127 190, 123 198, 120 202 C117 198, 113 190, 111 170 L108 70 C108 45, 111 26, 120 26 Z"
+            fill="url(#trustJetBlue)" />
           <!-- Dark Cockpit Glazing -->
           <path d="M114 40 C116 36, 124 36, 126 40 L124 44 L116 44 Z" fill="#EAF6FC" />
         </g>
