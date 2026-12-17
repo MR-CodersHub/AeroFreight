@@ -1465,26 +1465,30 @@ ol {
 }
 
 /* ==========================================================================
-   Footer — Royal Aviation Cobalt Global Flight Network Architecture
+   Footer — Luminous Ocean Teal Sky Canopy & Paper-Cut White Jet Wave Floor
    ========================================================================== */
 .af-footer {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(170deg, #0E4588 0%, #0C3B74 62%, #082D5C 100%);
-  color: #e9eff7;
-  border-top: 2px solid #75BCEF;
-  padding-block: 0 1.85rem;
+  background: radial-gradient(ellipse 68% 72% at 38% 34%, #1DA9C9 0%, #0988A8 54%, #035A73 100%);
+  color: #FFFFFF;
+  border-top: 2px solid rgba(255, 255, 255, 0.35);
+  padding-top: clamp(2.8rem, 4.5vw, 4rem);
+  padding-bottom: 0;
 }
 
-.af-footer__map-backdrop {
+.af-footer__wave-backdrop {
   position: absolute;
-  inset: 0;
+  left: 0;
+  right: 0;
+  bottom: 52px;
+  height: 112px;
   z-index: 0;
   pointer-events: none;
   overflow: hidden;
 }
 
-.af-footer__map-backdrop svg {
+.af-footer__wave-backdrop svg {
   width: 100%;
   height: 100%;
   display: block;
@@ -1495,43 +1499,60 @@ ol {
   z-index: 2;
 }
 
-.af-footer__atlas-crest {
-  height: clamp(86px, 11vw, 134px);
-}
-
 .af-footer__grid {
   display: grid;
-  grid-template-columns: 1.5fr repeat(3, 1fr);
+  grid-template-columns: 1.55fr repeat(3, 1fr);
   gap: 1.15rem;
-  padding-bottom: 1.85rem;
-}
-
-.af-footer__brand,
-.af-footer__col {
-  background: rgba(7, 34, 68, 0.84);
-  border: 1px solid rgba(197, 220, 240, 0.24);
-  border-top: 2px solid #7AB3E3;
-  border-radius: 4px;
-  padding: 1.35rem 1.4rem;
-  backdrop-filter: blur(4px);
+  padding-bottom: 1.65rem;
+  align-items: start;
 }
 
 .af-footer__brand {
   display: grid;
-  gap: 0.95rem;
+  gap: 0.85rem;
   align-content: start;
+  background: transparent;
+  border: none;
+  padding: 0.4rem 0.4rem 0 0;
+}
+
+.af-footer__col {
+  background: rgba(2, 54, 72, 0.64);
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  border-top: 3px solid #FFFFFF;
+  border-radius: 4px;
+  padding: 1.35rem 1.4rem;
 }
 
 .af-footer .af-logo__wordmark .af-logo__sub {
-  color: #A8CCE8 !important;
+  color: #C3F0FA !important;
+}
+
+.af-footer .af-badge--info {
+  background: rgba(2, 42, 56, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.36);
+  color: #FFFFFF;
 }
 
 .af-footer__desc {
-  color: #CFE0F2;
-  font-size: 0.91rem;
+  color: #EFFAFE;
+  font-size: 0.92rem;
   line-height: 1.58;
-  max-width: 340px;
+  max-width: 350px;
   margin: 0;
+}
+
+.af-footer__jet-stage {
+  margin-top: 0.35rem;
+  margin-bottom: -1.65rem;
+  background: transparent;
+  border: none;
+}
+
+.af-footer__jet-stage svg {
+  width: 100%;
+  height: auto;
+  display: block;
 }
 
 .af-footer__col h4 {
@@ -1539,7 +1560,7 @@ ol {
   font-size: 0.76rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #8CCFF0;
+  color: #B4EEF9;
   margin: 0 0 0.9rem;
 }
 
@@ -1549,7 +1570,7 @@ ol {
 }
 
 .af-footer__links a {
-  color: #D2E3F4;
+  color: #EAF8FC;
   font-size: 0.9rem;
   transition: color 0.2s ease, transform 0.2s ease;
   display: inline-flex;
@@ -1558,8 +1579,18 @@ ol {
 }
 
 .af-footer__links a:hover {
-  color: #ffffff;
+  color: #FFFFFF;
   transform: translateX(3px);
+}
+
+/* Bottom Solid Pure White Sculpted Shelf */
+.af-footer__wave-shelf {
+  position: relative;
+  z-index: 2;
+  background: #FFFFFF;
+  color: #044A61;
+  padding-block: 1.15rem 1.45rem;
+  border-top: 1px solid rgba(4, 74, 97, 0.1);
 }
 
 .af-footer__bottom {
@@ -1567,45 +1598,44 @@ ol {
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 1rem;
-  padding: 0.95rem 1.25rem;
-  background: rgba(6, 28, 56, 0.88);
-  border: 1px solid rgba(197, 220, 240, 0.2);
-  border-radius: 4px;
-  font-size: 0.81rem;
-  color: #B4CBE3;
+  gap: 0.85rem;
+  padding-right: 4.25rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #044A61;
+}
+
+.af-footer__bottom .af-mono {
+  color: #066C8C;
+  font-weight: 700;
 }
 
 @media (max-width: 960px) {
-  .af-footer__atlas-crest {
-    height: 76px;
+  .af-footer__jet-stage {
+    margin-bottom: 0;
   }
   .af-footer__grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 1rem;
-    padding-bottom: 1.4rem;
+    padding-bottom: 1.85rem;
   }
 }
 
 @media (max-width: 560px) {
   .af-footer {
-    padding-block: 0 1.35rem;
-  }
-  .af-footer__atlas-crest {
-    height: 62px;
+    padding-top: 2rem;
   }
   .af-footer__grid {
     grid-template-columns: 1fr;
     gap: 0.95rem;
-    padding-bottom: 1.15rem;
+    padding-bottom: 1.5rem;
   }
   .af-footer__brand,
   .af-footer__col {
     padding: 1.15rem;
   }
-  .af-footer__bottom {
-    padding: 0.85rem 1rem;
-    gap: 0.65rem;
+  .af-footer__wave-shelf {
+    padding-block: 0.95rem 1.25rem;
   }
 }
 

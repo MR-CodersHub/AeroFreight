@@ -407,88 +407,23 @@
     if (!footer) return;
 
     footer.innerHTML = `
-      <div class="af-footer__map-backdrop" aria-hidden="true">
-        <svg viewBox="0 0 1440 440" preserveAspectRatio="xMidYMid slice">
-          <!-- Deep Midnight Navy World Continents over Royal Aviation Cobalt -->
-          <g fill="#072448">
-            <!-- Greenland & Northern Islands -->
-            <path d="M402 18L478 10L518 46L482 94L420 112L386 72Z"/>
-            <path d="M524 62L546 58L554 74L532 80Z"/>
-            <!-- North & Central America -->
-            <path d="M62 84L174 52L292 66L378 112L346 164L276 202L218 228L164 218L116 184L68 158Z"/>
-            <!-- South America -->
-            <path d="M236 244L306 236L378 274L412 332L376 398L318 434L284 426L258 362L224 300Z"/>
-            <!-- UK, Europe & Scandinavia -->
-            <path d="M618 74L694 42L756 62L774 114L724 148L682 172L618 180L590 148L606 106Z"/>
-            <path d="M566 112L588 108L592 134L568 136Z"/>
-            <!-- Africa & Madagascar -->
-            <path d="M564 198L668 186L764 212L814 268L852 302L808 362L766 414L702 428L662 378L644 318L574 294L538 242Z"/>
-            <path d="M826 352L844 344L848 386L824 390Z"/>
-            <!-- Eurasia, India, SE Asia & Japan -->
-            <path d="M778 66L942 44L1154 36L1342 66L1410 112L1354 188L1286 198L1224 238L1166 220L1118 286L1076 286L1044 226L992 216L944 228L902 198L828 230L776 198Z"/>
-            <path d="M1284 148L1306 136L1318 158L1292 172Z"/>
-            <!-- Maritime SE Asia & Australia -->
-            <path d="M1112 292L1158 286L1172 308L1122 314Z"/>
-            <path d="M1214 334L1336 318L1386 368L1356 418L1254 422L1204 380Z"/>
-          </g>
-
-          <!-- Dashed Pale-Ice Intercontinental Route Network -->
-          <g fill="none" stroke="#CFE5F8" stroke-width="1.8" stroke-dasharray="6 6" stroke-linecap="round" opacity="0.78">
-            <path d="M168 134 C 242 114, 304 114, 344 128"/>
-            <path d="M344 128 C 446 74, 542 74, 636 122"/>
-            <path d="M168 134 C 318 188, 496 206, 636 122"/>
-            <path d="M168 134 C 234 198, 286 238, 344 294"/>
-            <path d="M262 192 C 308 228, 326 258, 344 294"/>
-            <path d="M344 294 C 464 218, 544 166, 636 122"/>
-            <path d="M344 378 C 482 346, 588 348, 728 386"/>
-            <path d="M636 122 C 632 214, 668 296, 728 386"/>
-            <path d="M636 122 C 742 146, 864 176, 976 196"/>
-            <path d="M746 138 C 896 68, 1028 68, 1144 156"/>
-            <path d="M728 386 C 836 312, 916 254, 976 196"/>
-            <path d="M728 386 C 924 334, 1094 334, 1308 388"/>
-            <path d="M976 196 C 1038 176, 1092 162, 1144 156"/>
-            <path d="M976 196 C 1042 238, 1094 268, 1134 292"/>
-            <path d="M1134 292 C 1212 318, 1266 346, 1308 388"/>
-            <path d="M1144 156 C 1224 222, 1278 294, 1308 388"/>
-            <path d="M1144 156 L 1286 148"/>
-          </g>
-
-          <!-- Glowing Concentric Beacon Hub Waypoints -->
-          <g>
-            <g transform="translate(168 134)"><circle r="8.5" fill="#7AB3E3" stroke="#E8F4FE" stroke-width="2"/><circle r="3.2" fill="#FFFFFF"/></g>
-            <g transform="translate(262 192)"><circle r="8" fill="#7AB3E3" stroke="#E8F4FE" stroke-width="2"/><circle r="3" fill="#FFFFFF"/></g>
-            <g transform="translate(344 128)"><circle r="8" fill="#7AB3E3" stroke="#E8F4FE" stroke-width="2"/><circle r="3" fill="#FFFFFF"/></g>
-            <g transform="translate(344 294)"><circle r="8" fill="#7AB3E3" stroke="#E8F4FE" stroke-width="2"/><circle r="3" fill="#FFFFFF"/></g>
-            <g transform="translate(344 378)"><circle r="8.5" fill="#7AB3E3" stroke="#E8F4FE" stroke-width="2"/><circle r="3.2" fill="#FFFFFF"/></g>
-            <g transform="translate(636 122)"><circle r="9" fill="#7AB3E3" stroke="#E8F4FE" stroke-width="2.2"/><circle r="3.4" fill="#FFFFFF"/></g>
-            <g transform="translate(746 138)"><circle r="8" fill="#7AB3E3" stroke="#E8F4FE" stroke-width="2"/><circle r="3" fill="#FFFFFF"/></g>
-            <g transform="translate(728 386)"><circle r="8.5" fill="#7AB3E3" stroke="#E8F4FE" stroke-width="2"/><circle r="3.2" fill="#FFFFFF"/></g>
-            <g transform="translate(976 196)"><circle r="9" fill="#7AB3E3" stroke="#E8F4FE" stroke-width="2.2"/><circle r="3.4" fill="#FFFFFF"/></g>
-            <g transform="translate(1144 156)"><circle r="8.5" fill="#7AB3E3" stroke="#E8F4FE" stroke-width="2"/><circle r="3.2" fill="#FFFFFF"/></g>
-            <g transform="translate(1134 292)"><circle r="8" fill="#7AB3E3" stroke="#E8F4FE" stroke-width="2"/><circle r="3" fill="#FFFFFF"/></g>
-            <g transform="translate(1308 388)"><circle r="8.5" fill="#7AB3E3" stroke="#E8F4FE" stroke-width="2"/><circle r="3.2" fill="#FFFFFF"/></g>
-            <g transform="translate(1286 148)"><circle r="8" fill="#7AB3E3" stroke="#E8F4FE" stroke-width="2"/><circle r="3" fill="#FFFFFF"/></g>
-          </g>
-
-          <!-- Crisp Pure White Commercial Freighter Silhouettes along Corridors -->
-          <g fill="#FFFFFF">
-            <g transform="translate(492 86) rotate(4) scale(0.58)"><path d="M-22 0 L-6 -4 L8 -28 L14 -28 L7 -4 L22 -2 L28 -11 L32 -11 L28 0 L32 11 L28 11 L22 2 L7 4 L14 28 L8 28 L-6 4 Z"/></g>
-            <g transform="translate(966 96) rotate(12) scale(0.56)"><path d="M-22 0 L-6 -4 L8 -28 L14 -28 L7 -4 L22 -2 L28 -11 L32 -11 L28 0 L32 11 L28 11 L22 2 L7 4 L14 28 L8 28 L-6 4 Z"/></g>
-            <g transform="translate(264 114) rotate(-8) scale(0.52)"><path d="M-22 0 L-6 -4 L8 -28 L14 -28 L7 -4 L22 -2 L28 -11 L32 -11 L28 0 L32 11 L28 11 L22 2 L7 4 L14 28 L8 28 L-6 4 Z"/></g>
-            <g transform="translate(508 192) rotate(-18) scale(0.54)"><path d="M-22 0 L-6 -4 L8 -28 L14 -28 L7 -4 L22 -2 L28 -11 L32 -11 L28 0 L32 11 L28 11 L22 2 L7 4 L14 28 L8 28 L-6 4 Z"/></g>
-            <g transform="translate(860 170) rotate(14) scale(0.54)"><path d="M-22 0 L-6 -4 L8 -28 L14 -28 L7 -4 L22 -2 L28 -11 L32 -11 L28 0 L32 11 L28 11 L22 2 L7 4 L14 28 L8 28 L-6 4 Z"/></g>
-            <g transform="translate(1056 176) rotate(-16) scale(0.52)"><path d="M-22 0 L-6 -4 L8 -28 L14 -28 L7 -4 L22 -2 L28 -11 L32 -11 L28 0 L32 11 L28 11 L22 2 L7 4 L14 28 L8 28 L-6 4 Z"/></g>
-            <g transform="translate(546 358) rotate(6) scale(0.54)"><path d="M-22 0 L-6 -4 L8 -28 L14 -28 L7 -4 L22 -2 L28 -11 L32 -11 L28 0 L32 11 L28 11 L22 2 L7 4 L14 28 L8 28 L-6 4 Z"/></g>
-            <g transform="translate(854 292) rotate(-32) scale(0.52)"><path d="M-22 0 L-6 -4 L8 -28 L14 -28 L7 -4 L22 -2 L28 -11 L32 -11 L28 0 L32 11 L28 11 L22 2 L7 4 L14 28 L8 28 L-6 4 Z"/></g>
-            <g transform="translate(1018 344) rotate(4) scale(0.54)"><path d="M-22 0 L-6 -4 L8 -28 L14 -28 L7 -4 L22 -2 L28 -11 L32 -11 L28 0 L32 11 L28 11 L22 2 L7 4 L14 28 L8 28 L-6 4 Z"/></g>
-            <g transform="translate(1242 292) rotate(48) scale(0.52)"><path d="M-22 0 L-6 -4 L8 -28 L14 -28 L7 -4 L22 -2 L28 -11 L32 -11 L28 0 L32 11 L28 11 L22 2 L7 4 L14 28 L8 28 L-6 4 Z"/></g>
-          </g>
+      <!-- Sculpted Full-Width White Crescent Horizon Wave -->
+      <div class="af-footer__wave-backdrop" aria-hidden="true">
+        <svg viewBox="0 0 1440 140" preserveAspectRatio="none">
+          <defs>
+            <filter id="afFooterWaveShadow" x="-5%" y="-35%" width="110%" height="160%">
+              <feDropShadow dx="0" dy="-4" stdDeviation="6" flood-color="#012E3D" flood-opacity="0.32"/>
+            </filter>
+          </defs>
+          <path
+            d="M 0 112 C 360 132 960 124 1440 28 L 1440 140 L 0 140 Z"
+            fill="#FFFFFF"
+            filter="url(#afFooterWaveShadow)"
+          />
         </svg>
       </div>
 
       <div class="af-container af-footer__inner">
-        <div class="af-footer__atlas-crest" aria-hidden="true"></div>
-
         <div class="af-footer__grid">
           <div class="af-footer__brand">
             <a class="af-logo" href="${resolveUrl('index.html')}">
@@ -504,6 +439,39 @@
             <div class="af-badge af-badge--info" style="width:fit-content;">
               <span>UTC DISPATCH CLOCK:</span>
               <span id="af-footer-utc">--:--:-- UTC</span>
+            </div>
+
+            <!-- Open Paper-Cut Climbing White Widebody Jet & Rising Cusp Swoop Sculpture -->
+            <div class="af-footer__jet-stage" aria-hidden="true">
+              <svg viewBox="0 0 380 154" fill="none">
+                <defs>
+                  <filter id="afJetShadow" x="-15%" y="-15%" width="135%" height="145%">
+                    <feDropShadow dx="2" dy="6" stdDeviation="4.5" flood-color="#012E3E" flood-opacity="0.36"/>
+                  </filter>
+                </defs>
+                <!-- Rising Swept Contrail Cusp sweeping upward cleanly into Teal Sky -->
+                <path
+                  d="M 6 154 C 46 112 86 90 116 82 C 96 102 98 130 144 154 Z"
+                  fill="#FFFFFF"
+                  filter="url(#afJetShadow)"
+                />
+                <!-- Front-3/4 Climbing Pure White Widebody Twin-Engine Jet -->
+                <g filter="url(#afJetShadow)">
+                  <path d="M 122 64 L 116 39 L 123 39 L 135 61 Z" fill="#FFFFFF"/>
+                  <path d="M 116 68 L 78 65 L 82 62 L 124 63 Z" fill="#FFFFFF"/>
+                  <path d="M 136 66 L 26 24 L 30 22 L 154 53 Z" fill="#FFFFFF"/>
+                  <path d="M 78 44 L 84 48 L 80 50 L 73 45 Z" fill="#FFFFFF"/>
+                  <path d="M 104 54 L 110 58 L 105 60 L 98 55 Z" fill="#FFFFFF"/>
+                  <path d="M 206 58 L 262 63 L 260 66 L 204 64 Z" fill="#FFFFFF"/>
+                  <path d="M 114 71 C 110 66 124 58 148 51 C 176 42 206 34 222 36 C 231 37 235 44 230 50 C 222 59 194 69 162 74 C 134 78 118 76 114 71 Z" fill="#FFFFFF"/>
+                  <path d="M 212 39.5 L 222 38.2 L 225 41.2 L 214 43 Z" fill="#232A31"/>
+                  <line x1="164" y1="49" x2="206" y2="41.5" stroke="#232A31" stroke-width="1.6" stroke-dasharray="1.8 2.2"/>
+                  <ellipse cx="144" cy="59" rx="11.5" ry="9.5" fill="#FFFFFF"/>
+                  <ellipse cx="146" cy="59.5" rx="7.2" ry="6.8" fill="#232A31"/>
+                  <ellipse cx="226" cy="64" rx="10.5" ry="8.8" fill="#FFFFFF"/>
+                  <ellipse cx="227" cy="64.5" rx="6.6" ry="6.2" fill="#232A31"/>
+                </g>
+              </svg>
             </div>
           </div>
 
@@ -539,8 +507,11 @@
             </div>
           </div>
         </div>
+      </div>
 
-        <div class="af-footer__bottom">
+      <!-- Pure White Crescent Floor Legal Bar matching reference bottom surface -->
+      <div class="af-footer__wave-shelf">
+        <div class="af-container af-footer__bottom">
           <span>© 2026 AeroFreight Aviation Logistics. Illustrative demonstration platform with local browser persistence.</span>
           <span class="af-mono">GLOBAL CONNECTIVITY · SPEED · PRECISION · TRUST</span>
         </div>

@@ -1667,11 +1667,11 @@ body.af-home-editorial {
 }
 
 /* ==========================================================================
-   Footer & Utility Controls (Royal Aviation Cobalt World Network)
+   Footer & Utility Controls (Turquoise Teal Canopy & White Jet Wave)
    ========================================================================== */
 .af-home-editorial .af-footer {
-  background: linear-gradient(170deg, #0E4588 0%, #0C3B74 62%, #082D5C 100%);
-  border-top: 2px solid #75BCEF;
+  background: radial-gradient(ellipse 68% 72% at 38% 34%, #1DA9C9 0%, #0988A8 54%, #035A73 100%);
+  border-top: 2px solid rgba(255, 255, 255, 0.35);
   color: var(--av-white);
 }
 
