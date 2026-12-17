@@ -190,18 +190,18 @@ html[data-theme="light"] body.af-editorial-page .af-ed-hero--radar {
 
 .af-editorial-page .af-header .af-logo__name {
   font-family: var(--font-brand);
-  font-size: 1.52rem;
+  font-size: clamp(1.08rem, 1.35vw, 1.42rem);
   font-weight: 800;
-  letter-spacing: 0.01em;
-  color: var(--av-navy);
+  letter-spacing: -0.02em;
+  color: #0D253E;
 }
 
 .af-editorial-page .af-header .af-logo__accent {
-  color: var(--av-blue);
+  color: #0C66B8;
 }
 
 .af-editorial-page .af-header .af-logo__sub {
-  color: var(--av-charcoal-muted);
+  color: #4A6278;
 }
 
 .af-editorial-page .af-header .af-nav__link {

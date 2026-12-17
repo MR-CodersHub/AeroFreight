@@ -184,24 +184,21 @@
   }
   AF.escapeHtml = escapeHtml;
 
-  /* ---- Redesigned Logo SVG: Swept Aviation Delta Emblem ---- */
+  /* ---- Redesigned Logo SVG: Swept Freighter & Dual-Blue Orbital Swooshes ---- */
   const LOGO_SVG = `
-    <svg class="af-logo__mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-      <defs>
-        <linearGradient id="afWingBg" x1="4" y1="4" x2="36" y2="36" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#13294B"/>
-          <stop offset="100%" stop-color="#071122"/>
-        </linearGradient>
-        <linearGradient id="afWingBlade" x1="9" y1="29" x2="32" y2="10" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#B9D7F0"/>
-          <stop offset="100%" stop-color="#F6FAFF"/>
-        </linearGradient>
-      </defs>
-      <polygon points="8,2 32,2 38,8 38,32 32,38 8,38 2,32 2,8" fill="url(#afWingBg)" stroke="rgba(200,211,227,0.34)" stroke-width="1.2"/>
-      <path d="M8.5 27.5L29.5 10.5L24.5 24.5L17 21.8L8.5 27.5Z" fill="url(#afWingBlade)"/>
-      <path d="M18.2 22.8L31.5 11.2L26.2 29.2L18.2 22.8Z" fill="#6FD6FF" fill-opacity="0.28"/>
-      <path d="M9.5 29.5L22.5 22.4L27 25.4L14.5 31.2L9.5 29.5Z" fill="#FF5A1F"/>
-      <circle cx="30.8" cy="10.2" r="2" fill="#FF5A1F"/>
+    <svg class="af-logo__mark" viewBox="0 0 64 52" fill="none" aria-hidden="true">
+      <!-- Top-down Widebody Cargo Jet Climbing Upward Right -->
+      <g transform="translate(30 14) rotate(-24)">
+        <path class="af-logo__jet" d="M-14 0 L-5 -2.2 L-1 -15 L2.5 -15 L1.5 -2.2 L10 -1.3 L13.5 -6.2 L15.5 -6.2 L13.2 0 L15.5 6.2 L13.5 6.2 L10 1.3 L1.5 2.2 L2.5 15 L-1 15 L-5 2.2 Z"/>
+        <ellipse class="af-logo__jet" cx="2.5" cy="-6.2" rx="2.4" ry="1.2"/>
+        <ellipse class="af-logo__jet" cx="2.5" cy="6.2" rx="2.4" ry="1.2"/>
+      </g>
+      <!-- Inner Deep Cobalt Crescent Swoop -->
+      <path class="af-logo__arc-deep" d="M 19 18 C 11 24 11 35 23 39 C 31 41.5 41 41.5 49 41 C 38 42.8 25 43.5 16 39 C 6 34 7 22 19 18 Z"/>
+      <!-- Middle Vibrant Sky-Cyan Sweeping Arc -->
+      <path class="af-logo__arc-sky" d="M 14 14 C 2 22 2 37 18 43 C 31 47.5 48 45.5 62 40 C 49 47.5 28 50.5 14 45 C -1 39 -1 22 14 14 Z"/>
+      <!-- Outer Cobalt Accent Blade -->
+      <path class="af-logo__arc-deep" d="M 4 31 C 3 39 11 47 26 49.5 C 33 50.5 39 50 44 49 C 33 52 17 51.5 8 44 C 2.5 39.5 2.5 34.5 4 31 Z"/>
     </svg>
   `;
 
@@ -430,7 +427,7 @@
               ${LOGO_SVG}
               <span class="af-logo__wordmark">
                 <span class="af-logo__name" style="color:#fff;">Aero<span class="af-logo__accent">Freight</span></span>
-                <span class="af-logo__sub">AVIATION CARGO PLATFORM</span>
+                <span class="af-logo__sub">GLOBAL AIR CARGO</span>
               </span>
             </a>
             <p class="af-footer__desc">

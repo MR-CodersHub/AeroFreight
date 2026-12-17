@@ -435,15 +435,49 @@ ol {
 .af-logo {
   display: inline-flex;
   align-items: center;
-  gap: 0.68rem;
+  gap: 0.5rem;
   flex-shrink: 0;
 }
 
 .af-logo__mark {
-  width: 38px;
-  height: 38px;
+  width: 48px;
+  height: 39px;
   flex-shrink: 0;
   transition: transform 0.3s var(--ease-expo);
+}
+
+.af-logo__jet {
+  fill: #0A2E54;
+}
+
+.af-logo__arc-deep {
+  fill: #0C5DA8;
+}
+
+.af-logo__arc-sky {
+  fill: #1BA8E8;
+}
+
+[data-theme="dark"] .af-header .af-logo__jet {
+  fill: #EAF6FC;
+}
+
+.af-header--minimal .af-logo__jet,
+.af-editorial-page .af-header .af-logo__jet,
+.af-home-editorial .af-header .af-logo__jet {
+  fill: #0A2E54 !important;
+}
+
+.af-footer .af-logo__jet {
+  fill: #FFFFFF !important;
+}
+
+.af-footer .af-logo__arc-deep {
+  fill: #8ADFFF !important;
+}
+
+.af-footer .af-logo__arc-sky {
+  fill: #FFFFFF !important;
 }
 
 .af-logo:hover .af-logo__mark {
@@ -451,34 +485,52 @@ ol {
 }
 
 .af-logo__wordmark {
+  position: relative;
   display: flex;
   flex-direction: column;
   line-height: 1;
+  padding-bottom: 4px;
+}
+
+.af-logo__wordmark::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 8%;
+  bottom: 0;
+  height: 2px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #0C5DA8 0%, #1BA8E8 62%, transparent 100%);
+}
+
+.af-footer .af-logo__wordmark::after {
+  background: linear-gradient(90deg, #8ADFFF 0%, #FFFFFF 65%, transparent 100%);
 }
 
 .af-logo__name {
   font-family: var(--font-brand);
-  font-weight: 900;
-  font-size: 1.32rem;
-  line-height: 1.02;
-  letter-spacing: -0.025em;
+  font-weight: 800;
+  font-size: 1.36rem;
+  line-height: 0.98;
+  letter-spacing: -0.02em;
   white-space: nowrap;
 }
 
 .af-logo__accent {
   font-weight: 800;
   letter-spacing: -0.02em;
-  color: var(--accent-primary);
+  color: #0C66B8;
 }
 
 .af-footer .af-logo__accent {
-  color: #FF5A1F;
+  color: #FF8D47;
 }
 
 .af-logo__sub {
   font-family: var(--font-mono);
-  font-size: 0.62rem;
-  letter-spacing: 0.10em;
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
   color: var(--text-muted);
   text-transform: uppercase;
   margin-top: 3px;
@@ -655,14 +707,14 @@ ol {
 
 @media (min-width: 1600px) {
   .af-logo__mark {
-    width: 42px;
+    width: 52px;
     height: 42px;
   }
   .af-logo__name {
-    font-size: 1.4rem;
+    font-size: 1.44rem;
   }
   .af-logo__sub {
-    font-size: 0.64rem;
+    font-size: 0.62rem;
   }
   .af-nav {
     gap: 0.4rem;
@@ -683,18 +735,18 @@ ol {
 
 @media (min-width: 1121px) and (max-width: 1320px) {
   .af-logo {
-    gap: 0.54rem;
+    gap: 0.44rem;
   }
   .af-logo__mark {
-    width: 34px;
+    width: 42px;
     height: 34px;
   }
   .af-logo__name {
     font-size: 1.18rem;
   }
   .af-logo__sub {
-    font-size: 0.56rem;
-    letter-spacing: 0.08em;
+    font-size: 0.54rem;
+    letter-spacing: 0.1em;
   }
   .af-nav {
     gap: 0.14rem;
@@ -721,14 +773,14 @@ ol {
     display: none;
   }
   .af-logo__mark {
-    width: 36px;
+    width: 45px;
     height: 36px;
   }
   .af-logo__name {
     font-size: 1.24rem;
   }
   .af-logo__sub {
-    font-size: 0.59rem;
+    font-size: 0.57rem;
   }
   .af-header__actions {
     gap: 0.48rem;
@@ -755,18 +807,18 @@ ol {
     gap: 0.4rem;
   }
   .af-logo {
-    gap: 0.52rem;
+    gap: 0.42rem;
   }
   .af-logo__mark {
-    width: 33px;
+    width: 40px;
     height: 33px;
   }
   .af-logo__name {
-    font-size: 1.15rem;
+    font-size: 1.16rem;
   }
   .af-logo__sub {
-    font-size: 0.55rem;
-    letter-spacing: 0.08em;
+    font-size: 0.53rem;
+    letter-spacing: 0.1em;
   }
   .af-icon-btn,
   .af-burger {
@@ -794,18 +846,18 @@ ol {
     gap: 0.35rem;
   }
   .af-logo {
-    gap: 0.44rem;
+    gap: 0.38rem;
   }
   .af-logo__mark {
-    width: 30px;
-    height: 30px;
+    width: 36px;
+    height: 29px;
   }
   .af-logo__name {
     font-size: 1.06rem;
   }
   .af-logo__sub {
-    font-size: 0.52rem;
-    letter-spacing: 0.06em;
+    font-size: 0.49rem;
+    letter-spacing: 0.08em;
   }
   .af-icon-btn,
   .af-burger {
