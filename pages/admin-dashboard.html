@@ -15,17 +15,23 @@
   <link rel="stylesheet" href="../assets/css/pages.css" />
   <link rel="stylesheet" href="../assets/css/editorial-pages.css" />
 </head>
-<body class="af-editorial-page">
+<body class="af-editorial-page af-ad-page">
   <a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="af-header" id="af-header"></header>
 
   <div class="af-dash-shell">
     <aside class="af-dash-sidebar" aria-label="Admin Operations Sidebar">
       <div style="display:grid;gap:1.25rem;">
-        <div class="af-panel" style="padding:1rem;border-left:3px solid var(--av-orange);display:grid;gap:0.35rem;">
+        <div class="af-panel" style="padding:1.05rem;display:grid;gap:0.35rem;">
           <span class="af-mono text-orange" style="font-size:0.7rem;">CONTROL TOWER · 12</span>
-          <strong id="ad-side-name">Capt. Vikram Narayanan</strong>
+          <strong id="ad-side-name" style="font-size:1.05rem;color:#FFFFFF;">Capt. Vikram Narayanan</strong>
           <small class="text-muted">Global Cargo Operations</small>
+          <span class="af-ad-side-route-tag">
+            <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M8 1C4.96 1 2.5 3.46 2.5 6.5C2.5 10.6 8 15 8 15C8 15 13.5 10.6 13.5 6.5C13.5 3.46 11.04 1 8 1ZM8 8.8C6.73 8.8 5.7 7.77 5.7 6.5C5.7 5.23 6.73 4.2 8 4.2C9.27 4.2 10.3 5.23 10.3 6.5C10.3 7.77 9.27 8.8 8 8.8Z" fill="#FF8E77"/>
+            </svg>
+            12-HUB OPS TELEMETRY
+          </span>
         </div>
 
         <nav class="af-dash-nav">
@@ -46,83 +52,205 @@
     </aside>
 
     <main class="af-dash-main" id="main-content">
-      <!-- SECTION 1: Operations Overview & Analytics -->
-      <section class="af-section af-ed-band--grey" id="ad-overview" aria-labelledby="ad-ov-title">
+      <!-- SECTION 1: Operations Overview & Analytics (Ice-Mist Backdrop + Glacial Teal Continents) -->
+      <section class="af-section af-ad-sec af-ad-sec--mist" id="ad-overview" aria-labelledby="ad-ov-title">
+        <div class="af-ad-map-backdrop" aria-hidden="true">
+          <svg viewBox="0 0 1440 560" preserveAspectRatio="xMidYMid slice">
+            <!-- Soft Glacial Teal Continents printed on Ice-Mist Paper -->
+            <g fill="#C4E4EB" opacity="0.88">
+              <!-- Greenland & Northern Islands -->
+              <path d="M402 24L476 14L508 52L478 96L422 114L388 78Z"/>
+              <!-- North America -->
+              <path d="M0 98L142 84L268 110L334 152L356 204L296 248L244 282L184 288L128 256L68 260L0 228Z"/>
+              <!-- South America -->
+              <path d="M214 316L278 308L348 342L388 398L374 468L318 532L272 558L244 548L228 486L196 420L198 352Z"/>
+              <!-- Europe & Scandinavia -->
+              <path d="M622 92L696 62L748 84L764 128L716 156L678 184L616 196L586 168L602 124Z"/>
+              <path d="M578 134L598 130L600 156L576 158Z"/>
+              <!-- Africa & Madagascar -->
+              <path d="M548 228L644 218L736 244L782 292L826 322L794 378L756 442L696 468L656 422L638 354L564 332L524 282Z"/>
+              <path d="M810 404L824 398L828 438L808 442Z"/>
+              <!-- Eurasia, Middle East, India & East Asia -->
+              <path d="M774 88L912 68L1106 54L1294 74L1440 104L1440 248L1372 284L1308 262L1234 294L1176 276L1136 334L1094 342L1068 278L1020 264L968 274L924 242L848 276L792 246L786 184Z"/>
+              <!-- Australia -->
+              <path d="M1264 398L1376 382L1432 426L1410 486L1312 496L1254 452Z"/>
+            </g>
+
+            <!-- Thin Charcoal/Steel Dashed Direct Great-Circle Flight Arcs (placed cleanly below masthead) -->
+            <g fill="none" stroke="#2B4D61" stroke-width="1.65" stroke-dasharray="4.5 5" stroke-linecap="round">
+              <path d="M56 248 C 330 198, 660 202, 1344 134"/>
+              <path d="M88 268 C 248 312, 464 338, 636 296"/>
+              <path d="M276 418 C 446 470, 742 386, 892 284 C 1020 208, 1180 176, 1364 152"/>
+              <path d="M1160 326 C 1226 248, 1296 202, 1354 146"/>
+            </g>
+
+            <!-- Steel Blue / Denim Aircraft Silhouettes -->
+            <g fill="#32607D">
+              <g transform="translate(86 246) rotate(-18) scale(0.95)">
+                <path d="M-22 0 L-6 -4 L8 -28 L14 -28 L7 -4 L22 -2 L28 -11 L32 -11 L28 0 L32 11 L28 11 L22 2 L7 4 L14 28 L8 28 L-6 4 Z"/>
+              </g>
+              <g transform="translate(1318 228) rotate(32) scale(0.95)">
+                <path d="M-22 0 L-6 -4 L8 -28 L14 -28 L7 -4 L22 -2 L28 -11 L32 -11 L28 0 L32 11 L28 11 L22 2 L7 4 L14 28 L8 28 L-6 4 Z"/>
+              </g>
+              <g transform="translate(76 382) rotate(14) scale(0.82)">
+                <path d="M-22 0 L-6 -4 L8 -28 L14 -28 L7 -4 L22 -2 L28 -11 L32 -11 L28 0 L32 11 L28 11 L22 2 L7 4 L14 28 L8 28 L-6 4 Z"/>
+              </g>
+            </g>
+
+            <!-- Hollow Coral Vermilion Teardrop Pins along Perimeter Bays -->
+            <g fill="#F06449">
+              <!-- South America Waypoint -->
+              <path d="M261 402C261 393.7 267.7 387 276 387C284.3 387 291 393.7 291 402C291 412 276 427 276 427C276 427 261 412 261 402Z"/>
+              <circle cx="276" cy="402" r="5.2" fill="#FFFFFF"/>
+
+              <!-- Far East Perimeter Waypoint -->
+              <path d="M1354 128C1354 119.7 1360.7 113 1369 113C1377.3 113 1384 119.7 1384 128C1384 138 1369 153 1369 153C1369 153 1354 138 1354 128Z"/>
+              <circle cx="1369" cy="128" r="5.2" fill="#FFFFFF"/>
+
+              <!-- Australia Rim Waypoint -->
+              <path d="M1382 406C1382 397.7 1388.7 391 1397 391C1405.3 391 1412 397.7 1412 406C1412 416 1397 431 1397 431C1397 431 1382 416 1382 406Z"/>
+              <circle cx="1397" cy="406" r="5.2" fill="#FFFFFF"/>
+            </g>
+          </svg>
+        </div>
+
         <div class="af-container">
-          <div class="af-section-header" style="margin-bottom:1.4rem;">
-            <div class="af-section-header__copy">
+          <div class="af-ad-masthead">
+            <div class="af-ad-masthead__copy">
               <span class="af-eyebrow">12 · GLOBAL OPERATIONS CONTROL TOWER</span>
               <h1 class="af-h2" id="ad-ov-title">Network Analytics &amp; Live Dispatch Load.</h1>
+              <span class="af-mono text-muted" style="font-size:0.74rem;letter-spacing:0.06em;">INTERCONTINENTAL CORRIDOR SUPERVISION · WAYBILL &amp; FLEET DISPATCH ENGINE</span>
             </div>
-            <span class="af-badge af-badge--orange">LOCAL DEMO PERSISTENCE</span>
+            <div class="af-ad-masthead__meta">
+              <span class="af-ad-corridor-tag">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M21 16V14L13 9V3.5C13 2.67 12.33 2 11.5 2C10.67 2 10 2.67 10 3.5V9L2 14V16L10 13.5V19L8 20.5V22L11.5 21L15 22V20.5L13 19V13.5L21 16Z" fill="#32607D"/>
+                </svg>
+                12 HUBS · 18 LANES
+              </span>
+              <span class="af-badge af-badge--orange">LOCAL DEMO PERSISTENCE</span>
+            </div>
           </div>
 
           <div id="ad-state-banner" style="margin-bottom:1.2rem;"></div>
 
-          <div class="af-kpi-grid" style="margin-bottom:1.6rem;">
+          <div class="af-kpi-grid af-ad-kpi-ribbon">
             <div class="af-kpi-card">
-              <span class="af-mono text-muted" style="font-size:0.72rem;">TOTAL CARGO BOOKINGS</span>
+              <div class="af-ad-kpi-top">
+                <span class="af-mono text-muted" style="font-size:0.71rem;">TOTAL CARGO BOOKINGS</span>
+                <svg width="13" height="16" viewBox="0 0 16 20" fill="none" aria-hidden="true">
+                  <path d="M8 1C4.13 1 1 4.13 1 8C1 13.25 8 19 8 19C8 19 15 13.25 15 8C15 4.13 11.87 1 8 1Z" fill="#F06449"/>
+                  <circle cx="8" cy="8" r="2.8" fill="#FFFFFF"/>
+                </svg>
+              </div>
               <strong class="af-kpi-card__num" id="ad-kpi-total">0</strong>
               <span class="text-muted" style="font-size:0.84rem;">Across 12 global hubs</span>
             </div>
             <div class="af-kpi-card">
-              <span class="af-mono text-muted" style="font-size:0.72rem;">SCHEDULED FREIGHTERS</span>
-              <strong class="af-kpi-card__num text-ice" id="ad-kpi-flights">0</strong>
+              <div class="af-ad-kpi-top">
+                <span class="af-mono text-muted" style="font-size:0.71rem;">SCHEDULED FREIGHTERS</span>
+                <svg width="13" height="16" viewBox="0 0 16 20" fill="none" aria-hidden="true">
+                  <path d="M8 1C4.13 1 1 4.13 1 8C1 13.25 8 19 8 19C8 19 15 13.25 15 8C15 4.13 11.87 1 8 1Z" fill="#32607D"/>
+                  <circle cx="8" cy="8" r="2.8" fill="#FFFFFF"/>
+                </svg>
+              </div>
+              <strong class="af-kpi-card__num" id="ad-kpi-flights">0</strong>
               <span class="text-muted" style="font-size:0.84rem;">Active widebody fleet</span>
             </div>
             <div class="af-kpi-card">
-              <span class="af-mono text-muted" style="font-size:0.72rem;">NETWORK TONNAGE</span>
-              <strong class="af-kpi-card__num text-orange" id="ad-kpi-tons">0 t</strong>
+              <div class="af-ad-kpi-top">
+                <span class="af-mono text-muted" style="font-size:0.71rem;">NETWORK TONNAGE</span>
+                <svg width="13" height="16" viewBox="0 0 16 20" fill="none" aria-hidden="true">
+                  <path d="M8 1C4.13 1 1 4.13 1 8C1 13.25 8 19 8 19C8 19 15 13.25 15 8C15 4.13 11.87 1 8 1Z" fill="#F06449"/>
+                  <circle cx="8" cy="8" r="2.8" fill="#FFFFFF"/>
+                </svg>
+              </div>
+              <strong class="af-kpi-card__num" id="ad-kpi-tons">0 t</strong>
               <span class="text-muted" style="font-size:0.84rem;">Chargeable cargo load</span>
             </div>
             <div class="af-kpi-card">
-              <span class="af-mono text-muted" style="font-size:0.72rem;">ILLUSTRATIVE REVENUE</span>
-              <strong class="af-kpi-card__num" style="color:var(--status-success);" id="ad-kpi-rev">$0</strong>
+              <div class="af-ad-kpi-top">
+                <span class="af-mono text-muted" style="font-size:0.71rem;">ILLUSTRATIVE REVENUE</span>
+                <svg width="13" height="16" viewBox="0 0 16 20" fill="none" aria-hidden="true">
+                  <path d="M8 1C4.13 1 1 4.13 1 8C1 13.25 8 19 8 19C8 19 15 13.25 15 8C15 4.13 11.87 1 8 1Z" fill="#0F5947"/>
+                  <circle cx="8" cy="8" r="2.8" fill="#FFFFFF"/>
+                </svg>
+              </div>
+              <strong class="af-kpi-card__num" id="ad-kpi-rev">$0</strong>
               <span class="text-muted" style="font-size:0.84rem;">Demo manifest gross</span>
             </div>
           </div>
 
-          <div class="af-charts-grid">
-            <div class="af-panel af-panel--elevated" style="display:grid;gap:0.75rem;">
-              <span class="af-mono text-ice" style="font-size:0.74rem;">DAILY NETWORK TONNAGE &amp; VELOCITY CURVE</span>
+          <div class="af-charts-grid af-ad-charts-deck">
+            <div class="af-ad-chart-card">
+              <div class="af-ad-chart-card__head">
+                <span class="af-mono" style="font-size:0.73rem;font-weight:700;color:#102636;">DAILY NETWORK TONNAGE &amp; VELOCITY CURVE</span>
+                <span class="af-mono" style="font-size:0.66rem;color:#32607D;">NETWORK VOLUME</span>
+              </div>
               <canvas id="ad-tonnage-chart" style="width:100%;height:230px;" aria-label="Admin network tonnage chart"></canvas>
             </div>
-            <div class="af-panel af-panel--elevated" style="display:grid;gap:0.75rem;">
-              <span class="af-mono text-orange" style="font-size:0.74rem;">MILESTONE PIPELINE BREAKDOWN</span>
+            <div class="af-ad-chart-card">
+              <div class="af-ad-chart-card__head">
+                <span class="af-mono" style="font-size:0.73rem;font-weight:700;color:#102636;">MILESTONE PIPELINE BREAKDOWN</span>
+                <span class="af-mono" style="font-size:0.66rem;color:#C8442B;">CUSTODY STAGES</span>
+              </div>
               <canvas id="ad-donut-chart" style="width:100%;height:230px;" aria-label="Admin shipment milestone distribution"></canvas>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- SECTION 2: Cargo Booking Management (Full CRUD + Search/Sort/Filter/Pagination) -->
-      <section class="af-section af-ed-band--white" id="ad-bookings" aria-labelledby="ad-bk-title">
+      <!-- SECTION 2: Cargo Booking Management (White CRUD Studio + Ice-Mist World Corridor Vignette) -->
+      <section class="af-section af-ad-sec af-ad-sec--white" id="ad-bookings" aria-labelledby="ad-bk-title">
         <div class="af-container">
-          <div class="af-section-header" style="margin-bottom:1.2rem;">
-            <div class="af-section-header__copy">
+          <div class="af-ad-crud-split">
+            <div class="af-ad-crud-copy">
               <span class="af-eyebrow">02 · CARGO BOOKING CRUD</span>
               <h2 class="af-h2" id="ad-bk-title">Create, Inspect, Update &amp; Delete Waybills.</h2>
+              <p style="max-width:56ch;margin:0;font-size:0.94rem;">Search manifests across 12 global hubs, inspect empty/loading/error UI states, issue demo waybills, or update shipper weights and milestone status directly.</p>
+              <div class="af-toolbar" style="margin-top:0.45rem;margin-bottom:0;">
+                <div class="af-toolbar__group">
+                  <label for="ad-bk-search" class="sr-only">Search bookings</label>
+                  <input class="af-input" id="ad-bk-search" type="search" placeholder="Search AWB, company, corridor..." style="width:min(100%, 275px);padding:0.55rem 0.9rem;" />
+                  <label for="ad-bk-filter" class="sr-only">Filter booking status</label>
+                  <select class="af-select" id="ad-bk-filter" style="width:min(100%, 222px);padding:0.55rem 0.9rem;">
+                    <option value="ALL">All Statuses</option>
+                  </select>
+                </div>
+                <div class="af-toolbar__group">
+                  <span class="af-mono text-muted" style="font-size:0.72rem;">UI STATE:</span>
+                  <select class="af-select" id="ad-view-state" style="width:min(100%, 145px);padding:0.48rem 0.72rem;">
+                    <option value="live">Live Data</option>
+                    <option value="empty">Test Empty</option>
+                    <option value="loading">Test Loading</option>
+                    <option value="error">Test Error</option>
+                  </select>
+                  <button type="button" class="af-btn af-btn--primary af-btn--sm" id="ad-new-booking-btn">+ Create Booking</button>
+                </div>
+              </div>
             </div>
-            <button type="button" class="af-btn af-btn--primary" id="ad-new-booking-btn">+ Create Booking</button>
-          </div>
 
-          <div class="af-toolbar">
-            <div class="af-toolbar__group">
-              <label for="ad-bk-search" class="sr-only">Search bookings</label>
-              <input class="af-input" id="ad-bk-search" type="search" placeholder="Search AWB, company, corridor..." style="width:min(100%, 270px);padding:0.55rem 0.9rem;" />
-              <label for="ad-bk-filter" class="sr-only">Filter booking status</label>
-              <select class="af-select" id="ad-bk-filter" style="width:min(100%, 205px);padding:0.55rem 0.9rem;">
-                <option value="ALL">All Statuses</option>
-              </select>
-            </div>
-            <div class="af-toolbar__group">
-              <span class="af-mono text-muted" style="font-size:0.74rem;">UI STATE VIEW:</span>
-              <select class="af-select" id="ad-view-state" style="width:min(100%, 155px);padding:0.45rem 0.75rem;">
-                <option value="live">Live Data</option>
-                <option value="empty">Test Empty</option>
-                <option value="loading">Test Loading</option>
-                <option value="error">Test Error</option>
-              </select>
+            <div class="af-ad-world-vignette" aria-hidden="true">
+              <svg viewBox="0 0 380 180" preserveAspectRatio="xMidYMid slice">
+                <!-- Americas, Africa & Eurasia in Soft Glacial Teal over Ice-Mist -->
+                <path d="M0 24L74 18L102 68L68 122L36 168H0Z" fill="#C4E4EB"/>
+                <path d="M214 68L276 58L304 98L278 158L228 148Z" fill="#C4E4EB"/>
+                <path d="M276 16L364 12L380 42V104L312 88L268 48Z" fill="#C4E4EB"/>
+                <!-- Direct Dashed Great-Circle Corridor -->
+                <path d="M62 82 C 138 36, 214 42, 266 92" fill="none" stroke="#2B4D61" stroke-width="1.6" stroke-dasharray="4.5 4.5"/>
+                <path d="M266 92 C 296 86, 326 68, 344 52" fill="none" stroke="#2B4D61" stroke-width="1.6" stroke-dasharray="4.5 4.5"/>
+                <!-- Coral Hollow Waypoints -->
+                <path d="M52 70C52 64.5 56.5 60 62 60C67.5 60 72 64.5 72 70C72 76.5 62 86 62 86C62 86 52 76.5 52 70Z" fill="#F06449"/>
+                <circle cx="62" cy="70" r="3.4" fill="#FFFFFF"/>
+                <path d="M256 80C256 74.5 260.5 70 266 70C271.5 70 276 74.5 276 80C276 86.5 266 96 266 96C266 96 256 86.5 256 80Z" fill="#F06449"/>
+                <circle cx="266" cy="80" r="3.4" fill="#FFFFFF"/>
+                <!-- Steel Blue Widebody Silhouette -->
+                <g transform="translate(174 52) rotate(12) scale(0.7)">
+                  <path d="M-22 0 L-6 -4 L8 -28 L14 -28 L7 -4 L22 -2 L28 -11 L32 -11 L28 0 L32 11 L28 11 L22 2 L7 4 L14 28 L8 28 L-6 4 Z" fill="#32607D"/>
+                </g>
+              </svg>
+              <span class="af-ad-world-vignette__meta">LIVE WAYBILL LEDGER</span>
+              <span class="af-ad-world-vignette__meta" style="align-self:flex-end;border-left-color:#32607D;">SORTABLE · CRUD ENABLED</span>
             </div>
           </div>
 
@@ -146,14 +274,39 @@
         </div>
       </section>
 
-      <!-- SECTION 3: Shipment Records & Tracking Status Management -->
-      <section class="af-section af-ed-band--ice" id="ad-tracking" aria-labelledby="ad-trk-title">
+      <!-- SECTION 3: Shipment Records & Tracking Status Management (Ice-Mist Console + Airbus Poster) -->
+      <section class="af-section af-ad-sec af-ad-sec--mist" id="ad-tracking" aria-labelledby="ad-trk-title">
+        <div class="af-ad-map-backdrop" aria-hidden="true">
+          <svg viewBox="0 0 1440 380" preserveAspectRatio="xMidYMid slice">
+            <g fill="#C4E4EB" opacity="0.82">
+              <path d="M0 44L198 30L264 98L188 182L74 206L0 170Z"/>
+              <path d="M510 24L658 14L724 88L650 158L532 142Z"/>
+              <path d="M558 192L696 178L774 242L728 342L598 352L534 276Z"/>
+              <path d="M904 36L1150 18L1386 48L1440 112V288L1286 264L1168 308L1072 240L964 252Z"/>
+            </g>
+            <path d="M134 236 C 360 206, 690 212, 1080 264" fill="none" stroke="#2B4D61" stroke-width="1.5" stroke-dasharray="4.5 5"/>
+            <g fill="#F06449">
+              <path d="M1284 128C1284 120 1290.5 113.5 1298.5 113.5C1306.5 113.5 1313 120 1313 128C1313 137 1298.5 151 1298.5 151C1298.5 151 1284 137 1284 128Z"/>
+              <circle cx="1298.5" cy="128" r="5" fill="#FFFFFF"/>
+            </g>
+            <g transform="translate(1224 226) rotate(-18) scale(0.84)">
+              <path d="M-22 0 L-6 -4 L8 -28 L14 -28 L7 -4 L22 -2 L28 -11 L32 -11 L28 0 L32 11 L28 11 L22 2 L7 4 L14 28 L8 28 L-6 4 Z" fill="#32607D"/>
+            </g>
+          </svg>
+        </div>
+
         <div class="af-container">
-          <div class="af-section-header" style="margin-bottom:1.2rem;">
+          <div class="af-section-header" style="margin-bottom:1.1rem;">
             <div class="af-section-header__copy">
               <span class="af-eyebrow">03 · TRACKING STATUS CONSOLE</span>
               <h2 class="af-h2" id="ad-trk-title">Advance 9-Milestone Custody &amp; Scan Events.</h2>
             </div>
+          </div>
+
+          <div class="af-ad-ms-strip" aria-hidden="true">
+            <span class="af-ad-ms-chip">01–03 · ACCEPT &amp; PROCESS</span>
+            <span class="af-ad-ms-chip" style="border-left-color:#F06449;">04–06 · DEPARTED &amp; IN TRANSIT</span>
+            <span class="af-ad-ms-chip">07–09 · CUSTOMS &amp; DELIVERED</span>
           </div>
 
           <form class="af-form-poster af-form-poster--compact" id="ad-milestone-form">
@@ -188,41 +341,68 @@
         </div>
       </section>
 
-      <!-- SECTION 4: Flight Schedule Management -->
-      <section class="af-section af-ed-band--white" id="ad-flights" aria-labelledby="ad-flt-title">
+      <!-- SECTION 4: Flight Schedule Management (Asymmetric Glacial Teal Folio + White Schedule Ledger) -->
+      <section class="af-section af-ad-sec af-ad-sec--white" id="ad-flights" aria-labelledby="ad-flt-title">
         <div class="af-container">
-          <div class="af-section-header" style="margin-bottom:1.2rem;">
-            <div class="af-section-header__copy">
-              <span class="af-eyebrow">04 · FREIGHTER SCHEDULE CONTROL</span>
-              <h2 class="af-h2" id="ad-flt-title">Manage Flight Numbers, Routes &amp; Dispatch Status.</h2>
+          <div class="af-ad-rotations-split">
+            <div class="af-ad-rotation-card">
+              <span class="af-eyebrow" style="margin:0;">04 · FREIGHTER SCHEDULE CONTROL</span>
+              <h2 class="af-h3" id="ad-flt-title" style="margin:0;">Manage Flight Numbers, Routes &amp; Dispatch Status.</h2>
+              <p style="font-size:0.88rem;margin:0;">Assign widebody B747-8F and B777-200F rotations, balance payload load percentages, and update live ETD schedules.</p>
+              <svg class="af-ad-rotation-map" viewBox="0 0 280 122" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <rect width="280" height="122" fill="#EDF6F8"/>
+                <path d="M0 18L84 14L108 58L66 94L0 82Z" fill="#C4E4EB"/>
+                <path d="M174 26L280 16V104L214 96L182 62Z" fill="#C4E4EB"/>
+                <path d="M68 62 C 122 28, 174 28, 224 58" fill="none" stroke="#2B4D61" stroke-width="1.6" stroke-dasharray="4 4"/>
+                <path d="M214 48C214 43 218.5 39 224 39C229.5 39 234 43 234 48C234 54 224 63 224 63C224 63 214 54 214 48Z" fill="#F06449"/>
+                <circle cx="224" cy="48" r="3" fill="#FFFFFF"/>
+                <g transform="translate(142 38) rotate(8) scale(0.6)">
+                  <path d="M-22 0 L-6 -4 L8 -28 L14 -28 L7 -4 L22 -2 L28 -11 L32 -11 L28 0 L32 11 L28 11 L22 2 L7 4 L14 28 L8 28 L-6 4 Z" fill="#32607D"/>
+                </g>
+              </svg>
+              <button type="button" class="af-btn af-btn--primary af-btn--sm" id="ad-add-flight-btn" style="width:100%;">+ Add Flight Rotation</button>
             </div>
-            <button type="button" class="af-btn af-btn--primary af-btn--sm" id="ad-add-flight-btn">+ Add Flight Rotation</button>
-          </div>
 
-          <div class="af-table-wrap">
-            <table class="af-table" aria-label="Flight Schedule Table">
-              <thead>
-                <tr>
-                  <th>Flight #</th>
-                  <th>Corridor</th>
-                  <th>Aircraft</th>
-                  <th>Date &amp; Times</th>
-                  <th>Payload Load</th>
-                  <th>Status</th>
-                  <th>Actions</th>
-                </tr>
-              </thead>
-              <tbody id="ad-flights-tbody"></tbody>
-            </table>
+            <div class="af-table-wrap">
+              <table class="af-table" aria-label="Flight Schedule Table">
+                <thead>
+                  <tr>
+                    <th>Flight #</th>
+                    <th>Corridor</th>
+                    <th>Aircraft</th>
+                    <th>Date &amp; Times</th>
+                    <th>Payload Load</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="ad-flights-tbody"></tbody>
+              </table>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- SECTION 5: Freight Rate Management -->
-      <section class="af-section af-ed-band--grey" id="ad-rates" aria-labelledby="ad-rate-title">
+      <!-- SECTION 5: Freight Rate Management (Ice-Mist Tariff Clearinghouse + Floating White Matrix) -->
+      <section class="af-section af-ad-sec af-ad-sec--mist" id="ad-rates" aria-labelledby="ad-rate-title">
+        <div class="af-ad-map-backdrop" aria-hidden="true">
+          <svg viewBox="0 0 1440 360" preserveAspectRatio="xMidYMid slice">
+            <g fill="#C4E4EB" opacity="0.84">
+              <path d="M40 218L168 192L238 258L182 356H18Z"/>
+              <path d="M1140 164L1348 142L1440 202V356H1192Z"/>
+              <path d="M620 26L786 18L844 74L756 122L644 102Z"/>
+            </g>
+            <path d="M190 258 C 480 294, 860 206, 1230 246" fill="none" stroke="#2B4D61" stroke-width="1.5" stroke-dasharray="4.5 5"/>
+            <g fill="#F06449">
+              <path d="M1360 198C1360 190 1366.5 183.5 1374.5 183.5C1382.5 183.5 1389 190 1389 198C1389 207 1374.5 221 1374.5 221C1374.5 221 1360 207 1360 198Z"/>
+              <circle cx="1374.5" cy="198" r="5" fill="#FFFFFF"/>
+            </g>
+          </svg>
+        </div>
+
         <div class="af-container">
-          <div class="af-section-header" style="margin-bottom:1.2rem;">
-            <div class="af-section-header__copy">
+          <div class="af-ad-tariff-rule">
+            <div>
               <span class="af-eyebrow">05 · TARIFF ENGINE CONFIGURATION</span>
               <h2 class="af-h2" id="ad-rate-title">Manage Lane Pricing &amp; Weight-Break Rates.</h2>
             </div>
@@ -249,13 +429,24 @@
         </div>
       </section>
 
-      <!-- SECTION 6: Customer Management, Delivery Control & Operational Settings -->
-      <section class="af-section af-ed-band--white" id="ad-customers" aria-labelledby="ad-cust-title">
+      <!-- SECTION 6: Customer Management, Delivery Control & Operational Settings (White Studio + Ice-Mist Banner + Airbus Form) -->
+      <section class="af-section af-ad-sec af-ad-sec--white" id="ad-customers" aria-labelledby="ad-cust-title">
         <div class="af-container">
-          <div class="af-section-header" style="margin-bottom:1.2rem;">
-            <div class="af-section-header__copy">
-              <span class="af-eyebrow">06 · SHIPPER DIRECTORY &amp; PLATFORM CONTROLS</span>
-              <h2 class="af-h2" id="ad-cust-title">Customer Accounts &amp; Operational Settings.</h2>
+          <div class="af-ad-cust-banner">
+            <div>
+              <span class="af-eyebrow" style="margin:0;">06 · SHIPPER DIRECTORY &amp; PLATFORM CONTROLS</span>
+              <h2 class="af-h2" id="ad-cust-title" style="margin:0.2rem 0 0;">Customer Accounts &amp; Operational Settings.</h2>
+            </div>
+            <div class="af-ad-cust-pills">
+              <span class="af-ad-cust-pill">
+                <svg width="11" height="14" viewBox="0 0 16 20" fill="none" aria-hidden="true">
+                  <path d="M8 1C4.13 1 1 4.13 1 8C1 13.25 8 19 8 19C8 19 15 13.25 15 8C15 4.13 11.87 1 8 1Z" fill="#F06449"/>
+                  <circle cx="8" cy="8" r="2.8" fill="#FFFFFF"/>
+                </svg>
+                VERIFIED ACCOUNTS
+              </span>
+              <span class="af-ad-cust-pill">FUEL INDEX GLOBALS</span>
+              <span class="af-ad-cust-pill">MAINTENANCE BANNER CONTROL</span>
             </div>
           </div>
 

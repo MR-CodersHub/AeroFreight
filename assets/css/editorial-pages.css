@@ -4881,6 +4881,19 @@ body.af-editorial-page.af-ad-page .af-ad-kpi-ribbon .af-kpi-card__num {
   white-space: nowrap;
 }
 
+#ad-bookings .af-table th,
+#ad-bookings .af-table td,
+#ad-flights .af-table th,
+#ad-flights .af-table td {
+  padding: 0.72rem 0.62rem;
+}
+
+@media (min-width: 680px) {
+  .af-ad-sec .af-table td > div[style*="display:flex"] {
+    flex-wrap: nowrap !important;
+  }
+}
+
 .af-ad-sec .af-table tbody tr:hover td {
   background: rgba(196, 228, 235, 0.25);
 }
@@ -4928,8 +4941,8 @@ body.af-editorial-page.af-ad-page .af-ad-kpi-ribbon .af-kpi-card__num {
 /* Section 4: Flight Rotations Asymmetric Folio Split */
 .af-ad-rotations-split {
   display: grid;
-  grid-template-columns: minmax(250px, 0.34fr) minmax(0, 1fr);
-  gap: 1.35rem;
+  grid-template-columns: minmax(226px, 0.27fr) minmax(0, 1fr);
+  gap: 1.15rem;
   align-items: start;
 }
 
