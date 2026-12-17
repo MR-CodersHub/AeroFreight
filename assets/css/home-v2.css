@@ -1208,29 +1208,74 @@ body.af-home-editorial {
 }
 
 /* ==========================================================================
-   Section 05: Oversized Editorial Statistics & Cockpit Dossier (#FFFFFF)
+   Section 05: Ice-Sky Sweep, Ascent Arc & Operational Trust Ledger
    ========================================================================== */
+.af-section-trust-arc {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(132deg, #FFFFFF 0%, #F7FBFF 44%, #E1F0FC 76%, #CCE6FA 100%);
+  color: var(--av-charcoal);
+  border-bottom: 1px solid var(--rule-navy);
+}
+
+.af-trust-arc-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.af-trust-arc-container {
+  position: relative;
+  z-index: 2;
+}
+
+.af-trust-arc-head {
+  display: grid;
+  grid-template-columns: minmax(0, 0.44fr) minmax(0, 1.56fr);
+  gap: 2rem;
+  align-items: end;
+  padding-bottom: 1.5rem;
+  margin-bottom: clamp(2rem, 3.6vw, 2.9rem);
+  border-bottom: 1px solid var(--rule-navy-strong);
+}
+
+.af-trust-arc-head__right {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.25rem 1.8rem;
+}
+
+.af-trust-arc-head__right .af-mag-head__copy {
+  max-width: 580px;
+}
+
 .af-metric-ledger {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
+  border: 1px solid var(--rule-navy);
   border-top: 2px solid var(--av-navy);
-  border-bottom: 1px solid var(--rule-navy-strong);
-  margin-bottom: clamp(2.4rem, 4.5vw, 3.8rem);
+  background: rgba(255, 255, 255, 0.94);
+  margin-bottom: clamp(2.2rem, 4vw, 3.4rem);
 }
 
 .af-ledger-stat {
-  padding: clamp(1.5rem, 2.8vw, 2.4rem) clamp(1rem, 2vw, 1.7rem);
+  padding: clamp(1.4rem, 2.4vw, 2.1rem) clamp(1.1rem, 1.8vw, 1.6rem);
   display: grid;
   gap: 0.5rem;
   align-content: start;
 }
 
 .af-ledger-stat:first-child {
-  padding-left: 0;
+  padding-left: clamp(1.1rem, 1.8vw, 1.6rem);
 }
 
 .af-ledger-stat:last-child {
-  padding-right: 0;
+  padding-right: clamp(1.1rem, 1.8vw, 1.6rem);
 }
 
 .af-ledger-stat + .af-ledger-stat {
@@ -1278,19 +1323,26 @@ body.af-home-editorial {
 
 .af-home-editorial .af-accordion {
   gap: 0;
-  border-top: 1px solid var(--rule-navy-strong);
+  border: 1px solid var(--rule-navy);
+  border-top: 2px solid var(--av-navy);
+  background: rgba(255, 255, 255, 0.95);
 }
 
 .af-home-editorial .af-accordion__item {
   border: none;
   border-bottom: 1px solid var(--rule-navy);
   border-radius: 0;
+  padding-inline: 1.25rem;
   background: transparent;
+}
+
+.af-home-editorial .af-accordion__item:last-child {
+  border-bottom: none;
 }
 
 .af-home-editorial .af-accordion__item.is-open {
   background: var(--av-soft-grey);
-  padding-inline: 1rem;
+  padding-inline: 1.25rem;
   border-left: 3px solid var(--av-blue);
   border-bottom-color: var(--rule-navy-strong);
 }
@@ -1797,6 +1849,16 @@ html[data-theme="light"] body.af-home-editorial .af-mag-section--navy {
   .af-dossier-split {
     grid-template-columns: 1fr;
     gap: 1.85rem;
+  }
+  .af-trust-arc-head {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  .af-trust-arc-head__spacer {
+    display: none;
+  }
+  .af-trust-arc-svg {
+    opacity: 0.25;
   }
   .af-metric-ledger {
     grid-template-columns: repeat(2, minmax(0, 1fr));
