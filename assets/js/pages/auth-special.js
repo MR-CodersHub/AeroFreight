@@ -201,18 +201,15 @@
 
   /* ---- 3. 404 PAGE ---- */
   function init404() {
-    const c = document.getElementById('error404-webgl');
-    if (c && AF.WebGLRadar404) AF.WebGLRadar404(c);
     const tf = document.getElementById('err404-track-form');
-    if (tf) {
-      tf.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const awb = (document.getElementById('err404-awb').value || '').trim();
-        const target = `./tracking.html${awb ? `?awb=${encodeURIComponent(awb)}` : ''}`;
-        if (AF.navigateWithLoader) AF.navigateWithLoader(target, 'REROUTING TO TRACKING RADAR...', 260);
-        else global.location.href = target;
-      });
-    }
+    if (!tf) return;
+    tf.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const awb = (document.getElementById('err404-awb').value || '').trim();
+      const target = `./tracking.html${awb ? `?awb=${encodeURIComponent(awb)}` : ''}`;
+      if (AF.navigateWithLoader) AF.navigateWithLoader(target, 'REROUTING TO TRACKING RADAR...', 260);
+      else global.location.href = target;
+    });
   }
 
   /* ---- 4. MAINTENANCE PAGE ---- */

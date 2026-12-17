@@ -48,8 +48,21 @@
       </div>
     </section>
 
-    <!-- SECTION 2: Shipment Overview & Booking Information -->
-    <section class="af-section af-ed-band--white" id="trk-overview-section" aria-labelledby="trk-overview-title">
+    <!-- SECTION 2: Shipment Overview & Booking Information (Cerulean Sky + Billowing White Clouds + White Loop Jet) -->
+    <section class="af-section af-trk-sec af-trk-sec--sky" id="trk-overview-section" aria-labelledby="trk-overview-title">
+      <div class="af-trk-sky-bg" aria-hidden="true">
+        <svg viewBox="0 0 1440 520" preserveAspectRatio="xMidYMax slice">
+          <!-- Aerial Loop-De-Loop dashed path emerging from left cloud bank to right climbing twin-jet -->
+          <path d="M290,415 C470,220 715,175 795,295 C855,385 730,455 670,375 C625,315 740,210 920,115" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-dasharray="10 10" opacity="0.72"/>
+          <g transform="translate(948 96) rotate(48)">
+            <path d="M0,-36 L6.5,-13 L36,5 L36,13 L6.5,3.5 L5,23 L14,31 L14,36 L0,31 L-14,36 L-14,31 L-5,23 L-6.5,3.5 L-36,13 L-36,5 L-6.5,-13 Z" fill="#FFFFFF" opacity="0.92"/>
+          </g>
+          <!-- Soft lower cloud bank silhouette -->
+          <path d="M0,455 Q90,395 190,430 Q290,365 405,425 Q520,390 620,445 Q755,385 885,435 Q1025,375 1170,425 Q1310,360 1440,420 L1440,520 L0,520 Z" fill="rgba(255,255,255,0.45)"/>
+          <path d="M0,475 Q110,418 225,456 Q345,410 470,462 Q610,422 735,465 Q875,415 1010,460 Q1165,400 1310,452 Q1385,420 1440,448 L1440,520 L0,520 Z" fill="#FFFFFF"/>
+        </svg>
+      </div>
+
       <div class="af-container">
         <div id="trk-not-found" class="af-alert af-alert--danger" style="display:none;margin-bottom:1.5rem;">
           <div>
@@ -59,44 +72,53 @@
 
         <div id="trk-overview-body">
           <div class="af-section-header reveal-item" style="margin-bottom:1.8rem;">
-          <div class="af-section-header__copy">
-            <span class="af-eyebrow">02 · SHIPMENT MANIFEST OVERVIEW</span>
-            <h2 class="af-h2" id="trk-overview-title">AWB <span class="text-orange" id="trk-awb-heading">AF-774-902184</span></h2>
+            <div class="af-section-header__copy">
+              <span class="af-eyebrow">02 · SHIPMENT MANIFEST OVERVIEW</span>
+              <h2 class="af-h2" id="trk-overview-title">AWB <span style="color:#0A4B83;" id="trk-awb-heading">AF-774-902184</span></h2>
+            </div>
+            <div style="display:flex;gap:0.65rem;flex-wrap:wrap;align-items:center;">
+              <span class="af-badge af-badge--warning">DEMO TRACKING DATA</span>
+              <button type="button" class="af-btn af-btn--glass af-btn--sm" id="trk-print-btn">Print Manifest</button>
+            </div>
           </div>
-          <div style="display:flex;gap:0.65rem;flex-wrap:wrap;align-items:center;">
-            <span class="af-badge af-badge--warning">DEMO TRACKING DATA</span>
-            <button type="button" class="af-btn af-btn--glass af-btn--sm" id="trk-print-btn">Print Manifest</button>
-          </div>
-        </div>
 
-        <div class="af-kpi-grid reveal-item">
-          <div class="af-kpi-card">
-            <span class="af-mono text-muted" style="font-size:0.72rem;">CORRIDOR</span>
-            <strong class="af-kpi-card__num" id="trk-ov-route">ANC → FRA</strong>
-            <span class="text-muted" id="trk-ov-cities" style="font-size:0.86rem;">Anchorage to Frankfurt</span>
+          <div class="af-trk-manifest-strip reveal-item">
+            <div class="af-trk-manifest-cell">
+              <span class="af-mono text-muted" style="font-size:0.72rem;">CORRIDOR</span>
+              <strong class="af-kpi-card__num" id="trk-ov-route">ANC → FRA</strong>
+              <span class="text-muted" id="trk-ov-cities" style="font-size:0.86rem;">Anchorage to Frankfurt</span>
+            </div>
+            <div class="af-trk-manifest-cell">
+              <span class="af-mono text-muted" style="font-size:0.72rem;">CARGO &amp; PIECES</span>
+              <strong class="af-kpi-card__num" style="font-size:1.45rem;" id="trk-ov-cargo">Pharma Cold-Chain</strong>
+              <span class="text-muted" id="trk-ov-pieces" style="font-size:0.86rem;">8 Pallets · 120 × 100 × 148 cm</span>
+            </div>
+            <div class="af-trk-manifest-cell">
+              <span class="af-mono text-muted" style="font-size:0.72rem;">CHARGEABLE MASS</span>
+              <strong class="af-kpi-card__num" id="trk-ov-weight">1,480 kg</strong>
+              <span class="text-muted" id="trk-ov-actual" style="font-size:0.86rem;">Actual: 1,420 kg</span>
+            </div>
+            <div class="af-trk-manifest-cell">
+              <span class="af-mono text-muted" style="font-size:0.72rem;">SHIPPER &amp; TIER</span>
+              <strong class="af-kpi-card__num" style="font-size:1.35rem;" id="trk-ov-service">Cold-Chain Pharma</strong>
+              <span class="text-muted" id="trk-ov-company" style="font-size:0.86rem;">NordicBio Therapeutics</span>
+            </div>
           </div>
-          <div class="af-kpi-card">
-            <span class="af-mono text-muted" style="font-size:0.72rem;">CARGO &amp; PIECES</span>
-            <strong class="af-kpi-card__num" style="font-size:1.45rem;" id="trk-ov-cargo">Pharma Cold-Chain</strong>
-            <span class="text-muted" id="trk-ov-pieces" style="font-size:0.86rem;">8 Pallets · 120 × 100 × 148 cm</span>
-          </div>
-          <div class="af-kpi-card">
-            <span class="af-mono text-muted" style="font-size:0.72rem;">CHARGEABLE MASS</span>
-            <strong class="af-kpi-card__num" id="trk-ov-weight">1,480 kg</strong>
-            <span class="text-muted" id="trk-ov-actual" style="font-size:0.86rem;">Actual: 1,420 kg</span>
-          </div>
-          <div class="af-kpi-card">
-            <span class="af-mono text-muted" style="font-size:0.72rem;">SHIPPER &amp; TIER</span>
-            <strong class="af-kpi-card__num" style="font-size:1.35rem;" id="trk-ov-service">Cold-Chain Pharma</strong>
-            <span class="text-muted" id="trk-ov-company" style="font-size:0.86rem;">NordicBio Therapeutics</span>
-          </div>
-        </div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 3: Visual Shipment Journey Timeline (All 9 Required Milestones + SVG Altitude Arc) -->
-    <section class="af-section af-ed-band--grey" aria-labelledby="trk-timeline-title">
+    <!-- SECTION 3: Visual Shipment Journey Timeline (Pure Cloud White + Delicate Sky Loop Arc) -->
+    <section class="af-section af-trk-sec af-trk-sec--white" aria-labelledby="trk-timeline-title">
+      <div class="af-trk-sky-bg" aria-hidden="true">
+        <svg viewBox="0 0 1440 480" preserveAspectRatio="xMidYMid slice">
+          <path d="M900,320 C990,235 1100,260 1070,330 C1045,385 965,345 1020,275 C1070,210 1200,145 1300,90" fill="none" stroke="#9CD2F4" stroke-width="3.5" stroke-dasharray="9 9" opacity="0.45"/>
+          <g transform="translate(1322 76) rotate(48)">
+            <path d="M0,-28 L5.5,-10 L28,4 L28,10 L5.5,3 L4,18 L11,24 L11,28 L0,24 L-11,28 L-11,24 L-4,18 L-5.5,3 L-28,10 L-28,4 L-5.5,-10 Z" fill="#8CCFF0" opacity="0.55"/>
+          </g>
+        </svg>
+      </div>
+
       <div class="af-container">
         <div class="af-section-header reveal-item">
           <div class="af-section-header__copy">
@@ -107,7 +129,7 @@
         </div>
 
         <!-- Custom 2D SVG Flight Altitude Arc -->
-        <div class="af-panel af-panel--elevated reveal-item" style="margin-bottom:1.5rem;padding:1.25rem;">
+        <div class="af-trk-arc-box reveal-item">
           <svg id="trk-flight-arc-svg" viewBox="0 0 820 150" role="img" aria-label="Flight corridor progress arc" style="width:100%;height:auto;"></svg>
         </div>
 
@@ -115,12 +137,23 @@
       </div>
     </section>
 
-    <!-- SECTION 4: Current Shipment Status & Latest Update -->
-    <section class="af-section af-ed-band--white" aria-labelledby="trk-status-title">
+    <!-- SECTION 4: Current Shipment Status & Latest Update (Cerulean Sky + Billowing White Clouds + Telemetry) -->
+    <section class="af-section af-trk-sec af-trk-sec--sky" aria-labelledby="trk-status-title">
+      <div class="af-trk-sky-bg" aria-hidden="true">
+        <svg viewBox="0 0 1440 620" preserveAspectRatio="xMidYMax slice">
+          <path d="M60,515 C220,385 420,340 480,410 C530,468 445,515 415,445 C390,380 565,195 706,62" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-dasharray="10 10" opacity="0.72"/>
+          <g transform="translate(724 44) rotate(36)">
+            <path d="M0,-32 L6,-12 L32,4 L32,12 L6,3 L4.5,20 L13,27 L13,32 L0,28 L-13,32 L-13,27 L-4.5,20 L-6,3 L-32,12 L-32,4 L-6,-12 Z" fill="#FFFFFF" opacity="0.94"/>
+          </g>
+          <path d="M0,510 Q110,435 235,515 Q390,460 545,525 Q700,480 855,535 Q1010,465 1170,520 Q1310,430 1440,485 L1440,620 L0,620 Z" fill="rgba(255,255,255,0.52)"/>
+          <path d="M0,552 Q145,480 295,555 Q465,495 625,560 Q800,508 965,558 Q1145,490 1320,545 Q1385,505 1440,525 L1440,620 L0,620 Z" fill="#FFFFFF"/>
+        </svg>
+      </div>
+
       <div class="af-container">
         <div class="af-editorial-split reveal-item" style="align-items:start;">
-          <div class="af-panel af-panel--elevated" style="display:grid;gap:1.2rem;border-left:4px solid var(--accent-primary);">
-            <span class="af-eyebrow">04 · LIVE CHECKPOINT TELEMETRY</span>
+          <div class="af-trk-cloud-card" style="border-left:4px solid #1769AA;">
+            <span class="af-eyebrow" style="background:#EAF6FC;padding:0.25rem 0.6rem;">04 · LIVE CHECKPOINT TELEMETRY</span>
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;">
               <h2 class="af-h2" id="trk-status-title">In Transit</h2>
               <span class="af-badge af-badge--success" id="trk-status-badge">ON SCHEDULE</span>
@@ -146,16 +179,25 @@
             </div>
           </div>
 
-          <div class="af-panel" style="display:grid;gap:0.85rem;">
-            <span class="af-mono text-ice" style="font-size:0.76rem;letter-spacing:0.12em;">CHRONOLOGICAL SCAN LOG</span>
+          <div class="af-trk-cloud-card" style="gap:0.85rem;">
+            <span class="af-mono text-ice" style="font-size:0.76rem;letter-spacing:0.12em;font-weight:700;">CHRONOLOGICAL SCAN LOG</span>
             <div id="trk-events-log" style="display:grid;gap:0.75rem;max-height:360px;overflow-y:auto;"></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 5: Flight, Transit & Delivery Information -->
-    <section class="af-section af-ed-band--navy" aria-labelledby="trk-flight-title">
+    <!-- SECTION 5: Flight, Transit & Delivery Information (Mist Sky Horizon + Connected Bays) -->
+    <section class="af-section af-trk-sec af-trk-sec--mist" aria-labelledby="trk-flight-title">
+      <div class="af-trk-sky-bg" aria-hidden="true">
+        <svg viewBox="0 0 1440 420" preserveAspectRatio="xMidYMid slice">
+          <path d="M980,295 C1060,210 1170,225 1130,295 C1095,355 1030,305 1095,235 C1155,170 1265,115 1350,70" fill="none" stroke="#9CD2F4" stroke-width="3.5" stroke-dasharray="9 9" opacity="0.45"/>
+          <g transform="translate(1372 56) rotate(48)">
+            <path d="M0,-26 L5,-9.5 L26,3.5 L26,9.5 L5,2.5 L3.5,16 L10,22 L10,26 L0,22 L-10,26 L-10,22 L-3.5,16 L-5,2.5 L-26,9.5 L-26,3.5 L-5,-9.5 Z" fill="#8CCFF0" opacity="0.58"/>
+          </g>
+        </svg>
+      </div>
+
       <div class="af-container">
         <div class="af-section-header reveal-item">
           <div class="af-section-header__copy">
@@ -164,33 +206,44 @@
           </div>
         </div>
 
-        <div class="af-form-grid-3 reveal-item">
-          <article class="af-panel af-panel--elevated" style="display:grid;gap:0.55rem;">
-            <span class="af-mono text-orange" style="font-size:0.76rem;">ASSIGNED FREIGHTER</span>
+        <div class="af-trk-horizon-bays reveal-item">
+          <article class="af-trk-horizon-bay">
+            <span class="af-mono text-orange" style="font-size:0.76rem;font-weight:700;">ASSIGNED FREIGHTER</span>
             <h3 class="af-h3" id="trk-flt-num">AF-804</h3>
             <p class="text-muted" id="trk-flt-ac">Boeing 777-200F Widebody</p>
             <span class="af-badge af-badge--info" style="width:fit-content;" id="trk-flt-handling">Temp Control · Priority</span>
           </article>
 
-          <article class="af-panel af-panel--elevated" style="display:grid;gap:0.55rem;">
-            <span class="af-mono text-ice" style="font-size:0.76rem;">ORIGIN → DESTINATION TERMINALS</span>
+          <article class="af-trk-horizon-bay">
+            <span class="af-mono text-ice" style="font-size:0.76rem;font-weight:700;">ORIGIN → DESTINATION TERMINALS</span>
             <h3 class="af-h3" id="trk-flt-gates">North Airpark T4 → CargoCity South</h3>
             <p class="text-muted" id="trk-flt-eta">Estimated Arrival: 2026-12-11 08:15 UTC</p>
             <span class="af-badge" style="width:fit-content;">Airport-to-Door Monitored</span>
           </article>
 
-          <article class="af-panel af-panel--elevated" style="display:grid;gap:0.55rem;">
-            <span class="af-mono" style="font-size:0.76rem;color:#6EE7B7;">CUSTOMS &amp; POD PROTOCOL</span>
+          <article class="af-trk-horizon-bay">
+            <span class="af-mono" style="font-size:0.76rem;color:var(--status-success);font-weight:700;">CUSTOMS &amp; POD PROTOCOL</span>
             <h3 class="af-h3">Digital Pre-Clearance</h3>
             <p class="text-muted">Final release requires consignee airside ID match or bonded broker authorization upon destination gate offload.</p>
-            <a href="./documentation.html" style="color:var(--av-sky);font-weight:700;font-size:0.9rem;">Check Clearance Checklist →</a>
+            <a href="./documentation.html" style="color:#1769AA;font-weight:700;font-size:0.9rem;">Check Clearance Checklist →</a>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 6: Tracking Assistance & Support CTA -->
-    <section class="af-section af-ed-band--ice" aria-labelledby="trk-help-title">
+    <!-- SECTION 6: Tracking Assistance & Support CTA (Cerulean Sky + Ascending Loop Jet + White Clouds) -->
+    <section class="af-section af-trk-sec af-trk-sec--sky" aria-labelledby="trk-help-title">
+      <div class="af-trk-sky-bg" aria-hidden="true">
+        <svg viewBox="0 0 1440 480" preserveAspectRatio="xMidYMax slice">
+          <path d="M180,380 C340,210 535,190 590,275 C640,350 530,395 495,330 C465,275 565,170 725,85" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-dasharray="10 10" opacity="0.58"/>
+          <g transform="translate(748 68) rotate(48)">
+            <path d="M0,-32 L6,-12 L32,4 L32,12 L6,3 L4.5,20 L13,27 L13,32 L0,28 L-13,32 L-13,27 L-4.5,20 L-6,3 L-32,12 L-32,4 L-6,-12 Z" fill="#FFFFFF" opacity="0.94"/>
+          </g>
+          <path d="M0,385 Q120,315 265,392 Q420,335 580,392 Q745,342 900,396 Q1060,330 1220,384 Q1335,310 1440,355 L1440,480 L0,480 Z" fill="rgba(255,255,255,0.48)"/>
+          <path d="M0,418 Q155,348 315,420 Q490,362 665,422 Q845,372 1015,420 Q1190,355 1350,408 Q1405,368 1440,392 L1440,480 L0,480 Z" fill="#FFFFFF"/>
+        </svg>
+      </div>
+
       <div class="af-container">
         <div class="af-editorial-split reveal-item" style="align-items:start;">
           <div style="display:grid;gap:1rem;">

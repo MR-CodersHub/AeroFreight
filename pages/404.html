@@ -14,103 +14,364 @@
   <link rel="stylesheet" href="../assets/css/global.css" />
   <link rel="stylesheet" href="../assets/css/pages.css" />
   <link rel="stylesheet" href="../assets/css/editorial-pages.css" />
+  <style>
+    .err404-hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #071B2F 0%, #0D2D4A 50%, #123E66 100%);
+      padding: clamp(2.2rem, 5vw, 4.8rem) 0;
+      border-bottom: 1px solid rgba(140, 207, 240, 0.18);
+    }
+    .err404-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 50% 65% at 72% 40%, rgba(23, 105, 170, 0.26) 0%, transparent 72%),
+        radial-gradient(ellipse 30% 40% at 20% 80%, rgba(242, 140, 56, 0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .err404-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: clamp(1.5rem, 4vw, 3.5rem);
+      align-items: center;
+    }
+    .err404-copy { display: grid; gap: 1.1rem; max-width: 620px; }
+    .err404-code {
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: clamp(4.5rem, 10vw, 8.5rem);
+      font-weight: 800;
+      line-height: 0.85;
+      letter-spacing: 0.01em;
+      color: #FFFFFF;
+      margin: 0;
+    }
+    .err404-code span { color: #F28C38; }
+    .err404-copy .af-lead { color: #D2DFEF; max-width: 52ch; }
+    .err404-pill-row { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
+    .err404-pill {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      padding: 0.45rem 0.8rem; border-radius: 999px;
+      font-family: "IBM Plex Mono", monospace; font-size: 0.68rem; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      border: 1px solid rgba(140, 207, 240, 0.28); color: #D8ECFA;
+      background: rgba(11, 32, 52, 0.45);
+    }
+    .err404-pill-dot { width: 7px; height: 7px; border-radius: 50%; background: #F28C38; box-shadow: 0 0 0 4px rgba(242,140,56,0.16); }
+    .err404-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.25rem; }
+    .err404-track {
+      margin-top: 0.6rem;
+      padding: 1rem;
+      border-radius: 14px;
+      background: rgba(7, 24, 42, 0.55);
+      border: 1px solid rgba(140, 207, 240, 0.18);
+      display: grid;
+      gap: 0.7rem;
+      max-width: 560px;
+    }
+    .err404-track-label {
+      font-family: "IBM Plex Mono", monospace; font-size: 0.68rem; font-weight: 600;
+      letter-spacing: 0.1em; color: #8CCFF0; text-transform: uppercase;
+    }
+    .err404-track-form { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+    .err404-track-form .af-input {
+      flex: 1 1 220px; min-width: 0;
+      background: rgba(255,255,255,0.96); color: #102C46;
+    }
+    .err404-visual { min-width: 0; }
+    .err404-visual-card {
+      background: linear-gradient(180deg, rgba(234, 246, 252, 0.08) 0%, rgba(11, 32, 52, 0.2) 100%);
+      border: 1px solid rgba(140, 207, 240, 0.2);
+      border-radius: 18px;
+      padding: clamp(0.9rem, 2vw, 1.25rem);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.22);
+    }
+    .err404-visual svg { width: 100%; height: auto; display: block; }
+    .err404-visual-caption {
+      display: flex; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;
+      margin-top: 0.8rem; padding-top: 0.75rem;
+      border-top: 1px solid rgba(140, 207, 240, 0.16);
+      font-family: "IBM Plex Mono", monospace; font-size: 0.64rem; letter-spacing: 0.08em;
+      color: #B9D3E8; text-transform: uppercase;
+    }
+    .err404-links-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    .err404-link-card {
+      display: grid; gap: 0.45rem;
+      padding: 1.1rem 1rem;
+      border-radius: 12px;
+      border: 1px solid var(--rule-navy);
+      background: #FFFFFF;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .err404-link-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(16, 44, 70, 0.08);
+      border-color: rgba(23, 105, 170, 0.35);
+    }
+    .err404-link-card .af-mono { font-size: 0.66rem; color: #1769AA; letter-spacing: 0.08em; }
+    .err404-link-card strong { color: #102C46; font-size: 1rem; font-family: "Manrope", sans-serif; }
+    .err404-link-card p { margin: 0; font-size: 0.84rem; color: #5B6F82; line-height: 1.55; }
+    @media (max-width: 980px) {
+      .err404-grid { grid-template-columns: 1fr; }
+      .err404-visual { max-width: 700px; width: 100%; margin-inline: auto; }
+      .err404-links-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .err404-links-grid { grid-template-columns: 1fr; }
+      .err404-track-form .af-btn { width: 100%; }
+    }
+  </style>
 </head>
 <body class="af-editorial-page">
   <a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="af-header" id="af-header"></header>
 
   <main id="main-content">
-    <!-- SECTION 1: Original Aviation-Inspired 404 Hero -->
-    <section class="af-section af-ed-band--ice" aria-label="404 Off Radar Status">
+    <!-- SECTION 1: 404 Hero (Vector Radar + Recovery Actions) -->
+    <section class="err404-hero" aria-labelledby="err404-title">
       <div class="af-container">
-        <div style="display:grid;gap:1.1rem;max-width:780px;">
-          <span class="af-eyebrow">13 · SQUAWK 7600 · AIRWAY CORRIDOR NOT FOUND</span>
-          <h1 class="af-display af-h1"><span class="text-orange">404</span> · OFF ACTIVE RADAR.</h1>
-          <p class="af-lead">
-            The requested flight coordinate or page path did not return an active Air Traffic Control beacon. Select a verified corridor below to return cleanly to flight operations.
-          </p>
-        </div>
-      </div>
-    </section>
+        <div class="err404-grid">
+          <div class="err404-copy">
+            <div class="err404-pill-row">
+              <span class="af-eyebrow" style="margin:0;">13 · SQUAWK 7600 · NAVIGATION ALERT</span>
+              <span class="err404-pill"><span class="err404-pill-dot" aria-hidden="true"></span>Waypoint Not Found</span>
+            </div>
 
-    <!-- SECTION 2: Creative 3D WebGL Airspace Experience -->
-    <section class="af-section af-section--compact af-ed-band--navy" aria-label="Interactive 3D Radar Waypoint Scene">
-      <div class="af-container">
-        <div class="af-webgl-stage reveal-item">
-          <canvas id="error404-webgl" aria-label="Interactive 3D aircraft navigating glowing airspace waypoint rings"></canvas>
-          <div class="af-webgl-overlay-bar">
-            <span class="af-mono" style="font-size:0.74rem;">WAYPOINT SEARCH SECTOR · DRAG TO ORBIT AIRSPACE</span>
-            <span class="af-badge af-badge--orange">NATIVE WEBGL 3D</span>
+            <p class="err404-code" aria-label="Error 404"><span>404</span></p>
+            <h1 class="af-display af-h1" id="err404-title" style="color:#FFFFFF;max-width:620px;">OFF ACTIVE <span class="text-orange">RADAR</span>.</h1>
+            <p class="af-lead">
+              The requested page or airway coordinate could not be located. The route may have changed, or the link may be outdated. Choose a verified corridor below to get back on course.
+            </p>
+
+            <div class="err404-actions">
+              <a class="af-btn af-btn--primary af-btn--lg" href="../index.html">Return To Home Base</a>
+              <a class="af-btn af-btn--glass af-btn--lg" href="./tracking.html">Open Tracking</a>
+            </div>
+
+            <div class="err404-track">
+              <span class="err404-track-label">Quick Waybill Reroute</span>
+              <form id="err404-track-form" class="err404-track-form">
+                <label for="err404-awb" class="sr-only">Track Air Waybill</label>
+                <input id="err404-awb" class="af-input" type="text" placeholder="Track AWB (e.g. AF-774-902184)" />
+                <button type="submit" class="af-btn af-btn--primary">Track</button>
+              </form>
+            </div>
+          </div>
+
+          <div class="err404-visual">
+            <div class="err404-visual-card">
+              <!-- Vector Illustration: Radar / Off-route waypoint scene -->
+              <svg viewBox="0 0 720 560" role="img" aria-label="Vector illustration of an air cargo radar screen showing an aircraft rerouting to a safe waypoint after a missing route" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="rBg" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#153A60"/>
+                    <stop offset="100%" stop-color="#091F35"/>
+                  </linearGradient>
+                  <linearGradient id="rPanel" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#1A446B"/>
+                    <stop offset="100%" stop-color="#0E2C49"/>
+                  </linearGradient>
+                  <linearGradient id="rPlane" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#FFFFFF"/>
+                    <stop offset="100%" stop-color="#BFD6E8"/>
+                  </linearGradient>
+                  <linearGradient id="rOrange" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#FFAE63"/>
+                    <stop offset="100%" stop-color="#F28C38"/>
+                  </linearGradient>
+                  <filter id="rGlow">
+                    <feGaussianBlur stdDeviation="3" result="blur"/>
+                    <feMerge>
+                      <feMergeNode in="blur"/>
+                      <feMergeNode in="SourceGraphic"/>
+                    </feMerge>
+                  </filter>
+                  <filter id="rSoft" x="-10%" y="-10%" width="130%" height="140%">
+                    <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#03111F" flood-opacity="0.28"/>
+                  </filter>
+                </defs>
+
+                <!-- Background -->
+                <rect x="0" y="0" width="720" height="560" rx="14" fill="url(#rBg)"/>
+
+                <!-- Decorative grid -->
+                <g stroke="#7FAFD2" stroke-width="1" opacity="0.12">
+                  <path d="M40 80 H680 M40 140 H680 M40 200 H680 M40 260 H680 M40 320 H680 M40 380 H680 M40 440 H680 M40 500 H680"/>
+                  <path d="M80 40 V520 M140 40 V520 M200 40 V520 M260 40 V520 M320 40 V520 M380 40 V520 M440 40 V520 M500 40 V520 M560 40 V520 M620 40 V520"/>
+                </g>
+
+                <!-- Radar scope -->
+                <g transform="translate(360 292)">
+                  <!-- Outer glow -->
+                  <circle cx="0" cy="0" r="206" fill="#0C2A45" stroke="#5E93BE" stroke-width="2"/>
+                  <circle cx="0" cy="0" r="206" fill="none" stroke="#8CCFF0" stroke-width="1" opacity="0.35"/>
+
+                  <!-- Rings -->
+                  <g fill="none" stroke="#8CCFF0">
+                    <circle cx="0" cy="0" r="164" stroke-width="1.2" opacity="0.35"/>
+                    <circle cx="0" cy="0" r="122" stroke-width="1.2" opacity="0.32"/>
+                    <circle cx="0" cy="0" r="80" stroke-width="1.2" opacity="0.28"/>
+                    <circle cx="0" cy="0" r="38" stroke-width="1.2" opacity="0.25"/>
+                  </g>
+
+                  <!-- Crosshair -->
+                  <g stroke="#8CCFF0" opacity="0.28">
+                    <line x1="-206" y1="0" x2="206" y2="0" stroke-width="1"/>
+                    <line x1="0" y1="-206" x2="0" y2="206" stroke-width="1"/>
+                    <line x1="-146" y1="-146" x2="146" y2="146" stroke-width="0.8"/>
+                    <line x1="146" y1="-146" x2="-146" y2="146" stroke-width="0.8"/>
+                  </g>
+
+                  <!-- Sweep -->
+                  <path d="M0 0 L0 -206 A206 206 0 0 1 150 -141 Z" fill="#7FD0FF" opacity="0.08"/>
+                  <line x1="0" y1="0" x2="0" y2="-206" stroke="#8CCFF0" stroke-width="2" opacity="0.7"/>
+                  <line x1="0" y1="0" x2="150" y2="-141" stroke="#8CCFF0" stroke-width="1.2" opacity="0.35"/>
+
+                  <!-- Range labels -->
+                  <g font-family="IBM Plex Mono, monospace" font-size="9" fill="#8CCFF0" opacity="0.7">
+                    <text x="6" y="-42">25NM</text>
+                    <text x="6" y="-84">50NM</text>
+                    <text x="6" y="-126">75NM</text>
+                    <text x="6" y="-168">100NM</text>
+                  </g>
+
+                  <!-- Missed/unknown waypoint (off radar target) -->
+                  <g transform="translate(112 -118)">
+                    <circle cx="0" cy="0" r="22" fill="none" stroke="#F28C38" stroke-width="2" opacity="0.9"/>
+                    <circle cx="0" cy="0" r="34" fill="none" stroke="#F28C38" stroke-width="1.2" opacity="0.35"/>
+                    <line x1="-10" y1="-10" x2="10" y2="10" stroke="#F28C38" stroke-width="2.5" stroke-linecap="round"/>
+                    <line x1="10" y1="-10" x2="-10" y2="10" stroke="#F28C38" stroke-width="2.5" stroke-linecap="round"/>
+                  </g>
+
+                  <!-- Dashed intended path (broken) -->
+                  <path d="M-150 120 C-80 80, -20 70, 40 20 C70 -8, 95 -60, 112 -118" fill="none" stroke="#F28C38" stroke-width="2.6" stroke-dasharray="8 7" stroke-linecap="round" opacity="0.75"/>
+                  <!-- Break marker -->
+                  <g transform="translate(72 -38)">
+                    <circle cx="0" cy="0" r="14" fill="#102C46" stroke="#F28C38" stroke-width="1.5"/>
+                    <text x="0" y="4" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="700" fill="#F28C38">!</text>
+                  </g>
+
+                  <!-- Safe reroute path -->
+                  <path d="M-150 120 C-95 95, -55 110, -10 84 C40 54, 78 72, 128 118" fill="none" stroke="#7FE3B0" stroke-width="3" stroke-linecap="round"/>
+                  <g fill="#7FE3B0">
+                    <circle cx="-95" cy="96" r="3"/><circle cx="-10" cy="84" r="3"/><circle cx="58" cy="72" r="3"/>
+                  </g>
+
+                  <!-- Destination waypoint (safe) -->
+                  <g transform="translate(132 122)">
+                    <circle cx="0" cy="0" r="18" fill="rgba(21,97,80,0.25)" stroke="#7FE3B0" stroke-width="2"/>
+                    <circle cx="0" cy="0" r="5" fill="#7FE3B0"/>
+                  </g>
+
+                  <!-- Origin point -->
+                  <g transform="translate(-150 120)">
+                    <circle cx="0" cy="0" r="8" fill="#F28C38"/>
+                    <circle cx="0" cy="0" r="14" fill="none" stroke="#F28C38" stroke-width="1.5" opacity="0.45"/>
+                  </g>
+
+                  <!-- Aircraft on reroute (vector) -->
+                  <g transform="translate(18 58) rotate(18)" filter="url(#rSoft)">
+                    <path d="M0 -30 C5 -30, 8 -18, 8 -6 L7 22 C6 30, 2 35, 0 37 C-2 35, -6 30, -7 22 L-8 -6 C-8 -18, -5 -30, 0 -30 Z" fill="url(#rPlane)"/>
+                    <path d="M0 -24 C2 -24, 3 -18, 3 -8 L-3 -8 C-3 -18, -2 -24, 0 -24 Z" fill="#D9EAF7"/>
+                    <path d="M-7 -2 L-34 14 L-32 18 L-7 10 Z" fill="#E8F2FA"/>
+                    <path d="M7 -2 L34 14 L32 18 L7 10 Z" fill="#CFDFEC"/>
+                    <path d="M-6 20 L-18 30 L-16 33 L-5 27 Z" fill="#DCEAF5"/>
+                    <path d="M6 20 L18 30 L16 33 L5 27 Z" fill="#CFDFEC"/>
+                    <path d="M-2 24 L2 24 L1 36 L-1 36 Z" fill="#1769AA"/>
+                    <path d="M-1.5 -18 L1.5 -18 L1 -13 L-1 -13 Z" fill="#163A5D"/>
+                  </g>
+
+                  <!-- Center dot -->
+                  <circle cx="0" cy="0" r="3" fill="#8CCFF0" opacity="0.9"/>
+                </g>
+
+                <!-- Top-left status panel -->
+                <g transform="translate(36 34)">
+                  <rect x="0" y="0" width="250" height="82" rx="10" fill="rgba(11,32,52,0.86)" stroke="#4E86B5" stroke-width="1.5"/>
+                  <text x="18" y="28" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#F28C38">ROUTE STATUS: NOT FOUND</text>
+                  <text x="18" y="50" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#D7EAF8">REQUESTED WAYPOINT: UNRESOLVED</text>
+                  <text x="18" y="68" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#8CCFF0">SUGGESTED ACTION: REROUTE</text>
+                </g>
+
+                <!-- Bottom-right info panel -->
+                <g transform="translate(420 442)">
+                  <rect x="0" y="0" width="264" height="84" rx="10" fill="rgba(11,32,52,0.86)" stroke="#4E86B5" stroke-width="1.5"/>
+                  <circle cx="22" cy="24" r="5" fill="#7FE3B0"/>
+                  <text x="36" y="28" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700" fill="#EAF6FC">SAFE CORRIDOR AVAILABLE</text>
+                  <text x="18" y="52" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#B9D3E8">HOME / TRACKING / BOOKING</text>
+                  <text x="18" y="70" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#8CCFF0">DISPATCH SUPPORT: 24/7</text>
+                </g>
+
+                <!-- Compass / bearing marker -->
+                <g transform="translate(640 84)">
+                  <circle cx="0" cy="0" r="28" fill="rgba(11,32,52,0.75)" stroke="#6E9DC2" stroke-width="1.5"/>
+                  <path d="M0 -16 L5 0 L0 -4 L-5 0 Z" fill="#F28C38"/>
+                  <path d="M0 16 L5 0 L0 4 L-5 0 Z" fill="#D7EAF8"/>
+                  <text x="0" y="-18" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="7" fill="#D7EAF8">N</text>
+                </g>
+              </svg>
+              <div class="err404-visual-caption">
+                <span>Radar Sector 404 · Waypoint Unresolved</span>
+                <span style="color:#7FE3B0;">Safe Reroute Available</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 3: Clear Error Message -->
-    <section class="af-section af-section--compact af-ed-band--white" aria-labelledby="err404-msg-title">
+    <!-- SECTION 2: Quick Navigation Shortcuts -->
+    <section class="af-section af-ed-band--white" aria-labelledby="err404-links-title">
       <div class="af-container">
-        <div class="af-panel af-panel--elevated reveal-item" style="border-left:5px solid var(--accent-primary);display:grid;gap:0.75rem;">
-          <span class="af-mono text-orange" style="font-size:0.76rem;">03 · NAVIGATION DIAGNOSTIC</span>
-          <h2 class="af-h2" id="err404-msg-title">Requested Waypoint Unresolved</h2>
-          <p class="text-muted">
-            The URL may have shifted during a route update, or an outdated bookmark pointed to an archived cargo station. No shipments or booking data were impacted.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 4: Animated Flight-Path Navigation Illustration -->
-    <section class="af-section af-section--compact af-ed-band--grey" aria-labelledby="err404-svg-title">
-      <div class="af-container">
-        <div class="af-panel af-panel--elevated reveal-item" style="display:grid;gap:1rem;">
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;">
-            <h2 class="af-h3" id="err404-svg-title">Alternate Reroute Trajectory</h2>
-            <span class="af-badge af-badge--info">2D VECTOR TELEMETRY</span>
-          </div>
-          <svg viewBox="0 0 820 170" role="img" aria-label="Reroute Flight Path Diagram from 404 Waypoint back to Home Base" style="width:100%;height:auto;">
-            <path d="M55 120 Q280 20 430 95 T765 55" fill="none" stroke="#1769AA" stroke-width="3" stroke-dasharray="9 6">
-              <animate attributeName="stroke-dashoffset" from="30" to="0" dur="1.8s" repeatCount="indefinite" />
-            </path>
-            <circle cx="55" cy="120" r="10" fill="#F28C38"/>
-            <text x="55" y="148" text-anchor="middle" fill="#A84F0B" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700">404 SECTOR</text>
-            <circle cx="430" cy="95" r="9" fill="#1769AA"/>
-            <text x="430" y="128" text-anchor="middle" fill="#102C46" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700">TRACKING RADAR</text>
-            <circle cx="765" cy="55" r="11" fill="#156150"/>
-            <text x="765" y="88" text-anchor="middle" fill="#156150" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700">HOME BASE</text>
-          </svg>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 5: Return-Home & Tracking Shortcuts -->
-    <section class="af-section af-section--compact af-ed-band--navy" aria-labelledby="err404-links-title">
-      <div class="af-container">
-        <div class="af-panel af-panel--elevated reveal-item" style="display:grid;gap:1.25rem;">
-          <h2 class="af-h2" id="err404-links-title">Instant Return &amp; Waybill Shortcuts</h2>
-          <form id="err404-track-form" class="af-hero__quick-track" style="max-width:560px;">
-            <label for="err404-awb" class="sr-only">Track Air Waybill</label>
-            <input id="err404-awb" type="text" placeholder="Track AWB (e.g. AF-774-902184)" />
-            <button type="submit" class="af-btn af-btn--primary af-btn--sm">Track</button>
-          </form>
-          <div style="display:flex;flex-wrap:wrap;gap:0.85rem;">
-            <a class="af-btn af-btn--primary" href="../index.html" data-magnetic>← Return To Home Base</a>
-            <a class="af-btn af-btn--glass" href="./booking.html">Book Shipment</a>
-            <a class="af-btn af-btn--glass" href="./services.html">Cargo Services</a>
-            <a class="af-btn af-btn--glass" href="./rates.html">Freight Rates</a>
+        <div class="af-section-header reveal-item" style="margin-bottom:1.5rem;">
+          <div class="af-section-header__copy">
+            <span class="af-eyebrow">02 · VERIFIED REROUTE OPTIONS</span>
+            <h2 class="af-h2" id="err404-links-title">Choose A Safe Corridor</h2>
           </div>
         </div>
+
+        <div class="err404-links-grid reveal-item">
+          <a class="err404-link-card" href="../index.html">
+            <span class="af-mono">01 / HOME</span>
+            <strong>Home Base</strong>
+            <p>Return to the main AeroFreight homepage and start from a known route.</p>
+          </a>
+          <a class="err404-link-card" href="./tracking.html">
+            <span class="af-mono">02 / TRACKING</span>
+            <strong>Track Shipment</strong>
+            <p>Locate an active Air Waybill and view live milestone telemetry.</p>
+          </a>
+          <a class="err404-link-card" href="./booking.html">
+            <span class="af-mono">03 / BOOKING</span>
+            <strong>Book Cargo</strong>
+            <p>Create a new shipment booking and reserve air cargo capacity.</p>
+          </a>
+          <a class="err404-link-card" href="./contact.html">
+            <span class="af-mono">04 / SUPPORT</span>
+            <strong>Dispatch Support</strong>
+            <p>Contact the 24/7 operations desk for routing or shipment assistance.</p>
+          </a>
+        </div>
       </div>
     </section>
 
-    <!-- SECTION 6: Contact Support CTA -->
-    <section class="af-section af-section--compact af-ed-band--white" aria-labelledby="err404-cta-title">
+    <!-- SECTION 3: Support CTA -->
+    <section class="af-section af-section--compact af-ed-band--navy" aria-labelledby="err404-cta-title">
       <div class="af-container">
         <div class="af-panel reveal-item" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1.25rem;">
           <div>
-            <span class="af-mono text-ice" style="font-size:0.76rem;">06 · DISPATCH ESCALATION</span>
-            <h2 class="af-h3" id="err404-cta-title">Still Looking For A Specific Manifest?</h2>
+            <span class="af-mono text-orange" style="font-size:0.76rem;">03 · DISPATCH ESCALATION</span>
+            <h2 class="af-h3" id="err404-cta-title" style="margin-top:0.35rem;color:#FFFFFF;">Still Looking For A Specific Manifest Or Page?</h2>
           </div>
-          <a class="af-btn af-btn--outline" href="./contact.html">Contact 24/7 Operations Desk</a>
+          <a class="af-btn af-btn--primary" href="./contact.html">Contact 24/7 Operations Desk</a>
         </div>
       </div>
     </section>
@@ -118,7 +379,6 @@
 
   <script defer src="../assets/js/core/store.js"></script>
   <script defer src="../assets/js/core/ui.js"></script>
-  <script defer src="../assets/js/webgl/webgl-cargo-uld.js"></script>
   <script defer src="../assets/js/pages/auth-special.js"></script>
 </body>
 </html>

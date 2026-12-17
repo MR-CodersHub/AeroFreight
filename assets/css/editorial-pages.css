@@ -1514,6 +1514,193 @@ html[data-theme="light"] body.af-editorial-page .af-bk-sec--porcelain {
   }
 }
 
+/* ==========================================================================
+   Tracking Sections 2–6: Cerulean Sky, Billowing Clouds & White Loop Path
+   Inspired by radiant sky blue gradient (#9AD1F5 -> #D6EEFC), pure white
+   clouds, and crisp white dashed aerial loop jet trajectory.
+   ========================================================================== */
+.af-trk-sec {
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(16, 44, 70, 0.11);
+}
+
+.af-trk-sec--sky {
+  background: linear-gradient(180deg, #9DD3F6 0%, #BCE2FA 58%, #E1F2FD 100%);
+  color: #102C46;
+}
+
+.af-trk-sec--white {
+  background: #FFFFFF;
+  color: #102C46;
+}
+
+.af-trk-sec--mist {
+  background: #F4FAFE;
+  color: #102C46;
+}
+
+html[data-theme="light"] body.af-editorial-page .af-trk-sec--sky {
+  background: linear-gradient(180deg, #8EC9F2 0%, #B4DDF8 62%, #DCF0FC 100%);
+}
+
+.af-trk-sky-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.af-trk-sky-bg svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.af-trk-sec > .af-container {
+  position: relative;
+  z-index: 2;
+}
+
+.af-trk-sec .af-eyebrow {
+  display: inline-flex;
+  width: fit-content;
+  justify-self: start;
+  color: #0D4C82;
+}
+
+.af-trk-sec--sky .af-eyebrow {
+  background: rgba(255, 255, 255, 0.88);
+  padding: 0.28rem 0.65rem;
+  border-radius: 2px;
+  color: #0B4B80;
+}
+
+#trk-events-log {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(23, 105, 170, 0.35) transparent;
+}
+
+.af-trk-sec .af-h2 {
+  color: #0D263E;
+}
+
+.af-trk-sec--sky .af-lead,
+.af-trk-sec--sky p {
+  color: #163654;
+}
+
+.af-trk-sec--sky .af-badge--warning {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(154, 80, 4, 0.36);
+  color: #8F4900;
+}
+
+/* Unified White Manifest Ledger Strip (Section 2 KPI Replacement) */
+.af-trk-manifest-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(16, 44, 70, 0.16);
+  border-top: 3px solid #1769AA;
+  border-radius: 3px;
+  box-shadow: 0 20px 44px rgba(16, 44, 70, 0.10);
+}
+
+.af-trk-manifest-cell {
+  min-width: 0;
+  padding: 1.25rem 1.35rem;
+  display: grid;
+  gap: 0.35rem;
+  align-content: start;
+}
+
+.af-trk-manifest-cell + .af-trk-manifest-cell {
+  border-left: 1px solid rgba(16, 44, 70, 0.12);
+}
+
+.af-trk-manifest-cell .af-kpi-card__num {
+  color: #0D263E;
+}
+
+/* Section 3 Frosted Sky Arc Card */
+.af-trk-arc-box {
+  background: #F6FBFF;
+  border: 1px solid rgba(23, 105, 170, 0.22);
+  border-top: 3px solid #5FA8D3;
+  border-radius: 3px;
+  padding: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Section 4 Floating Cloud Panels */
+.af-trk-cloud-card {
+  background: rgba(255, 255, 255, 0.97);
+  border: 1px solid rgba(16, 44, 70, 0.15);
+  border-radius: 3px;
+  padding: clamp(1.25rem, 3vw, 1.85rem);
+  box-shadow: 0 18px 40px rgba(16, 44, 70, 0.10);
+  display: grid;
+  gap: 1.15rem;
+}
+
+/* Section 5 Connected Horizontal Flight Bays */
+.af-trk-horizon-bays {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.af-trk-horizon-bay {
+  background: #FFFFFF;
+  border: 1px solid rgba(23, 105, 170, 0.2);
+  border-top: 3px solid #5FA8D3;
+  border-radius: 3px;
+  padding: 1.45rem;
+  display: grid;
+  gap: 0.6rem;
+  align-content: start;
+  box-shadow: 0 10px 26px rgba(16, 44, 70, 0.05);
+}
+
+.af-trk-horizon-bay:nth-child(2) {
+  border-top-color: #1769AA;
+}
+
+.af-trk-horizon-bay:nth-child(3) {
+  border-top-color: #156150;
+}
+
+@media (max-width: 1060px) {
+  .af-trk-manifest-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .af-trk-manifest-cell:nth-child(3) {
+    border-left: none;
+  }
+  .af-trk-manifest-cell:nth-child(3),
+  .af-trk-manifest-cell:nth-child(4) {
+    border-top: 1px solid rgba(16, 44, 70, 0.12);
+  }
+  .af-trk-horizon-bays {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .af-trk-sky-bg {
+    opacity: 0.52;
+  }
+  .af-trk-manifest-strip {
+    grid-template-columns: 1fr;
+  }
+  .af-trk-manifest-cell + .af-trk-manifest-cell {
+    border-left: none;
+    border-top: 1px solid rgba(16, 44, 70, 0.12);
+  }
+}
+
 .af-editorial-page .af-map-box {
   border-radius: 3px;
   border: 1px solid var(--rule-navy-strong);
