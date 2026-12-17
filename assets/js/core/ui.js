@@ -84,11 +84,27 @@
     return rack;
   }
 
+  AF.getLoaderGifUrl = () => resolveUrl('assets/images/af-loader.gif');
+
+  AF.renderLoader = function (label = 'DISPATCHING FLIGHT TELEMETRY...', compact = false) {
+    return `
+      <div class="af-loader-widget ${compact ? 'af-loader-widget--sm' : ''}" role="status" aria-live="polite">
+        <span class="af-loader-widget__badge">
+          <img src="${AF.getLoaderGifUrl()}" alt="Loading" class="af-loader-widget__gif" />
+        </span>
+        ${label ? `<span class="af-loader-widget__label">${escapeHtml(label)}</span>` : ''}
+      </div>
+    `;
+  };
+
   AF.toast = function (message, type = 'info', duration = 3800) {
     const rack = ensureToastRack();
     const el = document.createElement('div');
     el.className = `af-toast af-toast--${type}`;
-    el.innerHTML = `<span>${escapeHtml(message)}</span><button type="button" aria-label="Dismiss notification" style="background:none;border:none;cursor:pointer;color:inherit;font-weight:700;">✕</button>`;
+    const loaderThumb = type === 'loading'
+      ? `<span class="af-toast__loader"><img src="${AF.getLoaderGifUrl()}" alt="" /></span>`
+      : '';
+    el.innerHTML = `<div style="display:flex;align-items:center;gap:0.65rem;min-width:0;">${loaderThumb}<span>${escapeHtml(message)}</span></div><button type="button" aria-label="Dismiss notification" style="background:none;border:none;cursor:pointer;color:inherit;font-weight:700;">✕</button>`;
     el.querySelector('button').addEventListener('click', () => el.remove());
     rack.appendChild(el);
     setTimeout(() => {
@@ -467,7 +483,14 @@
       curtain.id = 'af-page-curtain';
       curtain.className = 'af-page-curtain';
       curtain.setAttribute('aria-hidden', 'true');
-      curtain.innerHTML = '<div class="af-page-curtain__mark">AEROFREIGHT · DISPATCHING FLIGHT CORRIDOR</div>';
+      curtain.innerHTML = `
+        <div class="af-page-curtain__content">
+          <span class="af-loader-medallion">
+            <img src="${AF.getLoaderGifUrl()}" alt="Loading" class="af-loader-medallion__gif" />
+          </span>
+          <div class="af-page-curtain__mark" id="af-curtain-mark">AEROFREIGHT · DISPATCHING FLIGHT CORRIDOR</div>
+        </div>
+      `;
       document.body.appendChild(curtain);
     }
 
@@ -477,6 +500,24 @@
 
     clearCurtain();
     global.addEventListener('pageshow', clearCurtain);
+
+    AF.navigateWithLoader = function (targetUrl, label = 'AEROFREIGHT · DISPATCHING FLIGHT CORRIDOR', delayMs = 280) {
+      if (prefersReducedMotion) {
+        global.location.href = targetUrl;
+        return;
+      }
+      const mark = document.getElementById('af-curtain-mark');
+      if (mark && label) mark.textContent = label;
+      curtain.classList.add('is-leaving');
+      let navigated = false;
+      const go = () => {
+        if (navigated) return;
+        navigated = true;
+        global.location.href = targetUrl;
+      };
+      setTimeout(go, delayMs);
+      setTimeout(clearCurtain, 1200);
+    };
 
     if (prefersReducedMotion) return;
 
@@ -499,16 +540,7 @@
       }
 
       e.preventDefault();
-      curtain.classList.add('is-leaving');
-      let navigated = false;
-      const go = () => {
-        if (navigated) return;
-        navigated = true;
-        global.location.href = link.href;
-      };
-      setTimeout(go, 300);
-      // Failsafe so curtain never locks the screen
-      setTimeout(clearCurtain, 1200);
+      AF.navigateWithLoader(link.href, 'AEROFREIGHT · DISPATCHING FLIGHT CORRIDOR', 300);
     });
   }
 

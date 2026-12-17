@@ -25,8 +25,9 @@
 
     signoutBtn.addEventListener('click', () => {
       AF.Store.logout();
-      AF.toast('Signed out of AeroFreight demo portal.', 'info');
-      setTimeout(() => global.location.reload(), 350);
+      AF.toast('Signing out of AeroFreight portal...', 'loading', 800);
+      if (AF.navigateWithLoader) AF.navigateWithLoader(global.location.href, 'CLEARING FLIGHT SESSION...', 320);
+      else setTimeout(() => global.location.reload(), 350);
     });
 
     toggleBtn.addEventListener('click', () => {
@@ -39,15 +40,17 @@
     document.getElementById('demo-login-customer').addEventListener('click', () => {
       const rem = document.getElementById('login-remember').checked;
       AF.Store.loginDemo('customer', rem);
-      AF.toast('Signed in as Demo Customer.', 'success');
-      setTimeout(() => { global.location.href = './user-dashboard.html'; }, 400);
+      AF.toast('Launching Customer Flight Portal...', 'loading', 850);
+      if (AF.navigateWithLoader) AF.navigateWithLoader('./user-dashboard.html', 'ENTERING CUSTOMER PORTAL...', 340);
+      else setTimeout(() => { global.location.href = './user-dashboard.html'; }, 400);
     });
 
     document.getElementById('demo-login-admin').addEventListener('click', () => {
       const rem = document.getElementById('login-remember').checked;
       AF.Store.loginDemo('admin', rem);
-      AF.toast('Signed in as Demo Operations Admin.', 'success');
-      setTimeout(() => { global.location.href = './admin-dashboard.html'; }, 400);
+      AF.toast('Launching Operations Control Tower...', 'loading', 850);
+      if (AF.navigateWithLoader) AF.navigateWithLoader('./admin-dashboard.html', 'ENTERING CONTROL TOWER...', 340);
+      else setTimeout(() => { global.location.href = './admin-dashboard.html'; }, 400);
     });
 
     form.addEventListener('submit', (e) => {
@@ -72,10 +75,10 @@
         alertBox.textContent = res.error;
         return;
       }
-      AF.toast(`Welcome aboard, ${res.session.name}!`, 'success');
-      setTimeout(() => {
-        global.location.href = res.session.role === 'admin' ? './admin-dashboard.html' : './user-dashboard.html';
-      }, 450);
+      AF.toast(`Loading portal for ${res.session.name}...`, 'loading', 900);
+      const destUrl = res.session.role === 'admin' ? './admin-dashboard.html' : './user-dashboard.html';
+      if (AF.navigateWithLoader) AF.navigateWithLoader(destUrl, 'AUTHENTICATING DISPATCH SESSION...', 360);
+      else setTimeout(() => { global.location.href = destUrl; }, 450);
     });
 
     const recForm = document.getElementById('login-recovery-form');
@@ -205,7 +208,9 @@
       tf.addEventListener('submit', (e) => {
         e.preventDefault();
         const awb = (document.getElementById('err404-awb').value || '').trim();
-        global.location.href = `./tracking.html${awb ? `?awb=${encodeURIComponent(awb)}` : ''}`;
+        const target = `./tracking.html${awb ? `?awb=${encodeURIComponent(awb)}` : ''}`;
+        if (AF.navigateWithLoader) AF.navigateWithLoader(target, 'REROUTING TO TRACKING RADAR...', 260);
+        else global.location.href = target;
       });
     }
   }

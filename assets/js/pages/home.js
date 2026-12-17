@@ -14,7 +14,9 @@
       quickForm.addEventListener('submit', (e) => {
         e.preventDefault();
         const awb = (document.getElementById('home-awb-input')?.value || '').trim();
-        global.location.href = `./pages/tracking.html${awb ? `?awb=${encodeURIComponent(awb)}` : ''}`;
+        const url = `./pages/tracking.html${awb ? `?awb=${encodeURIComponent(awb)}` : ''}`;
+        if (AF.navigateWithLoader) AF.navigateWithLoader(url, 'LOCATING AIR WAYBILL TELEMETRY...', 260);
+        else global.location.href = url;
       });
     }
 

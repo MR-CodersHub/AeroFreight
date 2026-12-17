@@ -336,7 +336,7 @@
       a.download = 'AeroFreight-Shipments.csv';
       a.click();
       URL.revokeObjectURL(url);
-      AF.toast('Exported CSV shipment archive.', 'success');
+      AF.toast('Generating CSV shipment archive...', 'loading', 1200);
     });
 
     // Profile Form

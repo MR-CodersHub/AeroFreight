@@ -61,7 +61,11 @@
       banner.innerHTML = '';
 
       if (uiMode === 'loading') {
-        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:2.2rem;"><span class="af-mono text-ice">SYNCHRONIZING FLIGHT TELEMETRY RECORDS...</span></td></tr>';
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;padding:2.4rem 1rem;">${
+          AF.renderLoader
+            ? AF.renderLoader('SYNCHRONIZING FLIGHT TELEMETRY RECORDS...')
+            : '<span class="af-mono text-ice">SYNCHRONIZING FLIGHT TELEMETRY RECORDS...</span>'
+        }</td></tr>`;
         document.getElementById('ad-bk-pager').innerHTML = '';
         return;
       }

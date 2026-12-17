@@ -256,7 +256,7 @@
           <a class="af-btn af-btn--glass" href="./user-dashboard.html">Open User Dashboard</a>
         </div>
       `;
-      AF.toast(`Issued Demo AWB ${created.awb}!`, 'success');
+      AF.toast(`Synchronized & issued Demo AWB ${created.awb}.`, 'loading', 1600);
       confirmBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
     });
   }

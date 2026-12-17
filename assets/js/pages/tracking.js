@@ -177,7 +177,7 @@
           heroFeedback.textContent = `ACTIVE TELEMETRY · ${match.awb} · ${match.origin} → ${match.destination} · ${match.status}`;
         }
         if (interactive && AF.toast) {
-          AF.toast(`Located ${match.awb} (${match.status}).`, 'success');
+          AF.toast(`Synchronized ${match.awb} (${match.status}).`, 'loading', 1100);
         }
       } else {
         notFound.style.display = 'flex';

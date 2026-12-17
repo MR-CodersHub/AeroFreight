@@ -301,7 +301,9 @@
         e.preventDefault();
         const svc = document.getElementById('svc-launch-service').value;
         const orig = document.getElementById('svc-launch-origin').value;
-        global.location.href = `./booking.html?service=${encodeURIComponent(svc)}&origin=${encodeURIComponent(orig)}`;
+        const target = `./booking.html?service=${encodeURIComponent(svc)}&origin=${encodeURIComponent(orig)}`;
+        if (AF.navigateWithLoader) AF.navigateWithLoader(target, 'PREPARING FLIGHT BOOKING MANIFEST...', 260);
+        else global.location.href = target;
       });
     }
   }
