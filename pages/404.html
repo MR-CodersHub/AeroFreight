@@ -64,22 +64,32 @@
     .err404-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.25rem; }
     .err404-track {
       margin-top: 0.6rem;
-      padding: 1rem;
-      border-radius: 14px;
-      background: rgba(7, 24, 42, 0.55);
-      border: 1px solid rgba(140, 207, 240, 0.18);
+      padding: 1.05rem;
+      border-radius: 3px;
+      background: linear-gradient(180deg, #86BAE2 0%, #82B6DF 100%);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      border-top: 3px solid #FFFFFF;
       display: grid;
       gap: 0.7rem;
       max-width: 560px;
     }
     .err404-track-label {
-      font-family: "IBM Plex Mono", monospace; font-size: 0.68rem; font-weight: 600;
-      letter-spacing: 0.1em; color: #8CCFF0; text-transform: uppercase;
+      font-family: "IBM Plex Mono", monospace; font-size: 0.7rem; font-weight: 700;
+      letter-spacing: 0.08em; color: #081E3E; text-transform: uppercase;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.65); padding-bottom: 0.45rem;
     }
     .err404-track-form { display: flex; gap: 0.6rem; flex-wrap: wrap; }
     .err404-track-form .af-input {
       flex: 1 1 220px; min-width: 0;
-      background: rgba(255,255,255,0.96); color: #102C46;
+      background: rgba(255,255,255,0.95); color: #081E3E;
+      border: 1px solid rgba(255,255,255,0.92); border-bottom: 2px solid #081E3E;
+      border-radius: 2px;
+    }
+    .err404-track-form .af-btn {
+      background: #081E3E; border-color: #081E3E; color: #FFFFFF; border-radius: 2px;
+    }
+    .err404-track-form .af-btn:hover {
+      background: #C2380B; border-color: #C2380B;
     }
     .err404-visual { min-width: 0; }
     .err404-visual-card {

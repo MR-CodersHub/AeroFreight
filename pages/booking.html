@@ -76,7 +76,7 @@
           </div>
 
           <div class="af-network-stage reveal-item">
-            <div class="af-bk-open-sheet">
+            <div class="af-form-poster af-form-poster--compact">
               <div class="af-form-grid-2">
                 <div class="af-field">
                   <label class="af-label" for="bk-origin">Origin Airport Hub *</label>
@@ -134,7 +134,7 @@
             <span class="af-badge af-badge--orange" id="bk-chargeable-pill">CHARGEABLE: 300 KG</span>
           </div>
 
-          <div class="af-bk-ledger-sheet reveal-item">
+          <div class="af-form-poster af-form-poster--compact reveal-item">
             <div class="af-form-grid-3">
               <div class="af-field">
                 <label class="af-label" for="bk-cargo-type">Cargo Classification *</label>
@@ -245,7 +245,7 @@
               </button>
             </div>
 
-            <div class="af-bk-schedule-bar af-form-grid-2">
+            <div class="af-form-poster af-form-poster--compact af-form-grid-2">
               <div class="af-field">
                 <label class="af-label" for="bk-flight">Preferred Freighter Schedule *</label>
                 <select class="af-select" id="bk-flight"></select>
@@ -280,7 +280,7 @@
             <button type="button" class="af-btn af-btn--glass af-btn--sm" id="bk-autofill-btn">Autofill Demo Shipper</button>
           </div>
 
-          <div class="af-bk-ledger-sheet reveal-item">
+          <div class="af-form-poster af-form-poster--compact reveal-item">
             <div class="af-form-grid-3">
               <div class="af-field">
                 <label class="af-label" for="bk-name">Shipper Full Name *</label>
@@ -355,62 +355,89 @@
             </div>
           </div>
 
-          <div class="af-editorial-split reveal-item" style="align-items:start;">
-            <form id="af-booking-form" novalidate class="af-bk-review-sheet">
-              <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(16,44,70,0.14);padding-bottom:0.85rem;">
-                <span class="af-mono" style="font-weight:700;color:#1769AA;">LIVE MANIFEST SUMMARY</span>
-                <span class="af-badge af-badge--warning">ILLUSTRATIVE DEMO QUOTE</span>
+          <div class="af-form-poster reveal-item">
+            <div class="af-fp-head">
+              <div class="af-fp-banner">
+                <p class="af-fp-code">AF-BOOK</p>
+                <svg class="af-fp-aircraft" viewBox="0 0 320 90" aria-hidden="true">
+                  <path d="M236,46 L278,6 L306,6 L284,48 Z" fill="#0A2A52"/>
+                  <path d="M276,12 L298,12 L291,26 Z" fill="#86BAE2" opacity="0.5"/>
+                  <path d="M22,52 C32,36 62,28 112,28 C168,28 242,35 288,47 L296,52 C248,58 176,62 96,62 C52,62 28,59 22,52 Z" fill="#FFFFFF"/>
+                  <path d="M36,42 L50,38 L52,44 L34,47 Z" fill="#081E3E"/>
+                  <path d="M254,48 L302,42 L308,45 L278,52 Z" fill="#DCEAF5"/>
+                  <path d="M126,52 L198,48 L186,58 L118,59 Z" fill="#0A2A52"/>
+                  <ellipse cx="144" cy="60" rx="14" ry="6" fill="#DCEAF5" stroke="#0A2A52" stroke-width="1.2"/>
+                  <ellipse cx="176" cy="58" rx="12" ry="5" fill="#DCEAF5" stroke="#0A2A52" stroke-width="1.2"/>
+                  <line x1="62" y1="43" x2="215" y2="43" stroke="#86BAE2" stroke-width="1.8" stroke-dasharray="3 4"/>
+                </svg>
               </div>
-
-              <div class="af-bk-stat-line">
-                <div class="af-bk-stat-item">
-                  <small>Corridor</small>
-                  <strong id="rev-route">ANC → FRA</strong>
-                </div>
-                <div class="af-bk-stat-item">
-                  <small>Service &amp; Flight</small>
-                  <strong id="rev-service">Priority Air · AF-804</strong>
-                </div>
+              <div class="af-fp-rule">
+                <span>STEP 05 // MANIFEST REVIEW &amp; CONFIRMATION</span>
+                <span>DEMONSTRATION AWB ISSUANCE · LOCAL STORAGE LEDGER</span>
               </div>
-              <div class="af-bk-stat-line" style="border-top:none;">
-                <div class="af-bk-stat-item">
-                  <small>Chargeable Mass</small>
-                  <strong id="rev-weight">381.3 kg</strong>
+            </div>
+
+            <div class="af-fp-grid">
+              <form id="af-booking-form" novalidate class="af-fp-main">
+                <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,0.68);padding-bottom:0.75rem;">
+                  <span class="af-mono" style="font-weight:700;color:#081E3E;">LIVE MANIFEST SUMMARY</span>
+                  <span class="af-badge af-badge--warning">ILLUSTRATIVE DEMO QUOTE</span>
                 </div>
-                <div class="af-bk-stat-item">
-                  <small>Est. Transit Window</small>
-                  <strong id="rev-transit">12–16 hrs</strong>
+
+                <div class="af-bk-stat-line">
+                  <div class="af-bk-stat-item">
+                    <small>Corridor</small>
+                    <strong id="rev-route">ANC → FRA</strong>
+                  </div>
+                  <div class="af-bk-stat-item">
+                    <small>Service &amp; Flight</small>
+                    <strong id="rev-service">Priority Air · AF-804</strong>
+                  </div>
                 </div>
-              </div>
-
-              <div style="display:grid;gap:0.48rem;font-size:0.94rem;padding-top:0.35rem;">
-                <div style="display:flex;justify-content:space-between;"><span>Base Air Freight (<span id="rev-rate-kg">$5.45</span>/kg)</span><strong id="rev-base">$2,078</strong></div>
-                <div style="display:flex;justify-content:space-between;"><span>Fuel &amp; Operational Surcharge</span><strong id="rev-fuel">$395</strong></div>
-                <div style="display:flex;justify-content:space-between;"><span>Screening, Insurance &amp; Customs</span><strong id="rev-fees">$126</strong></div>
-                <div style="display:flex;justify-content:space-between;border-top:2px solid #102C46;padding-top:0.7rem;margin-top:0.3rem;font-size:1.22rem;">
-                  <strong>Illustrative Total</strong>
-                  <strong style="color:#1769AA;" id="rev-total">$2,599 USD</strong>
+                <div class="af-bk-stat-line" style="border-top:none;">
+                  <div class="af-bk-stat-item">
+                    <small>Chargeable Mass</small>
+                    <strong id="rev-weight">381.3 kg</strong>
+                  </div>
+                  <div class="af-bk-stat-item">
+                    <small>Est. Transit Window</small>
+                    <strong id="rev-transit">12–16 hrs</strong>
+                  </div>
                 </div>
-              </div>
 
-              <p class="text-muted" style="font-size:0.8rem;">
-                Notice: Demonstration platform using configurable local tariff rates and LocalStorage persistence. Not connected to live airline GDS billing.
-              </p>
+                <div class="af-fp-breakdown-list">
+                  <div style="display:flex;justify-content:space-between;"><span>Base Air Freight (<span id="rev-rate-kg">$5.45</span>/kg)</span><strong id="rev-base">$2,078</strong></div>
+                  <div style="display:flex;justify-content:space-between;"><span>Fuel &amp; Operational Surcharge</span><strong id="rev-fuel">$395</strong></div>
+                  <div style="display:flex;justify-content:space-between;"><span>Screening, Insurance &amp; Customs</span><strong id="rev-fees">$126</strong></div>
+                  <div style="display:flex;justify-content:space-between;border-top:2px solid #081E3E;padding-top:0.7rem;margin-top:0.3rem;font-size:1.22rem;">
+                    <strong>Illustrative Total</strong>
+                    <strong style="color:#C2380B;" id="rev-total">$2,599 USD</strong>
+                  </div>
+                </div>
 
-              <button type="submit" class="af-btn af-btn--primary af-btn--lg" data-magnetic>Confirm &amp; Issue Demo Air Waybill</button>
-            </form>
+                <p style="font-size:0.82rem;margin:0;">
+                  Notice: Demonstration platform using configurable local tariff rates and LocalStorage persistence. Not connected to live airline GDS billing.
+                </p>
 
-            <div class="af-bk-confirm-sheet" id="bk-confirmation-box" aria-live="polite">
-              <span class="af-mono text-ice" style="font-size:0.78rem;font-weight:700;">NEXT STEPS &amp; CONFIRMATION STATUS</span>
-              <h3 class="af-h3">Awaiting Manifest Submission</h3>
-              <p class="text-muted">
-                Upon submitting this booking form, AeroFreight immediately assigns a unique demonstration Air Waybill (`AF-XXX-XXXXXX`), registers an initial tracking checkpoint (`Booking Received`), and generates a matching invoice inside your User Dashboard.
-              </p>
-              <div style="display:grid;gap:0.65rem;font-size:0.92rem;border-top:1px solid rgba(16,44,70,0.14);padding-top:0.9rem;">
-                <div>1. Receive instant demonstration AWB &amp; printable dispatch receipt</div>
-                <div>2. Monitor all 9 tracking milestones inside Tracking &amp; Admin Ops</div>
-                <div>3. Download Commercial Invoice &amp; Packing checklists from Documentation</div>
-              </div>
+                <button type="submit" class="af-btn af-btn--primary af-btn--lg" data-magnetic>Confirm &amp; Issue Demo Air Waybill</button>
+              </form>
+
+              <aside class="af-fp-sidebar" id="bk-confirmation-box" aria-live="polite">
+                <div class="af-fp-callout">
+                  <h3 class="af-fp-callout-title">Awaiting Manifest Submission</h3>
+                  <p style="margin:0;">
+                    Upon submitting this booking form, AeroFreight immediately assigns a unique demonstration Air Waybill (`AF-XXX-XXXXXX`), registers an initial tracking checkpoint (`Booking Received`), and generates a matching invoice inside your User Dashboard.
+                  </p>
+                </div>
+                <div class="af-fp-callout">
+                  <span class="af-mono" style="font-size:0.74rem;color:#081E3E;font-weight:700;">NEXT STEPS &amp; CONFIRMATION STATUS</span>
+                  <div style="display:grid;gap:0.55rem;font-size:0.9rem;font-weight:600;color:#081E3E;">
+                    <div>1. Receive instant demonstration AWB &amp; printable dispatch receipt</div>
+                    <div>2. Monitor all 9 tracking milestones inside Tracking &amp; Admin Ops</div>
+                    <div>3. Download Commercial Invoice &amp; Packing checklists from Documentation</div>
+                  </div>
+                </div>
+              </aside>
             </div>
           </div>
         </div>

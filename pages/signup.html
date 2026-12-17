@@ -44,8 +44,27 @@
       <!-- SECTION 2: Personal Information -->
       <section class="af-section af-section--compact af-ed-band--white" aria-labelledby="sup-personal-title">
         <div class="af-container af-container--narrow">
-          <div class="af-panel af-panel--elevated reveal-item" style="display:grid;gap:1.1rem;">
-            <span class="af-eyebrow">02 · PERSONAL DETAILS</span>
+          <div class="af-form-poster reveal-item">
+            <div class="af-fp-head">
+              <div class="af-fp-banner">
+                <p class="af-fp-code">AF-ONBOARD</p>
+                <svg class="af-fp-aircraft" viewBox="0 0 320 90" aria-hidden="true">
+                  <path d="M236,46 L278,6 L306,6 L284,48 Z" fill="#0A2A52"/>
+                  <path d="M276,12 L298,12 L291,26 Z" fill="#86BAE2" opacity="0.5"/>
+                  <path d="M22,52 C32,36 62,28 112,28 C168,28 242,35 288,47 L296,52 C248,58 176,62 96,62 C52,62 28,59 22,52 Z" fill="#FFFFFF"/>
+                  <path d="M36,42 L50,38 L52,44 L34,47 Z" fill="#081E3E"/>
+                  <path d="M254,48 L302,42 L308,45 L278,52 Z" fill="#DCEAF5"/>
+                  <path d="M126,52 L198,48 L186,58 L118,59 Z" fill="#0A2A52"/>
+                  <ellipse cx="144" cy="60" rx="14" ry="6" fill="#DCEAF5" stroke="#0A2A52" stroke-width="1.2"/>
+                  <ellipse cx="176" cy="58" rx="12" ry="5" fill="#DCEAF5" stroke="#0A2A52" stroke-width="1.2"/>
+                  <line x1="62" y1="43" x2="215" y2="43" stroke="#86BAE2" stroke-width="1.8" stroke-dasharray="3 4"/>
+                </svg>
+              </div>
+              <div class="af-fp-rule">
+                <span>02 · PERSONAL DETAILS</span>
+                <span>ENTERPRISE &amp; SHIPPER REGISTRATION</span>
+              </div>
+            </div>
             <h2 class="af-h2" id="sup-personal-title">Primary Account Holder</h2>
             <div class="af-form-grid-3">
               <div class="af-field">
@@ -72,7 +91,7 @@
       <!-- SECTION 3: Company & Business Information -->
       <section class="af-section af-section--compact af-ed-band--grey" aria-labelledby="sup-comp-title">
         <div class="af-container af-container--narrow">
-          <div class="af-panel af-panel--elevated reveal-item" style="display:grid;gap:1.1rem;">
+          <div class="af-form-poster af-form-poster--compact reveal-item">
             <span class="af-eyebrow">03 · COMPANY &amp; FREIGHT PROFILE</span>
             <h2 class="af-h2" id="sup-comp-title">Organization &amp; Volume Baseline</h2>
             <div class="af-form-grid-3">
@@ -107,7 +126,7 @@
       <!-- SECTION 4: Contact Information & Verification Interface -->
       <section class="af-section af-section--compact af-ed-band--ice" aria-labelledby="sup-contact-title">
         <div class="af-container af-container--narrow">
-          <div class="af-panel af-panel--elevated reveal-item" style="display:grid;gap:1.1rem;">
+          <div class="af-form-poster af-form-poster--compact reveal-item">
             <span class="af-eyebrow">04 · CONTACT &amp; DEMO VERIFICATION</span>
             <h2 class="af-h2" id="sup-contact-title">Dispatch Contact &amp; Code Verification</h2>
 
@@ -128,13 +147,13 @@
               </div>
             </div>
 
-            <div class="af-panel" style="background:var(--bg-void);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.85rem;">
+            <div class="af-telemetry-stat" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.85rem;padding:1rem 1.15rem;">
               <div style="display:grid;gap:0.25rem;">
                 <strong style="font-size:0.92rem;">Demo Contact Verification</strong>
-                <span class="af-mono text-muted" style="font-size:0.78rem;" id="sup-code-hint">Click "Send Demo Code" to generate a verification OTP on screen.</span>
+                <span class="af-mono" style="font-size:0.78rem;color:#354B60;" id="sup-code-hint">Click "Send Demo Code" to generate a verification OTP on screen.</span>
               </div>
               <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;">
-                <button type="button" class="af-btn af-btn--glass af-btn--sm" id="sup-send-code">Send Demo Code</button>
+                <button type="button" class="af-btn af-btn--outline af-btn--sm" id="sup-send-code" style="color:#081E3E;border-color:rgba(8,30,62,0.38);background:#EAF6FC;">Send Demo Code</button>
                 <label for="sup-otp-input" class="sr-only">Enter Verification Code</label>
                 <input class="af-input" id="sup-otp-input" type="text" placeholder="6-digit code" style="width:140px;padding:0.48rem 0.75rem;" />
                 <button type="button" class="af-btn af-btn--primary af-btn--sm" id="sup-verify-code">Verify</button>
@@ -147,40 +166,42 @@
       <!-- SECTION 5: Password Creation, Strength Indicator & Terms Acceptance -->
       <section class="af-section af-section--compact af-ed-band--white" aria-labelledby="sup-pass-title">
         <div class="af-container af-container--narrow">
-          <form id="af-signup-form" novalidate class="af-panel af-panel--elevated reveal-item" style="display:grid;gap:1.1rem;">
-            <span class="af-eyebrow">05 · PASSPHRASE STRENGTH &amp; TERMS</span>
-            <h2 class="af-h2" id="sup-pass-title">Create Portal Access Passphrase</h2>
+          <div class="af-form-poster af-form-poster--compact reveal-item">
+            <form id="af-signup-form" novalidate class="af-fp-main">
+              <span class="af-eyebrow">05 · PASSPHRASE STRENGTH &amp; TERMS</span>
+              <h2 class="af-h2" id="sup-pass-title">Create Portal Access Passphrase</h2>
 
-            <div class="af-form-grid-2">
-              <div class="af-field">
-                <label class="af-label" for="sup-pass">
-                  <span>Passphrase (min 8 chars) *</span>
-                  <button type="button" id="sup-toggle-pass" style="background:none;border:none;color:var(--accent-secondary);cursor:pointer;font-size:0.78rem;">Show</button>
-                </label>
-                <input class="af-input" id="sup-pass" type="password" placeholder="Use upper, number &amp; symbol" autocomplete="new-password" required />
-                <div class="af-strength-meter" aria-label="Password strength meter">
-                  <div class="af-strength-bar" id="str-bar-1"></div>
-                  <div class="af-strength-bar" id="str-bar-2"></div>
-                  <div class="af-strength-bar" id="str-bar-3"></div>
-                  <div class="af-strength-bar" id="str-bar-4"></div>
+              <div class="af-form-grid-2">
+                <div class="af-field">
+                  <label class="af-label" for="sup-pass" style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
+                    <span>Passphrase (min 8 chars) *</span>
+                    <button type="button" id="sup-toggle-pass" style="background:none;border:none;color:#081E3E;text-decoration:underline;font-weight:700;cursor:pointer;font-size:0.78rem;">Show</button>
+                  </label>
+                  <input class="af-input" id="sup-pass" type="password" placeholder="Use upper, number &amp; symbol" autocomplete="new-password" required />
+                  <div class="af-strength-meter" aria-label="Password strength meter">
+                    <div class="af-strength-bar" id="str-bar-1"></div>
+                    <div class="af-strength-bar" id="str-bar-2"></div>
+                    <div class="af-strength-bar" id="str-bar-3"></div>
+                    <div class="af-strength-bar" id="str-bar-4"></div>
+                  </div>
+                  <span class="af-mono" style="font-size:0.75rem;color:#081E3E;font-weight:700;" id="sup-str-label">Strength: Not entered</span>
+                  <span class="af-field-error" id="err-sup-pass"></span>
                 </div>
-                <span class="af-mono text-muted" style="font-size:0.75rem;" id="sup-str-label">Strength: Not entered</span>
-                <span class="af-field-error" id="err-sup-pass"></span>
+
+                <div class="af-field">
+                  <label class="af-label" for="sup-pass2">Confirm Passphrase *</label>
+                  <input class="af-input" id="sup-pass2" type="password" placeholder="Repeat passphrase" autocomplete="new-password" required />
+                  <span class="af-field-error" id="err-sup-pass2"></span>
+                </div>
               </div>
 
-              <div class="af-field">
-                <label class="af-label" for="sup-pass2">Confirm Passphrase *</label>
-                <input class="af-input" id="sup-pass2" type="password" placeholder="Repeat passphrase" autocomplete="new-password" required />
-                <span class="af-field-error" id="err-sup-pass2"></span>
-              </div>
-            </div>
-
-            <label style="display:flex;align-items:flex-start;gap:0.65rem;cursor:pointer;font-size:0.9rem;">
-              <input type="checkbox" id="sup-terms" style="margin-top:0.25rem;" />
-              <span>I acknowledge this is an interactive demonstration frontend storing non-sensitive shipper profile state in browser LocalStorage, and accept AeroFreight demo terms.</span>
-            </label>
-            <span class="af-field-error" id="err-sup-terms"></span>
-          </form>
+              <label style="display:flex;align-items:flex-start;gap:0.65rem;cursor:pointer;font-size:0.9rem;font-weight:600;">
+                <input type="checkbox" id="sup-terms" style="margin-top:0.25rem;" />
+                <span>I acknowledge this is an interactive demonstration frontend storing non-sensitive shipper profile state in browser LocalStorage, and accept AeroFreight demo terms.</span>
+              </label>
+              <span class="af-field-error" id="err-sup-terms"></span>
+            </form>
+          </div>
         </div>
       </section>
 

@@ -226,7 +226,13 @@
             </div>
           </div>
 
-          <form class="af-panel af-panel--elevated" id="ud-profile-form" style="display:grid;gap:1.1rem;">
+          <form class="af-form-poster af-form-poster--compact" id="ud-profile-form">
+            <div class="af-fp-head">
+              <div class="af-fp-rule" style="border-top:none;border-bottom:1px solid rgba(255,255,255,0.68);padding-top:0;padding-bottom:0.55rem;">
+                <span>06 · ACCOUNT PROFILE PREFERENCES</span>
+                <span>LOCAL WORKSPACE SETTINGS</span>
+              </div>
+            </div>
             <div class="af-form-grid-3">
               <div class="af-field">
                 <label class="af-label" for="prof-name">Contact Name</label>
@@ -242,11 +248,11 @@
               </div>
             </div>
             <div style="display:flex;gap:1.5rem;flex-wrap:wrap;">
-              <label style="display:inline-flex;align-items:center;gap:0.5rem;cursor:pointer;">
-                <input type="checkbox" id="prof-alert-temp" checked /> Cold-Chain Thermal Excursion Alerts
+              <label style="display:inline-flex;align-items:center;gap:0.5rem;cursor:pointer;font-weight:600;">
+                <input type="checkbox" id="prof-alert-temp" checked /> <span>Cold-Chain Thermal Excursion Alerts</span>
               </label>
-              <label style="display:inline-flex;align-items:center;gap:0.5rem;cursor:pointer;">
-                <input type="checkbox" id="prof-alert-customs" checked /> Pre-Arrival Customs Release Notifications
+              <label style="display:inline-flex;align-items:center;gap:0.5rem;cursor:pointer;font-weight:600;">
+                <input type="checkbox" id="prof-alert-customs" checked /> <span>Pre-Arrival Customs Release Notifications</span>
               </label>
             </div>
             <div style="display:flex;gap:0.85rem;flex-wrap:wrap;">

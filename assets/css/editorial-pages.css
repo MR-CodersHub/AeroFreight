@@ -1701,6 +1701,623 @@ html[data-theme="light"] body.af-editorial-page .af-trk-sec--sky {
   }
 }
 
+/* ==========================================================================
+   CONTACT PAGE — Powder-Blue World Map Canvas, Navy-Wing Cargo Jet & Loop
+   Trails (Sections 2–6, Hero Section 1 Untouched)
+   ========================================================================== */
+.af-cnt-sec {
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(16, 44, 70, 0.11);
+}
+
+.af-cnt-sec--world {
+  background: linear-gradient(180deg, #CBEAF9 0%, #DAEFFC 55%, #EAF6FE 100%);
+  color: #0D263E;
+}
+
+.af-cnt-sec--world-end {
+  background: linear-gradient(180deg, #C7E7F8 0%, #D9EFFC 62%, #E8F6FE 100%);
+  color: #0D263E;
+}
+
+.af-cnt-sec--white {
+  background: #FFFFFF;
+  color: #0D263E;
+}
+
+.af-cnt-sec--frost {
+  background: #F2F9FE;
+  color: #0D263E;
+}
+
+html[data-theme="light"] body.af-editorial-page .af-cnt-sec--world,
+html[data-theme="light"] body.af-editorial-page .af-cnt-sec--world-end {
+  background: linear-gradient(180deg, #C1E4F7 0%, #D5ECFB 58%, #E6F4FD 100%);
+}
+
+.af-cnt-world-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.af-cnt-world-bg svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.af-cnt-sec > .af-container {
+  position: relative;
+  z-index: 2;
+}
+
+.af-cnt-sec .af-eyebrow {
+  display: inline-flex;
+  width: fit-content;
+  justify-self: start;
+  color: #0B4B80;
+}
+
+.af-cnt-sec--world .af-eyebrow,
+.af-cnt-sec--world-end .af-eyebrow {
+  background: rgba(255, 255, 255, 0.9);
+  padding: 0.28rem 0.65rem;
+  border-radius: 2px;
+  color: #0B4B80;
+}
+
+.af-cnt-sec .af-h2,
+.af-cnt-sec .af-h3 {
+  color: #0D263E;
+}
+
+.af-cnt-sec--world .af-lead,
+.af-cnt-sec--world p,
+.af-cnt-sec--world-end .af-lead,
+.af-cnt-sec--world-end p {
+  color: #1A3955;
+}
+
+.af-cnt-sec .af-btn--glass {
+  background: #FFFFFF;
+  color: #0D263E;
+  border: 1px solid rgba(16, 44, 70, 0.28);
+}
+
+.af-cnt-sec .af-btn--glass:hover {
+  background: #EAF6FC;
+  border-color: #1769AA;
+  color: #0B4B80;
+}
+
+/* Section 2: Unified 4-Bay World Command Strip */
+.af-cnt-hubs-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(16, 44, 70, 0.16);
+  border-top: 3px solid #0E4B78;
+  border-radius: 3px;
+  box-shadow: 0 22px 46px rgba(16, 44, 70, 0.10);
+}
+
+.af-cnt-hub-bay {
+  min-width: 0;
+  padding: 1.4rem 1.35rem;
+  display: grid;
+  gap: 0.48rem;
+  align-content: start;
+}
+
+.af-cnt-hub-bay + .af-cnt-hub-bay {
+  border-left: 1px solid rgba(16, 44, 70, 0.12);
+}
+
+.af-cnt-hub-code {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #C2380B;
+}
+
+.af-cnt-hub-bay .af-cnt-hub-addr {
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: #3E5366;
+}
+
+.af-cnt-hub-tel {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #0D263E;
+  margin-top: 0.2rem;
+}
+
+.af-cnt-hub-mail {
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: #0E5692;
+  word-break: break-word;
+}
+
+/* Section 3: Enquiry Sheet + SLA Dossier */
+.af-cnt-form-sheet {
+  background: #FFFFFF;
+  border: 1px solid rgba(16, 44, 70, 0.18);
+  border-left: 4px solid #1769AA;
+  border-radius: 3px;
+  padding: clamp(1.35rem, 3vw, 2rem);
+  display: grid;
+  gap: 1.1rem;
+  box-shadow: 0 18px 40px rgba(16, 44, 70, 0.06);
+}
+
+.af-cnt-sla-panel {
+  background: #F4FAFE;
+  border: 1px solid rgba(23, 105, 170, 0.22);
+  border-top: 3px solid #0E4B78;
+  border-radius: 3px;
+  padding: clamp(1.35rem, 3vw, 1.85rem);
+  display: grid;
+  gap: 1rem;
+}
+
+.af-cnt-sla-panel p,
+.af-cnt-sla-panel .text-muted {
+  color: #354B60 !important;
+}
+
+.af-cnt-sla-panel .af-telemetry-stat,
+.af-cnt-clock-board .af-telemetry-stat {
+  background: #FFFFFF;
+  border: 1px solid rgba(16, 44, 70, 0.14);
+  border-top: 2px solid #5FA8D3;
+}
+
+.af-cnt-sla-panel .af-telemetry-stat small,
+.af-cnt-clock-board .af-telemetry-stat small {
+  color: #465E75;
+}
+
+.af-cnt-sla-panel .af-telemetry-stat strong,
+.af-cnt-clock-board .af-telemetry-stat strong {
+  color: #0D263E;
+}
+
+/* Section 4: Stacked Horizontal Specialist Ledger */
+.af-cnt-channel-ledger {
+  background: rgba(255, 255, 255, 0.97);
+  border: 1px solid rgba(16, 44, 70, 0.16);
+  border-top: 3px solid #0E4B78;
+  border-radius: 3px;
+  box-shadow: 0 22px 48px rgba(16, 44, 70, 0.11);
+}
+
+.af-cnt-channel-row {
+  display: grid;
+  grid-template-columns: minmax(190px, 0.72fr) minmax(210px, 0.9fr) minmax(0, 1.55fr);
+  gap: 1.25rem;
+  align-items: center;
+  padding: 1.35rem 1.65rem;
+}
+
+.af-cnt-channel-row + .af-cnt-channel-row {
+  border-top: 1px solid rgba(16, 44, 70, 0.12);
+}
+
+.af-cnt-channel-desc {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: #384E64;
+}
+
+/* Section 5: Location Frame & Live Clocks */
+.af-cnt-map-frame {
+  background: #FFFFFF;
+  border: 1px solid rgba(16, 44, 70, 0.18);
+  border-top: 3px solid #0E4B78;
+  border-radius: 3px;
+  padding: clamp(1.1rem, 2.5vw, 1.5rem);
+  display: grid;
+  gap: 1rem;
+  box-shadow: 0 16px 36px rgba(16, 44, 70, 0.08);
+}
+
+.af-cnt-clock-board {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+}
+
+/* Section 6: World Map Final Dispatch Dock */
+.af-cnt-cta-dock {
+  background: rgba(255, 255, 255, 0.97);
+  border: 1px solid rgba(16, 44, 70, 0.16);
+  border-top: 4px solid #0E4B78;
+  border-radius: 3px;
+  padding: clamp(1.65rem, 4vw, 2.75rem);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  box-shadow: 0 24px 52px rgba(16, 44, 70, 0.12);
+}
+
+@media (max-width: 1060px) {
+  .af-cnt-hubs-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .af-cnt-hub-bay:nth-child(3) {
+    border-left: none;
+  }
+  .af-cnt-hub-bay:nth-child(3),
+  .af-cnt-hub-bay:nth-child(4) {
+    border-top: 1px solid rgba(16, 44, 70, 0.12);
+  }
+  .af-cnt-channel-row {
+    grid-template-columns: 1fr;
+    gap: 0.55rem;
+    padding: 1.25rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .af-cnt-world-bg {
+    opacity: 0.58;
+  }
+  .af-cnt-hubs-strip {
+    grid-template-columns: 1fr;
+  }
+  .af-cnt-hub-bay + .af-cnt-hub-bay {
+    border-left: none;
+    border-top: 1px solid rgba(16, 44, 70, 0.12);
+  }
+}
+
+/* ==========================================================================
+   AIRBUS CERULEAN MONOGRAPH FORM SYSTEM (.af-form-poster)
+   Matte Cerulean Sky Canvas + Side-Elevation Jet Silhouette + Hairline Rules
+   + Midnight Navy Headlines & Architectural White-Paper Fields
+   ========================================================================== */
+.af-form-poster {
+  position: relative;
+  background: linear-gradient(180deg, #86BAE2 0%, #92C3E8 54%, #82B6DF 100%);
+  color: #081E3E;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-top: 3px solid #081E3E;
+  border-radius: 3px;
+  padding: clamp(1.5rem, 3.8vw, 2.75rem);
+  display: grid;
+  gap: 1.5rem;
+  box-shadow: 0 22px 48px rgba(8, 30, 62, 0.14);
+}
+
+.af-form-poster--compact {
+  padding: clamp(1.25rem, 3vw, 2rem);
+  gap: 1.25rem;
+}
+
+.af-fp-head {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.af-fp-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.af-fp-code {
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: clamp(2.1rem, 4.4vw, 3.2rem);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: 0.02em;
+  color: #FFFFFF;
+  text-transform: uppercase;
+  text-shadow: 0 2px 10px rgba(8, 30, 62, 0.18);
+  margin: 0;
+}
+
+.af-fp-aircraft {
+  width: min(260px, 52vw);
+  height: auto;
+  display: block;
+  flex-shrink: 0;
+  opacity: 0.96;
+}
+
+.af-fp-rule {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.72);
+  padding-top: 0.6rem;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #081E3E;
+}
+
+.af-fp-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.48fr) minmax(0, 0.85fr);
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: start;
+}
+
+.af-fp-main {
+  display: grid;
+  gap: 1.15rem;
+  min-width: 0;
+}
+
+.af-fp-sidebar {
+  display: grid;
+  gap: 1.5rem;
+  min-width: 0;
+}
+
+.af-fp-callout {
+  border-top: 2px solid #FFFFFF;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.55);
+  padding: 0.9rem 0 1rem;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.af-fp-callout-title {
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.05;
+  color: #FFFFFF;
+  text-shadow: 0 1px 6px rgba(8, 30, 62, 0.24);
+  margin: 0;
+}
+
+/* Typography & Controls inside Cerulean Poster Forms */
+.af-form-poster .af-eyebrow {
+  display: inline-flex;
+  width: fit-content;
+  justify-self: start;
+  background: rgba(255, 255, 255, 0.92);
+  color: #081E3E;
+  padding: 0.24rem 0.62rem;
+  border-radius: 2px;
+}
+
+.af-form-poster .af-h2,
+.af-form-poster .af-h3,
+.af-form-poster h2,
+.af-form-poster h3 {
+  color: #081E3E;
+}
+
+.af-form-poster .af-fp-callout-title {
+  color: #FFFFFF;
+}
+
+.af-form-poster p,
+.af-form-poster .text-muted,
+.af-form-poster label span {
+  color: #0E284C !important;
+}
+
+.af-form-poster code {
+  background: rgba(255, 255, 255, 0.88);
+  color: #081E3E;
+  padding: 0.1rem 0.35rem;
+  border-radius: 2px;
+}
+
+.af-form-poster .af-label {
+  color: #081E3E;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.af-form-poster .af-input,
+.af-form-poster .af-select,
+.af-form-poster .af-textarea {
+  background: rgba(255, 255, 255, 0.95);
+  color: #081E3E;
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  border-bottom: 2px solid #081E3E;
+  border-radius: 2px;
+  padding: 0.72rem 0.88rem;
+  font-weight: 500;
+}
+
+.af-form-poster .af-input::placeholder,
+.af-form-poster .af-textarea::placeholder {
+  color: #516B86;
+}
+
+.af-form-poster .af-input:focus,
+.af-form-poster .af-select:focus,
+.af-form-poster .af-textarea:focus {
+  background: #FFFFFF;
+  border-bottom-color: #C2380B;
+  box-shadow: 0 0 0 3px rgba(8, 30, 62, 0.16);
+}
+
+.af-form-poster .af-field-error:not(:empty) {
+  display: inline-block;
+  width: fit-content;
+  margin-top: 0.2rem;
+  padding: 0.18rem 0.48rem;
+  background: rgba(255, 240, 240, 0.94);
+  border-left: 3px solid #9E1919;
+  color: #7D1111;
+  font-size: 0.76rem;
+  font-weight: 700;
+  border-radius: 2px;
+}
+
+.af-form-poster .af-telemetry-stat,
+.af-form-poster .af-bk-vol-strip,
+.af-form-poster .af-bk-schedule-bar,
+.af-form-poster .af-bk-stat-line {
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(8, 30, 62, 0.16);
+  border-top: 2px solid #081E3E;
+  border-radius: 2px;
+  color: #081E3E;
+}
+
+.af-form-poster .af-telemetry-stat small,
+.af-form-poster .af-bk-stat-item small {
+  color: #415A72;
+}
+
+.af-form-poster .af-telemetry-stat strong,
+.af-form-poster .af-bk-stat-item strong {
+  color: #081E3E;
+}
+
+.af-form-poster .af-mode-pill {
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(8, 30, 62, 0.24);
+  color: #081E3E;
+  border-radius: 2px;
+}
+
+.af-form-poster .af-mode-pill.is-active {
+  background: #081E3E;
+  border-color: #081E3E;
+  color: #FFFFFF;
+}
+
+.af-form-poster .af-btn--primary,
+.af-form-poster .af-btn--copper {
+  background: #081E3E;
+  border-color: #081E3E;
+  color: #FFFFFF;
+  border-radius: 2px;
+}
+
+.af-form-poster .af-btn--primary:hover,
+.af-form-poster .af-btn--copper:hover {
+  background: #C2380B;
+  border-color: #C2380B;
+  color: #FFFFFF;
+}
+
+.af-form-poster .af-btn--glass,
+.af-form-poster .af-btn--outline {
+  background: rgba(8, 30, 62, 0.38);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  color: #FFFFFF;
+  border-radius: 2px;
+}
+
+.af-form-poster .af-btn--glass:hover,
+.af-form-poster .af-btn--outline:hover {
+  background: #FFFFFF;
+  border-color: #FFFFFF;
+  color: #081E3E;
+}
+
+.af-form-poster .af-badge {
+  background: rgba(255, 255, 255, 0.94);
+  color: #081E3E;
+  border-color: rgba(8, 30, 62, 0.2);
+}
+
+.af-form-poster .af-badge--success {
+  color: #0F5947;
+  border-color: rgba(15, 89, 71, 0.35);
+}
+
+.af-form-poster .af-badge--warning {
+  color: #8E4700;
+  border-color: rgba(142, 71, 0, 0.35);
+}
+
+.af-form-poster .af-alert--info,
+.af-form-poster .af-alert--success {
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(8, 30, 62, 0.2);
+  border-left: 4px solid #081E3E;
+  color: #081E3E;
+  border-radius: 2px;
+}
+
+.af-form-poster .af-alert--success {
+  border-left-color: #0F5947;
+}
+
+.af-fp-breakdown-list {
+  display: grid;
+  gap: 0.52rem;
+  font-size: 0.92rem;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(8, 30, 62, 0.16);
+  border-top: 2px solid #081E3E;
+  padding: 0.95rem 1rem;
+  border-radius: 2px;
+  color: #081E3E;
+}
+
+/* Modal & Embedded JS Forms styled to match Airbus Cerulean Form language */
+.af-modal form .af-label,
+#ud-note-form .af-label {
+  color: #081E3E;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.af-modal form .af-input,
+.af-modal form .af-select,
+.af-modal form .af-textarea,
+#ud-note-form .af-textarea {
+  background: #F4FAFE;
+  color: #081E3E;
+  border: 1px solid rgba(8, 30, 62, 0.2);
+  border-bottom: 2px solid #1769AA;
+  border-radius: 2px;
+}
+
+.af-modal form {
+  border-top: 3px solid #86BAE2;
+  padding-top: 0.85rem;
+}
+
+@media (max-width: 980px) {
+  .af-fp-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .af-fp-aircraft {
+    width: 165px;
+  }
+}
+
 .af-editorial-page .af-map-box {
   border-radius: 3px;
   border: 1px solid var(--rule-navy-strong);

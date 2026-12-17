@@ -47,42 +47,73 @@
       <!-- SECTION 2: Customer Login Form -->
       <section class="af-section af-ed-band--white" aria-labelledby="login-form-title">
         <div class="af-container af-container--narrow">
-          <form id="af-login-form" novalidate class="af-panel af-panel--elevated reveal-item" style="display:grid;gap:1.3rem;">
-            <div>
-              <span class="af-eyebrow">02 · CREDENTIALS ENTRY</span>
-              <h2 class="af-h2" id="login-form-title" style="margin-top:0.5rem;">Sign In With Portal Email</h2>
-              <p class="text-muted" style="margin-top:0.4rem;">Client-side demonstration authentication using local browser persistence. Do not enter real corporate passwords.</p>
+          <div class="af-form-poster reveal-item">
+            <div class="af-fp-head">
+              <div class="af-fp-banner">
+                <p class="af-fp-code">AF-AUTH</p>
+                <svg class="af-fp-aircraft" viewBox="0 0 320 90" aria-hidden="true">
+                  <path d="M236,46 L278,6 L306,6 L284,48 Z" fill="#0A2A52"/>
+                  <path d="M276,12 L298,12 L291,26 Z" fill="#86BAE2" opacity="0.5"/>
+                  <path d="M22,52 C32,36 62,28 112,28 C168,28 242,35 288,47 L296,52 C248,58 176,62 96,62 C52,62 28,59 22,52 Z" fill="#FFFFFF"/>
+                  <path d="M36,42 L50,38 L52,44 L34,47 Z" fill="#081E3E"/>
+                  <path d="M254,48 L302,42 L308,45 L278,52 Z" fill="#DCEAF5"/>
+                  <path d="M126,52 L198,48 L186,58 L118,59 Z" fill="#0A2A52"/>
+                  <ellipse cx="144" cy="60" rx="14" ry="6" fill="#DCEAF5" stroke="#0A2A52" stroke-width="1.2"/>
+                  <ellipse cx="176" cy="58" rx="12" ry="5" fill="#DCEAF5" stroke="#0A2A52" stroke-width="1.2"/>
+                  <line x1="62" y1="43" x2="215" y2="43" stroke="#86BAE2" stroke-width="1.8" stroke-dasharray="3 4"/>
+                </svg>
+              </div>
+              <div class="af-fp-rule">
+                <span>02 · CREDENTIALS ENTRY</span>
+                <span>AERO-FREIGHT PORTAL ACCESS · CLIENT DEMO AUTHENTICATION</span>
+              </div>
             </div>
 
-            <div class="af-form-grid-2">
-              <div class="af-field">
-                <label class="af-label" for="login-email">Registered Email *</label>
-                <input class="af-input" id="login-email" type="email" placeholder="logistics@nordicbio.demo" autocomplete="email" required />
-                <span class="af-field-error" id="err-login-email"></span>
-              </div>
-              <div class="af-field">
-                <label class="af-label" for="login-password">Access Passphrase (6+ chars) *</label>
-                <input class="af-input" id="login-password" type="password" placeholder="Enter demo passphrase" autocomplete="current-password" required />
-                <span class="af-field-error" id="err-login-password"></span>
-              </div>
+            <div class="af-fp-grid">
+              <form id="af-login-form" novalidate class="af-fp-main">
+                <h2 class="af-h2" id="login-form-title">Sign In With Portal Email</h2>
+                <p>Client-side demonstration authentication using local browser persistence. Do not enter real corporate passwords.</p>
+
+                <div class="af-form-grid-2">
+                  <div class="af-field">
+                    <label class="af-label" for="login-email">Registered Email *</label>
+                    <input class="af-input" id="login-email" type="email" placeholder="logistics@nordicbio.demo" autocomplete="email" required />
+                    <span class="af-field-error" id="err-login-email"></span>
+                  </div>
+                  <div class="af-field">
+                    <label class="af-label" for="login-password">Access Passphrase (6+ chars) *</label>
+                    <input class="af-input" id="login-password" type="password" placeholder="Enter demo passphrase" autocomplete="current-password" required />
+                    <span class="af-field-error" id="err-login-password"></span>
+                  </div>
+                </div>
+              </form>
+
+              <aside class="af-fp-sidebar">
+                <div class="af-fp-callout">
+                  <h3 class="af-fp-callout-title">Portal Role Routing</h3>
+                  <p style="font-size:0.86rem;margin:0;">
+                    Sign in with any registered shipper email for User Dashboard access, or use an operations email containing <code>admin</code> or <code>ops</code> to open Admin Operations.
+                  </p>
+                </div>
+              </aside>
             </div>
-          </form>
+          </div>
         </div>
       </section>
 
       <!-- SECTION 3: Password Visibility Control & Remember-Me Option -->
       <section class="af-section af-section--compact af-ed-band--grey" aria-labelledby="login-ctrl-title">
         <div class="af-container af-container--narrow">
-          <div class="af-panel reveal-item" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;">
+          <div class="af-form-poster af-form-poster--compact reveal-item" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;">
             <div>
-              <span class="af-mono text-ice" style="font-size:0.74rem;">03 · SECURITY CONTROLS</span>
-              <h2 class="af-h3" id="login-ctrl-title">Session Persistence &amp; Visibility</h2>
+              <span class="af-mono" style="font-size:0.74rem;color:#081E3E;font-weight:700;">03 · SECURITY CONTROLS</span>
+              <h2 class="af-h3" id="login-ctrl-title" style="margin-top:0.25rem;">Session Persistence &amp; Visibility</h2>
             </div>
 
             <div style="display:flex;flex-wrap:wrap;align-items:center;gap:1.2rem;">
               <button type="button" class="af-btn af-btn--outline af-btn--sm" id="login-toggle-pass" aria-pressed="false">Show Passphrase</button>
-              <label style="display:inline-flex;align-items:center;gap:0.5rem;cursor:pointer;font-size:0.92rem;">
-                <input type="checkbox" id="login-remember" form="af-login-form" checked /> Keep session signed in (LocalStorage)
+              <label style="display:inline-flex;align-items:center;gap:0.5rem;cursor:pointer;font-size:0.92rem;font-weight:600;">
+                <input type="checkbox" id="login-remember" form="af-login-form" checked /> <span>Keep session signed in (LocalStorage)</span>
               </label>
             </div>
           </div>
@@ -92,8 +123,8 @@
       <!-- SECTION 4: Form Validation, Error States & Submission -->
       <section class="af-section af-section--compact af-ed-band--ice" aria-labelledby="login-status-title">
         <div class="af-container af-container--narrow">
-          <div class="af-panel af-panel--elevated reveal-item" style="display:grid;gap:1.1rem;">
-            <span class="af-mono text-orange" style="font-size:0.74rem;">04 · VALIDATION &amp; PORTAL LAUNCH</span>
+          <div class="af-form-poster af-form-poster--compact reveal-item">
+            <span class="af-mono" style="font-size:0.74rem;color:#081E3E;font-weight:700;">04 · VALIDATION &amp; PORTAL LAUNCH</span>
             <h2 class="af-h3" id="login-status-title">Authenticate &amp; Verify Session</h2>
             <div id="login-alert-box" class="af-alert af-alert--info" role="alert">
               <span>Ready to authenticate. Tip: emails containing <code>admin</code> or <code>ops</code> launch Admin Operations in demo mode; any valid email launches Customer Dashboard.</span>
@@ -109,16 +140,21 @@
     <!-- SECTION 5: Password Recovery Navigation -->
     <section class="af-section af-ed-band--white" aria-labelledby="login-recover-title">
       <div class="af-container af-container--narrow">
-        <div class="af-panel reveal-item" style="display:grid;gap:1rem;">
-          <span class="af-eyebrow">05 · CREDENTIAL RECOVERY</span>
+        <div class="af-form-poster af-form-poster--compact reveal-item">
+          <div class="af-fp-head">
+            <div class="af-fp-rule" style="border-top:none;border-bottom:1px solid rgba(255,255,255,0.68);padding-top:0;padding-bottom:0.55rem;">
+              <span>05 · CREDENTIAL RECOVERY</span>
+              <span>SIMULATED TOKEN DISPATCH</span>
+            </div>
+          </div>
           <h2 class="af-h2" id="login-recover-title">Forgot Access Passphrase?</h2>
-          <p class="text-muted">Request a simulated recovery reset token for any demonstration account below.</p>
+          <p>Request a simulated recovery reset token for any demonstration account below.</p>
           <form id="login-recovery-form" style="display:flex;flex-wrap:wrap;gap:0.75rem;align-items:center;">
             <label for="recover-email" class="sr-only">Account Email for Recovery</label>
             <input class="af-input" id="recover-email" type="email" placeholder="Enter account email for recovery code" style="flex:1 1 240px;" required />
-            <button type="submit" class="af-btn af-btn--glass">Issue Recovery Token</button>
+            <button type="submit" class="af-btn af-btn--primary">Issue Recovery Token</button>
           </form>
-          <div id="recover-status-msg" class="af-mono text-ice" style="font-size:0.84rem;" aria-live="polite"></div>
+          <div id="recover-status-msg" class="af-mono" style="font-size:0.84rem;color:#081E3E;font-weight:700;" aria-live="polite"></div>
         </div>
       </div>
     </section>
