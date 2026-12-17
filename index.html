@@ -50,7 +50,8 @@
                 <span class="af-eyebrow">FLT AF-804 · GLOBAL AIR CARGO INFRASTRUCTURE</span>
               </div>
               <h1 class="af-display af-h1">
-                PRECISION<br />AT <span class="text-blue-accent">38,000</span> <span style="white-space:nowrap;">FEET<span class="text-orange-rule" aria-hidden="true"></span></span>
+                PRECISION<br />AT <span class="text-blue-accent">38,000</span> <span
+                  style="white-space:nowrap;">FEET<span class="text-orange-rule" aria-hidden="true"></span></span>
               </h1>
               <p class="af-lead">
                 High-velocity widebody air freight across 148 international terminals. Reserve main-deck ULD positions,
@@ -445,33 +446,179 @@
       </div>
     </section>
 
-    <!-- SECTION 6: Closing Cinematic Runway Spread -->
-    <section class="af-section af-section-runway-cta" aria-labelledby="home-cta-title">
-      <div class="af-cta-cinema reveal-item">
-        <div class="af-cta-cinema__img">
-          <picture>
-            <source srcset="./assets/images/home-cta-runway.webp" type="image/webp" />
-            <img src="./assets/images/home-cta-runway.jpg" width="1344" height="756"
-              alt="International cargo airport runway illuminated at twilight with approach lighting"
-              decoding="async" />
-          </picture>
-        </div>
-        <div class="af-cta-cinema__scrim" aria-hidden="true"></div>
+    <!-- SECTION 6: Closing Aerial Corridor Spread (Climbing B747-8F & Curved Cargo Plate Ribbon) -->
+    <section class="af-section af-section-runway-cta af-cta-corridor-band" aria-labelledby="home-cta-title">
+      <div class="af-cta-cinema af-cta-corridor reveal-item">
+        <div class="af-cta-corridor__arc" aria-hidden="true"></div>
 
-        <div class="af-container">
-          <div class="af-cta-cinema__body">
-            <span class="af-eyebrow">06 · READY FOR WHEELS-UP</span>
-            <h2 class="af-display af-h2" id="home-cta-title">
-              RESERVE YOUR NEXT <span class="text-orange">FLIGHT CORRIDOR</span> IN MINUTES.
-            </h2>
-            <p class="af-lead" style="color:#EAF6FC;">
-              Launch an instant volumetric freight estimate, issue a demonstration Air Waybill, or track an active
-              consignment across all nine international checkpoints.
-            </p>
-            <div style="display:flex;flex-wrap:wrap;gap:0.9rem;">
-              <a class="af-btn af-btn--orange-cta af-btn--lg" href="./pages/booking.html">Book Air Cargo</a>
-              <a class="af-btn af-btn--blue-cta af-btn--lg" href="./pages/tracking.html">Live Shipment Tracker</a>
-              <a class="af-btn af-btn--outline af-btn--lg" href="./pages/contact.html">24/7 Charter Desk</a>
+        <div class="af-container af-cta-corridor__container">
+          <div class="af-cta-corridor__grid">
+            <!-- Left Visual: Overhead Climbing B747-8F & Curved Perspective Contrail Photo Ribbon -->
+            <div class="af-cta-trail-stage" aria-label="AeroFreight B747-8F climb and cargo dispatch plates showcase">
+              <!-- Tapered Curved White Perspective Ribbon -->
+              <svg class="af-cta-ribbon-bg" viewBox="0 0 560 560" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="afRibbonGrad" x1="395" y1="88" x2="110" y2="560" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.98"/>
+                    <stop offset="52%" stop-color="#EAF6FC" stop-opacity="0.95"/>
+                    <stop offset="100%" stop-color="#C8E4F7" stop-opacity="0.88"/>
+                  </linearGradient>
+                  <linearGradient id="afRibbonEdge" x1="395" y1="88" x2="120" y2="560" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#06284C" stop-opacity="0.34"/>
+                    <stop offset="100%" stop-color="#06284C" stop-opacity="0.06"/>
+                  </linearGradient>
+                </defs>
+                <!-- Soft wake shadow underneath ribbon -->
+                <path d="M402 92 C345 190, 290 340, 256 560 L-22 560 C55 345, 220 185, 392 86 Z" fill="url(#afRibbonEdge)" transform="translate(8, 12)"/>
+                <!-- Sweeping curved perspective contrail banner -->
+                <path d="M402 88 C345 186, 290 340, 252 560 L-16 560 C58 345, 220 182, 394 82 Z" fill="url(#afRibbonGrad)"/>
+              </svg>
+
+              <!-- Perspective Photo & Operations Plates Embedded Along Ribbon -->
+              <div class="af-cta-ribbon-plates">
+                <figure class="af-ribbon-card af-ribbon-card--top">
+                  <picture>
+                    <source srcset="./assets/images/home-cta-runway.webp" type="image/webp" />
+                    <img src="./assets/images/home-cta-runway.jpg" width="1344" height="756"
+                      alt="International cargo airport runway illuminated at twilight for departures"
+                      decoding="async" />
+                  </picture>
+                  <figcaption>
+                    <span>FL380 TWILIGHT</span>
+                    <strong>NOSE-LOAD APRON</strong>
+                  </figcaption>
+                </figure>
+
+                <div class="af-ribbon-card af-ribbon-card--mid" aria-hidden="true">
+                  <div class="af-ribbon-card__top">
+                    <span>MAINLINE ROTATIONS</span>
+                    <span>B747-8F</span>
+                  </div>
+                  <strong class="af-ribbon-card__title">CORRIDOR DISPATCH</strong>
+                  <div class="af-ribbon-sched">
+                    <span>ANC → FRA</span><span>06h 40m</span>
+                    <span>MEM → LHR</span><span>08h 15m</span>
+                    <span>DXB → SIN</span><span>07h 05m</span>
+                    <span>NRT → ORD</span><span>11h 50m</span>
+                  </div>
+                </div>
+
+                <div class="af-ribbon-card af-ribbon-card--low" aria-hidden="true">
+                  <div class="af-ribbon-card__top">
+                    <span>9 MILESTONES</span>
+                    <span>IATA e-AWB</span>
+                  </div>
+                  <strong class="af-ribbon-card__title">±0.2°C COLD CHAIN</strong>
+                  <div class="af-ribbon-trackbar">
+                    <span></span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Multi-Gradient Symmetrical Widebody B747-8F Rotated Along Climb Vector -->
+              <svg class="af-cta-jet" viewBox="0 0 400 400" fill="none" role="img" aria-label="Widebody cargo freighter soaring upward along route corridor">
+                <defs>
+                  <linearGradient id="jetBodyGrad" x1="176" y1="200" x2="224" y2="200" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#D2E8F7"/>
+                    <stop offset="28%" stop-color="#FFFFFF"/>
+                    <stop offset="62%" stop-color="#EAF6FC"/>
+                    <stop offset="100%" stop-color="#1769AA"/>
+                  </linearGradient>
+                  <linearGradient id="jetWingLeft" x1="200" y1="160" x2="40" y2="275" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#FFFFFF"/>
+                    <stop offset="70%" stop-color="#D4E8F8"/>
+                    <stop offset="100%" stop-color="#8CCFF0"/>
+                  </linearGradient>
+                  <linearGradient id="jetWingRight" x1="200" y1="160" x2="360" y2="275" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#DCECF9"/>
+                    <stop offset="65%" stop-color="#8CCFF0"/>
+                    <stop offset="100%" stop-color="#1769AA"/>
+                  </linearGradient>
+                  <linearGradient id="jetNacelle" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#FFFFFF"/>
+                    <stop offset="65%" stop-color="#B7D7EE"/>
+                    <stop offset="100%" stop-color="#102C46"/>
+                  </linearGradient>
+                  <filter id="jetShadow" x="-20%" y="-20%" width="145%" height="145%">
+                    <feDropShadow dx="-6" dy="14" stdDeviation="8" flood-color="#05213D" flood-opacity="0.48"/>
+                  </filter>
+                </defs>
+
+                <g filter="url(#jetShadow)" transform="rotate(40 200 195)">
+                  <!-- 4 Forward-Slung Widebody Turbines on Pylons -->
+                  <g>
+                    <!-- Pylons -->
+                    <rect x="82" y="216" width="6" height="18" fill="#102C46"/>
+                    <rect x="132" y="182" width="7" height="22" fill="#102C46"/>
+                    <rect x="261" y="182" width="7" height="22" fill="#102C46"/>
+                    <rect x="312" y="216" width="6" height="18" fill="#102C46"/>
+                    <!-- Port Outer Engine -->
+                    <path d="M77 204 C77 198, 93 198, 93 204 L91 228 C91 232, 79 232, 79 228 Z" fill="url(#jetNacelle)"/>
+                    <ellipse cx="85" cy="202" rx="7.5" ry="2.8" fill="#0B2034"/>
+                    <!-- Port Inner Engine -->
+                    <path d="M126 168 C126 161, 145 161, 145 168 L143 197 C143 202, 128 202, 128 197 Z" fill="url(#jetNacelle)"/>
+                    <ellipse cx="135.5" cy="166" rx="9" ry="3.2" fill="#0B2034"/>
+                    <!-- Starboard Inner Engine -->
+                    <path d="M255 168 C255 161, 274 161, 274 168 L272 197 C272 202, 257 202, 257 197 Z" fill="url(#jetNacelle)"/>
+                    <ellipse cx="264.5" cy="166" rx="9" ry="3.2" fill="#0B2034"/>
+                    <!-- Starboard Outer Engine -->
+                    <path d="M307 204 C307 198, 323 198, 323 204 L321 228 C321 232, 309 232, 309 228 Z" fill="url(#jetNacelle)"/>
+                    <ellipse cx="315" cy="202" rx="7.5" ry="2.8" fill="#0B2034"/>
+                  </g>
+
+                  <!-- Port & Starboard Swept Widebody Wings -->
+                  <path d="M188 148 L44 252 L48 265 L190 210 Z" fill="url(#jetWingLeft)"/>
+                  <path d="M44 252 L34 264 L48 265 Z" fill="#F28C38"/>
+                  <path d="M212 148 L356 252 L352 265 L210 210 Z" fill="url(#jetWingRight)"/>
+                  <path d="M356 252 L366 264 L352 265 Z" fill="#F28C38"/>
+
+                  <!-- Wing Trailing Flap Track Fairings -->
+                  <path d="M114 234 L111 247 M148 221 L145 235 M252 221 L255 235 M286 234 L289 247" stroke="#102C46" stroke-width="2.6" stroke-linecap="round"/>
+
+                  <!-- Horizontal Tailplanes -->
+                  <path d="M192 296 L132 342 L138 352 L195 328 Z" fill="#DCECF9"/>
+                  <path d="M208 296 L268 342 L262 352 L205 328 Z" fill="#8CCFF0"/>
+
+                  <!-- Widebody B747-8F Fuselage -->
+                  <path d="M200 32 C214 32, 222 64, 222 104 L218 290 C216 322, 206 346, 200 350 C194 346, 184 322, 182 290 L178 104 C178 64, 186 32, 200 32 Z" fill="url(#jetBodyGrad)"/>
+                  <!-- Blue Airline Belly & Dorsal Accent -->
+                  <path d="M206 38 C216 48, 221 72, 221 106 L217 290 C215 316, 207 338, 201 346 L201 36 Z" fill="#1769AA" fill-opacity="0.34"/>
+                  <!-- 747 Upper Deck Hump Shading -->
+                  <path d="M200 50 C208 50, 212 68, 212 114 L188 114 C188 68, 192 50, 200 50 Z" fill="rgba(255,255,255,0.52)"/>
+                  <!-- Cockpit Glass Glazing -->
+                  <path d="M191 54 C194 49, 206 49, 209 54 L206 59 L194 59 Z" fill="#0D2641"/>
+                  <!-- Swept Vertical Tail Stabilizer + Orange Trim -->
+                  <path d="M196 286 L204 286 L202 358 L198 358 Z" fill="#102C46"/>
+                  <path d="M198 292 L201 292 L200.5 354 L199.5 354 Z" fill="#F28C38"/>
+                </g>
+              </svg>
+            </div>
+
+            <!-- Right Editorial Column: Preserved Exact Copy & Action CTAs -->
+            <div class="af-cta-cinema__body af-cta-corridor__copy">
+              <div class="af-cta-corridor__top-mark" aria-hidden="true">
+                <span>AF · FLIGHT CORRIDOR DESK</span>
+                <span>FL380 OPS</span>
+              </div>
+
+              <span class="af-eyebrow">06 · READY FOR WHEELS-UP</span>
+              <h2 class="af-display af-h2" id="home-cta-title">
+                RESERVE YOUR NEXT <span class="text-orange">FLIGHT CORRIDOR</span> IN MINUTES.
+              </h2>
+              <p class="af-lead" style="color:#EAF6FC;">
+                Launch an instant volumetric freight estimate, issue a demonstration Air Waybill, or track an active
+                consignment across all nine international checkpoints.
+              </p>
+              <div class="af-cta-corridor__actions">
+                <a class="af-btn af-btn--orange-cta af-btn--lg" href="./pages/booking.html">Book Air Cargo</a>
+                <a class="af-btn af-btn--white-cta af-btn--lg" href="./pages/tracking.html">Live Shipment Tracker</a>
+                <a class="af-btn af-btn--outline af-btn--lg" href="./pages/contact.html">24/7 Charter Desk</a>
+              </div>
+
+              <div class="af-cta-corridor__signoff">
+                <span>148 GLOBAL TERMINALS · 12 MEGA-HUBS</span>
+                <span class="af-cta-corridor__brandline">Fly with AeroFreight</span>
+              </div>
             </div>
           </div>
         </div>
