@@ -20,26 +20,220 @@
   <header class="af-header" id="af-header"></header>
 
   <main id="main-content">
-    <!-- SECTION 1: Brand Introduction & Aviation Identity -->
-    <section class="af-page-hero af-ed-hero--cover" aria-label="About AeroFreight Brand Manifesto">
-      <div class="af-page-hero__bg">
-        <img src="../assets/images/about-hero-hangar.jpg" alt="Widebody AeroFreight aircraft silhouette inside dark architectural steel hangar" />
-      </div>
-      <div class="af-page-hero__scrim" aria-hidden="true"></div>
+    <!-- SECTION 1: Reflective Cerulean Sky Studio · Earth Globe · Widebody Freighter & Pallet Forklift -->
+    <section class="af-abh-hero" aria-label="About AeroFreight Brand Manifesto">
+      <div class="af-abh-horizon-plane" aria-hidden="true"></div>
 
-      <div class="af-container af-page-hero__inner">
-        <span class="af-eyebrow">02 · AVIATION CARGO ARCHITECTURE</span>
-        <div class="af-page-hero__meta">
-          <div style="max-width:760px;display:grid;gap:1rem;">
-            <h1 class="af-display af-h1">BUILT FOR <span class="text-orange">HEAVY LIFT</span> &amp; ZERO LATENCY.</h1>
-            <p class="af-lead" style="color:#d2dfef;">
+      <div class="af-container">
+        <div class="af-abh-grid">
+          <div class="af-abh-copy">
+            <span class="af-eyebrow">02 · AVIATION CARGO ARCHITECTURE</span>
+            <h1 class="af-display af-h1">BUILT FOR <span class="af-abh-highlight">HEAVY LIFT</span> &amp; ZERO LATENCY.</h1>
+            <p class="af-abh-lead">
               AeroFreight unites dedicated widebody freighters, automated airside terminals, and predictive flight telemetry into one disciplined global air cargo network.
             </p>
+
+            <div class="af-abh-badges">
+              <span class="af-badge af-badge--info">GLOBAL CONNECTIVITY</span>
+              <span class="af-badge af-badge--orange">PRECISION DISPATCH</span>
+              <span class="af-badge af-badge--success">IATA CEIV CERTIFIED</span>
+            </div>
+
+            <div class="af-abh-hangar-strip">
+              <figure>
+                <img src="../assets/images/about-hero-hangar.jpg" alt="Widebody AeroFreight aircraft silhouette inside dark architectural steel hangar" />
+              </figure>
+              <div class="af-abh-hangar-meta">
+                <strong>HANGAR 02 // WIDEBODY FLEET OPS</strong>
+                <span>Dedicated main-deck capacity engineered strictly for freight integrity across 148 global stations.</span>
+              </div>
+            </div>
           </div>
-          <div style="display:flex;flex-wrap:wrap;gap:0.6rem;">
-            <span class="af-badge af-badge--info">GLOBAL CONNECTIVITY</span>
-            <span class="af-badge af-badge--orange">PRECISION DISPATCH</span>
-            <span class="af-badge af-badge--success">IATA CEIV CERTIFIED</span>
+
+          <!-- Signature 3D Studio Vector Composition: Earth Globe, Banking Jet & Pallet Forklift with Floor Reflections -->
+          <div class="af-abh-scene-canvas">
+            <svg viewBox="0 0 600 440" fill="none" aria-label="Global logistics Earth globe with cargo airliner overhead and palletized freight forklift">
+              <defs>
+                <radialGradient id="abhOceanGrad" cx="34%" cy="30%" r="72%">
+                  <stop offset="0%" stop-color="#45A2DF"/>
+                  <stop offset="52%" stop-color="#1C68A6"/>
+                  <stop offset="88%" stop-color="#0E3E6F"/>
+                  <stop offset="100%" stop-color="#09294B"/>
+                </radialGradient>
+                <radialGradient id="abhGlobeShade" cx="30%" cy="26%" r="74%">
+                  <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.24"/>
+                  <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0"/>
+                  <stop offset="86%" stop-color="#061D36" stop-opacity="0.38"/>
+                  <stop offset="100%" stop-color="#041528" stop-opacity="0.58"/>
+                </radialGradient>
+                <linearGradient id="abhHullGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#FFFFFF"/>
+                  <stop offset="55%" stop-color="#DCE7F3"/>
+                  <stop offset="100%" stop-color="#8AA5C2"/>
+                </linearGradient>
+                <linearGradient id="abhReflectGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#0E3C69" stop-opacity="0.24"/>
+                  <stop offset="65%" stop-color="#3E88B8" stop-opacity="0.08"/>
+                  <stop offset="100%" stop-color="#74BAE2" stop-opacity="0"/>
+                </linearGradient>
+                <linearGradient id="abhBoxReflectGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#6B98B8" stop-opacity="0.22"/>
+                  <stop offset="100%" stop-color="#74BAE2" stop-opacity="0"/>
+                </linearGradient>
+                <clipPath id="abhGlobeClip">
+                  <circle cx="392" cy="228" r="102"/>
+                </clipPath>
+              </defs>
+
+              <!-- Glossy Floor Mirror Reflections Beneath Globe & Forklift Pallet Stack -->
+              <g opacity="0.72">
+                <ellipse cx="392" cy="340" rx="102" ry="18" fill="#174D7E" opacity="0.18"/>
+                <path d="M 294 334 C 294 385 338 424 392 424 C 446 424 490 385 490 334 Z" fill="url(#abhReflectGrad)"/>
+                <polygon points="82,324 166,336 254,330 246,406 164,424 78,396" fill="url(#abhBoxReflectGrad)"/>
+              </g>
+
+              <!-- Earth Globe (Eastern Hemisphere: Africa, Eurasia, India, SE Asia, Australia & Polar Rim) -->
+              <g clip-path="url(#abhGlobeClip)">
+                <circle cx="392" cy="228" r="102" fill="url(#abhOceanGrad)"/>
+
+                <!-- Africa / Arabian Peninsula Rim (Organic Curvature) -->
+                <path d="M 284 190 Q 304 176 322 186 C 330 198 320 212 336 226 C 344 236 330 248 320 264 Q 306 280 288 262 Z" fill="#DBC188"/>
+                <path d="M 294 206 C 306 204 316 218 312 246 Q 302 256 292 238 Z" fill="#6D9457" opacity="0.86"/>
+
+                <!-- Arabian Block, Central Asia & Indian Subcontinent -->
+                <path d="M 326 168 Q 354 146 392 136 Q 438 132 478 160 C 492 178 486 198 468 214 C 454 226 444 214 434 228 C 422 216 408 228 400 242 C 388 224 374 206 356 204 C 344 202 332 194 326 168 Z" fill="#6F9859"/>
+                <path d="M 332 170 Q 368 150 416 148 C 446 152 462 172 436 188 C 408 194 384 188 354 194 Z" fill="#DCC189" opacity="0.92"/>
+                <path d="M 390 202 C 398 202 406 218 400 238 C 392 228 386 214 390 202 Z" fill="#82AA67"/>
+                <!-- SE Asia / Archipelago Arcs -->
+                <path d="M 426 238 Q 438 244 452 248 Q 442 258 424 252 Z" fill="#779E5F"/>
+                <path d="M 472 204 C 482 210 486 222 476 232 C 468 224 466 212 472 204 Z" fill="#7EA566"/>
+                <path d="M 412 248 Q 422 254 416 264 Q 406 258 412 248 Z" fill="#D8BA7E"/>
+
+                <!-- Australia Continent -->
+                <path d="M 426 274 Q 448 262 474 276 C 482 288 476 304 454 312 Q 430 308 422 294 Z" fill="#DCC084"/>
+                <path d="M 438 268 Q 460 264 474 278 Q 456 284 438 274 Z" fill="#729B5A" opacity="0.86"/>
+
+                <!-- Atmospheric Cloud Swirls Across Indian & Pacific Basins -->
+                <path d="M 340 248 Q 372 240 392 260 Q 368 266 340 248 Z" fill="#FFFFFF" opacity="0.34"/>
+                <path d="M 308 156 Q 348 140 392 146 Q 354 156 308 156 Z" fill="#FFFFFF" opacity="0.46"/>
+
+                <!-- Jagged Antarctic Rim Cap + Spherical Shading -->
+                <path d="M 348 322 Q 368 314 392 317 Q 416 314 436 322 L 424 334 L 360 334 Z" fill="#EFF6FC" opacity="0.92"/>
+                <circle cx="392" cy="228" r="102" fill="url(#abhGlobeShade)"/>
+              </g>
+
+              <!-- Glossy Counterbalance Forklift Carrying Stacked Kraft Cartons -->
+              <g>
+                <!-- Subtle Ground Contact Shadow under Forklift & Pallet -->
+                <ellipse cx="176" cy="330" rx="102" ry="11" fill="#174D7E" opacity="0.22"/>
+
+                <!-- Steel Forklift Blades & Pine Wooden Pallet Deck -->
+                <polygon points="74,310 170,322 170,327 74,315" fill="#23313D"/>
+                <polygon points="74,302 168,314 168,320 74,308" fill="#C9914A"/>
+                <polygon points="76,308 88,310 88,316 76,314" fill="#8C5E28"/>
+                <polygon points="116,313 128,315 128,321 116,319" fill="#8C5E28"/>
+                <polygon points="154,318 166,320 166,326 154,324" fill="#8C5E28"/>
+
+                <!-- Tall 2x3 Stacked Brown Kraft Cargo Cartons on Pallet -->
+                <!-- Left Column Shadow Side -->
+                <polygon points="76,204 114,208 114,310 76,303" fill="#CAA06B"/>
+                <!-- Front Lit Column -->
+                <polygon points="114,208 166,202 166,312 114,310" fill="#E3B57B"/>
+                <!-- Top Stacked Box Lids -->
+                <polygon points="76,204 128,198 166,202 114,208" fill="#EFC896"/>
+                <!-- Carton Seam Dividers (Horizontal & Vertical) -->
+                <line x1="76" y1="238" x2="114" y2="243" stroke="#9F703E" stroke-width="1.3"/>
+                <line x1="114" y1="243" x2="166" y2="239" stroke="#9F703E" stroke-width="1.3"/>
+                <line x1="76" y1="272" x2="114" y2="278" stroke="#9F703E" stroke-width="1.3"/>
+                <line x1="114" y1="278" x2="166" y2="276" stroke="#9F703E" stroke-width="1.3"/>
+                <line x1="140" y1="205" x2="140" y2="311" stroke="#9F703E" stroke-width="1.2"/>
+                <line x1="114" y1="208" x2="114" y2="310" stroke="#8C5F30" stroke-width="1.4"/>
+                <!-- Handling Labels & Shipping Stencil Strip Hints -->
+                <g fill="#4F3820" opacity="0.72">
+                  <rect x="120" y="216" width="14" height="5" rx="0.5"/>
+                  <rect x="146" y="214" width="14" height="5" rx="0.5"/>
+                  <rect x="120" y="250" width="14" height="5" rx="0.5"/>
+                  <rect x="146" y="248" width="14" height="5" rx="0.5"/>
+                  <rect x="120" y="286" width="14" height="5" rx="0.5"/>
+                  <rect x="146" y="284" width="14" height="5" rx="0.5"/>
+                </g>
+
+                <!-- Vertical Heavy Steel Forklift Mast -->
+                <rect x="166" y="188" width="11" height="128" rx="1.5" fill="#1F2C38"/>
+                <rect x="172" y="196" width="4" height="114" fill="#465C70"/>
+
+                <!-- Roll-Cage Canopy & Operator Cab Seat -->
+                <path d="M 176 202 L 194 188 L 244 192 L 248 258" fill="none" stroke="#22303D" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+                <path d="M 204 236 L 222 232 L 224 256 L 200 258 Z" fill="#1A242D"/>
+                <!-- Steering Column & Wheel -->
+                <line x1="184" y1="262" x2="196" y2="232" stroke="#1F2C38" stroke-width="3.5" stroke-linecap="round"/>
+                <ellipse cx="198" cy="230" rx="8" ry="2.5" transform="rotate(-18 198 230)" fill="#2D3D4C"/>
+
+                <!-- Slate-Blue Counterweight Forklift Chassis -->
+                <path d="M 175 262 L 208 260 L 228 248 L 258 252 L 266 286 L 256 308 L 175 308 Z" fill="#32526D"/>
+                <path d="M 175 262 L 208 260 L 228 248 L 248 251 L 238 282 L 175 282 Z" fill="#456A89"/>
+                <polygon points="228,258 254,262 256,282 224,282" fill="#253D52"/>
+                <rect x="175" y="294" width="84" height="12" fill="#1C2833"/>
+
+                <!-- Pneumatic Drive & Steer Wheels -->
+                <g>
+                  <circle cx="194" cy="309" r="21" fill="#1B232B"/>
+                  <circle cx="194" cy="309" r="11" fill="#A9B9C8"/>
+                  <circle cx="194" cy="309" r="5" fill="#415262"/>
+                </g>
+                <g>
+                  <circle cx="250" cy="313" r="15" fill="#1B232B"/>
+                  <circle cx="250" cy="313" r="7.5" fill="#A9B9C8"/>
+                  <circle cx="250" cy="313" r="3.5" fill="#415262"/>
+                </g>
+              </g>
+
+              <!-- Sleek Pearl-White Twin-Jet Airliner Soaring Right-to-Left Overhead Earth -->
+              <g transform="translate(244 40)">
+                <!-- Subtle Tail Shadow & Far Right Horizontal Stabilizer -->
+                <path d="M 270 50 L 324 44 L 316 52 L 266 56 Z" fill="#C4D4E5"/>
+                <!-- Vertical Tail Fin -->
+                <path d="M 250 48 L 290 6 L 297 6 L 278 52 Z" fill="#F9FCFF"/>
+                <path d="M 274 51 L 290 6 L 297 6 L 278 52 Z" fill="#BACBDF"/>
+
+                <!-- Main Contoured Cylindrical White Fuselage Facing Left -->
+                <path d="M 10 46 C 12 32 32 26 62 26 L 246 42 L 284 48 L 274 56 L 198 62 L 62 62 C 28 62 8 54 10 46 Z" fill="url(#abhHullGrad)"/>
+                <!-- Dark Multi-Pane Flight Deck Windshield -->
+                <path d="M 16 38 L 32 35 L 36 42 L 15 43 Z" fill="#1A2734"/>
+                <!-- Tapered Line of Oval Fuselage Windows -->
+                <g fill="#2C4359" opacity="0.72">
+                  <rect x="46" y="34" width="4" height="7.5" rx="1.5"/>
+                  <rect x="55" y="34.5" width="4" height="7.5" rx="1.5"/>
+                  <rect x="64" y="35" width="4" height="7.5" rx="1.5"/>
+                  <rect x="73" y="35.5" width="4" height="7.5" rx="1.5"/>
+                  <rect x="82" y="36" width="4" height="7.5" rx="1.5"/>
+                  <rect x="91" y="36.5" width="4" height="7.5" rx="1.5"/>
+                  <rect x="108" y="37.5" width="4" height="7" rx="1.5"/>
+                  <rect x="117" y="38" width="4" height="7" rx="1.5"/>
+                  <rect x="126" y="38.5" width="4" height="7" rx="1.5"/>
+                  <rect x="135" y="39" width="4" height="6.8" rx="1.5"/>
+                  <rect x="144" y="39.5" width="4" height="6.6" rx="1.5"/>
+                  <rect x="153" y="40" width="3.8" height="6.4" rx="1.5"/>
+                  <rect x="162" y="40.5" width="3.8" height="6.2" rx="1.5"/>
+                  <rect x="171" y="41" width="3.5" height="6" rx="1.5"/>
+                </g>
+
+                <!-- Near Swept Main Wing & Dark Steel Belly Fillet -->
+                <path d="M 134 52 L 348 70 L 352 67 L 194 46 L 146 46 Z" fill="#F2F7FB"/>
+                <path d="M 134 52 L 348 70 L 340 73 L 136 58 Z" fill="#6383A0"/>
+                <path d="M 132 52 C 138 45 152 45 162 49 L 154 57 C 142 58 134 56 132 52 Z" fill="#2A445C"/>
+
+                <!-- Prominent Under-Wing Turbofan Jet Engine Nacelle Facing Left -->
+                <g transform="translate(174 58)">
+                  <path d="M 8 0 L 22 0 L 26 8 L 10 8 Z" fill="#5A7288"/>
+                  <ellipse cx="22" cy="14" rx="17" ry="10.5" fill="#E3EDF7"/>
+                  <ellipse cx="24" cy="16" rx="15" ry="9" fill="#B6C9DC"/>
+                  <ellipse cx="10" cy="14" rx="8.5" ry="10.5" fill="#FFFFFF" stroke="#859BB0" stroke-width="1"/>
+                  <ellipse cx="9.5" cy="14" rx="6.2" ry="8" fill="#1E2C3A"/>
+                  <ellipse cx="9" cy="14" rx="2.4" ry="3.2" fill="#DCE7F3"/>
+                </g>
+              </g>
+            </svg>
           </div>
         </div>
       </div>

@@ -20,31 +20,170 @@
   <header class="af-header" id="af-header"></header>
 
   <main id="main-content">
-    <!-- SECTION 1: Tracking Hero with Prominent AWB Search -->
-    <section class="af-page-hero af-ed-hero--radar" aria-label="Shipment Tracking Search">
-      <div class="af-page-hero__bg">
-        <img src="../assets/images/tracking-hero-tower.jpg" alt="Airport air traffic control tower overlooking illuminated night cargo runways" />
-      </div>
-      <div class="af-page-hero__scrim" aria-hidden="true"></div>
+    <!-- SECTION 1: Clean White World Cartography, Coral Route Pins & Kraft Parcels + Prominent AWB Search -->
+    <section class="af-trh-hero" aria-label="Shipment Tracking Search">
+      <div class="af-container">
+        <div class="af-trh-grid">
+          <div class="af-trh-copy">
+            <span class="af-eyebrow">05 · FLIGHT TELEMETRY &amp; MILESTONE RADAR</span>
+            <h1 class="af-display af-h1">TRACK EVERY <span class="af-trh-coral">MILESTONE</span>.</h1>
+            <p class="af-trh-lead">
+              Enter an Air Waybill number below to inspect real-time demonstration status across all nine ground and flight checkpoints.
+            </p>
 
-      <div class="af-container af-page-hero__inner">
-        <span class="af-eyebrow">05 · FLIGHT TELEMETRY &amp; MILESTONE RADAR</span>
-        <h1 class="af-display af-h1">TRACK EVERY <span class="text-orange">MILESTONE</span>.</h1>
-        <p class="af-lead" style="color:#d2dfef;max-width:680px;">
-          Enter an Air Waybill number below to inspect real-time demonstration status across all nine ground and flight checkpoints.
-        </p>
+            <form class="af-hero__quick-track" id="trk-search-form">
+              <label for="trk-awb-input" class="sr-only">Air Waybill Number</label>
+              <input id="trk-awb-input" type="text" placeholder="Enter AWB (e.g. AF-774-902184)" autocomplete="off" />
+              <button type="submit" class="af-btn af-btn--primary" id="trk-locate-btn">Locate Shipment</button>
+            </form>
 
-        <form class="af-hero__quick-track" id="trk-search-form" style="max-width:680px;">
-          <label for="trk-awb-input" class="sr-only">Air Waybill Number</label>
-          <input id="trk-awb-input" type="text" placeholder="Enter AWB (e.g. AF-774-902184)" autocomplete="off" />
-          <button type="submit" class="af-btn af-btn--primary" id="trk-locate-btn">Locate Shipment</button>
-        </form>
+            <div class="af-trh-samples-row">
+              <span class="af-trh-samples-label">DEMO RECORDS:</span>
+              <div id="trk-sample-chips" style="display:flex;flex-wrap:wrap;gap:0.45rem;"></div>
+            </div>
 
-        <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;">
-          <span class="af-mono" style="font-size:0.74rem;color:#c8d5e7;">DEMO RECORDS:</span>
-          <div id="trk-sample-chips" style="display:flex;flex-wrap:wrap;gap:0.45rem;"></div>
+            <p id="trk-hero-feedback" class="af-mono" aria-live="polite"></p>
+
+            <div class="af-trh-tower-strip">
+              <figure>
+                <img src="../assets/images/tracking-hero-tower.jpg" alt="Airport air traffic control tower overlooking illuminated night cargo runways" />
+              </figure>
+              <div class="af-trh-tower-meta">
+                <strong>ATC TELEMETRY // 9 CHECKPOINTS</strong>
+                <span>Synchronized ACARS scan events from shipper booking acceptance through signed consignee release.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Signature Vector Illustration: Pale Grey World Continents, Two-Tone Coral Route Pins & Isometric Kraft Parcels -->
+          <div class="af-trh-map-canvas">
+            <svg viewBox="0 0 640 430" fill="none" aria-label="Global world route map showing dashed cargo trajectories connecting brown shipping boxes and coral location pins">
+              <!-- Soft Light-Grey Global Continental Silhouettes -->
+              <g fill="#EAECEF">
+                <!-- North America + Central America -->
+                <path d="M 16 86 L 56 70 L 96 64 L 146 66 L 188 86 L 204 114 L 182 138 L 160 156 L 146 184 L 162 204 L 154 218 L 128 202 L 106 180 L 92 152 L 56 138 L 28 112 Z"/>
+                <!-- Canadian Archipelago & Greenland -->
+                <path d="M 106 38 L 148 34 L 176 54 L 144 62 L 108 58 Z"/>
+                <path d="M 196 24 L 254 18 L 266 54 L 236 82 L 210 74 L 194 48 Z"/>
+                <!-- South America -->
+                <path d="M 156 220 L 198 228 L 234 256 L 242 290 L 214 334 L 194 374 L 184 406 L 172 396 L 166 346 L 158 294 L 144 252 Z"/>
+                <!-- UK, Ireland & Mainland Europe + Scandinavia -->
+                <path d="M 284 90 L 294 84 L 296 104 L 282 106 Z"/>
+                <path d="M 310 62 L 350 48 L 368 62 L 348 84 L 318 82 Z"/>
+                <path d="M 286 108 L 332 94 L 378 96 L 382 128 L 354 142 L 314 144 L 284 134 Z"/>
+                <!-- Africa & Madagascar -->
+                <path d="M 282 152 L 334 148 L 368 164 L 392 198 L 414 214 L 396 254 L 380 296 L 354 338 L 328 332 L 318 286 L 298 242 L 270 218 L 264 182 Z"/>
+                <path d="M 398 282 L 408 280 L 404 314 L 392 312 Z"/>
+                <!-- Eurasia, Middle East, India & SE Asia -->
+                <path d="M 378 68 L 456 50 L 538 56 L 606 82 L 622 104 L 584 136 L 560 128 L 542 156 L 520 184 L 498 214 L 478 210 L 460 180 L 444 222 L 424 196 L 404 166 L 382 184 L 362 152 Z"/>
+                <!-- Indonesia / Archipelago / New Zealand -->
+                <path d="M 484 236 L 524 240 L 546 252 L 502 254 L 480 244 Z"/>
+                <path d="M 558 346 L 570 338 L 572 356 L 556 362 Z"/>
+                <!-- Australia -->
+                <path d="M 504 274 L 548 268 L 574 294 L 570 328 L 534 342 L 502 322 L 496 294 Z"/>
+              </g>
+
+              <!-- Curved Charcoal Dashed Flight & Dispatch Trajectories -->
+              <g fill="none" stroke="#2B3038" stroke-width="2.1" stroke-dasharray="5.5 5" stroke-linecap="round">
+                <!-- Arc 1: North America Parcel (SW) -> Patagonia / Southern Cone Pin -->
+                <path d="M 96 130 C 34 218 68 358 192 346"/>
+                <!-- Arc 2: Central America Parcel -> Greenland Pin -->
+                <path d="M 184 232 C 214 196 238 148 234 86"/>
+                <!-- Arc 3: Sahara Pin -> Northern Eurasia Parcel -->
+                <path d="M 312 222 C 378 228 424 188 424 128"/>
+                <!-- Arc 4: East Asia Parcel -> Far East Kamchatka Pin -->
+                <path d="M 484 234 C 546 248 614 182 580 108"/>
+                <!-- Arc 5: Southern Africa Parcel -> Australia Pin -->
+                <path d="M 342 320 C 402 352 478 354 528 326"/>
+              </g>
+
+              <!-- 5 Two-Tone Coral-Vermilion Route Pins -->
+              <!-- Pin 1: Greenland (tip at 234, 78) -->
+              <g transform="translate(234 78)">
+                <path d="M 0 0 C -11 -16 -18 -27 -18 -37 C -18 -47 -10 -55 0 -55 L 0 -24 A 7 7 0 0 1 0 -38 Z" fill="#F47458"/>
+                <path d="M 0 0 C 11 -16 18 -27 18 -37 C 18 -47 10 -55 0 -55 L 0 -38 A 7 7 0 0 1 0 -24 Z" fill="#DD5639"/>
+                <circle cx="0" cy="-37" r="7.5" fill="#FFFFFF"/>
+              </g>
+
+              <!-- Pin 2: Sahara / Maghreb (tip at 312, 218) -->
+              <g transform="translate(312 218)">
+                <path d="M 0 0 C -9.5 -14 -16 -24 -16 -33 C -16 -42 -9 -49 0 -49 Z" fill="#F47458"/>
+                <path d="M 0 0 C 9.5 -14 16 -24 16 -33 C 16 -42 9 -49 0 -49 Z" fill="#DD5639"/>
+                <circle cx="0" cy="-33" r="6.8" fill="#FFFFFF"/>
+              </g>
+
+              <!-- Pin 3: Far East / Kamchatka (tip at 580, 102) -->
+              <g transform="translate(580 102)">
+                <path d="M 0 0 C -9 -13.5 -15 -23 -15 -31.5 C -15 -40 -8 -47 0 -47 Z" fill="#F47458"/>
+                <path d="M 0 0 C 9 -13.5 15 -23 15 -31.5 C 15 -40 8 -47 0 -47 Z" fill="#DD5639"/>
+                <circle cx="0" cy="-31.5" r="6.5" fill="#FFFFFF"/>
+              </g>
+
+              <!-- Pin 4: Southern America (tip at 194, 342) -->
+              <g transform="translate(194 342)">
+                <path d="M 0 0 C -9 -13 -15 -22 -15 -30 C -15 -38 -8 -45 0 -45 Z" fill="#F47458"/>
+                <path d="M 0 0 C 9 -13 15 -22 15 -30 C 15 -38 8 -45 0 -45 Z" fill="#DD5639"/>
+                <circle cx="0" cy="-30" r="6.2" fill="#FFFFFF"/>
+              </g>
+
+              <!-- Pin 5: Australia (tip at 528, 322) -->
+              <g transform="translate(528 322)">
+                <path d="M 0 0 C -10.5 -15.5 -17.5 -26 -17.5 -36 C -17.5 -46 -9.5 -53 0 -53 Z" fill="#F47458"/>
+                <path d="M 0 0 C 10.5 -15.5 17.5 -26 17.5 -36 C 17.5 -46 9.5 -53 0 -53 Z" fill="#DD5639"/>
+                <circle cx="0" cy="-36" r="7.2" fill="#FFFFFF"/>
+              </g>
+
+              <!-- 5 Isometric Two-Tone Brown Kraft Parcels -->
+              <!-- Parcel 1: North America (Large) -->
+              <g transform="translate(116 108)">
+                <polygon points="0,-24 30,-14 0,-4 -30,-14" fill="#E4B687"/>
+                <polygon points="10,-21 19,-18 -9,-8 -18,-11" fill="#F3D8B8"/>
+                <polygon points="-30,-14 0,-4 0,28 -30,18" fill="#A57046"/>
+                <polygon points="0,-4 30,-14 30,18 0,28" fill="#D19866"/>
+                <polygon points="7,-6.5 15,-9.2 15,0 7,2.7" fill="#F3D8B8"/>
+                <rect x="6" y="13" width="12" height="4" transform="skewY(-18)" fill="#593F28" opacity="0.65"/>
+              </g>
+
+              <!-- Parcel 2: Central America / Andes (Medium) -->
+              <g transform="translate(182 246) scale(0.76)">
+                <polygon points="0,-24 30,-14 0,-4 -30,-14" fill="#E4B687"/>
+                <polygon points="10,-21 19,-18 -9,-8 -18,-11" fill="#F3D8B8"/>
+                <polygon points="-30,-14 0,-4 0,28 -30,18" fill="#A57046"/>
+                <polygon points="0,-4 30,-14 30,18 0,28" fill="#D19866"/>
+                <polygon points="7,-6.5 15,-9.2 15,0 7,2.7" fill="#F3D8B8"/>
+              </g>
+
+              <!-- Parcel 3: Northern Eurasia (Large) -->
+              <g transform="translate(426 102) scale(0.95)">
+                <polygon points="0,-24 30,-14 0,-4 -30,-14" fill="#E4B687"/>
+                <polygon points="10,-21 19,-18 -9,-8 -18,-11" fill="#F3D8B8"/>
+                <polygon points="-30,-14 0,-4 0,28 -30,18" fill="#A57046"/>
+                <polygon points="0,-4 30,-14 30,18 0,28" fill="#D19866"/>
+                <polygon points="7,-6.5 15,-9.2 15,0 7,2.7" fill="#F3D8B8"/>
+                <rect x="6" y="13" width="12" height="4" transform="skewY(-18)" fill="#593F28" opacity="0.65"/>
+              </g>
+
+              <!-- Parcel 4: East Asia (Small) -->
+              <g transform="translate(476 220) scale(0.72)">
+                <polygon points="0,-24 30,-14 0,-4 -30,-14" fill="#E4B687"/>
+                <polygon points="10,-21 19,-18 -9,-8 -18,-11" fill="#F3D8B8"/>
+                <polygon points="-30,-14 0,-4 0,28 -30,18" fill="#A57046"/>
+                <polygon points="0,-4 30,-14 30,18 0,28" fill="#D19866"/>
+                <polygon points="7,-6.5 15,-9.2 15,0 7,2.7" fill="#F3D8B8"/>
+              </g>
+
+              <!-- Parcel 5: Southern Africa (Large) -->
+              <g transform="translate(336 300) scale(0.9)">
+                <polygon points="0,-24 30,-14 0,-4 -30,-14" fill="#E4B687"/>
+                <polygon points="10,-21 19,-18 -9,-8 -18,-11" fill="#F3D8B8"/>
+                <polygon points="-30,-14 0,-4 0,28 -30,18" fill="#A57046"/>
+                <polygon points="0,-4 30,-14 30,18 0,28" fill="#D19866"/>
+                <polygon points="7,-6.5 15,-9.2 15,0 7,2.7" fill="#F3D8B8"/>
+                <rect x="6" y="13" width="12" height="4" transform="skewY(-18)" fill="#593F28" opacity="0.65"/>
+              </g>
+            </svg>
+          </div>
         </div>
-        <p id="trk-hero-feedback" class="af-mono" aria-live="polite" style="font-size:0.78rem;color:#7CE0FF;min-height:1.2em;"></p>
       </div>
     </section>
 

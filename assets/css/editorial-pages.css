@@ -1498,6 +1498,199 @@ html[data-theme="light"] body.af-editorial-page .af-svc-flight-sec--sand {
 }
 
 /* ==========================================================================
+   Booking Section 1 Hero: Isometric Cobalt Globe, Jet & Ochre Freight Boxes
+   (Pure White Daylight Studio Canvas · Deep Ink #252248 · Pin Crimson #D63331)
+   ========================================================================== */
+.af-bkh-hero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 64%, #F4F7FB 100%);
+  border-bottom: 1px solid rgba(37, 34, 72, 0.16);
+  padding-block: clamp(2.5rem, 4.4vw, 4.1rem) clamp(2.3rem, 3.8vw, 3.4rem);
+  color: #252248;
+}
+
+.af-bkh-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.af-bkh-backdrop svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.af-bkh-hero .af-container {
+  position: relative;
+  z-index: 2;
+}
+
+.af-bkh-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(320px, 0.98fr);
+  gap: clamp(1.6rem, 3.5vw, 3.2rem);
+  align-items: center;
+  margin-bottom: 2.1rem;
+}
+
+.af-bkh-copy {
+  display: grid;
+  gap: 1.05rem;
+}
+
+.af-bkh-hero .af-eyebrow {
+  color: #3D61B5;
+  font-weight: 700;
+}
+
+.af-bkh-hero .af-eyebrow::before {
+  background: #D63331;
+}
+
+.af-bkh-hero .af-h1 {
+  color: #1F2041;
+  margin: 0;
+}
+
+.af-bkh-crimson {
+  color: #D63331;
+}
+
+.af-bkh-lead {
+  margin: 0;
+  max-width: 54ch;
+  color: #414968;
+  font-size: clamp(0.98rem, 1.25vw, 1.12rem);
+  line-height: 1.62;
+}
+
+.af-bkh-dispatch-strip {
+  display: grid;
+  grid-template-columns: 146px minmax(0, 1fr);
+  gap: 0.95rem;
+  align-items: center;
+  max-width: 470px;
+  padding: 0.68rem 0.9rem;
+  background: #FFFFFF;
+  border: 1.5px solid rgba(37, 34, 72, 0.22);
+  border-left: 4px solid #3D61B5;
+  border-radius: 3px;
+}
+
+.af-bkh-dispatch-strip figure {
+  margin: 0;
+  aspect-ratio: 16 / 10;
+  border-radius: 2px;
+  overflow: hidden;
+  border: 1px solid rgba(37, 34, 72, 0.16);
+}
+
+.af-bkh-dispatch-strip img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.af-bkh-dispatch-meta {
+  display: grid;
+  gap: 0.22rem;
+}
+
+.af-bkh-dispatch-meta strong {
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  letter-spacing: 0.08em;
+  color: #D63331;
+}
+
+.af-bkh-dispatch-meta span {
+  font-size: 0.81rem;
+  color: #434B69;
+  line-height: 1.4;
+}
+
+.af-bkh-iso-canvas {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.35rem;
+}
+
+.af-bkh-iso-canvas svg {
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  display: block;
+}
+
+.af-bkh-hero .af-progress-rail {
+  gap: 0.9rem;
+}
+
+.af-bkh-hero .af-progress-node {
+  border: 1.5px solid rgba(37, 34, 72, 0.22);
+  background: #FFFFFF;
+}
+
+.af-bkh-hero .af-progress-node:hover {
+  border-color: #3D61B5;
+}
+
+.af-bkh-hero .af-progress-node__num {
+  background: #EEF2FA;
+  border-color: rgba(37, 34, 72, 0.26);
+  color: #252248;
+}
+
+.af-bkh-hero .af-progress-node.is-active {
+  border-color: #D63331;
+  background: #FFF7F7;
+  box-shadow: inset 0 3px 0 #D63331;
+}
+
+.af-bkh-hero .af-progress-node.is-active .af-progress-node__num {
+  background: #D63331;
+  border-color: #D63331;
+  color: #FFFFFF;
+}
+
+.af-bkh-hero .af-progress-node.is-done {
+  border-color: #156150;
+  background: #EFFAF6;
+  box-shadow: inset 0 3px 0 #156150;
+}
+
+.af-bkh-hero .af-progress-node.is-done .af-progress-node__num {
+  background: #156150;
+  border-color: #156150;
+  color: #FFFFFF;
+}
+
+html[data-theme="light"] body.af-editorial-page .af-bkh-hero {
+  background: linear-gradient(180deg, #FFFFFF 0%, #F7FAFF 68%, #EDF3F9 100%);
+}
+
+@media (max-width: 960px) {
+  .af-bkh-grid {
+    grid-template-columns: 1fr;
+    gap: 1.6rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .af-bkh-dispatch-strip {
+    grid-template-columns: 108px minmax(0, 1fr);
+    gap: 0.72rem;
+  }
+}
+
+/* ==========================================================================
    Booking Sections 2–6: Sky-Blue S-Curve Porcelain Editorial Canvas
    Inspired by cool off-white gallery ground + #6CB2DC S-curve dashed
    trajectory and quad-engine widebody freighter silhouette.
@@ -1691,6 +1884,206 @@ html[data-theme="light"] body.af-editorial-page .af-bk-sec--porcelain {
     padding-left: 0;
     border-left: none;
     border-top: 1px solid rgba(16, 44, 70, 0.14);
+  }
+}
+
+/* ==========================================================================
+   Tracking Section 1 Hero: Clean World Cartography, Coral Route Pins & Kraft Parcels
+   (Pure White Studio #FFFFFF · Pale Continent Map #EAECEF · Coral Pin #DE573A)
+   ========================================================================== */
+.af-trh-hero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 76%, #F4F9FD 100%);
+  border-bottom: 1px solid rgba(16, 44, 70, 0.12);
+  padding-block: clamp(2.4rem, 4.2vw, 3.9rem) clamp(2.2rem, 3.8vw, 3.3rem);
+  color: #16222E;
+}
+
+.af-trh-hero .af-container {
+  position: relative;
+  z-index: 2;
+}
+
+.af-trh-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(320px, 0.98fr);
+  gap: clamp(1.6rem, 3.5vw, 3rem);
+  align-items: center;
+}
+
+.af-trh-copy {
+  display: grid;
+  gap: 1.02rem;
+}
+
+.af-trh-hero .af-eyebrow {
+  color: #DE573A;
+  font-weight: 700;
+}
+
+.af-trh-hero .af-eyebrow::before {
+  background: #2B3038;
+}
+
+.af-trh-hero .af-h1 {
+  color: #14212E;
+  margin: 0;
+}
+
+.af-trh-coral {
+  color: #DE573A;
+}
+
+.af-trh-lead {
+  margin: 0;
+  max-width: 54ch;
+  color: #44505C;
+  font-size: clamp(0.98rem, 1.25vw, 1.12rem);
+  line-height: 1.62;
+}
+
+.af-trh-hero .af-hero__quick-track {
+  max-width: 560px;
+  border: 1.5px solid #2B3038;
+  box-shadow: 0 12px 28px rgba(20, 33, 46, 0.08);
+}
+
+.af-trh-hero #trk-locate-btn {
+  background: #DE573A;
+  border-color: #DE573A;
+  color: #FFFFFF;
+}
+
+.af-trh-hero #trk-locate-btn:hover {
+  background: #14212E;
+  border-color: #14212E;
+  color: #FFFFFF;
+}
+
+.af-trh-samples-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.af-trh-samples-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #3D4854;
+  letter-spacing: 0.06em;
+}
+
+.af-trh-hero .af-mode-pill {
+  background: #F4F6F9;
+  border: 1px solid #C6CFD9;
+  color: #1E2A36;
+}
+
+.af-trh-hero .af-mode-pill:hover {
+  background: #E8EEF5;
+  border-color: #2B3038;
+  color: #14212E;
+}
+
+.af-trh-hero .af-mode-pill.is-active {
+  background: #14212E;
+  border-color: #14212E;
+  color: #FFFFFF;
+  font-weight: 700;
+}
+
+.af-trh-hero #trk-hero-feedback {
+  margin: 0;
+  padding: 0.48rem 0.85rem;
+  background: #0B2034;
+  border-left: 3px solid #DE573A;
+  border-radius: 2px;
+  font-size: 0.76rem;
+  color: #7CE0FF;
+  line-height: 1.45;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 1.2em;
+}
+
+.af-trh-tower-strip {
+  display: grid;
+  grid-template-columns: 144px minmax(0, 1fr);
+  gap: 0.9rem;
+  align-items: center;
+  max-width: 470px;
+  padding: 0.65rem 0.88rem;
+  background: #FFFFFF;
+  border: 1px solid #D3DCE6;
+  border-left: 4px solid #DE573A;
+  border-radius: 3px;
+}
+
+.af-trh-tower-strip figure {
+  margin: 0;
+  aspect-ratio: 16 / 10;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.af-trh-tower-strip img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.af-trh-tower-meta {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.af-trh-tower-meta strong {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  color: #DE573A;
+}
+
+.af-trh-tower-meta span {
+  font-size: 0.8rem;
+  color: #44505C;
+  line-height: 1.4;
+}
+
+.af-trh-map-canvas {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem;
+}
+
+.af-trh-map-canvas svg {
+  width: 100%;
+  max-width: 620px;
+  height: auto;
+  display: block;
+}
+
+html[data-theme="light"] body.af-editorial-page .af-trh-hero {
+  background: linear-gradient(180deg, #FFFFFF 0%, #F7FAFD 78%, #EBF4FC 100%);
+}
+
+@media (max-width: 960px) {
+  .af-trh-grid {
+    grid-template-columns: 1fr;
+    gap: 1.6rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .af-trh-tower-strip {
+    grid-template-columns: 108px minmax(0, 1fr);
+    gap: 0.7rem;
   }
 }
 
@@ -2715,6 +3108,183 @@ html[data-theme="light"] body.af-editorial-page .af-rt-sec--panorama {
   }
   .af-rt-sec--panorama {
     padding-top: 6.5rem;
+  }
+}
+
+/* ==========================================================================
+   About Section 1 Hero: Cerulean Studio Horizon, Earth Globe, Widebody & Forklift
+   (Sky-Blue Studio #6EB4DC · Deep Navy Ink #081C2E · Reflective Floor Plane)
+   ========================================================================== */
+.af-abh-hero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #74B9DF 0%, #68B0D9 46%, #75BCE3 76%, #8AC9EB 100%);
+  border-bottom: 1px solid rgba(8, 28, 46, 0.14);
+  padding-block: clamp(2.5rem, 4.4vw, 4.1rem) clamp(2.2rem, 3.8vw, 3.3rem);
+  color: #081C2E;
+}
+
+.af-abh-horizon-plane {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 46%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(194, 232, 250, 0.24) 45%, rgba(255, 255, 255, 0.10) 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.af-abh-hero .af-container {
+  position: relative;
+  z-index: 2;
+}
+
+.af-abh-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.96fr) minmax(320px, 1.04fr);
+  gap: clamp(1.6rem, 3.4vw, 3rem);
+  align-items: center;
+}
+
+.af-abh-copy {
+  display: grid;
+  gap: 1.05rem;
+}
+
+.af-abh-hero .af-eyebrow {
+  display: inline-flex;
+  width: fit-content;
+  justify-self: start;
+  padding: 0.32rem 0.72rem;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.95);
+  color: #081C2E;
+  font-weight: 700;
+}
+
+.af-abh-hero .af-eyebrow::before {
+  background: #D96B27;
+}
+
+.af-abh-hero .af-h1 {
+  color: #07192B;
+  margin: 0;
+  letter-spacing: -0.015em;
+}
+
+.af-abh-highlight {
+  color: #07192B;
+}
+
+.af-abh-lead {
+  margin: 0;
+  max-width: 52ch;
+  color: #0B2237;
+  font-size: clamp(0.98rem, 1.25vw, 1.12rem);
+  line-height: 1.62;
+  font-weight: 500;
+}
+
+.af-abh-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.af-abh-badges .af-badge {
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(8, 28, 46, 0.18);
+  box-shadow: 0 6px 16px rgba(10, 44, 74, 0.10);
+}
+
+.af-abh-badges .af-badge--info {
+  color: #115388;
+}
+
+.af-abh-badges .af-badge--orange {
+  color: #9E470A;
+}
+
+.af-abh-badges .af-badge--success {
+  color: #156150;
+}
+
+.af-abh-hangar-strip {
+  display: grid;
+  grid-template-columns: 146px minmax(0, 1fr);
+  gap: 0.95rem;
+  align-items: center;
+  max-width: 470px;
+  padding: 0.65rem 0.9rem;
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(8, 28, 46, 0.18);
+  border-left: 4px solid #081C2E;
+  border-radius: 3px;
+  box-shadow: 0 12px 26px rgba(11, 44, 74, 0.12);
+}
+
+.af-abh-hangar-strip figure {
+  margin: 0;
+  aspect-ratio: 16 / 10;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.af-abh-hangar-strip img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.af-abh-hangar-meta {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.af-abh-hangar-meta strong {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  color: #115388;
+}
+
+.af-abh-hangar-meta span {
+  font-size: 0.8rem;
+  color: #364B60;
+  line-height: 1.4;
+}
+
+.af-abh-scene-canvas {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.af-abh-scene-canvas svg {
+  width: 100%;
+  max-width: 590px;
+  height: auto;
+  display: block;
+}
+
+html[data-theme="light"] body.af-editorial-page .af-abh-hero {
+  background: linear-gradient(180deg, #7CC0E6 0%, #6EB5DE 52%, #63ACD6 56%, #7AC0E6 82%, #8FD0F0 100%);
+}
+
+@media (max-width: 960px) {
+  .af-abh-grid {
+    grid-template-columns: 1fr;
+    gap: 1.65rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .af-abh-hangar-strip {
+    grid-template-columns: 108px minmax(0, 1fr);
+    gap: 0.72rem;
   }
 }
 
