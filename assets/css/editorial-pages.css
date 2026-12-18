@@ -2,9 +2,9 @@
    AeroFreight — Aviation Editorial Secondary Pages Design System
    Scoped exclusively to secondary pages (body.af-editorial-page).
    Never affects index.html (body.af-home-editorial).
-   Palette: Aviation Blue #1769AA, Deep Navy #102C46, Sky Blue #8CCFF0,
-   Ice Blue #EAF6FC, White #FFFFFF, Soft Grey #F3F6F8, Charcoal #202B35,
-   Restrained Signal Orange #F28C38 / #A84F0B.
+   Palette: Aviation Blue var(--av-blue), Deep Navy var(--av-navy), Sky Blue var(--av-sky),
+   Ice Blue var(--av-ice), White var(--av-white), Soft Grey var(--av-soft-grey), Charcoal var(--av-charcoal),
+   Restrained Signal Orange var(--av-orange) / #A84F0B.
    ========================================================================== */
 
 body.af-editorial-page {
@@ -21,6 +21,7 @@ body.af-editorial-page {
   --av-sky: #8CCFF0;
   --av-ice: #EAF6FC;
   --av-white: #FFFFFF;
+  --av-surface: #FFFFFF;
   --av-soft-grey: #F3F6F8;
   --av-charcoal: #202B35;
   --av-charcoal-muted: #4C5B69;
@@ -82,7 +83,7 @@ html[data-theme="light"] body.af-editorial-page {
   --shadow-md: 0 14px 34px rgba(16, 44, 70, 0.08);
   --shadow-lg: 0 24px 56px rgba(16, 44, 70, 0.12);
 
-  background: var(--av-white);
+  background: var(--av-surface);
   color: var(--av-charcoal);
 
   --av-soft-grey: #EDF3F8;
@@ -91,48 +92,51 @@ html[data-theme="light"] body.af-editorial-page {
 
 /* Dark Mode: Midnight Aviation Navy (keeps editorial layout, restores dark theme) */
 html[data-theme="dark"] body.af-editorial-page {
+  /* Brand surfaces remapped for dark mode */
   --av-ice: #13283D;
   --av-soft-grey: #0D1C2D;
-  --av-white: #122235;
-  --av-charcoal: #E8F0F8;
-  --av-charcoal-muted: #B4C7DA;
-  --av-navy: #DCEAF6;
-  --av-navy-deep: #08192A;
-  --av-blue: #5FB4E3;
-  --av-blue-deep: #8CCFF0;
+  --av-white: #F0F6FC;
+  --av-surface: #16283B;
+  --av-charcoal: #EDF3F9;
+  --av-charcoal-muted: #B7C9DA;
+  --av-navy: #E6F0F8; /* used widely as heading/text color */
+  --av-navy-deep: #0A1929;
+  --av-blue: #66BCE8;
+  --av-blue-deep: #8DD2F3;
   --av-orange: #F4A35F;
-  --av-orange-ink: #F4A35F;
+  --av-orange-ink: #FFBE86;
 
   --rule-ice: rgba(140, 207, 240, 0.18);
   --rule-navy: rgba(140, 207, 240, 0.16);
-  --rule-navy-strong: rgba(140, 207, 240, 0.30);
+  --rule-navy-strong: rgba(140, 207, 240, 0.32);
   --rule-white: rgba(255, 255, 255, 0.10);
   --rule-white-strong: rgba(255, 255, 255, 0.22);
 
-  --bg-void: #091524;
+  /* Shared tokens */
+  --bg-void: #081321;
   --bg-navy: #0D1D30;
   --bg-atlantic: #13283D;
   --bg-elevated: #13283D;
-  --bg-panel: #122235;
-  --bg-panel-solid: #122235;
-  --bg-surface: #162A40;
-  --bg-glass: rgba(18, 34, 53, 0.94);
-  --bg-input: #0F1F33;
+  --bg-panel: #122437;
+  --bg-panel-solid: #122437;
+  --bg-surface: #17304A;
+  --bg-glass: rgba(16, 31, 48, 0.94);
+  --bg-input: #0F1F32;
 
-  --text-primary: #EAF2FA;
-  --text-secondary: #B7C9DC;
-  --text-muted: #8FA5BC;
+  --text-primary: #EDF4FA;
+  --text-secondary: #C0D2E3;
+  --text-muted: #98AEC3;
   --text-inverse: #081221;
 
-  --accent-primary: #5FB4E3;
-  --accent-primary-hover: #8CCFF0;
+  --accent-primary: #66BCE8;
+  --accent-primary-hover: #8DD2F3;
   --accent-secondary: #8CCFF0;
-  --accent-secondary-soft: rgba(95, 180, 227, 0.14);
+  --accent-secondary-soft: rgba(102, 188, 232, 0.14);
 
   --border-subtle: rgba(140, 207, 240, 0.16);
-  --border-strong: rgba(140, 207, 240, 0.30);
-  --border-accent: rgba(95, 180, 227, 0.45);
-  --signal-orange-glow: rgba(95, 180, 227, 0.18);
+  --border-strong: rgba(140, 207, 240, 0.32);
+  --border-accent: rgba(102, 188, 232, 0.45);
+  --signal-orange-glow: rgba(102, 188, 232, 0.18);
 
   --status-success: #5ED3A8;
   --status-success-bg: rgba(94, 211, 168, 0.12);
@@ -140,24 +144,46 @@ html[data-theme="dark"] body.af-editorial-page {
   --status-warning-bg: rgba(244, 190, 116, 0.14);
   --status-danger: #F28B8B;
   --status-danger-bg: rgba(242, 139, 139, 0.12);
-  --status-info-bg: rgba(95, 180, 227, 0.14);
+  --status-info-bg: rgba(102, 188, 232, 0.14);
 
-  --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.22);
-  --shadow-md: 0 14px 34px rgba(0, 0, 0, 0.30);
-  --shadow-lg: 0 24px 56px rgba(0, 0, 0, 0.38);
+  --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.24);
+  --shadow-md: 0 14px 34px rgba(0, 0, 0, 0.32);
+  --shadow-lg: 0 24px 56px rgba(0, 0, 0, 0.40);
 
-  background: #091524;
-  color: #EAF2FA;
+  background: #081321;
+  color: #EDF4FA;
 }
 
-html[data-theme="light"] body.af-editorial-page .af-header {
-  background: var(--av-ice);
-  border-bottom-color: rgba(23, 105, 170, 0.22);
+/* Dark mode: keep navy-band sections actually dark (av-navy is remapped to light for text) */
+html[data-theme="dark"] body.af-editorial-page .af-ed-band--navy,
+html[data-theme="dark"] body.af-editorial-page .af-ed-hero--radar,
+html[data-theme="dark"] body.af-editorial-page .af-sv-hero,
+html[data-theme="dark"] body.af-editorial-page .af-ab-hero,
+html[data-theme="dark"] body.af-editorial-page .af-ct-hero,
+html[data-theme="dark"] body.af-editorial-page .af-bk-hero,
+html[data-theme="dark"] body.af-editorial-page .af-trk-hero,
+html[data-theme="dark"] body.af-editorial-page .af-rt-hero,
+html[data-theme="dark"] body.af-editorial-page .af-doc-hero,
+html[data-theme="dark"] body.af-editorial-page .af-auth-hero,
+html[data-theme="dark"] body.af-editorial-page .af-footer,
+html[data-theme="dark"] body.af-editorial-page .af-cta-band {
+  --av-navy: #163A5A;
+  --av-navy-deep: #0D2740;
+  --av-white: #EDF4FA;
+  --av-charcoal: #EDF4FA;
+  --av-charcoal-muted: #C6D8E8;
+  --text-primary: #EDF4FA;
+  --text-secondary: #C6D8E8;
+  color: #EDF4FA;
 }
 
-html[data-theme="light"] body.af-editorial-page .af-ed-band--navy,
-html[data-theme="light"] body.af-editorial-page .af-ed-hero--radar {
-  background: linear-gradient(155deg, #174978 0%, #102C46 100%);
+/* Dark mode: hardcoded white backgrounds become dark surfaces */
+html[data-theme="dark"] body.af-editorial-page .af-card,
+html[data-theme="dark"] body.af-editorial-page .af-panel,
+html[data-theme="dark"] body.af-editorial-page .af-input,
+html[data-theme="dark"] body.af-editorial-page .af-select,
+html[data-theme="dark"] body.af-editorial-page .af-textarea {
+  color: var(--text-primary);
 }
 
 /* ==========================================================================
@@ -238,7 +264,7 @@ html[data-theme="light"] body.af-editorial-page .af-ed-hero--radar {
    Editorial Header & Navigation (Matches index.html Daylight Masthead)
    ========================================================================== */
 .af-editorial-page .af-header {
-  background: var(--av-white);
+  background: var(--av-surface);
   border-bottom: 1px solid var(--rule-navy);
   color: var(--av-navy);
   backdrop-filter: none;
@@ -299,7 +325,7 @@ html[data-theme="light"] body.af-editorial-page .af-ed-hero--radar {
 }
 
 .af-editorial-page .af-profile-menu__dropdown {
-  background: var(--av-white);
+  background: var(--av-surface);
   border: 1px solid var(--rule-navy-strong);
   border-radius: 4px;
   box-shadow: 0 18px 36px rgba(16, 44, 70, 0.14);
@@ -317,7 +343,7 @@ html[data-theme="light"] body.af-editorial-page .af-ed-hero--radar {
 }
 
 .af-editorial-page .af-mobile-drawer {
-  background: var(--av-white);
+  background: var(--av-surface);
   color: var(--av-navy);
 }
 
@@ -357,18 +383,18 @@ html[data-theme="light"] body.af-editorial-page .af-ed-hero--radar {
 .af-editorial-page .af-btn--orange {
   background: var(--av-orange);
   border-color: var(--av-orange);
-  color: #102C46;
+  color: var(--av-navy);
 }
 
 .af-editorial-page .af-btn--orange:hover {
   background: #E27A24;
   border-color: #E27A24;
-  color: #0B2034;
+  color: var(--av-navy-deep);
   transform: translateY(-1px);
 }
 
 .af-editorial-page .af-btn--glass {
-  background: var(--av-white);
+  background: var(--av-surface);
   border: 1px solid var(--rule-navy-strong);
   color: var(--av-navy);
   backdrop-filter: none;
@@ -436,7 +462,7 @@ html[data-theme="light"] body.af-editorial-page .af-ed-hero--radar {
 }
 
 .af-editorial-page .af-panel {
-  background: var(--av-white);
+  background: var(--av-surface);
   border: 1px solid var(--rule-navy);
   border-radius: 3px;
   box-shadow: var(--shadow-sm);
@@ -447,7 +473,7 @@ html[data-theme="light"] body.af-editorial-page .af-ed-hero--radar {
 .af-editorial-page .af-mode-pill {
   border-radius: 2px;
   border: 1px solid var(--rule-navy-strong);
-  background: var(--av-white);
+  background: var(--av-surface);
   color: var(--av-navy);
   font-family: var(--font-mono);
   font-weight: 600;
@@ -471,7 +497,7 @@ html[data-theme="light"] body.af-editorial-page .af-ed-hero--radar {
 .af-editorial-page .af-textarea {
   border-radius: 2px;
   border: 1px solid var(--rule-navy-strong);
-  background: var(--av-white);
+  background: var(--av-surface);
   color: var(--av-charcoal);
 }
 
@@ -506,7 +532,7 @@ html[data-theme="light"] body.af-editorial-page .af-ed-hero--radar {
 .af-editorial-page .af-table-wrap {
   border-radius: 3px;
   border: 1px solid var(--rule-navy-strong);
-  background: var(--av-white);
+  background: var(--av-surface);
 }
 
 .af-editorial-page .af-table th {
@@ -531,7 +557,7 @@ html[data-theme="light"] body.af-editorial-page .af-ed-hero--radar {
 /* Accordions */
 .af-editorial-page .af-accordion__item {
   border-radius: 3px;
-  background: var(--av-white);
+  background: var(--av-surface);
   border: 1px solid var(--rule-navy);
 }
 
@@ -553,7 +579,7 @@ html[data-theme="light"] body.af-editorial-page .af-ed-hero--radar {
    Magazine Surface Bands & Asymmetric Framing
    ========================================================================== */
 .af-ed-band--white {
-  background: var(--av-white);
+  background: var(--av-surface);
   border-bottom: 1px solid var(--rule-navy);
 }
 
@@ -634,7 +660,7 @@ html[data-theme="light"] body.af-editorial-page .af-ed-hero--radar {
 .af-editorial-page .af-webgl-overlay-bar .af-badge--info {
   background: rgba(140, 207, 240, 0.16);
   border-color: rgba(140, 207, 240, 0.44);
-  color: #EAF6FC;
+  color: var(--av-ice);
 }
 
 .af-editorial-page .af-ed-band--navy .af-badge--orange,
@@ -684,13 +710,13 @@ html[data-theme="light"] body.af-editorial-page .af-ed-hero--radar {
 .af-editorial-page .af-ed-band--navy .af-mode-pill {
   background: rgba(9, 26, 44, 0.85);
   border-color: rgba(140, 207, 240, 0.28);
-  color: #EAF6FC;
+  color: var(--av-ice);
 }
 
 .af-editorial-page .af-ed-band--navy .af-mode-pill.is-active {
   background: var(--av-orange);
   border-color: var(--av-orange);
-  color: #0B2034;
+  color: var(--av-navy-deep);
 }
 
 /* ==========================================================================
@@ -816,7 +842,7 @@ html[data-theme="light"] body.af-editorial-page .af-ed-hero--radar {
   display: flex;
   align-items: center;
   padding-block: clamp(3.6rem, 6vw, 5.2rem);
-  background: linear-gradient(145deg, #0D263E 0%, #102C46 58%, #15436E 100%);
+  background: linear-gradient(145deg, #0D263E 0%, var(--av-navy) 58%, #15436E 100%);
   color: var(--av-white);
   overflow: hidden;
   border-bottom: 1px solid rgba(140, 207, 240, 0.22);
@@ -846,7 +872,7 @@ html[data-theme="light"] body.af-editorial-page .af-ed-hero--radar {
 }
 
 .af-editorial-page .af-hero__quick-track {
-  background: var(--av-white);
+  background: var(--av-surface);
   border: 1px solid rgba(16, 44, 70, 0.22);
   border-radius: 3px;
   padding: 0.45rem;
@@ -865,19 +891,19 @@ html[data-theme="light"] body.af-editorial-page .af-ed-hero--radar {
 .af-editorial-page .af-ed-hero--radar .af-mode-pill {
   background: rgba(255, 255, 255, 0.12);
   border-color: rgba(140, 207, 240, 0.36);
-  color: #EAF6FC;
+  color: var(--av-ice);
 }
 
 .af-editorial-page .af-ed-hero--radar .af-mode-pill:hover {
   background: rgba(255, 255, 255, 0.22);
   border-color: var(--av-sky);
-  color: #FFFFFF;
+  color: var(--av-white);
 }
 
 .af-editorial-page .af-ed-hero--radar .af-mode-pill.is-active {
   background: var(--av-orange);
   border-color: var(--av-orange);
-  color: #0B2034;
+  color: var(--av-navy-deep);
   font-weight: 700;
 }
 
@@ -940,7 +966,7 @@ html[data-theme="light"] body.af-editorial-page .af-ed-hero--radar {
 .af-editorial-page .af-photo-frame__caption {
   background: rgba(11, 32, 52, 0.9);
   border-color: rgba(140, 207, 240, 0.26);
-  color: #EAF6FC;
+  color: var(--av-ice);
   border-radius: 2px;
 }
 
@@ -1071,19 +1097,19 @@ html[data-theme="light"] body.af-editorial-page .af-ed-hero--radar {
 .af-vector-uld-stage__bar .af-mode-pill {
   background: rgba(255, 255, 255, 0.08);
   border-color: rgba(140, 207, 240, 0.34);
-  color: #EAF6FC;
+  color: var(--av-ice);
 }
 
 .af-vector-uld-stage__bar .af-mode-pill:hover {
   background: rgba(255, 255, 255, 0.18);
   border-color: var(--av-sky);
-  color: #FFFFFF;
+  color: var(--av-white);
 }
 
 .af-vector-uld-stage__bar .af-mode-pill.is-active {
   background: var(--av-orange);
   border-color: var(--av-orange);
-  color: #0B2034;
+  color: var(--av-navy-deep);
   font-weight: 700;
 }
 
@@ -1163,17 +1189,17 @@ html[data-theme="light"] body.af-editorial-page .af-ed-hero--radar {
 .af-svh-hero .af-btn--primary {
   background: #C82822;
   border-color: #C82822;
-  color: #FFFFFF;
+  color: var(--av-white);
 }
 
 .af-svh-hero .af-btn--primary:hover {
   background: #0E2338;
   border-color: #0E2338;
-  color: #FFFFFF;
+  color: var(--av-white);
 }
 
 .af-svh-hero .af-btn--glass {
-  background: #FFFFFF;
+  background: var(--av-surface);
   border: 1px solid rgba(14, 35, 56, 0.28);
   color: #0E2338;
 }
@@ -1181,7 +1207,7 @@ html[data-theme="light"] body.af-editorial-page .af-ed-hero--radar {
 .af-svh-hero .af-btn--glass:hover {
   background: #C82822;
   border-color: #C82822;
-  color: #FFFFFF;
+  color: var(--av-white);
 }
 
 .af-svh-ramp-strip {
@@ -1289,7 +1315,7 @@ html[data-theme="light"] body.af-editorial-page .af-ed-hero--radar {
 }
 
 .af-svc-flight-sec--white {
-  background: #FFFFFF;
+  background: var(--av-surface);
   color: var(--av-charcoal);
 }
 
@@ -1335,7 +1361,7 @@ html[data-theme="light"] body.af-editorial-page .af-svc-flight-sec--sand {
 }
 
 .af-svc-flight-sec .af-h2 {
-  color: #102C46;
+  color: var(--av-navy);
 }
 
 .af-svc-flight-sec .af-lead {
@@ -1345,7 +1371,7 @@ html[data-theme="light"] body.af-editorial-page .af-svc-flight-sec--sand {
 .af-svc-flight-sec .af-btn--copper {
   background: #C2380B;
   border-color: #C2380B;
-  color: #FFFFFF;
+  color: var(--av-white);
 }
 
 .af-svc-flight-sec .af-btn--copper:hover {
@@ -1358,7 +1384,7 @@ html[data-theme="light"] body.af-editorial-page .af-svc-flight-sec--sand {
 .af-svc-flight-sec .af-btn--cobalt {
   background: #0A62B0;
   border-color: #0A62B0;
-  color: #FFFFFF;
+  color: var(--av-white);
 }
 
 .af-svc-flight-sec .af-btn--cobalt:hover {
@@ -1392,21 +1418,21 @@ html[data-theme="light"] body.af-editorial-page .af-svc-flight-sec--sand {
   font-size: 0.68rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #4C5B69;
+  color: var(--av-charcoal-muted);
 }
 
 .af-svc-open-cell strong {
   font-family: var(--font-mono);
   font-size: clamp(0.9rem, 0.84rem + 0.22vw, 1.04rem);
   font-weight: 700;
-  color: #102C46;
+  color: var(--av-navy);
 }
 
 /* Framed Photographic Plates with Route Plate Accent */
 .af-svc-plate {
   border-radius: 2px;
   border: 1px solid rgba(16, 44, 70, 0.26);
-  background: #FFFFFF;
+  background: var(--av-surface);
   padding: 0.55rem;
   box-shadow: 0 22px 44px rgba(16, 44, 70, 0.10);
 }
@@ -1427,7 +1453,7 @@ html[data-theme="light"] body.af-editorial-page .af-svc-flight-sec--sand {
   font-size: 0.68rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #102C46;
+  color: var(--av-navy);
 }
 
 .af-svc-plate-meta .is-blue { color: #0A62B0; font-weight: 700; }
@@ -1504,7 +1530,7 @@ html[data-theme="light"] body.af-editorial-page .af-svc-flight-sec--sand {
 .af-svc-runway-node__desc {
   font-weight: 600;
   font-size: 0.94rem;
-  color: #102C46;
+  color: var(--av-navy);
 }
 
 /* Section 5: Specialized Regulatory Corridor Dossier */
@@ -1519,25 +1545,25 @@ html[data-theme="light"] body.af-editorial-page .af-svc-flight-sec--sand {
 
 .af-svc-flight-sec #special-cargo-tabs .af-mode-pill {
   border-color: rgba(16, 44, 70, 0.28);
-  color: #102C46;
-  background: #FFFFFF;
+  color: var(--av-navy);
+  background: var(--av-surface);
 }
 
 .af-svc-flight-sec #special-cargo-tabs .af-mode-pill:hover {
   border-color: #0A62B0;
   color: #0A62B0;
-  background: #EAF6FC;
+  background: var(--av-ice);
 }
 
 .af-svc-flight-sec #special-cargo-tabs .af-mode-pill.is-active {
   background: #0A62B0;
   border-color: #0A62B0;
-  color: #FFFFFF;
+  color: var(--av-white);
 }
 
 /* Section 6: Architectural Dispatch Bar */
 .af-svc-launch-bar {
-  background: #FFFFFF;
+  background: var(--av-surface);
   border: 1px solid rgba(16, 44, 70, 0.24);
   border-top: 4px solid #C2380B;
   padding: clamp(1.25rem, 4vw, 3rem);
@@ -1564,7 +1590,7 @@ html[data-theme="light"] body.af-editorial-page .af-svc-flight-sec--sand {
 .af-bkh-hero {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 64%, #F4F7FB 100%);
+  background: linear-gradient(180deg, var(--av-white) 0%, var(--av-white) 64%, #F4F7FB 100%);
   border-bottom: 1px solid rgba(37, 34, 72, 0.16);
   padding-block: clamp(2.5rem, 4.4vw, 4.1rem) clamp(2.3rem, 3.8vw, 3.4rem);
   color: #252248;
@@ -1635,7 +1661,7 @@ html[data-theme="light"] body.af-editorial-page .af-svc-flight-sec--sand {
   align-items: center;
   max-width: 470px;
   padding: 0.68rem 0.9rem;
-  background: #FFFFFF;
+  background: var(--av-surface);
   border: 1.5px solid rgba(37, 34, 72, 0.22);
   border-left: 4px solid #3D61B5;
   border-radius: 3px;
@@ -1695,7 +1721,7 @@ html[data-theme="light"] body.af-editorial-page .af-svc-flight-sec--sand {
 
 .af-bkh-hero .af-progress-node {
   border: 1.5px solid rgba(37, 34, 72, 0.22);
-  background: #FFFFFF;
+  background: var(--av-surface);
 }
 
 .af-bkh-hero .af-progress-node:hover {
@@ -1717,7 +1743,7 @@ html[data-theme="light"] body.af-editorial-page .af-svc-flight-sec--sand {
 .af-bkh-hero .af-progress-node.is-active .af-progress-node__num {
   background: #D63331;
   border-color: #D63331;
-  color: #FFFFFF;
+  color: var(--av-white);
 }
 
 .af-bkh-hero .af-progress-node.is-done {
@@ -1729,11 +1755,11 @@ html[data-theme="light"] body.af-editorial-page .af-svc-flight-sec--sand {
 .af-bkh-hero .af-progress-node.is-done .af-progress-node__num {
   background: #156150;
   border-color: #156150;
-  color: #FFFFFF;
+  color: var(--av-white);
 }
 
 html[data-theme="light"] body.af-editorial-page .af-bkh-hero {
-  background: linear-gradient(180deg, #FFFFFF 0%, #F7FAFF 68%, #EDF3F9 100%);
+  background: linear-gradient(180deg, var(--av-white) 0%, #F7FAFF 68%, #EDF3F9 100%);
 }
 
 @media (max-width: 960px) {
@@ -1767,7 +1793,7 @@ html[data-theme="light"] body.af-editorial-page .af-bkh-hero {
 }
 
 .af-bk-sec--white {
-  background: #FFFFFF;
+  background: var(--av-surface);
   color: var(--av-charcoal);
 }
 
@@ -1800,7 +1826,7 @@ html[data-theme="light"] body.af-editorial-page .af-bk-sec--porcelain {
 }
 
 .af-bk-sec .af-eyebrow {
-  color: #1769AA;
+  color: var(--av-blue);
 }
 
 .af-bk-sec .af-eyebrow::before {
@@ -1808,7 +1834,7 @@ html[data-theme="light"] body.af-editorial-page .af-bk-sec--porcelain {
 }
 
 .af-bk-sec .af-h2 {
-  color: #102C46;
+  color: var(--av-navy);
 }
 
 /* Open Editorial Sheets (Minimal Borders, No Heavy SaaS Box Shadows) */
@@ -1819,7 +1845,7 @@ html[data-theme="light"] body.af-editorial-page .af-bk-sec--porcelain {
 }
 
 .af-bk-ledger-sheet {
-  border-top: 2px solid #102C46;
+  border-top: 2px solid var(--av-navy);
   border-bottom: 1px solid rgba(16, 44, 70, 0.16);
   padding-block: clamp(1.35rem, 2.8vw, 2.15rem);
   display: grid;
@@ -1849,13 +1875,13 @@ html[data-theme="light"] body.af-editorial-page .af-bk-sec--porcelain {
   font-size: 0.67rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #4C5B69;
+  color: var(--av-charcoal-muted);
 }
 
 .af-bk-stat-item strong {
   font-family: var(--font-mono);
   font-size: clamp(0.95rem, 0.88rem + 0.25vw, 1.12rem);
-  color: #102C46;
+  color: var(--av-navy);
 }
 
 .af-bk-vol-strip {
@@ -1868,29 +1894,29 @@ html[data-theme="light"] body.af-editorial-page .af-bk-sec--porcelain {
   background: #EDF5FB;
   border-left: 4px solid #4A98C8;
   border-radius: 2px;
-  color: #102C46;
+  color: var(--av-navy);
 }
 
 .af-bk-sec .af-mode-pill {
-  background: #FFFFFF;
+  background: var(--av-surface);
   border-color: rgba(74, 152, 200, 0.42);
-  color: #102C46;
+  color: var(--av-navy);
 }
 
 .af-bk-sec .af-mode-pill:hover {
-  border-color: #1769AA;
-  background: #EAF6FC;
-  color: #1769AA;
+  border-color: var(--av-blue);
+  background: var(--av-ice);
+  color: var(--av-blue);
 }
 
 .af-bk-sec .af-mode-pill.is-active {
-  background: #1769AA;
-  border-color: #1769AA;
-  color: #FFFFFF;
+  background: var(--av-blue);
+  border-color: var(--av-blue);
+  color: var(--av-white);
 }
 
 .af-bk-sec .af-choice-card {
-  background: #FFFFFF;
+  background: var(--av-surface);
   border: 1px solid rgba(16, 44, 70, 0.18);
   border-top: 3px solid #D8E6F2;
   box-shadow: none;
@@ -1902,8 +1928,8 @@ html[data-theme="light"] body.af-editorial-page .af-bk-sec--porcelain {
 }
 
 .af-bk-sec .af-choice-card.is-selected {
-  border-color: #1769AA;
-  border-top: 3px solid #1769AA;
+  border-color: var(--av-blue);
+  border-top: 3px solid var(--av-blue);
   background: #F4FAFF;
   box-shadow: 0 12px 26px rgba(23, 105, 170, 0.08);
 }
@@ -1914,9 +1940,9 @@ html[data-theme="light"] body.af-editorial-page .af-bk-sec--porcelain {
 }
 
 .af-bk-review-sheet {
-  background: #FFFFFF;
+  background: var(--av-surface);
   border: 1px solid rgba(16, 44, 70, 0.2);
-  border-top: 4px solid #1769AA;
+  border-top: 4px solid var(--av-blue);
   padding: clamp(1.25rem, 3vw, 2.1rem);
   border-radius: 2px;
   display: grid;
@@ -1924,7 +1950,7 @@ html[data-theme="light"] body.af-editorial-page .af-bk-sec--porcelain {
 }
 
 .af-bk-confirm-sheet {
-  background: #FFFFFF;
+  background: var(--av-surface);
   border: 1px solid rgba(16, 44, 70, 0.18);
   border-left: 4px solid #5FA8D3;
   padding: clamp(1.25rem, 3vw, 2.1rem);
@@ -1949,12 +1975,12 @@ html[data-theme="light"] body.af-editorial-page .af-bk-sec--porcelain {
 
 /* ==========================================================================
    Tracking Section 1 Hero: Clean World Cartography, Coral Route Pins & Kraft Parcels
-   (Pure White Studio #FFFFFF · Pale Continent Map #EAECEF · Coral Pin #DE573A)
+   (Pure White Studio var(--av-white) · Pale Continent Map #EAECEF · Coral Pin #DE573A)
    ========================================================================== */
 .af-trh-hero {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 76%, #F4F9FD 100%);
+  background: linear-gradient(180deg, var(--av-white) 0%, var(--av-white) 76%, #F4F9FD 100%);
   border-bottom: 1px solid rgba(16, 44, 70, 0.12);
   padding-block: clamp(2.4rem, 4.2vw, 3.9rem) clamp(2.2rem, 3.8vw, 3.3rem);
   color: #16222E;
@@ -2012,13 +2038,13 @@ html[data-theme="light"] body.af-editorial-page .af-bk-sec--porcelain {
 .af-trh-hero #trk-locate-btn {
   background: #DE573A;
   border-color: #DE573A;
-  color: #FFFFFF;
+  color: var(--av-white);
 }
 
 .af-trh-hero #trk-locate-btn:hover {
   background: #14212E;
   border-color: #14212E;
-  color: #FFFFFF;
+  color: var(--av-white);
 }
 
 .af-trh-samples-row {
@@ -2051,14 +2077,14 @@ html[data-theme="light"] body.af-editorial-page .af-bk-sec--porcelain {
 .af-trh-hero .af-mode-pill.is-active {
   background: #14212E;
   border-color: #14212E;
-  color: #FFFFFF;
+  color: var(--av-white);
   font-weight: 700;
 }
 
 .af-trh-hero #trk-hero-feedback {
   margin: 0;
   padding: 0.48rem 0.85rem;
-  background: #0B2034;
+  background: var(--av-navy-deep);
   border-left: 3px solid #DE573A;
   border-radius: 2px;
   font-size: 0.76rem;
@@ -2076,7 +2102,7 @@ html[data-theme="light"] body.af-editorial-page .af-bk-sec--porcelain {
   align-items: center;
   max-width: 470px;
   padding: 0.65rem 0.88rem;
-  background: #FFFFFF;
+  background: var(--av-surface);
   border: 1px solid #D3DCE6;
   border-left: 4px solid #DE573A;
   border-radius: 3px;
@@ -2130,7 +2156,7 @@ html[data-theme="light"] body.af-editorial-page .af-bk-sec--porcelain {
 }
 
 html[data-theme="light"] body.af-editorial-page .af-trh-hero {
-  background: linear-gradient(180deg, #FFFFFF 0%, #F7FAFD 78%, #EBF4FC 100%);
+  background: linear-gradient(180deg, var(--av-white) 0%, #F7FAFD 78%, #EBF4FC 100%);
 }
 
 @media (max-width: 960px) {
@@ -2160,17 +2186,17 @@ html[data-theme="light"] body.af-editorial-page .af-trh-hero {
 
 .af-trk-sec--sky {
   background: linear-gradient(180deg, #9DD3F6 0%, #BCE2FA 58%, #E1F2FD 100%);
-  color: #102C46;
+  color: var(--av-navy);
 }
 
 .af-trk-sec--white {
-  background: #FFFFFF;
-  color: #102C46;
+  background: var(--av-surface);
+  color: var(--av-navy);
 }
 
 .af-trk-sec--mist {
   background: #F4FAFE;
-  color: #102C46;
+  color: var(--av-navy);
 }
 
 html[data-theme="light"] body.af-editorial-page .af-trk-sec--sky {
@@ -2236,7 +2262,7 @@ html[data-theme="light"] body.af-editorial-page .af-trk-sec--sky {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   background: rgba(255, 255, 255, 0.96);
   border: 1px solid rgba(16, 44, 70, 0.16);
-  border-top: 3px solid #1769AA;
+  border-top: 3px solid var(--av-blue);
   border-radius: 3px;
   box-shadow: 0 20px 44px rgba(16, 44, 70, 0.10);
 }
@@ -2286,7 +2312,7 @@ html[data-theme="light"] body.af-editorial-page .af-trk-sec--sky {
 }
 
 .af-trk-horizon-bay {
-  background: #FFFFFF;
+  background: var(--av-surface);
   border: 1px solid rgba(23, 105, 170, 0.2);
   border-top: 3px solid #5FA8D3;
   border-radius: 3px;
@@ -2298,7 +2324,7 @@ html[data-theme="light"] body.af-editorial-page .af-trk-sec--sky {
 }
 
 .af-trk-horizon-bay:nth-child(2) {
-  border-top-color: #1769AA;
+  border-top-color: var(--av-blue);
 }
 
 .af-trk-horizon-bay:nth-child(3) {
@@ -2336,12 +2362,12 @@ html[data-theme="light"] body.af-editorial-page .af-trk-sec--sky {
 
 /* ==========================================================================
    Contact Section 1 Hero: Porcelain Studio, Relief Globe, Kraft Cubes & Jet
-   (Studio White-Silver #FFFFFF -> #E6E9EE · Signal Orange #D94B0A · Ink #191D23)
+   (Studio White-Silver var(--av-white) -> #E6E9EE · Signal Orange #D94B0A · Ink #191D23)
    ========================================================================== */
 .af-cnh-hero {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 58%, #EEF0F3 84%, #E4E8ED 100%);
+  background: linear-gradient(180deg, var(--av-white) 0%, var(--av-white) 58%, #EEF0F3 84%, #E4E8ED 100%);
   border-bottom: 1px solid rgba(25, 29, 35, 0.12);
   padding-block: clamp(2.4rem, 4.2vw, 3.9rem) clamp(2.2rem, 3.8vw, 3.2rem);
   color: #191D23;
@@ -2464,7 +2490,7 @@ html[data-theme="light"] body.af-editorial-page .af-trk-sec--sky {
 }
 
 html[data-theme="light"] body.af-editorial-page .af-cnh-hero {
-  background: linear-gradient(180deg, #FFFFFF 0%, #F7F9FB 58%, #EBF0F5 84%, #DFE7EE 100%);
+  background: linear-gradient(180deg, var(--av-white) 0%, #F7F9FB 58%, #EBF0F5 84%, #DFE7EE 100%);
 }
 
 @media (max-width: 960px) {
@@ -2502,7 +2528,7 @@ html[data-theme="light"] body.af-editorial-page .af-cnh-hero {
 }
 
 .af-cnt-sec--white {
-  background: #FFFFFF;
+  background: var(--av-surface);
   color: #0D263E;
 }
 
@@ -2563,14 +2589,14 @@ html[data-theme="light"] body.af-editorial-page .af-cnt-sec--world-end {
 }
 
 .af-cnt-sec .af-btn--glass {
-  background: #FFFFFF;
+  background: var(--av-surface);
   color: #0D263E;
   border: 1px solid rgba(16, 44, 70, 0.28);
 }
 
 .af-cnt-sec .af-btn--glass:hover {
-  background: #EAF6FC;
-  border-color: #1769AA;
+  background: var(--av-ice);
+  border-color: var(--av-blue);
   color: #0B4B80;
 }
 
@@ -2628,9 +2654,9 @@ html[data-theme="light"] body.af-editorial-page .af-cnt-sec--world-end {
 
 /* Section 3: Enquiry Sheet + SLA Dossier */
 .af-cnt-form-sheet {
-  background: #FFFFFF;
+  background: var(--av-surface);
   border: 1px solid rgba(16, 44, 70, 0.18);
-  border-left: 4px solid #1769AA;
+  border-left: 4px solid var(--av-blue);
   border-radius: 3px;
   padding: clamp(1.35rem, 3vw, 2rem);
   display: grid;
@@ -2655,7 +2681,7 @@ html[data-theme="light"] body.af-editorial-page .af-cnt-sec--world-end {
 
 .af-cnt-sla-panel .af-telemetry-stat,
 .af-cnt-clock-board .af-telemetry-stat {
-  background: #FFFFFF;
+  background: var(--av-surface);
   border: 1px solid rgba(16, 44, 70, 0.14);
   border-top: 2px solid #5FA8D3;
 }
@@ -2700,7 +2726,7 @@ html[data-theme="light"] body.af-editorial-page .af-cnt-sec--world-end {
 
 /* Section 5: Location Frame & Live Clocks */
 .af-cnt-map-frame {
-  background: #FFFFFF;
+  background: var(--av-surface);
   border: 1px solid rgba(16, 44, 70, 0.18);
   border-top: 3px solid #0E4B78;
   border-radius: 3px;
@@ -2804,7 +2830,7 @@ html[data-theme="light"] body.af-editorial-page .af-cnt-sec--world-end {
   font-weight: 800;
   line-height: 0.9;
   letter-spacing: 0.02em;
-  color: #FFFFFF;
+  color: var(--av-white);
   text-transform: uppercase;
   text-shadow: 0 2px 10px rgba(8, 30, 62, 0.18);
   margin: 0;
@@ -2854,7 +2880,7 @@ html[data-theme="light"] body.af-editorial-page .af-cnt-sec--world-end {
 }
 
 .af-fp-callout {
-  border-top: 2px solid #FFFFFF;
+  border-top: 2px solid var(--av-white);
   border-bottom: 1px solid rgba(255, 255, 255, 0.55);
   padding: 0.9rem 0 1rem;
   display: grid;
@@ -2866,7 +2892,7 @@ html[data-theme="light"] body.af-editorial-page .af-cnt-sec--world-end {
   font-size: clamp(1.2rem, 1.02rem + 0.8vw, 1.75rem);
   font-weight: 700;
   line-height: 1.05;
-  color: #FFFFFF;
+  color: var(--av-white);
   text-shadow: 0 1px 6px rgba(8, 30, 62, 0.24);
   margin: 0;
 }
@@ -2891,7 +2917,7 @@ html[data-theme="light"] body.af-editorial-page .af-cnt-sec--world-end {
 
 .af-form-poster .af-fp-code,
 .af-form-poster .af-fp-callout-title {
-  color: #FFFFFF !important;
+  color: var(--av-white) !important;
 }
 
 .af-form-poster p:not(.af-fp-code),
@@ -2936,7 +2962,7 @@ html[data-theme="light"] body.af-editorial-page .af-cnt-sec--world-end {
 .af-form-poster .af-input:focus,
 .af-form-poster .af-select:focus,
 .af-form-poster .af-textarea:focus {
-  background: #FFFFFF;
+  background: var(--av-surface);
   border-bottom-color: #C2380B;
   box-shadow: 0 0 0 3px rgba(8, 30, 62, 0.16);
 }
@@ -3009,14 +3035,14 @@ html[data-theme="light"] body.af-editorial-page .af-cnt-sec--world-end {
 .af-form-poster .af-mode-pill.is-active {
   background: #081E3E;
   border-color: #081E3E;
-  color: #FFFFFF;
+  color: var(--av-white);
 }
 
 .af-form-poster .af-btn--primary,
 .af-form-poster .af-btn--copper {
   background: #081E3E;
   border-color: #081E3E;
-  color: #FFFFFF;
+  color: var(--av-white);
   border-radius: 2px;
 }
 
@@ -3024,21 +3050,21 @@ html[data-theme="light"] body.af-editorial-page .af-cnt-sec--world-end {
 .af-form-poster .af-btn--copper:hover {
   background: #C2380B;
   border-color: #C2380B;
-  color: #FFFFFF;
+  color: var(--av-white);
 }
 
 .af-form-poster .af-btn--glass,
 .af-form-poster .af-btn--outline {
   background: rgba(8, 30, 62, 0.38);
   border: 1px solid rgba(255, 255, 255, 0.85);
-  color: #FFFFFF;
+  color: var(--av-white);
   border-radius: 2px;
 }
 
 .af-form-poster .af-btn--glass:hover,
 .af-form-poster .af-btn--outline:hover {
-  background: #FFFFFF;
-  border-color: #FFFFFF;
+  background: var(--av-surface);
+  border-color: var(--av-white);
   color: #081E3E;
 }
 
@@ -3101,7 +3127,7 @@ html[data-theme="light"] body.af-editorial-page .af-cnt-sec--world-end {
   background: #F4FAFE;
   color: #081E3E;
   border: 1px solid rgba(8, 30, 62, 0.2);
-  border-bottom: 2px solid #1769AA;
+  border-bottom: 2px solid var(--av-blue);
   border-radius: 2px;
 }
 
@@ -3160,12 +3186,12 @@ html[data-theme="light"] body.af-editorial-page .af-cnt-sec--world-end {
 
 /* ==========================================================================
    Rates Section 1 Hero: Terminal Skyline, Royal-Blue Airlift & Tariff Pods
-   (Pure Studio White #FFFFFF · Electric Blue #276BF0 · Deep Navy #183566)
+   (Pure Studio White var(--av-white) · Electric Blue #276BF0 · Deep Navy #183566)
    ========================================================================== */
 .af-rth-hero {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 76%, #F5F9FF 100%);
+  background: linear-gradient(180deg, var(--av-white) 0%, var(--av-white) 76%, #F5F9FF 100%);
   border-bottom: 1px solid rgba(24, 53, 102, 0.12);
   padding-block: clamp(2.4rem, 4.2vw, 3.9rem) clamp(2.2rem, 3.8vw, 3.3rem);
   color: #183566;
@@ -3230,13 +3256,13 @@ html[data-theme="light"] body.af-editorial-page .af-cnt-sec--world-end {
 .af-rth-hero .af-btn--primary {
   background: #276BF0;
   border-color: #276BF0;
-  color: #FFFFFF;
+  color: var(--av-white);
 }
 
 .af-rth-hero .af-btn--primary:hover {
   background: #183566;
   border-color: #183566;
-  color: #FFFFFF;
+  color: var(--av-white);
 }
 
 .af-rth-hold-strip {
@@ -3246,7 +3272,7 @@ html[data-theme="light"] body.af-editorial-page .af-cnt-sec--world-end {
   align-items: center;
   max-width: 470px;
   padding: 0.65rem 0.88rem;
-  background: #FFFFFF;
+  background: var(--av-surface);
   border: 1px solid #D5DFED;
   border-left: 4px solid #276BF0;
   border-radius: 3px;
@@ -3300,7 +3326,7 @@ html[data-theme="light"] body.af-editorial-page .af-cnt-sec--world-end {
 }
 
 html[data-theme="light"] body.af-editorial-page .af-rth-hero {
-  background: linear-gradient(180deg, #FFFFFF 0%, #F7FAFF 78%, #EBF3FF 100%);
+  background: linear-gradient(180deg, var(--av-white) 0%, #F7FAFF 78%, #EBF3FF 100%);
 }
 
 @media (max-width: 960px) {
@@ -3333,7 +3359,7 @@ html[data-theme="light"] body.af-editorial-page .af-rth-hero {
 }
 
 .af-rt-sec--cloud {
-  background: #FFFFFF;
+  background: var(--av-surface);
   color: #0B2142;
 }
 
@@ -3398,7 +3424,7 @@ html[data-theme="light"] body.af-editorial-page .af-rt-sec--panorama {
 
 .af-rt-sec .af-table-wrap .af-btn--glass,
 .af-rt-cta-dock .af-btn--glass {
-  background: #FFFFFF;
+  background: var(--av-surface);
   color: #0B2142;
   border: 1px solid rgba(11, 33, 66, 0.28);
 }
@@ -3406,7 +3432,7 @@ html[data-theme="light"] body.af-editorial-page .af-rt-sec--panorama {
 .af-rt-sec .af-table-wrap .af-btn--glass:hover,
 .af-rt-cta-dock .af-btn--glass:hover {
   background: #E9F2FE;
-  border-color: #1769AA;
+  border-color: var(--av-blue);
   color: #084382;
 }
 
@@ -3420,7 +3446,7 @@ html[data-theme="light"] body.af-editorial-page .af-rt-sec--panorama {
 }
 
 .af-rt-sec--cloud .af-table-wrap {
-  border-top-color: #1769AA;
+  border-top-color: var(--av-blue);
 }
 
 .af-rt-sec .af-table th {
@@ -3455,7 +3481,7 @@ html[data-theme="light"] body.af-editorial-page .af-rt-sec--panorama {
 .af-rt-slider-panel {
   background: rgba(255, 255, 255, 0.97);
   border: 1px solid rgba(91, 151, 232, 0.30);
-  border-top: 3px solid #1769AA;
+  border-top: 3px solid var(--av-blue);
   border-radius: 3px;
   padding: 1.3rem 1.35rem;
   display: grid;
@@ -3473,7 +3499,7 @@ html[data-theme="light"] body.af-editorial-page .af-rt-sec--panorama {
 }
 
 #vol-demo-slider {
-  accent-color: #1769AA;
+  accent-color: var(--av-blue);
   cursor: pointer;
 }
 
@@ -3600,7 +3626,7 @@ html[data-theme="light"] body.af-editorial-page .af-rt-sec--panorama {
 }
 
 .af-abh-badges .af-badge--info {
-  color: #115388;
+  color: var(--av-blue-deep);
 }
 
 .af-abh-badges .af-badge--orange {
@@ -3648,7 +3674,7 @@ html[data-theme="light"] body.af-editorial-page .af-rt-sec--panorama {
   font-family: var(--font-mono);
   font-size: 0.68rem;
   letter-spacing: 0.08em;
-  color: #115388;
+  color: var(--av-blue-deep);
 }
 
 .af-abh-hangar-meta span {
@@ -3705,7 +3731,7 @@ html[data-theme="light"] body.af-editorial-page .af-abh-hero {
 }
 
 .af-ab-sec--cloud {
-  background: #FFFFFF;
+  background: var(--av-surface);
   color: #0D2239;
 }
 
@@ -3764,7 +3790,7 @@ html[data-theme="light"] body.af-editorial-page .af-ab-sec--panorama {
 }
 
 .af-ab-sec .af-btn--glass {
-  background: #FFFFFF;
+  background: var(--av-surface);
   color: #0B1F36;
   border: 1px solid rgba(11, 31, 54, 0.28);
 }
@@ -3812,19 +3838,19 @@ html[data-theme="light"] body.af-editorial-page .af-ab-sec--panorama {
 
 /* Section 3 Origami-White WebGL Deck + Crisp Step Selector */
 .af-ab-sec .af-webgl-overlay-bar .af-mono {
-  color: #EAF6FC;
+  color: var(--av-ice);
 }
 
 .af-ab-sec .af-webgl-overlay-bar .af-mode-pill {
   background: rgba(9, 26, 44, 0.85);
   border-color: rgba(140, 207, 240, 0.28);
-  color: #EAF6FC;
+  color: var(--av-ice);
 }
 
 .af-ab-sec .af-webgl-overlay-bar .af-mode-pill.is-active {
   background: #D61A1A;
   border-color: #D61A1A;
-  color: #FFFFFF;
+  color: var(--av-white);
 }
 
 .af-ab-fleet-list {
@@ -3833,7 +3859,7 @@ html[data-theme="light"] body.af-editorial-page .af-ab-sec--panorama {
 }
 
 .af-ab-fleet-list .af-step-card {
-  background: #FFFFFF;
+  background: var(--av-surface);
   border: 1px solid rgba(11, 31, 54, 0.16);
   border-radius: 3px;
   color: #0B1F36;
@@ -3886,7 +3912,7 @@ html[data-theme="light"] body.af-editorial-page .af-ab-sec--panorama {
 }
 
 .af-ab-audit-dossier .af-telemetry-stat {
-  background: #FFFFFF;
+  background: var(--av-surface);
   border: 1px solid rgba(11, 31, 54, 0.14);
   border-top: 2px solid #D61A1A;
 }
@@ -3945,12 +3971,12 @@ html[data-theme="light"] body.af-editorial-page .af-ab-sec--panorama {
 
 /* ==========================================================================
    Docs Section 1 Hero: T-Tail Heavy Freighter & Corrugated Container Rigging
-   (Crisp White Technical Studio #FFFFFF · Ink #1C2127 · Olive Khaki #6E6623)
+   (Crisp White Technical Studio var(--av-white) · Ink #1C2127 · Olive Khaki #6E6623)
    ========================================================================== */
 .af-dch-hero {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 76%, #F1F3F5 100%);
+  background: linear-gradient(180deg, var(--av-white) 0%, var(--av-white) 76%, #F1F3F5 100%);
   border-bottom: 1px solid rgba(28, 33, 39, 0.12);
   padding-block: clamp(2.4rem, 4.2vw, 3.9rem) clamp(2.2rem, 3.8vw, 3.3rem);
   color: #1C2127;
@@ -4009,19 +4035,19 @@ html[data-theme="light"] body.af-editorial-page .af-ab-sec--panorama {
 .af-dch-hero .af-badge--info {
   background: #EFF5FB;
   border: 1px solid rgba(17, 83, 136, 0.25);
-  color: #115388;
+  color: var(--av-blue-deep);
 }
 
 .af-dch-hero .af-btn--primary {
   background: #1C2127;
   border-color: #1C2127;
-  color: #FFFFFF;
+  color: var(--av-white);
 }
 
 .af-dch-hero .af-btn--primary:hover {
   background: #6B6321;
   border-color: #6B6321;
-  color: #FFFFFF;
+  color: var(--av-white);
 }
 
 .af-dch-desk-strip {
@@ -4031,7 +4057,7 @@ html[data-theme="light"] body.af-editorial-page .af-ab-sec--panorama {
   align-items: center;
   max-width: 470px;
   padding: 0.65rem 0.88rem;
-  background: #FFFFFF;
+  background: var(--av-surface);
   border: 1px solid #D4DAE1;
   border-left: 4px solid #6B6321;
   border-radius: 3px;
@@ -4085,7 +4111,7 @@ html[data-theme="light"] body.af-editorial-page .af-ab-sec--panorama {
 }
 
 html[data-theme="light"] body.af-editorial-page .af-dch-hero {
-  background: linear-gradient(180deg, #FFFFFF 0%, #F7F9FB 78%, #EAEDF0 100%);
+  background: linear-gradient(180deg, var(--av-white) 0%, #F7F9FB 78%, #EAEDF0 100%);
 }
 
 @media (max-width: 960px) {
@@ -4118,7 +4144,7 @@ html[data-theme="light"] body.af-editorial-page .af-dch-hero {
 }
 
 .af-doc-sec--white {
-  background: #FFFFFF;
+  background: var(--av-surface);
   color: #0B213D;
 }
 
@@ -4174,17 +4200,17 @@ html[data-theme="light"] body.af-editorial-page .af-doc-sec--panorama {
 .af-doc-sec .af-btn--primary {
   background: #0B213D;
   border-color: #0B213D;
-  color: #FFFFFF;
+  color: var(--av-white);
 }
 
 .af-doc-sec .af-btn--primary:hover {
   background: #0C6FA0;
   border-color: #0C6FA0;
-  color: #FFFFFF;
+  color: var(--av-white);
 }
 
 .af-doc-sec .af-btn--glass {
-  background: #FFFFFF;
+  background: var(--av-surface);
   border: 1px solid rgba(11, 33, 61, 0.28);
   color: #0B213D;
 }
@@ -4246,7 +4272,7 @@ html[data-theme="light"] body.af-editorial-page .af-doc-sec--panorama {
 .af-doc-dossier-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  background: #FFFFFF;
+  background: var(--av-surface);
   border: 1px solid rgba(11, 33, 61, 0.16);
   border-top: 3px solid #19A7DE;
   border-radius: 3px;
@@ -4287,7 +4313,7 @@ html[data-theme="light"] body.af-editorial-page .af-doc-sec--panorama {
 
 /* Section 4: Regulatory Advisories & Cyan Tabs */
 .af-doc-sec #doc-commodity-tabs .af-mode-pill {
-  background: #FFFFFF;
+  background: var(--av-surface);
   border: 1px solid rgba(11, 33, 61, 0.22);
   color: #0B213D;
   border-radius: 2px;
@@ -4297,7 +4323,7 @@ html[data-theme="light"] body.af-editorial-page .af-doc-sec--panorama {
   background: #0B213D;
   border-color: #0B213D;
   border-bottom: 3px solid #19A7DE;
-  color: #FFFFFF;
+  color: var(--av-white);
 }
 
 .af-doc-advisory-sheet {
@@ -4318,7 +4344,7 @@ html[data-theme="light"] body.af-editorial-page .af-doc-sec--panorama {
 
 /* Section 5: Blueprint Sheet */
 .af-doc-blueprint-card {
-  background: #FFFFFF;
+  background: var(--av-surface);
   border: 1px solid rgba(11, 33, 61, 0.16);
   border-left: 4px solid #19A7DE;
   border-radius: 3px;
@@ -4391,7 +4417,7 @@ html[data-theme="light"] body.af-editorial-page .af-doc-sec--panorama {
 }
 
 .af-404-sec--white {
-  background: #FFFFFF;
+  background: var(--av-surface);
   color: #0B213D;
 }
 
@@ -4451,17 +4477,17 @@ html[data-theme="light"] body.af-editorial-page .af-doc-sec--panorama {
 .af-404-sec .af-btn--primary {
   background: #0B213D;
   border-color: #0B213D;
-  color: #FFFFFF;
+  color: var(--av-white);
 }
 
 .af-404-sec .af-btn--primary:hover {
   background: #4B7A96;
   border-color: #4B7A96;
-  color: #FFFFFF;
+  color: var(--av-white);
 }
 
 .af-404-sec .af-btn--glass {
-  background: #FFFFFF;
+  background: var(--av-surface);
   border: 1px solid rgba(75, 122, 150, 0.42);
   color: #0B213D;
 }
@@ -4508,7 +4534,7 @@ html[data-theme="light"] body.af-editorial-page .af-doc-sec--panorama {
 }
 
 .af-404-diagram-card {
-  background: #FFFFFF;
+  background: var(--av-surface);
   border: 1px solid rgba(75, 122, 150, 0.28);
   border-top: 3px solid #4B7A96;
   border-radius: 3px;
@@ -4542,7 +4568,7 @@ html[data-theme="light"] body.af-editorial-page .af-doc-sec--panorama {
 }
 
 .af-404-wp-btn {
-  background: #FFFFFF;
+  background: var(--av-surface);
   border: 1px solid rgba(75, 122, 150, 0.26);
   border-top: 3px solid #9CB9CB;
   border-radius: 3px;
@@ -4569,7 +4595,7 @@ html[data-theme="light"] body.af-editorial-page .af-doc-sec--panorama {
 
 .af-404-wp-readout {
   margin-top: 1.15rem;
-  background: #FFFFFF;
+  background: var(--av-surface);
   border: 1px solid rgba(75, 122, 150, 0.26);
   border-left: 4px solid #4B7A96;
   border-radius: 3px;
@@ -4585,7 +4611,7 @@ html[data-theme="light"] body.af-editorial-page .af-doc-sec--panorama {
 .af-404-diag-strip {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  background: #FFFFFF;
+  background: var(--av-surface);
   border: 1px solid rgba(75, 122, 150, 0.26);
   border-top: 3px solid #4B7A96;
   border-radius: 3px;
@@ -4612,7 +4638,7 @@ html[data-theme="light"] body.af-editorial-page .af-doc-sec--panorama {
 
 /* Section 4: Animated Loop Path Showcase */
 .af-404-loop-stage {
-  background: #FFFFFF;
+  background: var(--av-surface);
   border: 1px solid rgba(75, 122, 150, 0.28);
   border-top: 3px solid #4B7A96;
   border-radius: 3px;
@@ -4658,7 +4684,7 @@ html[data-theme="light"] body.af-editorial-page .af-doc-sec--panorama {
 
 .af-404-link-card:hover {
   transform: translateY(-2px);
-  background: #FFFFFF;
+  background: var(--av-surface);
   border-top-color: #0B213D;
   box-shadow: 0 16px 34px rgba(11, 33, 61, 0.08);
 }
@@ -4716,7 +4742,7 @@ html[data-theme="light"] body.af-editorial-page .af-doc-sec--panorama {
 }
 
 .af-mt-sec--white {
-  background: #FFFFFF;
+  background: var(--av-surface);
   color: #14171C;
 }
 
@@ -4779,19 +4805,19 @@ html[data-theme="light"] body.af-editorial-page .af-doc-sec--panorama {
 .af-mt-sec .af-mt-cta-dock .af-btn--primary {
   background: #14171C;
   border-color: #14171C;
-  color: #FFFFFF;
+  color: var(--av-white);
 }
 
 .af-mt-sec > .af-container > :not(.af-form-poster) .af-btn--primary:hover,
 .af-mt-sec .af-mt-cta-dock .af-btn--primary:hover {
   background: #C2380B;
   border-color: #C2380B;
-  color: #FFFFFF;
+  color: var(--av-white);
 }
 
 .af-mt-sec > .af-container > :not(.af-form-poster) .af-btn--glass,
 .af-mt-sec .af-mt-cta-dock .af-btn--glass {
-  background: #FFFFFF;
+  background: var(--av-surface);
   border: 1px solid rgba(20, 23, 28, 0.28);
   color: #14171C;
 }
@@ -4856,7 +4882,7 @@ html[data-theme="light"] body.af-editorial-page .af-doc-sec--panorama {
 }
 
 .af-mt-count-cell {
-  background: #FFFFFF;
+  background: var(--av-surface);
   border: 1px solid rgba(20, 23, 28, 0.14);
   border-top: 2px solid #59606B;
   border-radius: 2px;
@@ -4899,7 +4925,7 @@ html[data-theme="light"] body.af-editorial-page .af-doc-sec--panorama {
 
 /* Monochrome Hero Visual Frame */
 .af-mt-visual-frame {
-  background: #FFFFFF;
+  background: var(--av-surface);
   border: 1px solid rgba(20, 23, 28, 0.18);
   border-top: 3px solid #14171C;
   border-radius: 3px;
@@ -4926,7 +4952,7 @@ html[data-theme="light"] body.af-editorial-page .af-doc-sec--panorama {
 
 /* Section 2: Holding Loop & 4-Stage Return-To-Service Rail */
 .af-mt-vector-stage {
-  background: #FFFFFF;
+  background: var(--av-surface);
   border: 1px solid rgba(20, 23, 28, 0.18);
   border-top: 3px solid #14171C;
   border-radius: 3px;
@@ -4973,7 +4999,7 @@ html[data-theme="light"] body.af-editorial-page .af-doc-sec--panorama {
 .af-mt-matrix {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  background: #FFFFFF;
+  background: var(--av-surface);
   border: 1px solid rgba(20, 23, 28, 0.18);
   border-top: 3px solid #14171C;
   border-radius: 3px;
@@ -5045,7 +5071,7 @@ html[data-theme="light"] body.af-editorial-page .af-doc-sec--panorama {
   --ud-aqua: #D8EEF3;
   --ud-aqua-soft: #E5F4F7;
   --ud-aqua-deep: #CBE6EE;
-  --ud-white: #FFFFFF;
+  --ud-white: var(--av-white);
   --ud-ink: #16232E;
   --ud-ink-muted: #466070;
   --ud-plane: #1B232B;
@@ -5072,7 +5098,7 @@ html[data-theme="light"] body.af-editorial-page .af-doc-sec--panorama {
 .af-editorial-page.af-ud-page .af-dash-sidebar {
   background: #16232E;
   border-right: 1px solid rgba(216, 238, 243, 0.2);
-  color: #FFFFFF;
+  color: var(--av-white);
 }
 
 [data-theme="light"] .af-editorial-page.af-ud-page .af-dash-sidebar {
@@ -5084,7 +5110,7 @@ html[data-theme="light"] body.af-editorial-page .af-doc-sec--panorama {
   border: 1px solid rgba(216, 238, 243, 0.22);
   border-left: 3px solid var(--ud-gold);
   border-radius: 3px;
-  color: #FFFFFF;
+  color: var(--av-white);
 }
 
 .af-editorial-page.af-ud-page .af-dash-sidebar .text-orange {
@@ -5123,7 +5149,7 @@ html[data-theme="light"] body.af-editorial-page .af-doc-sec--panorama {
 .af-editorial-page.af-ud-page .af-dash-nav button.is-active {
   background: rgba(216, 238, 243, 0.14);
   border-color: rgba(197, 148, 36, 0.42);
-  color: #FFFFFF;
+  color: var(--av-white);
 }
 
 .af-editorial-page.af-ud-page .af-dash-nav a.is-active {
@@ -5292,13 +5318,13 @@ body.af-editorial-page.af-ud-page .af-dash-main > section.af-ud-sec--white {
   background: var(--ud-plane);
   border: 1px solid var(--ud-plane);
   border-bottom: 2px solid var(--ud-gold);
-  color: #FFFFFF;
+  color: var(--av-white);
 }
 
 .af-ud-sec .af-btn--primary:hover {
   background: var(--ud-gold-dark);
   border-color: var(--ud-gold-dark);
-  color: #FFFFFF;
+  color: var(--av-white);
 }
 
 .af-ud-sec .af-btn--glass {
@@ -5310,7 +5336,7 @@ body.af-editorial-page.af-ud-page .af-dash-main > section.af-ud-sec--white {
 .af-ud-sec .af-btn--glass:hover {
   background: var(--ud-plane);
   border-color: var(--ud-plane);
-  color: #FFFFFF;
+  color: var(--av-white);
 }
 
 .af-ud-sec .af-btn--outline {
@@ -5334,7 +5360,7 @@ body.af-editorial-page.af-ud-page .af-dash-main > section.af-ud-sec--white {
 .af-ud-sec .af-btn--danger:hover {
   background: #991B1B;
   border-color: #991B1B;
-  color: #FFFFFF;
+  color: var(--av-white);
 }
 
 /* Inputs & Selects outside the Airbus Cerulean Monograph Form */
@@ -5541,7 +5567,7 @@ body.af-editorial-page.af-ud-page .af-ud-kpi-ribbon .af-kpi-card__num {
   background: var(--ud-plane);
   border-color: var(--ud-plane);
   border-bottom: 2px solid var(--ud-gold);
-  color: #FFFFFF;
+  color: var(--av-white);
 }
 
 .af-ud-sec #ud-trk-spotlight {
@@ -5650,7 +5676,7 @@ body.af-editorial-page.af-ud-page .af-ud-kpi-ribbon .af-kpi-card__num {
 
 /* Theme toggle label clarity inside User Dashboard Airbus Profile Form */
 body.af-editorial-page.af-ud-page #ud-profile-form [data-theme-toggle] {
-  background: #FFFFFF;
+  background: var(--av-surface);
   border-color: #081E3E;
   color: #081E3E;
   display: inline-flex;
@@ -5769,7 +5795,7 @@ body.af-editorial-page.af-ad-page {
   --ad-mist: #EDF6F8;
   --ad-mist-soft: #F4FAFB;
   --ad-teal-land: #C4E4EB;
-  --ad-white: #FFFFFF;
+  --ad-white: var(--av-white);
   --ad-ink: #102636;
   --ad-ink-muted: #46657A;
   --ad-steel: #32607D;
@@ -5797,7 +5823,7 @@ body.af-editorial-page.af-ad-page .af-dash-shell {
 body.af-editorial-page.af-ad-page .af-dash-sidebar {
   background: #102636;
   border-right: 1px solid rgba(196, 228, 235, 0.2);
-  color: #FFFFFF;
+  color: var(--av-white);
 }
 
 [data-theme="light"] body.af-editorial-page.af-ad-page .af-dash-sidebar {
@@ -5809,7 +5835,7 @@ body.af-editorial-page.af-ad-page .af-dash-sidebar .af-panel {
   border: 1px solid rgba(196, 228, 235, 0.24);
   border-left: 3px solid var(--ad-coral);
   border-radius: 3px;
-  color: #FFFFFF;
+  color: var(--av-white);
 }
 
 body.af-editorial-page.af-ad-page .af-dash-sidebar .text-orange {
@@ -5848,7 +5874,7 @@ body.af-editorial-page.af-ad-page .af-dash-nav button:hover,
 body.af-editorial-page.af-ad-page .af-dash-nav button.is-active {
   background: rgba(196, 228, 235, 0.14);
   border-color: rgba(240, 100, 73, 0.45);
-  color: #FFFFFF;
+  color: var(--av-white);
 }
 
 body.af-editorial-page.af-ad-page .af-dash-nav a.is-active {
@@ -6008,13 +6034,13 @@ body.af-editorial-page.af-ad-page .af-dash-main > section.af-ad-sec--white {
   background: var(--ad-steel);
   border: 1px solid var(--ad-steel);
   border-bottom: 2px solid var(--ad-coral);
-  color: #FFFFFF;
+  color: var(--av-white);
 }
 
 .af-ad-sec .af-btn--primary:hover {
   background: var(--ad-coral-dark);
   border-color: var(--ad-coral-dark);
-  color: #FFFFFF;
+  color: var(--av-white);
 }
 
 .af-ad-sec .af-btn--glass {
@@ -6026,7 +6052,7 @@ body.af-editorial-page.af-ad-page .af-dash-main > section.af-ad-sec--white {
 .af-ad-sec .af-btn--glass:hover {
   background: var(--ad-steel);
   border-color: var(--ad-steel);
-  color: #FFFFFF;
+  color: var(--av-white);
 }
 
 .af-ad-sec .af-btn--outline {
@@ -6050,7 +6076,7 @@ body.af-editorial-page.af-ad-page .af-dash-main > section.af-ad-sec--white {
 .af-ad-sec .af-btn--danger:hover {
   background: #991B1B;
   border-color: #991B1B;
-  color: #FFFFFF;
+  color: var(--av-white);
 }
 
 .af-ad-sec .af-input,
@@ -6357,7 +6383,7 @@ body.af-editorial-page.af-ad-page .af-ad-kpi-ribbon .af-kpi-card__num {
 body.af-editorial-page.af-ad-page .af-modal .af-btn--primary {
   background: var(--ad-steel);
   border-color: var(--ad-steel);
-  color: #FFFFFF;
+  color: var(--av-white);
 }
 
 body.af-editorial-page.af-ad-page .af-modal .af-btn--primary:hover {
@@ -6440,7 +6466,7 @@ body.af-editorial-page.af-ad-page .af-modal .af-badge--info {
    (Pure Cloud White · Calligraphic Cobalt Blue #1988D8 · Oxford Ink #0D243C)
    ========================================================================== */
 body.af-editorial-page.af-lg-page {
-  --lg-white: #FFFFFF;
+  --lg-white: var(--av-white);
   --lg-ice: #F0F7FD;
   --lg-ice-deep: #E4F2FC;
   --lg-cobalt: #1988D8;
@@ -6520,13 +6546,13 @@ body.af-editorial-page.af-lg-page .af-header {
 body.af-editorial-page.af-lg-page .af-lg-hero .af-btn--primary {
   background: var(--lg-cobalt);
   border-color: var(--lg-cobalt);
-  color: #FFFFFF;
+  color: var(--av-white);
 }
 
 body.af-editorial-page.af-lg-page .af-lg-hero .af-btn--primary:hover {
   background: var(--lg-ink);
   border-color: var(--lg-ink);
-  color: #FFFFFF;
+  color: var(--av-white);
 }
 
 body.af-editorial-page.af-lg-page .af-lg-hero .af-btn--glass {
@@ -6538,7 +6564,7 @@ body.af-editorial-page.af-lg-page .af-lg-hero .af-btn--glass {
 body.af-editorial-page.af-lg-page .af-lg-hero .af-btn--glass:hover {
   background: var(--lg-cobalt);
   border-color: var(--lg-cobalt);
-  color: #FFFFFF;
+  color: var(--av-white);
 }
 
 .af-lg-hero-tags {
@@ -6635,7 +6661,7 @@ body.af-editorial-page.af-lg-page .af-lg-hero .af-btn--glass:hover {
   position: relative;
   overflow: hidden;
   background: #0B2138;
-  color: #FFFFFF;
+  color: var(--av-white);
 }
 
 /* Section 3: Pure White Security Controls Bar */
@@ -6673,7 +6699,7 @@ body.af-editorial-page.af-lg-page .af-lg-ctrl-bar .af-btn--outline {
 body.af-editorial-page.af-lg-page .af-lg-ctrl-bar .af-btn--outline:hover {
   background: var(--lg-cobalt);
   border-color: var(--lg-cobalt);
-  color: #FFFFFF;
+  color: var(--av-white);
 }
 
 .af-lg-ctrl-bar input[type="checkbox"] {
@@ -6736,7 +6762,7 @@ body.af-editorial-page.af-lg-page .af-lg-ctrl-bar .af-btn--outline:hover {
 body.af-editorial-page.af-lg-page .af-lg-launch-card .af-btn--primary {
   background: var(--lg-cobalt);
   border-color: var(--lg-cobalt);
-  color: #FFFFFF;
+  color: var(--av-white);
 }
 
 body.af-editorial-page.af-lg-page .af-lg-launch-card .af-btn--primary:hover {
@@ -6752,7 +6778,7 @@ body.af-editorial-page.af-lg-page .af-lg-launch-card .af-btn--danger {
 
 body.af-editorial-page.af-lg-page .af-lg-launch-card .af-btn--danger:hover {
   background: #991B1B;
-  color: #FFFFFF;
+  color: var(--av-white);
 }
 
 /* Section 5: Asymmetric Recovery Split (Left Emblem Badge + Right Airbus Poster Form) */
@@ -6808,7 +6834,7 @@ body.af-editorial-page.af-lg-page .af-lg-closing-card h3,
 body.af-editorial-page.af-lg-page .af-lg-closing-card .af-h2,
 body.af-editorial-page.af-lg-page .af-lg-closing-card .af-h3 {
   margin: 0;
-  color: #FFFFFF;
+  color: var(--av-white);
 }
 
 .af-lg-closing-card p {
@@ -6820,25 +6846,25 @@ body.af-editorial-page.af-lg-page .af-lg-closing-card .af-h3 {
 body.af-editorial-page.af-lg-page .af-lg-closing-card .af-btn--primary {
   background: var(--lg-cobalt);
   border-color: var(--lg-cobalt);
-  color: #FFFFFF;
+  color: var(--av-white);
 }
 
 body.af-editorial-page.af-lg-page .af-lg-closing-card .af-btn--primary:hover {
-  background: #FFFFFF;
-  border-color: #FFFFFF;
+  background: var(--av-surface);
+  border-color: var(--av-white);
   color: var(--lg-ink);
 }
 
 body.af-editorial-page.af-lg-page .af-lg-closing-card .af-btn--glass {
   background: rgba(255, 255, 255, 0.1);
   border-color: rgba(140, 207, 240, 0.42);
-  color: #FFFFFF;
+  color: var(--av-white);
 }
 
 body.af-editorial-page.af-lg-page .af-lg-closing-card .af-btn--glass:hover {
   background: var(--lg-cobalt);
   border-color: var(--lg-cobalt);
-  color: #FFFFFF;
+  color: var(--av-white);
 }
 
 @media (max-width: 960px) {
@@ -6888,7 +6914,7 @@ body.af-editorial-page.af-su-page {
   --su-sky: #ECF4F8;
   --su-sky-deep: #E2EEF5;
   --su-land: #B7D4E5;
-  --su-white: #FFFFFF;
+  --su-white: var(--av-white);
   --su-navy: #0F3554;
   --su-navy-dark: #092136;
   --su-slate: #48647C;
@@ -7082,7 +7108,7 @@ body.af-editorial-page.af-su-page .af-header {
   position: relative;
   overflow: hidden;
   background: linear-gradient(145deg, var(--su-navy) 0%, var(--su-navy-dark) 100%);
-  color: #FFFFFF;
+  color: var(--av-white);
 }
 
 /* Section 3: Asymmetric Company Folio Split (Left Glacier Atlas + Right Form Poster) */
@@ -7125,14 +7151,14 @@ body.af-editorial-page.af-su-page .af-su-confirm-panel {
   border-left: 5px solid var(--su-amber);
   border-radius: 4px;
   padding: clamp(1.5rem, 3vw, 2.2rem);
-  color: #FFFFFF;
+  color: var(--av-white);
   position: relative;
   z-index: 2;
 }
 
 body.af-editorial-page.af-su-page .af-su-confirm-panel h2,
 body.af-editorial-page.af-su-page .af-su-confirm-panel .af-h2 {
-  color: #FFFFFF !important;
+  color: var(--av-white) !important;
   margin: 0;
 }
 
@@ -7154,15 +7180,15 @@ body.af-editorial-page.af-su-page .af-su-confirm-panel .af-btn--primary {
 }
 
 body.af-editorial-page.af-su-page .af-su-confirm-panel .af-btn--primary:hover {
-  background: #FFFFFF;
-  border-color: #FFFFFF;
+  background: var(--av-surface);
+  border-color: var(--av-white);
   color: var(--su-navy-dark);
 }
 
 body.af-editorial-page.af-su-page .af-su-confirm-panel .af-btn--glass {
   background: rgba(255, 255, 255, 0.11);
   border-color: rgba(183, 212, 229, 0.44);
-  color: #FFFFFF;
+  color: var(--av-white);
 }
 
 body.af-editorial-page.af-su-page .af-su-confirm-panel .af-btn--glass:hover {
@@ -7213,14 +7239,14 @@ body.af-editorial-page.af-su-page .af-su-confirm-panel .af-badge--success {
 .af-editorial-page .af-map-box .af-badge {
   background: rgba(11, 32, 52, 0.9);
   border-color: rgba(140, 207, 240, 0.34);
-  color: #EAF6FC;
+  color: var(--av-ice);
 }
 
 /* ==========================================================================
    Booking Stepper & Choice Selectors (Crisp High-Contrast Daylight Nodes)
    ========================================================================== */
 .af-editorial-page .af-progress-node {
-  background: var(--av-white);
+  background: var(--av-surface);
   border: 1px solid var(--rule-navy-strong);
   color: var(--av-navy);
   box-shadow: none;
@@ -7268,7 +7294,7 @@ body.af-editorial-page.af-su-page .af-su-confirm-panel .af-badge--success {
 }
 
 .af-editorial-page .af-choice-card {
-  background: var(--av-white);
+  background: var(--av-surface);
   border: 1px solid var(--rule-navy-strong);
   border-radius: 3px;
   color: var(--av-charcoal);
@@ -7289,7 +7315,7 @@ body.af-editorial-page.af-su-page .af-su-confirm-panel .af-badge--success {
    Tracking Milestones & Event Rows
    ========================================================================== */
 .af-editorial-page .af-milestone-step {
-  background: var(--av-white);
+  background: var(--av-surface);
   border: 1px solid var(--rule-navy-strong);
   border-radius: 3px;
 }
@@ -7414,11 +7440,11 @@ body.af-editorial-page.af-su-page .af-su-confirm-panel .af-badge--success {
 }
 
 .af-editorial-page .af-dash-main > .af-section:nth-child(even) {
-  background: var(--av-white);
+  background: var(--av-surface);
 }
 
 .af-editorial-page .af-kpi-card {
-  background: var(--av-white);
+  background: var(--av-surface);
   border: 1px solid var(--rule-navy-strong);
   border-top: 3px solid var(--av-blue);
   border-radius: 3px;
@@ -7510,7 +7536,7 @@ body.af-editorial-page.af-su-page .af-su-confirm-panel .af-badge--success {
 
 .af-editorial-page .af-toast,
 .af-editorial-page .af-modal {
-  background: var(--av-white);
+  background: var(--av-surface);
   border-color: var(--rule-navy-strong);
   color: var(--av-navy);
   border-radius: 4px;
@@ -7640,4 +7666,35 @@ body.af-editorial-page.af-su-page .af-su-confirm-panel .af-badge--success {
   .af-editorial-page .af-hero__quick-track .af-btn {
     width: 100%;
   }
+}
+
+/* Dark-mode contrast safeguards */
+html[data-theme="dark"] body.af-editorial-page .af-input,
+html[data-theme="dark"] body.af-editorial-page .af-select,
+html[data-theme="dark"] body.af-editorial-page .af-textarea,
+html[data-theme="dark"] body.af-editorial-page input,
+html[data-theme="dark"] body.af-editorial-page select,
+html[data-theme="dark"] body.af-editorial-page textarea {
+  background-color: var(--bg-input);
+  color: var(--text-primary);
+  border-color: var(--border-subtle);
+}
+html[data-theme="dark"] body.af-editorial-page .af-input::placeholder,
+html[data-theme="dark"] body.af-editorial-page .af-textarea::placeholder,
+html[data-theme="dark"] body.af-editorial-page input::placeholder,
+html[data-theme="dark"] body.af-editorial-page textarea::placeholder {
+  color: var(--text-muted);
+}
+html[data-theme="dark"] body.af-editorial-page .af-btn--ghost,
+html[data-theme="dark"] body.af-editorial-page .af-btn--secondary {
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+html[data-theme="dark"] body.af-editorial-page .af-header {
+  background: rgba(13, 29, 48, 0.96);
+  border-bottom-color: var(--border-subtle);
+}
+html[data-theme="dark"] body.af-editorial-page .af-mobile-nav {
+  background: #0D1D30;
+  color: var(--text-primary);
 }
