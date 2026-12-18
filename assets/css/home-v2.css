@@ -30,6 +30,17 @@ body.af-home-editorial {
   --rule-white: rgba(255, 255, 255, 0.18);
   --rule-white-strong: rgba(255, 255, 255, 0.32);
 
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 10px;
+
+  font-family: var(--font-sans);
+}
+
+/* Light Mode: Aviation Editorial (default editorial look) */
+html[data-theme="light"] body.af-home-editorial {
   /* Global shell token alignment scoped strictly to homepage */
   --bg-void: var(--av-white);
   --bg-navy: var(--av-soft-grey);
@@ -47,15 +58,54 @@ body.af-home-editorial {
   --border-subtle: var(--rule-navy);
   --border-strong: var(--rule-navy-strong);
 
-  --radius-xs: 2px;
-  --radius-sm: 4px;
-  --radius-md: 6px;
-  --radius-lg: 8px;
-  --radius-xl: 10px;
-
-  font-family: var(--font-sans);
   background-color: var(--av-white);
   color: var(--av-charcoal);
+}
+
+/* Dark Mode: Midnight Aviation Navy (keeps editorial layout, restores dark theme) */
+html[data-theme="dark"] body.af-home-editorial {
+  --av-ice: #13283D;
+  --av-soft-grey: #0D1C2D;
+  --av-white: #122235;
+  --av-charcoal: #E8F0F8;
+  --av-charcoal-muted: #B4C7DA;
+  --av-navy: #DCEAF6;
+  --av-navy-deep: #08192A;
+  --av-blue: #5FB4E3;
+  --av-blue-deep: #8CCFF0;
+  --av-orange: #F4A35F;
+  --av-orange-ink: #F4A35F;
+
+  --rule-ice: rgba(140, 207, 240, 0.18);
+  --rule-navy: rgba(140, 207, 240, 0.16);
+  --rule-navy-strong: rgba(140, 207, 240, 0.30);
+  --rule-white: rgba(255, 255, 255, 0.10);
+  --rule-white-strong: rgba(255, 255, 255, 0.22);
+
+  --bg-void: #091524;
+  --bg-navy: #0D1D30;
+  --bg-atlantic: #13283D;
+  --bg-elevated: #13283D;
+  --bg-panel: #122235;
+  --bg-panel-solid: #122235;
+  --bg-surface: #162A40;
+  --bg-glass: rgba(18, 34, 53, 0.94);
+  --bg-input: #0F1F33;
+
+  --text-primary: #EAF2FA;
+  --text-secondary: #B7C9DC;
+  --text-muted: #8FA5BC;
+  --text-inverse: #081221;
+
+  --accent-primary: #5FB4E3;
+  --accent-primary-hover: #8CCFF0;
+  --accent-secondary: #8CCFF0;
+
+  --border-subtle: rgba(140, 207, 240, 0.16);
+  --border-strong: rgba(140, 207, 240, 0.30);
+
+  background-color: #091524;
+  color: #EAF2FA;
 }
 
 /* ==========================================================================
@@ -181,15 +231,15 @@ body.af-home-editorial {
   font-family: var(--font-brand);
   font-weight: 800;
   letter-spacing: -0.02em;
-  color: #0D253E;
+  color: var(--av-navy);
 }
 
 .af-home-editorial .af-header .af-logo__accent {
-  color: #0C66B8;
+  color: var(--av-blue);
 }
 
 .af-home-editorial .af-header .af-logo__sub {
-  color: #4A6278;
+  color: var(--av-charcoal-muted);
 }
 
 .af-home-editorial .af-header .af-nav__link {

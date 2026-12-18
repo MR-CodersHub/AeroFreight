@@ -43,16 +43,18 @@
 
   /* ---- Theme Persistence ---- */
   function initTheme() {
-    let saved = 'dark';
+    let saved = 'light';
     try {
-      saved = global.localStorage.getItem('aerofreight_theme_v1') || 'dark';
+      saved = global.localStorage.getItem('aerofreight_theme_v1') || 'light';
     } catch (_) {}
+    // Only accept known values
+    if (saved !== 'dark' && saved !== 'light') saved = 'light';
     document.documentElement.setAttribute('data-theme', saved);
     return saved;
   }
 
   function toggleTheme() {
-    const current = document.documentElement.getAttribute('data-theme') || 'dark';
+    const current = document.documentElement.getAttribute('data-theme') || 'light';
     const next = current === 'dark' ? 'light' : 'dark';
     document.documentElement.setAttribute('data-theme', next);
     try {

@@ -33,6 +33,17 @@ body.af-editorial-page {
   --rule-white: rgba(255, 255, 255, 0.18);
   --rule-white-strong: rgba(255, 255, 255, 0.34);
 
+  --radius-xs: 2px;
+  --radius-sm: 3px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --radius-xl: 8px;
+
+  font-family: var(--font-sans);
+}
+
+/* Light Mode: Aviation Editorial (default editorial look) */
+html[data-theme="light"] body.af-editorial-page {
   /* Map shared tokens so legacy components & JS inherit high-contrast editorial values */
   --bg-void: var(--av-soft-grey);
   --bg-navy: var(--av-soft-grey);
@@ -71,21 +82,72 @@ body.af-editorial-page {
   --shadow-md: 0 14px 34px rgba(16, 44, 70, 0.08);
   --shadow-lg: 0 24px 56px rgba(16, 44, 70, 0.12);
 
-  --radius-xs: 2px;
-  --radius-sm: 3px;
-  --radius-md: 4px;
-  --radius-lg: 6px;
-  --radius-xl: 8px;
-
-  font-family: var(--font-sans);
   background: var(--av-white);
   color: var(--av-charcoal);
-}
 
-/* Theme Toggle Support (Maintains clean contrast on html[data-theme="light"]) */
-html[data-theme="light"] body.af-editorial-page {
   --av-soft-grey: #EDF3F8;
   --av-ice: #E1F2FB;
+}
+
+/* Dark Mode: Midnight Aviation Navy (keeps editorial layout, restores dark theme) */
+html[data-theme="dark"] body.af-editorial-page {
+  --av-ice: #13283D;
+  --av-soft-grey: #0D1C2D;
+  --av-white: #122235;
+  --av-charcoal: #E8F0F8;
+  --av-charcoal-muted: #B4C7DA;
+  --av-navy: #DCEAF6;
+  --av-navy-deep: #08192A;
+  --av-blue: #5FB4E3;
+  --av-blue-deep: #8CCFF0;
+  --av-orange: #F4A35F;
+  --av-orange-ink: #F4A35F;
+
+  --rule-ice: rgba(140, 207, 240, 0.18);
+  --rule-navy: rgba(140, 207, 240, 0.16);
+  --rule-navy-strong: rgba(140, 207, 240, 0.30);
+  --rule-white: rgba(255, 255, 255, 0.10);
+  --rule-white-strong: rgba(255, 255, 255, 0.22);
+
+  --bg-void: #091524;
+  --bg-navy: #0D1D30;
+  --bg-atlantic: #13283D;
+  --bg-elevated: #13283D;
+  --bg-panel: #122235;
+  --bg-panel-solid: #122235;
+  --bg-surface: #162A40;
+  --bg-glass: rgba(18, 34, 53, 0.94);
+  --bg-input: #0F1F33;
+
+  --text-primary: #EAF2FA;
+  --text-secondary: #B7C9DC;
+  --text-muted: #8FA5BC;
+  --text-inverse: #081221;
+
+  --accent-primary: #5FB4E3;
+  --accent-primary-hover: #8CCFF0;
+  --accent-secondary: #8CCFF0;
+  --accent-secondary-soft: rgba(95, 180, 227, 0.14);
+
+  --border-subtle: rgba(140, 207, 240, 0.16);
+  --border-strong: rgba(140, 207, 240, 0.30);
+  --border-accent: rgba(95, 180, 227, 0.45);
+  --signal-orange-glow: rgba(95, 180, 227, 0.18);
+
+  --status-success: #5ED3A8;
+  --status-success-bg: rgba(94, 211, 168, 0.12);
+  --status-warning: #F4BE74;
+  --status-warning-bg: rgba(244, 190, 116, 0.14);
+  --status-danger: #F28B8B;
+  --status-danger-bg: rgba(242, 139, 139, 0.12);
+  --status-info-bg: rgba(95, 180, 227, 0.14);
+
+  --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.22);
+  --shadow-md: 0 14px 34px rgba(0, 0, 0, 0.30);
+  --shadow-lg: 0 24px 56px rgba(0, 0, 0, 0.38);
+
+  background: #091524;
+  color: #EAF2FA;
 }
 
 html[data-theme="light"] body.af-editorial-page .af-header {
@@ -192,15 +254,15 @@ html[data-theme="light"] body.af-editorial-page .af-ed-hero--radar {
   font-family: var(--font-brand);
   font-weight: 800;
   letter-spacing: -0.02em;
-  color: #0D253E;
+  color: var(--av-navy);
 }
 
 .af-editorial-page .af-header .af-logo__accent {
-  color: #0C66B8;
+  color: var(--av-blue);
 }
 
 .af-editorial-page .af-header .af-logo__sub {
-  color: #4A6278;
+  color: var(--av-charcoal-muted);
 }
 
 .af-editorial-page .af-header .af-nav__link {

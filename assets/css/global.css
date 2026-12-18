@@ -506,10 +506,16 @@ ol {
   fill: #EAF6FC;
 }
 
-.af-header--minimal .af-logo__jet,
-.af-editorial-page .af-header .af-logo__jet,
-.af-home-editorial .af-header .af-logo__jet {
+html[data-theme="light"] .af-header--minimal .af-logo__jet,
+html[data-theme="light"] .af-editorial-page .af-header .af-logo__jet,
+html[data-theme="light"] .af-home-editorial .af-header .af-logo__jet {
   fill: #0A2E54 !important;
+}
+
+html[data-theme="dark"] .af-header--minimal .af-logo__jet,
+html[data-theme="dark"] .af-editorial-page .af-header .af-logo__jet,
+html[data-theme="dark"] .af-home-editorial .af-header .af-logo__jet {
+  fill: #DCEAF6 !important;
 }
 
 .af-footer .af-logo__jet {
