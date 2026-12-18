@@ -726,7 +726,7 @@ html[data-theme="dark"] body.af-editorial-page .af-textarea {
 /* 1. Editorial Masthead + Asymmetric Photographic Feature (Services / Docs) */
 .af-ed-hero--magazine {
   padding-block: clamp(2.8rem, 5vw, 4.4rem);
-  background: linear-gradient(125deg, var(--av-white) 0%, var(--av-soft-grey) 62%, var(--av-ice) 100%);
+  background: linear-gradient(125deg, var(--av-surface) 0%, var(--av-soft-grey) 62%, var(--av-ice) 100%);
   border-bottom: 1px solid var(--rule-navy-strong);
 }
 
@@ -778,13 +778,13 @@ html[data-theme="dark"] body.af-editorial-page .af-textarea {
 .af-ed-hero--daylight {
   position: relative;
   padding-block: clamp(2.8rem, 5vw, 4.4rem);
-  background: linear-gradient(120deg, var(--av-white) 0%, var(--av-soft-grey) 54%, var(--av-ice) 100%);
+  background: linear-gradient(120deg, var(--av-surface) 0%, var(--av-soft-grey) 54%, var(--av-ice) 100%);
   border-bottom: 1px solid var(--rule-navy-strong);
   color: var(--av-navy);
 }
 
 .af-ed-hero--daylight--ice {
-  background: linear-gradient(125deg, var(--av-ice) 0%, var(--av-white) 62%, #E3F2FB 100%);
+  background: linear-gradient(125deg, var(--av-ice) 0%, var(--av-surface) 62%, #E3F2FB 100%);
 }
 
 .af-ed-hero__grid {
@@ -911,7 +911,7 @@ html[data-theme="dark"] body.af-editorial-page .af-textarea {
 .af-ed-hero--ledger {
   position: relative;
   padding-block: clamp(2.8rem, 5vw, 4.2rem);
-  background: linear-gradient(125deg, var(--av-white) 0%, var(--av-ice) 68%, #D3ECF9 100%);
+  background: linear-gradient(125deg, var(--av-surface) 0%, var(--av-ice) 68%, #D3ECF9 100%);
   border-bottom: 1px solid var(--rule-navy-strong);
   overflow: hidden;
 }
@@ -1217,7 +1217,7 @@ html[data-theme="dark"] body.af-editorial-page .af-textarea {
   align-items: center;
   max-width: 440px;
   padding: 0.65rem 0.85rem;
-  background: rgba(255, 255, 255, 0.92);
+  background: var(--bg-glass);
   border: 1px solid rgba(14, 35, 56, 0.16);
   border-left: 3px solid #C82822;
   border-radius: 3px;
@@ -1590,7 +1590,7 @@ html[data-theme="light"] body.af-editorial-page .af-svc-flight-sec--sand {
 .af-bkh-hero {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(180deg, var(--av-white) 0%, var(--av-white) 64%, #F4F7FB 100%);
+  background: linear-gradient(180deg, var(--av-surface) 0%, var(--av-surface) 64%, var(--av-soft-grey) 100%);
   border-bottom: 1px solid rgba(37, 34, 72, 0.16);
   padding-block: clamp(2.5rem, 4.4vw, 4.1rem) clamp(2.3rem, 3.8vw, 3.4rem);
   color: #252248;
@@ -1759,7 +1759,7 @@ html[data-theme="light"] body.af-editorial-page .af-svc-flight-sec--sand {
 }
 
 html[data-theme="light"] body.af-editorial-page .af-bkh-hero {
-  background: linear-gradient(180deg, var(--av-white) 0%, #F7FAFF 68%, #EDF3F9 100%);
+  background: linear-gradient(180deg, var(--av-surface) 0%, #F7FAFF 68%, #EDF3F9 100%);
 }
 
 @media (max-width: 960px) {
@@ -1980,7 +1980,7 @@ html[data-theme="light"] body.af-editorial-page .af-bk-sec--porcelain {
 .af-trh-hero {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(180deg, var(--av-white) 0%, var(--av-white) 76%, #F4F9FD 100%);
+  background: linear-gradient(180deg, var(--av-surface) 0%, var(--av-surface) 76%, var(--av-soft-grey) 100%);
   border-bottom: 1px solid rgba(16, 44, 70, 0.12);
   padding-block: clamp(2.4rem, 4.2vw, 3.9rem) clamp(2.2rem, 3.8vw, 3.3rem);
   color: #16222E;
@@ -2156,7 +2156,7 @@ html[data-theme="light"] body.af-editorial-page .af-bk-sec--porcelain {
 }
 
 html[data-theme="light"] body.af-editorial-page .af-trh-hero {
-  background: linear-gradient(180deg, var(--av-white) 0%, #F7FAFD 78%, #EBF4FC 100%);
+  background: linear-gradient(180deg, var(--av-surface) 0%, #F7FAFD 78%, #EBF4FC 100%);
 }
 
 @media (max-width: 960px) {
@@ -2230,7 +2230,7 @@ html[data-theme="light"] body.af-editorial-page .af-trk-sec--sky {
 }
 
 .af-trk-sec--sky .af-eyebrow {
-  background: rgba(255, 255, 255, 0.88);
+  background: var(--bg-glass);
   padding: 0.28rem 0.65rem;
   border-radius: 2px;
   color: #0B4B80;
@@ -2251,7 +2251,7 @@ html[data-theme="light"] body.af-editorial-page .af-trk-sec--sky {
 }
 
 .af-trk-sec--sky .af-badge--warning {
-  background: rgba(255, 255, 255, 0.92);
+  background: var(--bg-glass);
   border-color: rgba(154, 80, 4, 0.36);
   color: #8F4900;
 }
@@ -2260,7 +2260,7 @@ html[data-theme="light"] body.af-editorial-page .af-trk-sec--sky {
 .af-trk-manifest-strip {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  background: rgba(255, 255, 255, 0.96);
+  background: var(--bg-glass);
   border: 1px solid rgba(16, 44, 70, 0.16);
   border-top: 3px solid var(--av-blue);
   border-radius: 3px;
@@ -2295,7 +2295,7 @@ html[data-theme="light"] body.af-editorial-page .af-trk-sec--sky {
 
 /* Section 4 Floating Cloud Panels */
 .af-trk-cloud-card {
-  background: rgba(255, 255, 255, 0.97);
+  background: var(--bg-glass);
   border: 1px solid rgba(16, 44, 70, 0.15);
   border-radius: 3px;
   padding: clamp(1.25rem, 3vw, 1.85rem);
@@ -2367,7 +2367,7 @@ html[data-theme="light"] body.af-editorial-page .af-trk-sec--sky {
 .af-cnh-hero {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(180deg, var(--av-white) 0%, var(--av-white) 58%, #EEF0F3 84%, #E4E8ED 100%);
+  background: linear-gradient(180deg, var(--av-surface) 0%, var(--av-surface) 58%, var(--av-soft-grey) 84%, var(--av-soft-grey) 100%);
   border-bottom: 1px solid rgba(25, 29, 35, 0.12);
   padding-block: clamp(2.4rem, 4.2vw, 3.9rem) clamp(2.2rem, 3.8vw, 3.2rem);
   color: #191D23;
@@ -2436,7 +2436,7 @@ html[data-theme="light"] body.af-editorial-page .af-trk-sec--sky {
   align-items: center;
   max-width: 470px;
   padding: 0.65rem 0.88rem;
-  background: rgba(255, 255, 255, 0.96);
+  background: var(--bg-glass);
   border: 1px solid #D4DAE2;
   border-left: 4px solid #C84308;
   border-radius: 3px;
@@ -2490,7 +2490,7 @@ html[data-theme="light"] body.af-editorial-page .af-trk-sec--sky {
 }
 
 html[data-theme="light"] body.af-editorial-page .af-cnh-hero {
-  background: linear-gradient(180deg, var(--av-white) 0%, #F7F9FB 58%, #EBF0F5 84%, #DFE7EE 100%);
+  background: linear-gradient(180deg, var(--av-surface) 0%, #F7F9FB 58%, #EBF0F5 84%, #DFE7EE 100%);
 }
 
 @media (max-width: 960px) {
@@ -2604,7 +2604,7 @@ html[data-theme="light"] body.af-editorial-page .af-cnt-sec--world-end {
 .af-cnt-hubs-strip {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  background: rgba(255, 255, 255, 0.96);
+  background: var(--bg-glass);
   border: 1px solid rgba(16, 44, 70, 0.16);
   border-top: 3px solid #0E4B78;
   border-radius: 3px;
@@ -2698,7 +2698,7 @@ html[data-theme="light"] body.af-editorial-page .af-cnt-sec--world-end {
 
 /* Section 4: Stacked Horizontal Specialist Ledger */
 .af-cnt-channel-ledger {
-  background: rgba(255, 255, 255, 0.97);
+  background: var(--bg-glass);
   border: 1px solid rgba(16, 44, 70, 0.16);
   border-top: 3px solid #0E4B78;
   border-radius: 3px;
@@ -2744,7 +2744,7 @@ html[data-theme="light"] body.af-editorial-page .af-cnt-sec--world-end {
 
 /* Section 6: World Map Final Dispatch Dock */
 .af-cnt-cta-dock {
-  background: rgba(255, 255, 255, 0.97);
+  background: var(--bg-glass);
   border: 1px solid rgba(16, 44, 70, 0.16);
   border-top: 4px solid #0E4B78;
   border-radius: 3px;
@@ -2902,7 +2902,7 @@ html[data-theme="light"] body.af-editorial-page .af-cnt-sec--world-end {
   display: inline-flex;
   width: fit-content;
   justify-self: start;
-  background: rgba(255, 255, 255, 0.92);
+  background: var(--bg-glass);
   color: #081E3E;
   padding: 0.24rem 0.62rem;
   border-radius: 2px;
@@ -2927,7 +2927,7 @@ html[data-theme="light"] body.af-editorial-page .af-cnt-sec--world-end {
 }
 
 .af-form-poster code {
-  background: rgba(255, 255, 255, 0.88);
+  background: var(--bg-glass);
   color: #081E3E;
   padding: 0.1rem 0.35rem;
   border-radius: 2px;
@@ -2945,7 +2945,7 @@ html[data-theme="light"] body.af-editorial-page .af-cnt-sec--world-end {
 .af-form-poster .af-input,
 .af-form-poster .af-select,
 .af-form-poster .af-textarea {
-  background: rgba(255, 255, 255, 0.95);
+  background: var(--bg-glass);
   color: #081E3E;
   border: 1px solid rgba(255, 255, 255, 0.92);
   border-bottom: 2px solid #081E3E;
@@ -3004,7 +3004,7 @@ html[data-theme="light"] body.af-editorial-page .af-cnt-sec--world-end {
 .af-form-poster .af-bk-vol-strip,
 .af-form-poster .af-bk-schedule-bar,
 .af-form-poster .af-bk-stat-line {
-  background: rgba(255, 255, 255, 0.94);
+  background: var(--bg-glass);
   border: 1px solid rgba(8, 30, 62, 0.16);
   border-top: 2px solid #081E3E;
   border-radius: 2px;
@@ -3069,7 +3069,7 @@ html[data-theme="light"] body.af-editorial-page .af-cnt-sec--world-end {
 }
 
 .af-form-poster .af-badge {
-  background: rgba(255, 255, 255, 0.94);
+  background: var(--bg-glass);
   color: #081E3E;
   border-color: rgba(8, 30, 62, 0.2);
 }
@@ -3086,7 +3086,7 @@ html[data-theme="light"] body.af-editorial-page .af-cnt-sec--world-end {
 
 .af-form-poster .af-alert--info,
 .af-form-poster .af-alert--success {
-  background: rgba(255, 255, 255, 0.94);
+  background: var(--bg-glass);
   border: 1px solid rgba(8, 30, 62, 0.2);
   border-left: 4px solid #081E3E;
   color: #081E3E;
@@ -3101,7 +3101,7 @@ html[data-theme="light"] body.af-editorial-page .af-cnt-sec--world-end {
   display: grid;
   gap: 0.52rem;
   font-size: 0.92rem;
-  background: rgba(255, 255, 255, 0.94);
+  background: var(--bg-glass);
   border: 1px solid rgba(8, 30, 62, 0.16);
   border-top: 2px solid #081E3E;
   padding: 0.95rem 1rem;
@@ -3191,7 +3191,7 @@ html[data-theme="light"] body.af-editorial-page .af-cnt-sec--world-end {
 .af-rth-hero {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(180deg, var(--av-white) 0%, var(--av-white) 76%, #F5F9FF 100%);
+  background: linear-gradient(180deg, var(--av-surface) 0%, var(--av-surface) 76%, var(--av-soft-grey) 100%);
   border-bottom: 1px solid rgba(24, 53, 102, 0.12);
   padding-block: clamp(2.4rem, 4.2vw, 3.9rem) clamp(2.2rem, 3.8vw, 3.3rem);
   color: #183566;
@@ -3326,7 +3326,7 @@ html[data-theme="light"] body.af-editorial-page .af-cnt-sec--world-end {
 }
 
 html[data-theme="light"] body.af-editorial-page .af-rth-hero {
-  background: linear-gradient(180deg, var(--av-white) 0%, #F7FAFF 78%, #EBF3FF 100%);
+  background: linear-gradient(180deg, var(--av-surface) 0%, #F7FAFF 78%, #EBF3FF 100%);
 }
 
 @media (max-width: 960px) {
@@ -3354,7 +3354,7 @@ html[data-theme="light"] body.af-editorial-page .af-rth-hero {
 }
 
 .af-rt-sec--mist {
-  background: linear-gradient(180deg, #F5F9FF 0%, #E7F0FE 62%, #D7E7FD 100%);
+  background: linear-gradient(180deg, var(--av-soft-grey) 0%, #E7F0FE 62%, #D7E7FD 100%);
   color: #0B2142;
 }
 
@@ -3405,7 +3405,7 @@ html[data-theme="light"] body.af-editorial-page .af-rt-sec--panorama {
   display: inline-flex;
   width: fit-content;
   justify-self: start;
-  background: rgba(255, 255, 255, 0.92);
+  background: var(--bg-glass);
   padding: 0.28rem 0.65rem;
   border-radius: 2px;
   color: #0D4B8C;
@@ -3438,7 +3438,7 @@ html[data-theme="light"] body.af-editorial-page .af-rt-sec--panorama {
 
 /* Pastel Periwinkle Ledger Tables (Sections 2 & 3) */
 .af-rt-sec .af-table-wrap {
-  background: rgba(255, 255, 255, 0.97);
+  background: var(--bg-glass);
   border: 1px solid rgba(91, 151, 232, 0.30);
   border-top: 3px solid #67A3F2;
   border-radius: 3px;
@@ -3466,7 +3466,7 @@ html[data-theme="light"] body.af-editorial-page .af-rt-sec--panorama {
 
 /* Section 4 Volumetric Engineering Panels */
 .af-rt-formula-box {
-  background: rgba(255, 255, 255, 0.97);
+  background: var(--bg-glass);
   border: 1px solid rgba(91, 151, 232, 0.30);
   border-left: 4px solid #5B97E8;
   border-radius: 3px;
@@ -3479,7 +3479,7 @@ html[data-theme="light"] body.af-editorial-page .af-rt-sec--panorama {
 }
 
 .af-rt-slider-panel {
-  background: rgba(255, 255, 255, 0.97);
+  background: var(--bg-glass);
   border: 1px solid rgba(91, 151, 232, 0.30);
   border-top: 3px solid var(--av-blue);
   border-radius: 3px;
@@ -3504,7 +3504,7 @@ html[data-theme="light"] body.af-editorial-page .af-rt-sec--panorama {
 }
 
 .af-rt-chart-frame {
-  background: rgba(255, 255, 255, 0.97);
+  background: var(--bg-glass);
   border: 1px solid rgba(91, 151, 232, 0.30);
   border-top: 3px solid #67A3F2;
   border-radius: 3px;
@@ -3516,7 +3516,7 @@ html[data-theme="light"] body.af-editorial-page .af-rt-sec--panorama {
 
 /* Section 6 Closing Horizon Dock */
 .af-rt-cta-dock {
-  background: rgba(255, 255, 255, 0.96);
+  background: var(--bg-glass);
   border: 1px solid rgba(91, 151, 232, 0.34);
   border-top: 4px solid #5B97E8;
   border-radius: 3px;
@@ -3585,7 +3585,7 @@ html[data-theme="light"] body.af-editorial-page .af-rt-sec--panorama {
   justify-self: start;
   padding: 0.32rem 0.72rem;
   border-radius: 2px;
-  background: rgba(255, 255, 255, 0.95);
+  background: var(--bg-glass);
   color: #081C2E;
   font-weight: 700;
 }
@@ -3620,7 +3620,7 @@ html[data-theme="light"] body.af-editorial-page .af-rt-sec--panorama {
 }
 
 .af-abh-badges .af-badge {
-  background: rgba(255, 255, 255, 0.96);
+  background: var(--bg-glass);
   border: 1px solid rgba(8, 28, 46, 0.18);
   box-shadow: 0 6px 16px rgba(10, 44, 74, 0.10);
 }
@@ -3644,7 +3644,7 @@ html[data-theme="light"] body.af-editorial-page .af-rt-sec--panorama {
   align-items: center;
   max-width: 470px;
   padding: 0.65rem 0.9rem;
-  background: rgba(255, 255, 255, 0.95);
+  background: var(--bg-glass);
   border: 1px solid rgba(8, 28, 46, 0.18);
   border-left: 4px solid #081C2E;
   border-radius: 3px;
@@ -3774,7 +3774,7 @@ html[data-theme="light"] body.af-editorial-page .af-ab-sec--panorama {
   display: inline-flex;
   width: fit-content;
   justify-self: start;
-  background: rgba(255, 255, 255, 0.94);
+  background: var(--bg-glass);
   padding: 0.28rem 0.68rem;
   border-radius: 2px;
   color: #0D2239;
@@ -3810,7 +3810,7 @@ html[data-theme="light"] body.af-editorial-page .af-ab-sec--panorama {
 .af-ab-heritage-strip {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  background: rgba(255, 255, 255, 0.97);
+  background: var(--bg-glass);
   border: 1px solid rgba(11, 31, 54, 0.15);
   border-top: 3px solid #D61A1A;
   border-radius: 3px;
@@ -3884,7 +3884,7 @@ html[data-theme="light"] body.af-editorial-page .af-ab-sec--panorama {
 
 /* Section 4 Folded Paper Diagram Sheet */
 .af-ab-paper-sheet {
-  background: rgba(255, 255, 255, 0.97);
+  background: var(--bg-glass);
   border: 1px solid rgba(11, 31, 54, 0.16);
   border-top: 3px solid #D61A1A;
   border-radius: 3px;
@@ -3927,7 +3927,7 @@ html[data-theme="light"] body.af-editorial-page .af-ab-sec--panorama {
 
 /* Section 6 Crimson Origami Leader & Folded Paper CTA Dock */
 .af-ab-cta-dock {
-  background: rgba(255, 255, 255, 0.97);
+  background: var(--bg-glass);
   border: 1px solid rgba(11, 31, 54, 0.16);
   border-top: 4px solid #D61A1A;
   border-radius: 3px;
@@ -3976,7 +3976,7 @@ html[data-theme="light"] body.af-editorial-page .af-ab-sec--panorama {
 .af-dch-hero {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(180deg, var(--av-white) 0%, var(--av-white) 76%, #F1F3F5 100%);
+  background: linear-gradient(180deg, var(--av-surface) 0%, var(--av-surface) 76%, var(--av-soft-grey) 100%);
   border-bottom: 1px solid rgba(28, 33, 39, 0.12);
   padding-block: clamp(2.4rem, 4.2vw, 3.9rem) clamp(2.2rem, 3.8vw, 3.3rem);
   color: #1C2127;
@@ -4111,7 +4111,7 @@ html[data-theme="light"] body.af-editorial-page .af-ab-sec--panorama {
 }
 
 html[data-theme="light"] body.af-editorial-page .af-dch-hero {
-  background: linear-gradient(180deg, var(--av-white) 0%, #F7F9FB 78%, #EAEDF0 100%);
+  background: linear-gradient(180deg, var(--av-surface) 0%, #F7F9FB 78%, #EAEDF0 100%);
 }
 
 @media (max-width: 960px) {
@@ -4182,7 +4182,7 @@ html[data-theme="light"] body.af-editorial-page .af-doc-sec--panorama {
   display: inline-flex;
   width: fit-content;
   justify-self: start;
-  background: rgba(255, 255, 255, 0.94);
+  background: var(--bg-glass);
   padding: 0.28rem 0.65rem;
   border-radius: 2px;
   color: #0B5E86;
@@ -4232,7 +4232,7 @@ html[data-theme="light"] body.af-editorial-page .af-doc-sec--panorama {
   display: flex;
   gap: 1rem;
   align-items: flex-start;
-  background: rgba(255, 255, 255, 0.97);
+  background: var(--bg-glass);
   border: 1px solid rgba(11, 33, 61, 0.14);
   border-left: 4px solid #19A7DE;
   border-radius: 3px;
@@ -4327,7 +4327,7 @@ html[data-theme="light"] body.af-editorial-page .af-doc-sec--panorama {
 }
 
 .af-doc-advisory-sheet {
-  background: rgba(255, 255, 255, 0.97);
+  background: var(--bg-glass);
   border: 1px solid rgba(11, 33, 61, 0.16);
   border-top: 3px solid #19A7DE;
   border-radius: 3px;
@@ -4356,7 +4356,7 @@ html[data-theme="light"] body.af-editorial-page .af-doc-sec--panorama {
 
 /* Section 6: Chalk Support Dock */
 .af-doc-support-card {
-  background: rgba(255, 255, 255, 0.96);
+  background: var(--bg-glass);
   border: 1px solid rgba(11, 33, 61, 0.16);
   border-top: 4px solid #19A7DE;
   border-radius: 3px;
@@ -4697,7 +4697,7 @@ html[data-theme="light"] body.af-editorial-page .af-doc-sec--panorama {
 }
 
 .af-404-cta-dock {
-  background: rgba(255, 255, 255, 0.97);
+  background: var(--bg-glass);
   border: 1px solid rgba(75, 122, 150, 0.30);
   border-top: 4px solid #4B7A96;
   border-radius: 3px;
@@ -5028,7 +5028,7 @@ html[data-theme="light"] body.af-editorial-page .af-doc-sec--panorama {
 
 /* Section 6: Monochrome Emergency Dispatch Dock */
 .af-mt-cta-dock {
-  background: rgba(255, 255, 255, 0.97);
+  background: var(--bg-glass);
   border: 1px solid rgba(20, 23, 28, 0.18);
   border-top: 4px solid #14171C;
   border-radius: 3px;
@@ -5086,7 +5086,7 @@ html[data-theme="light"] body.af-editorial-page .af-doc-sec--panorama {
 }
 
 .af-editorial-page.af-ud-page .af-header {
-  background: rgba(255, 255, 255, 0.96);
+  background: var(--bg-glass);
   border-bottom: 1px solid var(--ud-rule);
 }
 
@@ -5481,7 +5481,7 @@ body.af-editorial-page.af-ud-page .af-ud-kpi-ribbon .af-kpi-card__num {
   display: inline-flex;
   align-self: flex-start;
   padding: 0.24rem 0.55rem;
-  background: rgba(255, 255, 255, 0.94);
+  background: var(--bg-glass);
   border: 1px solid var(--ud-rule);
   border-left: 3px solid var(--ud-gold);
   border-radius: 2px;
@@ -5811,7 +5811,7 @@ body.af-editorial-page.af-ad-page {
 }
 
 body.af-editorial-page.af-ad-page .af-header {
-  background: rgba(255, 255, 255, 0.96);
+  background: var(--bg-glass);
   border-bottom: 1px solid var(--ad-rule);
 }
 
@@ -6203,7 +6203,7 @@ body.af-editorial-page.af-ad-page .af-ad-kpi-ribbon .af-kpi-card__num {
   display: inline-flex;
   align-self: flex-start;
   padding: 0.22rem 0.54rem;
-  background: rgba(255, 255, 255, 0.95);
+  background: var(--bg-glass);
   border: 1px solid var(--ad-rule);
   border-left: 3px solid var(--ad-coral);
   border-radius: 2px;
@@ -6480,7 +6480,7 @@ body.af-editorial-page.af-lg-page {
 }
 
 body.af-editorial-page.af-lg-page .af-header {
-  background: rgba(255, 255, 255, 0.96);
+  background: var(--bg-glass);
   border-bottom: 1px solid var(--lg-rule);
 }
 
@@ -6926,7 +6926,7 @@ body.af-editorial-page.af-su-page {
 }
 
 body.af-editorial-page.af-su-page .af-header {
-  background: rgba(255, 255, 255, 0.96);
+  background: var(--bg-glass);
   border-bottom: 1px solid var(--su-rule);
 }
 
