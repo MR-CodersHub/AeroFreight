@@ -85,13 +85,14 @@
 
       const svg = document.getElementById('rates-vol-svg');
       if (svg) {
-        const isEditorial = document.body.classList.contains('af-editorial-page');
-        const axisStroke = isEditorial ? 'rgba(16,44,70,0.24)' : 'rgba(200,211,227,0.3)';
-        const actBar = isEditorial ? '#1769AA' : '#6FD6FF';
-        const actTxt = isEditorial ? '#102C46' : '#6FD6FF';
-        const lblTxt = isEditorial ? '#202B35' : '#D5E0F0';
-        const volBar = isEditorial ? '#F28C38' : '#FF5A1F';
-        const volTxt = isEditorial ? '#A84F0B' : '#FF7847';
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        const isEditorial = document.body.classList.contains('af-editorial-page') && !isDark;
+        const axisStroke = isEditorial ? 'rgba(16,44,70,0.24)' : 'rgba(140,207,240,0.34)';
+        const actBar = isEditorial ? '#1769AA' : '#52BBE8';
+        const actTxt = isEditorial ? '#102C46' : '#8DD5F6';
+        const lblTxt = isEditorial ? '#202B35' : '#D5E4F2';
+        const volBar = isEditorial ? '#F28C38' : '#F49D52';
+        const volTxt = isEditorial ? '#A84F0B' : '#FFBE86';
         const barHActual = 115;
         const barHVol = Math.min(180, Math.round((Number(vol) / 280) * 180));
         svg.innerHTML = `
@@ -108,6 +109,11 @@
     };
     if (slider) {
       slider.addEventListener('input', () => renderVolSvg(slider.value));
+      global.addEventListener('af-theme-change', () => renderVolSvg(slider.value));
+      new MutationObserver(() => renderVolSvg(slider.value)).observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['data-theme']
+      });
       renderVolSvg(slider.value);
     }
 

@@ -162,6 +162,11 @@ ol {
   font-weight: 700;
   transition: top 0.2s ease;
 }
+
+html[data-theme="dark"] .skip-link {
+  background: #1768AC;
+  color: #ffffff;
+}
 .skip-link:focus {
   top: 1rem;
 }
@@ -1795,6 +1800,38 @@ html[data-theme="dark"] .af-home-editorial .af-header .af-logo__jet {
   border-top: 1px solid rgba(4, 74, 97, 0.1);
 }
 
+html[data-theme="dark"] .af-footer {
+  background: radial-gradient(ellipse 68% 72% at 38% 34%, #095870 0%, #053E52 54%, #022532 100%);
+}
+
+html[data-theme="dark"] .af-footer__col {
+  background: rgba(3, 29, 41, 0.8);
+  border-color: rgba(140, 207, 240, 0.28);
+  border-top-color: #8CD5F6;
+}
+
+html[data-theme="dark"] .af-footer .af-logo__wordmark .af-logo__sub {
+  color: #BBEFF9 !important;
+}
+
+html[data-theme="dark"] .af-footer .af-logo__accent {
+  color: #FFD1A3 !important;
+}
+
+html[data-theme="dark"] .af-footer .af-badge--info {
+  background: rgba(2, 26, 36, 0.9);
+  border-color: rgba(140, 207, 240, 0.48);
+  color: #FFFFFF !important;
+}
+
+html[data-theme="dark"] .af-footer__col h4 {
+  color: #A5ECFC;
+}
+
+html[data-theme="dark"] .af-footer__desc {
+  color: #EBF7FC;
+}
+
 .af-footer__bottom {
   display: flex;
   flex-wrap: wrap;
@@ -1841,7 +1878,39 @@ html[data-theme="dark"] .af-home-editorial .af-header .af-logo__jet {
     gap: 1rem;
     padding-bottom: 1.75rem;
   }
-  .af-footer__bottom {
+  html[data-theme="dark"] .af-footer {
+  background: radial-gradient(ellipse 68% 72% at 38% 34%, #095870 0%, #053E52 54%, #022532 100%);
+}
+
+html[data-theme="dark"] .af-footer__col {
+  background: rgba(3, 29, 41, 0.8);
+  border-color: rgba(140, 207, 240, 0.28);
+  border-top-color: #8CD5F6;
+}
+
+html[data-theme="dark"] .af-footer .af-logo__wordmark .af-logo__sub {
+  color: #BBEFF9 !important;
+}
+
+html[data-theme="dark"] .af-footer .af-logo__accent {
+  color: #FFD1A3 !important;
+}
+
+html[data-theme="dark"] .af-footer .af-badge--info {
+  background: rgba(2, 26, 36, 0.9);
+  border-color: rgba(140, 207, 240, 0.48);
+  color: #FFFFFF !important;
+}
+
+html[data-theme="dark"] .af-footer__col h4 {
+  color: #A5ECFC;
+}
+
+html[data-theme="dark"] .af-footer__desc {
+  color: #EBF7FC;
+}
+
+.af-footer__bottom {
     padding-right: 3.6rem;
   }
 }
@@ -1853,7 +1922,39 @@ html[data-theme="dark"] .af-home-editorial .af-header .af-logo__jet {
   .af-footer__col {
     padding: 1.05rem 1.1rem;
   }
-  .af-footer__bottom {
+  html[data-theme="dark"] .af-footer {
+  background: radial-gradient(ellipse 68% 72% at 38% 34%, #095870 0%, #053E52 54%, #022532 100%);
+}
+
+html[data-theme="dark"] .af-footer__col {
+  background: rgba(3, 29, 41, 0.8);
+  border-color: rgba(140, 207, 240, 0.28);
+  border-top-color: #8CD5F6;
+}
+
+html[data-theme="dark"] .af-footer .af-logo__wordmark .af-logo__sub {
+  color: #BBEFF9 !important;
+}
+
+html[data-theme="dark"] .af-footer .af-logo__accent {
+  color: #FFD1A3 !important;
+}
+
+html[data-theme="dark"] .af-footer .af-badge--info {
+  background: rgba(2, 26, 36, 0.9);
+  border-color: rgba(140, 207, 240, 0.48);
+  color: #FFFFFF !important;
+}
+
+html[data-theme="dark"] .af-footer__col h4 {
+  color: #A5ECFC;
+}
+
+html[data-theme="dark"] .af-footer__desc {
+  color: #EBF7FC;
+}
+
+.af-footer__bottom {
     padding-right: 3.35rem;
     gap: 0.65rem;
   }
@@ -1890,7 +1991,39 @@ html[data-theme="dark"] .af-home-editorial .af-header .af-logo__jet {
   .af-footer__wave-shelf {
     padding-block: 0.82rem 1.05rem;
   }
-  .af-footer__bottom {
+  html[data-theme="dark"] .af-footer {
+  background: radial-gradient(ellipse 68% 72% at 38% 34%, #095870 0%, #053E52 54%, #022532 100%);
+}
+
+html[data-theme="dark"] .af-footer__col {
+  background: rgba(3, 29, 41, 0.8);
+  border-color: rgba(140, 207, 240, 0.28);
+  border-top-color: #8CD5F6;
+}
+
+html[data-theme="dark"] .af-footer .af-logo__wordmark .af-logo__sub {
+  color: #BBEFF9 !important;
+}
+
+html[data-theme="dark"] .af-footer .af-logo__accent {
+  color: #FFD1A3 !important;
+}
+
+html[data-theme="dark"] .af-footer .af-badge--info {
+  background: rgba(2, 26, 36, 0.9);
+  border-color: rgba(140, 207, 240, 0.48);
+  color: #FFFFFF !important;
+}
+
+html[data-theme="dark"] .af-footer__col h4 {
+  color: #A5ECFC;
+}
+
+html[data-theme="dark"] .af-footer__desc {
+  color: #EBF7FC;
+}
+
+.af-footer__bottom {
     padding-right: 3rem;
     font-size: 0.78rem;
   }

@@ -9,6 +9,9 @@
   function renderSvgArc(origin, destination, milestoneIdx) {
     const svg = document.getElementById('trk-flight-arc-svg');
     if (!svg) return;
+    svg.dataset.origin = origin;
+    svg.dataset.destination = destination;
+    svg.dataset.milestoneIdx = String(milestoneIdx);
     const progress = Math.max(0.04, Math.min(0.98, milestoneIdx / 8));
     // Quadratic bezier P0=(70,115), P1=(410,10), P2=(750,115)
     const t = progress;
@@ -16,14 +19,15 @@
     const px = inv * inv * 70 + 2 * inv * t * 410 + t * t * 750;
     const py = inv * inv * 115 + 2 * inv * t * 10 + t * t * 115;
 
-    const isEditorial = document.body.classList.contains('af-editorial-page');
-    const railBase = isEditorial ? 'rgba(16,44,70,0.16)' : 'rgba(200,211,227,0.18)';
-    const railRest = isEditorial ? 'rgba(23,105,170,0.22)' : 'rgba(111,214,255,0.22)';
-    const labelColor = isEditorial ? '#102C46' : '#F4F7FB';
-    const destFill = milestoneIdx >= 5 ? (isEditorial ? '#156150' : '#22C58B') : (isEditorial ? '#1769AA' : '#6FD6FF');
-    const origFill = isEditorial ? '#156150' : '#22C58B';
-    const dotFill = isEditorial ? '#F28C38' : '#FF5A1F';
-    const glowFill = isEditorial ? 'rgba(242,140,56,0.28)' : 'rgba(255,90,31,0.25)';
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    const isEditorial = document.body.classList.contains('af-editorial-page') && !isDark;
+    const railBase = isEditorial ? 'rgba(16,44,70,0.16)' : 'rgba(140,207,240,0.22)';
+    const railRest = isEditorial ? 'rgba(23,105,170,0.22)' : 'rgba(140,207,240,0.34)';
+    const labelColor = isEditorial ? '#102C46' : '#F0F6FC';
+    const destFill = milestoneIdx >= 5 ? (isEditorial ? '#156150' : '#5ED3A8') : (isEditorial ? '#1769AA' : '#78CDF4');
+    const origFill = isEditorial ? '#156150' : '#5ED3A8';
+    const dotFill = isEditorial ? '#F28C38' : '#FFA85E';
+    const glowFill = isEditorial ? 'rgba(242,140,56,0.28)' : 'rgba(255,168,94,0.28)';
 
     svg.innerHTML = `
       <defs>
@@ -64,6 +68,17 @@
     document.getElementById('trk-progress-pct').textContent = `MILESTONE ${mIdx + 1} / ${AF.Store.MILESTONES.length}`;
 
     renderSvgArc(rec.origin, rec.destination, mIdx);
+    if (!global.__afTrkThemeHooked) {
+      global.__afTrkThemeHooked = true;
+      const redrawArc = () => {
+        const s = document.getElementById('trk-flight-arc-svg');
+        if (s?.dataset.origin) {
+          renderSvgArc(s.dataset.origin, s.dataset.destination, Number(s.dataset.milestoneIdx || 0));
+        }
+      };
+      global.addEventListener('af-theme-change', redrawArc);
+      new MutationObserver(redrawArc).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    }
 
     // 9-Milestone Rail
     const rail = document.getElementById('trk-milestone-rail');

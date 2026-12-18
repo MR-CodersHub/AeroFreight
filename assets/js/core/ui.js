@@ -61,6 +61,7 @@
       global.localStorage.setItem('aerofreight_theme_v1', next);
     } catch (_) {}
     updateThemeButtons(next);
+    global.dispatchEvent(new CustomEvent('af-theme-change', { detail: { theme: next } }));
     AF.toast(`Switched to ${next === 'dark' ? 'Midnight Aviation Navy' : 'Cloud Daylight'} mode.`, 'info');
   }
 

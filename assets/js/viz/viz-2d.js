@@ -314,9 +314,21 @@
   };
 
   /* ---- Dashboard 2D Charts ---- */
+  let lastTonnageArgs = null;
+  let lastDonutArgs = null;
+  if (typeof MutationObserver !== 'undefined') {
+    const redrawCharts = () => {
+      if (lastTonnageArgs) AF.Charts2D.drawTonnageChart(lastTonnageArgs[0], lastTonnageArgs[1]);
+      if (lastDonutArgs) AF.Charts2D.drawMilestoneDonut(lastDonutArgs[0], lastDonutArgs[1]);
+    };
+    global.addEventListener('af-theme-change', redrawCharts);
+    new MutationObserver(redrawCharts).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  }
+
   AF.Charts2D = {
     drawTonnageChart(canvas, bookings) {
       if (!canvas) return;
+      lastTonnageArgs = [canvas, bookings];
       const ctx = canvas.getContext('2d');
       const dpr = Math.min(2, global.devicePixelRatio || 1);
       const w = Math.max(300, Math.floor(canvas.clientWidth * dpr));
@@ -334,11 +346,12 @@
       const values = [42.5, 58.0, 51.4, 67.8, 74.2, 62.6, Math.round((48 + liveExtraTons) * 10) / 10];
       const maxVal = Math.max(...values, 85);
 
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
       const isEditorial = document.body.classList.contains('af-editorial-page') || document.body.classList.contains('af-home-editorial');
-      const isLight = isEditorial || document.documentElement.getAttribute('data-theme') === 'light';
-      const labelColor = isEditorial ? '#4C5B69' : isLight ? '#4A5D78' : '#8EA3BE';
+      const isLight = !isDark && (isEditorial || document.documentElement.getAttribute('data-theme') === 'light');
+      const labelColor = isLight ? '#4C5B69' : '#B8CDE2';
 
-      ctx.strokeStyle = isEditorial ? 'rgba(16, 44, 70, 0.16)' : isLight ? 'rgba(8,18,33,0.16)' : 'rgba(200,211,227,0.18)';
+      ctx.strokeStyle = isLight ? 'rgba(16, 44, 70, 0.16)' : 'rgba(140, 207, 240, 0.22)';
       ctx.lineWidth = 1 * dpr;
       ctx.beginPath();
       ctx.moveTo(pad.l, pad.t + plotH);
@@ -356,15 +369,15 @@
         pts.push([x + barW * 0.5, y]);
 
         const grad = ctx.createLinearGradient(0, y, 0, pad.t + plotH);
-        grad.addColorStop(0, isEditorial ? '#1769AA' : '#FF5A1F');
-        grad.addColorStop(1, isEditorial ? 'rgba(23, 105, 170, 0.18)' : 'rgba(255, 90, 31, 0.22)');
+        grad.addColorStop(0, isLight ? '#1769AA' : '#58BDE8');
+        grad.addColorStop(1, isLight ? 'rgba(23, 105, 170, 0.18)' : 'rgba(88, 189, 232, 0.2)');
         ctx.fillStyle = grad;
         ctx.beginPath();
         ctx.roundRect ? ctx.roundRect(x, y, barW, barH, [3 * dpr, 3 * dpr, 0, 0]) : ctx.rect(x, y, barW, barH);
         ctx.fill();
 
         ctx.font = `600 ${Math.round(10 * dpr)}px "IBM Plex Mono", "JetBrains Mono", monospace`;
-        ctx.fillStyle = isEditorial ? '#102C46' : labelColor;
+        ctx.fillStyle = isLight ? '#102C46' : '#E8F2FC';
         ctx.textAlign = 'center';
         ctx.fillText(labels[i], x + barW * 0.5, h - 10 * dpr);
         ctx.fillText(`${v}t`, x + barW * 0.5, y - 6 * dpr);
@@ -375,20 +388,21 @@
         if (i === 0) ctx.moveTo(px, py);
         else ctx.lineTo(px, py);
       });
-      ctx.strokeStyle = isEditorial ? '#F28C38' : '#6FD6FF';
+      ctx.strokeStyle = isLight ? '#F28C38' : '#FFA85E';
       ctx.lineWidth = 2 * dpr;
       ctx.stroke();
 
       pts.forEach(([px, py]) => {
         ctx.beginPath();
         ctx.arc(px, py, 3.5 * dpr, 0, Math.PI * 2);
-        ctx.fillStyle = isEditorial ? '#F28C38' : '#6FD6FF';
+        ctx.fillStyle = isLight ? '#F28C38' : '#FFA85E';
         ctx.fill();
       });
     },
 
     drawMilestoneDonut(canvas, bookings) {
       if (!canvas) return;
+      lastDonutArgs = [canvas, bookings];
       const ctx = canvas.getContext('2d');
       const dpr = Math.min(2, global.devicePixelRatio || 1);
       const w = Math.max(240, Math.floor(canvas.clientWidth * dpr));
@@ -397,12 +411,14 @@
       canvas.height = h;
       ctx.clearRect(0, 0, w, h);
 
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
       const isEditorial = document.body.classList.contains('af-editorial-page') || document.body.classList.contains('af-home-editorial');
+      const isLight = !isDark && (isEditorial || document.documentElement.getAttribute('data-theme') === 'light');
       const groups = [
-        { label: 'Airborne / Transit', count: 0, color: isEditorial ? '#F28C38' : '#FF5A1F' },
-        { label: 'Clearance / Final', count: 0, color: isEditorial ? '#1769AA' : '#6FD6FF' },
-        { label: 'Pre-Departure', count: 0, color: isEditorial ? '#4C8DC2' : '#F5A623' },
-        { label: 'Delivered', count: 0, color: isEditorial ? '#156150' : '#22C58B' }
+        { label: 'Airborne / Transit', count: 0, color: isLight ? '#F28C38' : '#FFA85E' },
+        { label: 'Clearance / Final', count: 0, color: isLight ? '#1769AA' : '#6FD6FF' },
+        { label: 'Pre-Departure', count: 0, color: isLight ? '#4C8DC2' : '#F5C451' },
+        { label: 'Delivered', count: 0, color: isLight ? '#156150' : '#5ED3A8' }
       ];
 
       bookings.forEach((b) => {
@@ -431,13 +447,12 @@
         }
       });
 
-      const isLight = isEditorial || document.documentElement.getAttribute('data-theme') === 'light';
-      ctx.fillStyle = isEditorial ? '#102C46' : isLight ? '#081221' : '#F4F7FB';
+      ctx.fillStyle = isLight ? '#102C46' : '#F0F6FC';
       ctx.font = `800 ${Math.round(24 * dpr)}px "${isEditorial ? 'Barlow Condensed' : 'Syne'}", sans-serif`;
       ctx.textAlign = 'center';
       ctx.fillText(String(bookings.length), cx, cy + 5 * dpr);
       ctx.font = `600 ${Math.round(9 * dpr)}px "IBM Plex Mono", "JetBrains Mono", monospace`;
-      ctx.fillStyle = isEditorial ? '#4C5B69' : isLight ? '#586C86' : '#8EA3BE';
+      ctx.fillStyle = isLight ? '#4C5B69' : '#9BB4CC';
       ctx.fillText('AWBs', cx, cy + 20 * dpr);
 
       groups.forEach((g, idx) => {
@@ -450,7 +465,7 @@
 
         ctx.textAlign = 'left';
         ctx.font = `600 ${Math.round(10.5 * dpr)}px "${isEditorial ? 'Manrope' : 'Plus Jakarta Sans'}", sans-serif`;
-        ctx.fillStyle = isEditorial ? '#202B35' : isLight ? '#2D4059' : '#D5E0F0';
+        ctx.fillStyle = isLight ? '#202B35' : '#DFECF8';
         ctx.fillText(`${g.label} (${g.count})`, lx + 12 * dpr, ly + 4 * dpr);
       });
     }
